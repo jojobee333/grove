@@ -217,6 +217,14 @@ if (existsSync(assessmentsDir)) {
   }
 }
 
+// ── Glossary ─────────────────────────────────────────────────────────────────
+const glossaryData = readJSON(join(base, 'glossary.json'));
+const glossary = glossaryData?.glossary ?? [];
+if (glossary.length)
+  console.log(`  ✓ glossary.json: ${glossary.length} terms`);
+else
+  console.log(`  ⚠ glossary.json not found — glossary disabled for this course`);
+
 // ── Practical applications ─────────────────────────────────────────────────
 const practicalApplications = {};
 for (const application of applicationsData.applications ?? []) {
@@ -446,6 +454,7 @@ const bundle = {
   concepts:      conceptsData,
   adaptiveRules,
   learningPaths,
+  glossary,
 };
 
 const bundlePath = join(base, 'bundle.json');
@@ -460,6 +469,7 @@ console.log(`  Code challenges: ${Object.keys(enrichedCodeChallenges).length}`);
 console.log(`  Practical application modules: ${Object.keys(enrichedPracticalApplications).length}`);
 console.log(`  Concepts:   ${conceptsData.concepts?.length ?? 0}`);
 console.log(`  Paths:      ${learningPaths.paths?.length ?? 0}`);
+console.log(`  Glossary:   ${glossary.length} terms`);
 
 // ── Update curriculum/index.json ─────────────────────────────────────────────
 const indexPath = resolve('curriculum/index.json');

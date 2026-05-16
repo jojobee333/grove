@@ -1,0 +1,257 @@
+{
+  "topic": "Options Strategies",
+  "slug": "options-strategies",
+  "strata_source": "research/options-strategies/",
+  "generated": "2026-05-12",
+  "learner": {
+    "goal": "apply practically",
+    "background": "completed options-fundamentals track",
+    "session_time_min": 30
+  },
+  "summary": "A 12-lesson course covering the primary options strategies by market outlook — income, spreads, and volatility — grounded in the Strata research findings with real trade examples.",
+  "total_lessons": 12,
+  "total_estimated_hours": 4.0,
+  "learning_plan": {
+    "milestone_lessons": ["L01", "L04", "L07", "L10", "L12"],
+    "suggested_schedule": "3 lessons per week for 4 weeks",
+    "paths": ["default-path", "income-focus", "spread-focus"]
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Strategy Classification and Market Outlook",
+      "strata_theme": "T1: Strategy classification by outlook",
+      "description": "How to classify any options strategy by its market outlook, risk profile, and position structure before selecting a trade",
+      "objectives": [
+        "Classify any options strategy as bullish, bearish, neutral, or volatility-based",
+        "Explain which market conditions favour each class of strategy",
+        "Identify the two defining dimensions of any strategy: outlook + risk-defined vs. open-ended"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L01",
+          "title": "The Strategy Selection Framework",
+          "strata_claim": "CLAIM-S01",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "Before choosing any strategy, define two things: your market outlook (direction + volatility) and your risk tolerance (defined or open-ended). These two axes produce the strategy map used by every professional trader.",
+          "prerequisites": [],
+          "teaches_concepts": ["strategy-classification", "market-outlook", "risk-defined-strategy"],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.80,
+          "difficulty": 1,
+          "unlock_rule": "always",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L02",
+          "title": "Bullish and Bearish Strategies — The Directional Tier",
+          "strata_claim": "CLAIM-S01",
+          "type": "applied",
+          "estimated_minutes": 25,
+          "description": "Long calls and bull call spreads express bullish views. Long puts and bear put spreads express bearish views. Married puts protect existing stock positions. Collars cap both upside and downside.",
+          "prerequisites": ["L01"],
+          "teaches_concepts": ["bull-call-spread", "bear-put-spread", "married-put", "collar"],
+          "reinforces_concepts": ["call-option", "put-option", "strategy-classification"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L03",
+          "title": "Neutral and Volatility Strategies — The Non-Directional Tier",
+          "strata_claim": "CLAIM-S01, CLAIM-S05",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "When you expect the underlying to stay in a range, sell premium. When you expect a large move (direction unknown), buy both sides. Iron condors, butterflies, straddles, and strangles each solve a specific market expectation.",
+          "prerequisites": ["L02"],
+          "teaches_concepts": ["iron-condor-overview", "butterfly", "straddle-overview", "strangle-overview"],
+          "reinforces_concepts": ["implied-volatility", "theta", "strategy-classification"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Income Strategies — Covered Calls and Cash-Secured Puts",
+      "strata_theme": "T2: Theta and premium selling; T5: Covered call / CSP mirror",
+      "description": "How to generate consistent income from options by selling time value as covered calls and cash-secured puts — the two foundational income strategies for retail traders",
+      "objectives": [
+        "Construct a covered call and identify entry conditions, max profit, max loss, and breakeven",
+        "Explain why covered calls and cash-secured puts are equivalent risk profiles (put-call parity)",
+        "Describe the rolling technique and when to use it"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L04",
+          "title": "The Covered Call — Structure, P&L, and Strategy",
+          "strata_claim": "CLAIM-S02",
+          "type": "core",
+          "estimated_minutes": 25,
+          "description": "A covered call is long 100 shares + short one OTM call. You collect premium; if the stock stays below the strike at expiration, you keep the premium and the shares. If the stock rises above the strike, your upside is capped but you still profit. Grounded in Strata claim CLAIM-S02 and the TSJ example from S003.",
+          "prerequisites": ["L01"],
+          "teaches_concepts": ["covered-call", "covered-call-pnl", "capped-upside"],
+          "reinforces_concepts": ["theta", "short-call", "implied-volatility"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L05",
+          "title": "The Cash-Secured Put — The Mirror of the Covered Call",
+          "strata_claim": "CLAIM-S06",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "A cash-secured put is short one put + cash reserved to buy the shares if assigned. Its risk/reward profile is equivalent to the covered call. It is often used to acquire stock at a discount — you collect premium while waiting for a price you want to buy at.",
+          "prerequisites": ["L04"],
+          "teaches_concepts": ["cash-secured-put", "put-call-parity-practical", "acquisition-strategy"],
+          "reinforces_concepts": ["covered-call", "short-put", "theta"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L06",
+          "title": "Rolling — Managing Active Income Positions",
+          "strata_claim": "CLAIM-S02",
+          "type": "applied",
+          "estimated_minutes": 20,
+          "description": "Rolling means closing the current option contract and opening a new one at a different strike or expiration to manage risk, extend theta collection, or avoid assignment. Rolling is not always the right choice — sometimes closing and re-evaluating is better.",
+          "prerequisites": ["L05"],
+          "teaches_concepts": ["rolling-options", "roll-out", "roll-up", "roll-down"],
+          "reinforces_concepts": ["covered-call", "cash-secured-put", "theta"],
+          "mastery_threshold": 0.75,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Spread Strategies — Defined Risk and Defined Reward",
+      "strata_theme": "T3: Defined-risk spreads",
+      "description": "How debit and credit spreads define both maximum gain and maximum loss at trade entry, enabling risk management that naked options cannot provide",
+      "objectives": [
+        "Construct a bull call spread, bear put spread, and iron condor with correct legs",
+        "Calculate maximum profit, maximum loss, breakeven, and required capital for each spread",
+        "Explain why spreads are the correct tool for retail traders over naked options"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L07",
+          "title": "Vertical Spreads — Bull Call Spread and Bear Put Spread",
+          "strata_claim": "CLAIM-S03, CLAIM-S04",
+          "type": "core",
+          "estimated_minutes": 25,
+          "description": "A bull call spread: buy a lower-strike call, sell a higher-strike call — same expiration. You pay a net debit. Max profit = spread width − debit. Max loss = debit paid. Same logic in reverse for bear put spreads.",
+          "prerequisites": ["L02"],
+          "teaches_concepts": ["vertical-spread", "bull-call-spread-mechanics", "bear-put-spread-mechanics", "net-debit"],
+          "reinforces_concepts": ["call-option", "put-option", "max-loss-max-gain"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L08",
+          "title": "Credit Spreads — Bull Put Spread and Bear Call Spread",
+          "strata_claim": "CLAIM-S03",
+          "type": "core",
+          "estimated_minutes": 25,
+          "description": "Sell a closer-to-money option, buy a further OTM option as a hedge — same expiration. Collect net credit. Max profit = credit collected. Max loss = spread width − credit. You benefit from time decay and the underlying staying away from your short strike.",
+          "prerequisites": ["L07"],
+          "teaches_concepts": ["bull-put-spread", "bear-call-spread", "net-credit", "credit-spread-mechanics"],
+          "reinforces_concepts": ["vertical-spread", "theta", "implied-volatility"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L09",
+          "title": "The Iron Condor — Combining Both Credit Spreads",
+          "strata_claim": "CLAIM-S03",
+          "type": "applied",
+          "estimated_minutes": 25,
+          "description": "An iron condor combines a bull put spread (below current price) and bear call spread (above current price) on the same underlying and expiration. Profit zone: underlying stays between the two short strikes. Uses the VOO example from Strata research S001.",
+          "prerequisites": ["L08"],
+          "teaches_concepts": ["iron-condor", "iron-condor-pnl", "profit-zone", "wings"],
+          "reinforces_concepts": ["credit-spread-mechanics", "theta", "implied-volatility"],
+          "mastery_threshold": 0.80,
+          "difficulty": 4,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Volatility Strategies and Strategy Automation Hooks",
+      "strata_theme": "T6: Volatility strategies; T4: Multi-leg complexity",
+      "description": "How straddles and strangles profit from large moves regardless of direction, and how the rule-based nature of all strategies makes them candidates for systematic automation",
+      "objectives": [
+        "Construct a straddle and strangle and calculate their breakeven prices",
+        "Explain the conditions under which volatility buying vs. selling is advantaged",
+        "Describe how each strategy's entry/exit conditions can be expressed as code rules"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L10",
+          "title": "Straddles — Buying Volatility Directionally Neutral",
+          "strata_claim": "CLAIM-S05",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "A straddle is buying an ATM call and ATM put at the same strike and expiration. You need the underlying to move significantly in either direction to profit. Max loss is the total premium paid. There is no cap on profit. Uses the Starbucks example from Strata S002.",
+          "prerequisites": ["L03"],
+          "teaches_concepts": ["straddle", "straddle-breakeven", "volatility-buying"],
+          "reinforces_concepts": ["implied-volatility", "vega", "theta"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L11",
+          "title": "Strangles — Cheaper Volatility Bets",
+          "strata_claim": "CLAIM-S05",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "A strangle is buying an OTM call and OTM put — different strikes, same expiration. Lower cost than a straddle (both options OTM) but requires a larger move to profit. The Starbucks strangle example: buy $52C + $48P for $585, breakevens at $42.15 and $57.85.",
+          "prerequisites": ["L10"],
+          "teaches_concepts": ["strangle", "strangle-breakeven", "otm-strangle"],
+          "reinforces_concepts": ["straddle", "volatility-buying", "implied-volatility"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L12",
+          "title": "Strategies as Code — The Automation Lens",
+          "strata_claim": "CLAIM-S06",
+          "type": "applied",
+          "estimated_minutes": 20,
+          "description": "Every strategy covered in this course has exact, expressible entry conditions, exit rules, and risk parameters. This rule-based structure is precisely what makes options strategies automatable — not merely mechanical, but executable by code.",
+          "prerequisites": ["L09", "L11"],
+          "teaches_concepts": ["strategy-as-code", "entry-rules", "exit-rules", "automation-readiness"],
+          "reinforces_concepts": ["covered-call", "iron-condor", "straddle", "strangle"],
+          "mastery_threshold": 0.75,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [3, 7, 14]
+        }
+      ]
+    }
+  ]
+}

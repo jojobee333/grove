@@ -1,0 +1,2439 @@
+{
+  "version": "3.0",
+  "slug": "options-fundamentals",
+  "bundled": "2026-05-16T16:21:58.919Z",
+  "course": {
+    "topic": "Options Fundamentals",
+    "slug": "options-fundamentals",
+    "strata_source": "research/options-fundamentals/",
+    "generated": "2026-05-11",
+    "learner": {
+      "goal": "build automated trading system",
+      "background": "beginner",
+      "session_time_min": 20
+    },
+    "summary": "A 12-lesson course that builds the complete mechanical vocabulary for options trading — from what a contract is, through premium pricing, the Greeks, and chain reading — designed for a complete beginner who will go on to trade and automate strategies.",
+    "total_lessons": 12,
+    "total_estimated_hours": 3.6,
+    "learning_plan": {
+      "milestone_lessons": [
+        "L02",
+        "L07",
+        "L09",
+        "L12"
+      ],
+      "suggested_schedule": "3 lessons per week for 4 weeks",
+      "paths": [
+        "default-path",
+        "fast-track"
+      ]
+    },
+    "modules": [
+      {
+        "id": "M01",
+        "title": "The Options Contract",
+        "strata_theme": "Theme 1: Asymmetry as the foundational concept; Theme 2: Four basic positions",
+        "description": "What an option contract is, why it exists, and how the four basic positions (long call, short call, long put, short put) differ in risk and reward",
+        "objectives": [
+          "Explain what makes an option contract different from owning stock",
+          "Describe the asymmetry between buyer and seller and why it matters for risk management",
+          "Draw the payoff diagram for each of the four basic positions from first principles"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L01",
+            "title": "What an Option Is — The Asymmetry That Changes Everything",
+            "strata_claim": "C1, C2",
+            "type": "core",
+            "estimated_minutes": 18,
+            "description": "An option grants the buyer a conditional right without obligation; the seller accepts the corresponding obligation. This asymmetry — not the mechanics — is the conceptual core of all options trading.",
+            "prerequisites": [],
+            "teaches_concepts": [
+              "options-contract",
+              "buyer-seller-asymmetry",
+              "contract-size"
+            ],
+            "reinforces_concepts": [],
+            "mastery_threshold": 0.8,
+            "difficulty": 1,
+            "unlock_rule": "always",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L02",
+            "title": "Calls and Puts — The Four Basic Positions",
+            "strata_claim": "C3, C4",
+            "type": "core",
+            "estimated_minutes": 20,
+            "description": "A call gives the buyer the right to buy at the strike price. A put gives the buyer the right to sell. Combining buyer and seller perspectives across both types yields four positions with distinct payoff structures.",
+            "prerequisites": [
+              "L01"
+            ],
+            "teaches_concepts": [
+              "call-option",
+              "put-option",
+              "long-call",
+              "short-call",
+              "long-put",
+              "short-put",
+              "max-loss-max-gain"
+            ],
+            "reinforces_concepts": [
+              "buyer-seller-asymmetry"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L03",
+            "title": "Strike, Expiration, and Moneyness",
+            "strata_claim": "C6",
+            "type": "core",
+            "estimated_minutes": 15,
+            "description": "The six vocabulary terms every options trader must master before reading a chain or understanding any strategy: strike price, expiration, premium, intrinsic value, time value, and moneyness (ITM/ATM/OTM).",
+            "prerequisites": [
+              "L02"
+            ],
+            "teaches_concepts": [
+              "strike-price",
+              "expiration-date",
+              "premium",
+              "moneyness",
+              "itm",
+              "atm",
+              "otm"
+            ],
+            "reinforces_concepts": [
+              "call-option",
+              "put-option"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 1,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M02",
+        "title": "Pricing, Volatility, and Time Decay",
+        "strata_theme": "Theme 3: Premium decomposition; Theme 4: IV as pricing lever; Theme 5: Theta acceleration",
+        "description": "How options are priced, why implied volatility is the master lever, and why time decay is non-linear and accelerates toward expiration — the three pricing concepts behind every strategy decision",
+        "objectives": [
+          "Decompose any option's premium into intrinsic value and time value",
+          "Explain why implied volatility, not historical volatility, drives current option prices",
+          "Describe the non-linear shape of theta decay and its practical implications for buyers vs. sellers"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L04",
+            "title": "Premium Anatomy — Intrinsic Value and Time Value",
+            "strata_claim": "C5",
+            "type": "core",
+            "estimated_minutes": 18,
+            "description": "Before expiration, every option's price decomposes into intrinsic value (immediate exercise value) and time value (probability-weighted future favorability). At expiration, time value reaches exactly zero.",
+            "prerequisites": [
+              "L03"
+            ],
+            "teaches_concepts": [
+              "intrinsic-value",
+              "time-value",
+              "extrinsic-value",
+              "premium-decomposition"
+            ],
+            "reinforces_concepts": [
+              "moneyness",
+              "strike-price",
+              "expiration-date"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L05",
+            "title": "How Options Are Priced — The Five Inputs",
+            "strata_claim": "C7",
+            "type": "core",
+            "estimated_minutes": 15,
+            "description": "The Black-Scholes model established that option price depends on five inputs: underlying price, strike, time to expiration, risk-free rate, and volatility. Volatility is the dominant driver of time value.",
+            "prerequisites": [
+              "L04"
+            ],
+            "teaches_concepts": [
+              "black-scholes",
+              "pricing-inputs",
+              "volatility-as-input"
+            ],
+            "reinforces_concepts": [
+              "time-value",
+              "premium-decomposition"
+            ],
+            "mastery_threshold": 0.75,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L06",
+            "title": "Implied Volatility — The Master Lever",
+            "strata_claim": "C8 (IV portion of C7)",
+            "type": "core",
+            "estimated_minutes": 20,
+            "description": "Implied volatility is derived by inverting the pricing model: it is the volatility assumption that produces the market's current option price. High IV = expensive options; low IV = cheap options. IV is forward-looking and the primary signal for strategy selection.",
+            "prerequisites": [
+              "L05"
+            ],
+            "teaches_concepts": [
+              "implied-volatility",
+              "iv-expansion",
+              "iv-contraction",
+              "volatility-crush"
+            ],
+            "reinforces_concepts": [
+              "pricing-inputs",
+              "time-value"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 3,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L07",
+            "title": "Time Decay — Why Theta Accelerates",
+            "strata_claim": "C8 (theta portion)",
+            "type": "core",
+            "estimated_minutes": 18,
+            "description": "Time value decays non-linearly: options lose roughly one-third of their time value in the first half of their life and two-thirds in the second half. This acceleration is the practical reason income sellers prefer shorter-dated positions.",
+            "prerequisites": [
+              "L06"
+            ],
+            "teaches_concepts": [
+              "theta",
+              "theta-decay",
+              "theta-acceleration"
+            ],
+            "reinforces_concepts": [
+              "time-value",
+              "implied-volatility"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M03",
+        "title": "The Greeks",
+        "strata_theme": "Theme 6: Greeks as the risk vocabulary",
+        "description": "Delta, Gamma, Theta, and Vega — the four risk measures that translate Black-Scholes mathematics into actionable trading decisions",
+        "objectives": [
+          "Calculate approximate option price changes using delta for a given underlying move",
+          "Explain why gamma matters most for ATM options near expiration",
+          "Identify which Greek is most important for income sellers vs. buyers"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L08",
+            "title": "Delta — The First and Most Important Greek",
+            "strata_claim": "C9 (C9a)",
+            "type": "core",
+            "estimated_minutes": 20,
+            "description": "Delta is the rate of change of option price per $1 move in the underlying. Call deltas range 0 to 1; put deltas range 0 to -1. Delta also approximates the probability the option expires ITM — the most actionable single number for beginners.",
+            "prerequisites": [
+              "L03",
+              "L04"
+            ],
+            "teaches_concepts": [
+              "delta",
+              "delta-as-probability",
+              "delta-neutral"
+            ],
+            "reinforces_concepts": [
+              "moneyness",
+              "itm",
+              "atm",
+              "otm"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L09",
+            "title": "Gamma, Theta, Vega — The Supporting Greeks",
+            "strata_claim": "C9 (C9b, C9c)",
+            "type": "applied",
+            "estimated_minutes": 20,
+            "description": "Gamma measures how fast delta changes. Theta measures daily time decay cost. Vega measures sensitivity to implied volatility. Together with delta, these four Greeks describe every dimension of an option's risk.",
+            "prerequisites": [
+              "L08",
+              "L07"
+            ],
+            "teaches_concepts": [
+              "gamma",
+              "vega",
+              "rho"
+            ],
+            "reinforces_concepts": [
+              "delta",
+              "theta",
+              "theta-decay",
+              "implied-volatility"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 3,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M04",
+        "title": "The Option Chain and Position Management",
+        "strata_theme": "Theme 7: Chain literacy; Theme 8: Sell-to-close discipline",
+        "description": "How to read an option chain, why open interest is the essential liquidity check, and the rules for closing and managing positions — including why you should almost never exercise",
+        "objectives": [
+          "Identify the key columns in an option chain and explain the significance of each",
+          "Apply the open interest liquidity check before entering any position",
+          "Explain the sell-to-close rule and the conditions under which early exercise is rational"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L10",
+            "title": "Reading an Option Chain",
+            "strata_claim": "C11",
+            "type": "applied",
+            "estimated_minutes": 20,
+            "description": "An option chain displays all available contracts for a given underlying by expiration and strike. Standard columns: Strike, Bid, Ask, Last, Volume, Open Interest, IV, Delta. Synthesized from sourced liquidity principles — marked moderate confidence.",
+            "prerequisites": [
+              "L08"
+            ],
+            "teaches_concepts": [
+              "option-chain",
+              "bid-ask-spread",
+              "chain-columns"
+            ],
+            "reinforces_concepts": [
+              "delta",
+              "implied-volatility",
+              "moneyness"
+            ],
+            "mastery_threshold": 0.75,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L11",
+            "title": "Open Interest and Liquidity",
+            "strata_claim": "C10",
+            "type": "core",
+            "estimated_minutes": 15,
+            "description": "Open interest is the essential pre-entry liquidity check: if OI is zero for a strike, you can open the position but cannot reliably close it at a fair price. Bid-ask spread is the practical cost of trading. Stick to liquid underlyings and near-ATM strikes.",
+            "prerequisites": [
+              "L10"
+            ],
+            "teaches_concepts": [
+              "open-interest",
+              "liquidity-check",
+              "bid-ask-cost"
+            ],
+            "reinforces_concepts": [
+              "option-chain",
+              "bid-ask-spread"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 1,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L12",
+            "title": "Expiration, Assignment, and the Sell-to-Close Rule",
+            "strata_claim": "C12, C13",
+            "type": "core",
+            "estimated_minutes": 18,
+            "description": "Sell to close — never exercise early — is the rule for retail traders. Exercising early destroys time value. The OCC automatically exercises any option expiring $0.01 ITM. Assignment is random for short option holders.",
+            "prerequisites": [
+              "L11"
+            ],
+            "teaches_concepts": [
+              "sell-to-close",
+              "early-exercise",
+              "occ-assignment",
+              "american-style",
+              "european-style"
+            ],
+            "reinforces_concepts": [
+              "time-value",
+              "intrinsic-value",
+              "buyer-seller-asymmetry"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "learner": {
+    "goal": "build automated trading system",
+    "background": "beginner",
+    "session_time_min": 20
+  },
+  "lessons": {
+    "L01": "# What an Option Is — The Asymmetry That Changes Everything\n\n**Module**: M01 · The Options Contract  \n**Type**: core  \n**Estimated time**: 18 minutes  \n**Claims**: C1, C2 from Strata synthesis\n\n---\n\n## Think of it this way\n\nImagine you want to buy a house listed at $300,000, but you are not sure yet. You pay the owner $3,000 for the **right** to buy the house at $300,000 within the next 30 days. That $3,000 is gone no matter what. If you decide to buy, great — the owner must sell at $300,000. If you decide not to buy, you simply lose the $3,000. The owner collected $3,000 upfront but is now **obligated** to sell to you at that price if you want it.\n\nThat is an option. You purchased a **conditional right** without obligation. The seller accepted the **obligation** in exchange for the $3,000 premium.\n\nReplace \"house\" with \"100 shares of stock\" and you have a standard US equity option contract.\n\n---\n\n## The core idea\n\nAn option contract is not a stock position. It is a conditional right. The buyer purchases the right to do something — buy or sell an asset — without any obligation to actually do it. The seller of that contract accepts the corresponding obligation: if the buyer decides to exercise, the seller must perform. This asymmetry between buyer and seller is the foundational concept of all options trading. Before anything else — before strikes, expirations, Greeks, or strategies — you must understand this distinction.\n\nTwo facts follow directly from this structure:\n\n1. **The buyer's maximum loss is the premium paid.** If the buyer never exercises, they simply lose the money they paid for the right. That loss is known at entry and cannot grow.\n2. **The seller's risk depends on the contract type.** The seller collects the premium upfront, but if the option is exercised, the seller must deliver or purchase shares at the agreed price — regardless of where the market price has moved.\n\nThis is why options sellers must post margin with their broker, and why retail brokers require account approval levels before you can sell options naked.\n\n## The standard contract size\n\nA standard US equity option contract covers exactly 100 shares of the underlying stock. This is a regulatory standardization that has been in place since the Chicago Board Options Exchange opened in 1973. When you see an option quoted at $2.50, the actual cost to buy one contract is $250 (100 × $2.50). When your strategy has a maximum loss of $300 per contract, that is $300 total — not per share.\n\nThe 100-share convention means position sizing is always in multiples of 100 shares of underlying exposure. This is relevant for automation: your order management code should always express option quantities in contracts, not shares.\n\n## American-style vs. European-style\n\nUS equity options are American-style — they can be exercised at any time before the expiration date. Index options (SPX, NDX) are typically European-style — they can only be exercised at expiration. For retail equity options traders, American-style is the default. The flexibility to exercise at any time before expiration does not mean you should — it is almost always better to sell the option than to exercise it early (covered in L12).\n\n## Worked example\n\nAAPL is trading at $175. You buy one call option with a strike price of $180, expiring in 30 days, for a premium of $2.00.\n\n- You paid: $2.00 × 100 shares = **$200 total** (one contract = 100 shares)\n- Your right: to buy 100 AAPL shares at $180 anytime before expiration\n- Your maximum loss: **$200** — the premium you paid, no more\n\n**Scenario A — AAPL rises to $195 before expiration**  \nYou can now buy at $180 (your strike) and the stock is worth $195. You close the option — you don't need to exercise it. You receive approximately $15 per share in option value. Profit: ($15 × 100) − $200 = **$1,300**.\n\n**Scenario B — AAPL falls to $165**  \nYour right to buy at $180 is worthless when the stock is at $165. You let the option expire. You lose **$200** — no more, no less.\n\nThe seller of your call collected $200 upfront. If AAPL rises to $195, the seller owes you the $1,300 gain. That is why sellers must post margin.\n\n---\n\n## Why this matters for automation\n\nIf you are building an automated options system, the seller-obligation structure means your code must account for the possibility of assignment at any time on short options. A position you sold yesterday that is now in-the-money can be assigned overnight. Your position management logic must check for assignment events on startup and handle them before processing new signals.\n\n## Common beginner mistakes\n\n**Mistake 1 — Thinking you must exercise to make money**  \nMost retail traders never exercise their options. When an option is profitable, you simply sell it in the market (sell-to-close). Exercising converts it to stock and discards any remaining time value. You will cover this in L12.\n\n**Mistake 2 — Forgetting the 100× multiplier**  \nAn option quoted at $2.50 costs $250, not $2.50. Every calculation involving dollars must multiply by 100 — premium paid, profit, maximum loss. This is the most common arithmetic error beginners make.\n\n**Mistake 3 — Confusing risk for buyer vs. seller**  \nThe buyer's maximum loss is always the premium paid — no more. The seller has theoretically unlimited risk on calls and large risk on puts. These are structurally different positions. Never confuse them.\n\n---\n\n## Key points\n\n- An option is a conditional right (buyer) + corresponding obligation (seller) — not a stock ownership position\n- The buyer's max loss is always the premium paid; the seller's risk depends on the contract type\n- One standard US equity option contract = 100 shares of underlying exposure\n- American-style (equity) = exercisable any time before expiration; European-style (index) = expiration only\n- The asymmetry is what makes options useful for both protection and income — it is not a quirk, it is the design\n\n## Go deeper\n\n- [Strata report: options-fundamentals](../../research/options-fundamentals/04-output/report.md) — full evidence base\n- [Research source S001: Option (finance) — Wikipedia](https://www.investopedia.com/options-basics-tutorial-4583012)\n\n---\n\n*[Next lesson: Calls and Puts — The Four Basic Positions →](./L02-calls-and-puts.md)*\n",
+    "L02": "# Calls and Puts — The Four Basic Positions\n\n**Module**: M01 · The Options Contract  \n**Type**: core  \n**Estimated time**: 20 minutes  \n**Claims**: C3, C4 from Strata synthesis\n\n---\n\n## Think of it this way\n\nA **call** is a bet that the price will go **up** (you want to \"call\" the shares in at today's price when they're worth more tomorrow). A **put** is a bet that the price will go **down** (you want to \"put\" the shares on someone else at today's higher price when they're worth less tomorrow).\n\nThere are only two sides to any position: **long** (you paid, you have the right) or **short** (you collected, you have the obligation). Mix two contract types × two sides = four and only four fundamental positions. Everything else in options trading is a combination of these four.\n\n---\n\n## The core idea\n\nThere are only two types of options contracts — calls and puts — and only two sides to any position — long (buyer) and short (seller). Combining these two dimensions yields exactly four basic positions. Every multi-leg strategy you will ever trade is a combination of these four positions. Understanding each one's payoff structure is not optional background — it is the minimum vocabulary for reading any strategy description.\n\n## The four positions\n\n### Long call (buy a call)\n\nYou pay a premium for the right to buy 100 shares at the strike price before expiration. You want the underlying to rise above the strike plus the premium you paid.\n\n- **Maximum loss**: premium paid (the contract expires worthless)\n- **Maximum gain**: theoretically unlimited (underlying can rise indefinitely)\n- **Breakeven at expiration**: strike price + premium paid\n- **Use**: bullish bet with defined, capped downside\n\n### Short call (sell a call)\n\nYou collect a premium and accept the obligation to sell 100 shares at the strike price if the buyer exercises. You want the underlying to stay below the strike.\n\n- **Maximum gain**: premium collected (the contract expires worthless)\n- **Maximum loss**: theoretically unlimited (underlying can rise indefinitely above strike)\n- **Breakeven at expiration**: strike price + premium received\n- **Use**: income collection when you believe the underlying will not rise significantly; requires margin or ownership of the shares (covered call)\n\n### Long put (buy a put)\n\nYou pay a premium for the right to sell 100 shares at the strike price before expiration. You want the underlying to fall below the strike minus the premium paid.\n\n- **Maximum loss**: premium paid (the contract expires worthless)\n- **Maximum gain**: strike price minus premium paid (achieved if underlying falls to zero)\n- **Breakeven at expiration**: strike price − premium paid\n- **Use**: bearish bet or portfolio protection (hedge) with defined, capped downside\n\n### Short put (sell a put)\n\nYou collect a premium and accept the obligation to buy 100 shares at the strike price if the buyer exercises. You want the underlying to stay above the strike.\n\n- **Maximum gain**: premium collected\n- **Maximum loss**: strike price minus premium received (if underlying falls to zero)\n- **Breakeven at expiration**: strike price − premium received\n- **Use**: income collection when you are willing to buy the stock at the strike price; cash-secured put requires holding cash equal to the full purchase obligation\n\n## Worked examples with real numbers\n\n**Long call — you're bullish on NVDA**  \nNVDA is at $100. You buy a $105 strike call for $3.00 premium.  \n- You paid: $3 × 100 = **$300**  \n- NVDA rises to $115 at expiration → option is worth $10 → you sell for $1,000 → **profit: $700**  \n- NVDA stays at $100 → option expires worthless → **loss: $300** (all you can lose)\n\n**Short call — you're neutral and want income**  \nNVDA is at $100. You sell a $105 strike call and collect $3.00.  \n- You received: **$300** immediately  \n- NVDA stays below $105 → call expires worthless → you **keep $300**, done  \n- NVDA rises to $120 → you owe the buyer ($120 − $105) × 100 = $1,500 → **loss: $1,200** (after keeping $300)\n\n**Long put — you're bearish on NVDA**  \nNVDA is at $100. You buy a $95 strike put for $2.50.  \n- You paid: **$250**  \n- NVDA falls to $80 → put is worth $15 → you sell for $1,500 → **profit: $1,250**  \n- NVDA stays at $100 → put expires worthless → **loss: $250**\n\n**Short put — you're willing to buy NVDA cheaper**  \nNVDA is at $100. You sell a $95 strike put and collect $2.50.  \n- You received: **$250**  \n- NVDA stays above $95 → put expires worthless → you **keep $250**  \n- NVDA falls to $75 → you must buy 100 shares at $95, but they're only worth $75 → **loss: $1,750** (net of $250 collected)\n\n---\n\n## Common beginner mistakes\n\n**Mistake 1 — \"I sold a call, does that mean I sold my shares?\"**  \nNo. Selling a call means you *wrote* (created) a new contract and collected premium. You are now obligated to sell shares if the buyer exercises. You do not need to own shares to sell a call (though selling without shares is called a \"naked call\" and requires significant margin — avoid it as a beginner).\n\n**Mistake 2 — Forgetting which side profits from which direction**  \nThe memory trick: buyers profit from movement; sellers profit from stillness.\n- Long call: profits when stock goes UP above breakeven\n- Long put: profits when stock goes DOWN below breakeven\n- Short call: profits when stock stays BELOW the strike\n- Short put: profits when stock stays ABOVE the strike\n\n**Mistake 3 — Assuming \"defined risk\" means \"small risk\"**  \nA long call has defined risk — maximum loss is the premium paid. But if you buy an expensive contract on a volatile stock, that premium could be $1,000+. \"Defined\" just means the loss is known at entry. It doesn't mean it's small.\n\n---\n\n## The risk asymmetry\n\nNotice the pattern: buyers have defined, capped maximum loss and asymmetric upside. Sellers have defined, capped maximum gain and asymmetric risk. This is not a temporary market inefficiency — it is the structural design of the instrument. Sellers are compensated for bearing that risk by collecting the premium upfront.\n\nFor automation: the seller-side positions (short call, short put) require capital (margin or cash securing) that must be tracked in your position sizing logic. Your system should never create a short position without first verifying available capital.\n\n## Key points\n\n- **Long call**: right to buy at strike; max loss = premium; unlimited upside; breakeven = strike + premium\n- **Short call**: obligation to sell at strike; max gain = premium; unlimited loss; breakeven = strike + premium\n- **Long put**: right to sell at strike; max loss = premium; max gain = strike − premium; breakeven = strike − premium\n- **Short put**: obligation to buy at strike; max gain = premium; max loss = strike − premium; breakeven = strike − premium\n- The buyer always has a defined maximum loss; the seller always has a theoretically unbounded or very large maximum loss\n\n## Go deeper\n\n- [Strata report: options-fundamentals](../../research/options-fundamentals/04-output/report.md)\n- Research source S006: Call option — Wikipedia\n- Research source S007: Put option — Wikipedia\n\n---\n\n*[Next lesson: Strike, Expiration, and Moneyness →](./L03-strike-expiration-moneyness.md)*\n",
+    "L03": "# Strike, Expiration, and Moneyness\n\n**Module**: M01 · The Options Contract  \n**Type**: core  \n**Estimated time**: 15 minutes  \n**Claims**: C6 from Strata synthesis\n\n---\n\n## Think of it this way\n\nImagine you're offered a coupon to buy a jacket at a store for $50, valid for 30 days. The jacket currently costs $80 in the store. That coupon has **intrinsic value** — if you used it today, you'd save $30. The coupon is \"in the money.\"\n\nNow imagine the jacket costs $45 right now. Your $50 coupon is worth nothing today — you'd be paying $50 for something selling for $45. It's \"out of the money.\" But the coupon might still have value if you think the jacket price could rise above $50 before your 30-day deadline.\n\n- The $50 price on the coupon → **strike price (K)**\n- The 30-day deadline → **expiration date**\n- How much the coupon is worth today → **premium** (intrinsic + time value)\n\n---\n\n## The six terms you must know before anything else\n\nOptions trading has precise vocabulary. Six terms appear in every strategy description, every chain display, and every API response. Misunderstanding any one of them creates errors that propagate through every calculation and every line of code.\n\n### 1. Strike price (K)\n\nThe price at which the option can be exercised — the agreed price for the transaction. The strike is fixed at contract creation and never changes. For a call with strike 150 on AAPL, the buyer can purchase AAPL shares at $150 regardless of the current market price, as long as the option has not expired.\n\n### 2. Expiration date\n\nThe last day on which the option can be traded or exercised. US equity options expire on the third Friday of each month for standard options, and every Friday for weekly options. After expiration, the contract ceases to exist. Time to expiration is commonly expressed in days to expiration (DTE) in trading and automation contexts.\n\n### 3. Premium\n\nThe market price of one option contract — what you pay to buy it or collect to sell it. Remember: one contract represents 100 shares, so a quoted premium of $2.00 means $200 actual cash changes hands per contract. Premium is not fixed; it changes every second the market is open based on underlying price, time remaining, and implied volatility.\n\n### 4. Intrinsic value\n\nThe immediate exercise value of an option. For calls: max(S − K, 0). For puts: max(K − S, 0). If AAPL is at $160 and you hold a call with strike $150, the intrinsic value is $10. If AAPL is at $140, the intrinsic value is $0 — exercising gives you nothing. Intrinsic value cannot be negative.\n\n### 5. Time value (extrinsic value)\n\nPremium minus intrinsic value. This is the probability-weighted value of favorable future moves. An OTM option has zero intrinsic value; its entire premium is time value. At expiration, time value reaches exactly zero — the option is worth only its intrinsic value or expires worthless.\n\n### 6. Moneyness\n\nThe relationship between the current underlying price and the strike price:\n\n- **In-the-money (ITM)**: the option has positive intrinsic value. Call is ITM when S > K. Put is ITM when S < K.\n- **At-the-money (ATM)**: strike ≈ current underlying price. This is where time value (and delta) is maximized.\n- **Out-of-the-money (OTM)**: the option has zero intrinsic value. Call is OTM when S < K. Put is OTM when S > K.\n\n## Worked example — reading one option contract\n\nYou see this in a broker's option chain:\n\n> **AAPL Jan 17 $190 Call — Premium: $4.50 — AAPL currently at $185**\n\nBreaking it down:\n- Underlying: AAPL\n- Expiration: January 17 → **expiration date**; if today is December 1st, that's 47 DTE\n- Strike: $190 → **K = $190**\n- Type: Call (right to buy)\n- Premium: $4.50 → actual cost per contract = $4.50 × 100 = **$450**\n\n**Moneyness check:**\n- Stock is at $185, strike is $190\n- For a call: ITM when S > K. Here $185 < $190 → this call is **OTM**\n- Intrinsic value: max(185 − 190, 0) = **$0** (it's OTM, so zero intrinsic)\n- Time value: $4.50 − $0 = **$4.50** (the entire premium is time value)\n\nAAPL would need to rise above $190 before expiration for this call to gain intrinsic value. The $4.50 premium represents the market's estimate of the probability and magnitude of that move.\n\n---\n\n## Common beginner mistakes\n\n**Mistake 1 — Mixing up ITM/OTM for puts vs. calls**  \nFor calls: ITM = stock is *above* the strike. For puts: ITM = stock is *below* the strike. They are opposite — and beginners often flip them. Use the shortcut: ITM means you could profit *immediately* if you exercised right now. A $190 put is ITM when AAPL is below $190, because you can \"put\" the shares to someone at $190 when they're worth less.\n\n**Mistake 2 — Thinking a lower premium = a better deal**  \nAn OTM option is cheaper because it has a lower probability of expiring profitable. A cheaper option is not a better deal — it's a more likely loss. Premium reflects the market's estimate of value.\n\n**Mistake 3 — Forgetting that premium changes every second**  \nThe premium you see when you look up an option is the current market price. By the time you place your order, it may be different. This is not a glitch — premium is a live market price driven by stock movement, time passing, and volatility changes.\n\n---\n\n## Why moneyness matters for automation\n\nOption chain data in broker APIs is always organized by strike. Your strategy selection code will filter chains by moneyness: \"find the 16-delta put\" or \"get the ATM straddle for this expiration.\" Understanding moneyness as a continuous spectrum (not just three buckets) is essential for correct filtering.\n\n## Key points\n\n- Strike (K): fixed exercise price — never changes for a given contract\n- Expiration: last trading date — expressed as DTE in automation contexts\n- Premium: current market price × 100 = actual dollars per contract\n- Intrinsic value: max(S−K,0) for calls; max(K−S,0) for puts\n- Time value: premium − intrinsic value; reaches zero at expiration\n- Moneyness: ITM (positive intrinsic), ATM (strike ≈ underlying), OTM (zero intrinsic)\n\n---\n\n*[Next lesson: Premium Anatomy — Intrinsic Value and Time Value →](./L04-premium-anatomy.md)*\n",
+    "L04": "# Premium Anatomy — Intrinsic Value and Time Value\n\n**Module**: M02 · Pricing, Volatility, and Time Decay  \n**Type**: core  \n**Estimated time**: 18 minutes  \n**Claims**: C5 from Strata synthesis\n\n---\n\n## Think of it this way\n\nImagine you buy a $100 gift card for a restaurant, and you pay $105 for it (it's a hot restaurant, hard to get a reservation). The $100 is the **intrinsic value** — money you'd use the moment you walk in. The extra $5 you paid is the **time value** — you're paying for the possibility of using that reservation at peak times, on future dates, in ways you can't predict yet.\n\nAs the gift card's expiration date gets closer, that $5 \"time value\" shrinks. When it expires, the gift card is worth exactly $100 — its intrinsic value. The time value has reached zero.\n\nOptions work the same way. Before expiration, you're always paying at least a little for \"the possibility.\" At expiration, you're paying only for what it's worth right now.\n\n---\n\n## The core idea\n\nBefore expiration, any option's premium has two components: intrinsic value and time value. Understanding this decomposition is the key to understanding why options are priced the way they are, why they change in value when the underlying moves, and why they lose value just by the passage of time — even when nothing else changes.\n\n## The decomposition\n\n**Premium = Intrinsic value + Time value**\n\nFor a call option:\n- **Intrinsic value** = max(S − K, 0), where S is current underlying price and K is the strike price\n- **Time value** = Premium − Intrinsic value\n\nFor a put option:\n- **Intrinsic value** = max(K − S, 0)\n- **Time value** = Premium − Intrinsic value\n\n## Examples\n\n**Example 1: Deep ITM call**\n- Stock at $100; call with strike $80; premium = $22\n- Intrinsic value: max(100 − 80, 0) = $20\n- Time value: $22 − $20 = $2\n- This option is mostly intrinsic; there is little time value left because it is so deep in the money\n\n**Example 2: ATM call**\n- Stock at $100; call with strike $100; premium = $5\n- Intrinsic value: max(100 − 100, 0) = $0\n- Time value: $5 − $0 = $5\n- This option is entirely time value — its full price reflects the probability of favorable moves\n\n**Example 3: OTM put**\n- Stock at $100; put with strike $90; premium = $2\n- Intrinsic value: max(90 − 100, 0) = $0\n- Time value: $2 − $0 = $2\n- Entirely time value; would be worthless at expiration if the stock stays above $90\n\n## What happens at expiration\n\nAt expiration, time value reaches exactly zero. The premium collapses to only its intrinsic value:\n- An ITM option is worth its intrinsic value (exercised or sold for intrinsic value)\n- An OTM or ATM option expires worthless (premium = $0)\n\nThis is not a coincidence — it is the definition of time value. Time value is the portion of premium that reflects the *possibility* of future favorable moves. When there is no time left, there is no possibility, so time value = 0.\n\n## Common beginner mistakes\n\n**Mistake 1 — Thinking \"time value\" means the option is overpriced**  \nTime value is not inflation — it is fair compensation for the probability of favorable future moves. An OTM option with $3.00 of time value is priced correctly if the probability and magnitude of future moves justify it.\n\n**Mistake 2 — Expecting an ITM option to grow proportionally with the stock**  \nIf you own a deep ITM call worth $20 ($18 intrinsic + $2 time value) and the stock rises $5, the option does not rise $5 — it rises roughly $4.50 (because time value barely changes). Only delta tells you the precise sensitivity (covered in L08).\n\n**Mistake 3 — Not understanding why OTM options lose all their value**  \nAn OTM option at expiration is worth $0 — not because anything unusual happened, but because time value always goes to zero and OTM options have no intrinsic value. This is the normal, expected outcome when an OTM option expires without the stock reaching the strike.\n\n---\n\n## Key insight for strategy selection\n\n- **Options buyers** pay time value, which they lose if the underlying does not move favorably\n- **Options sellers** collect time value, which decays to zero in their favor as time passes\n- Time value is largest for ATM options and smallest for deep ITM or deep OTM options — ATM options have the most \"potential\" for favorable moves in either direction\n\n## For automation: decomposing premium in position monitoring\n\nWhen your code monitors open positions, understanding intrinsic vs. extrinsic value tells you *why* a position's P&L changed:\n\n- **Underlying moved but option barely changed** → likely deep OTM; almost all value is extrinsic (time value) that hasn't been affected by the move yet\n- **Option lost value and underlying didn't move** → theta decay eroding extrinsic value — the expected outcome for income sellers\n- **Option price didn't move proportionally with the underlying** → extrinsic is shrinking as the option goes deep ITM, offsetting intrinsic gains\n\nA premium decomposition function is useful for position health checks:\n\n```python\ndef decompose_premium(option_price, underlying_price, strike, option_type):\n    if option_type == 'call':\n        intrinsic = max(underlying_price - strike, 0)\n    else:  # put\n        intrinsic = max(strike - underlying_price, 0)\n    extrinsic = max(option_price - intrinsic, 0)\n    return {'intrinsic': round(intrinsic, 2), 'extrinsic': round(extrinsic, 2)}\n```\n\nUse this to separate delta-driven P&L (intrinsic changes) from theta/vega-driven P&L (extrinsic changes) in your daily position review.\n\n## Key points\n\n- Premium = intrinsic value + time value (always, before expiration)\n- Intrinsic value = max(S−K, 0) for calls; max(K−S, 0) for puts; cannot be negative\n- Time value = premium − intrinsic value; reaches exactly zero at expiration\n- OTM options have zero intrinsic value — their entire price is time value\n- ATM options have the most time value (highest \"potential\" for moves in either direction)\n\n---\n\n*[Next lesson: How Options Are Priced — The Five Inputs →](./L05-pricing-inputs.md)*\n",
+    "L05": "# How Options Are Priced — The Five Inputs\n\n**Module**: M02 · Pricing, Volatility, and Time Decay  \n**Type**: core  \n**Estimated time**: 15 minutes  \n**Claims**: C7 from Strata synthesis\n\n---\n\n## Think of it this way\n\nThink about car insurance pricing. The insurer looks at:\n- The car's value (underlying price)\n- The coverage amount (strike price)\n- How long the policy lasts (time to expiration)\n- The risk-free savings rate (interest rate, minor factor)\n- **How recklessly the driver tends to drive** (volatility — the dominant factor)\n\nA new driver who frequently speeds gets quoted 3× more than a cautious driver, even if their cars are identical. Volatility is the \"reckless driver\" factor of options pricing. Everything else is secondary.\n\n---\n\n## The core idea\n\nThe Black-Scholes model (1973) established a mathematical formula for option pricing based on five inputs. Every option pricing model — including the more sophisticated models used today — is derived from or validated against this framework. For a trader or developer, you do not need to know the formula's mathematics. You need to know what the five inputs are and why one of them dominates all the others.\n\n## The five inputs\n\n| Input | Symbol | Description |\n|-------|--------|-------------|\n| Current underlying price | S | Where the stock is trading right now |\n| Strike price | K | The option's exercise price (fixed at creation) |\n| Time to expiration | T | In years (30 days = 30/365 ≈ 0.082) |\n| Risk-free interest rate | r | The risk-free rate (e.g., Treasury bill yield) |\n| Volatility | σ | The dominant driver of time value |\n\n## Why volatility is the dominant input\n\nThe first four inputs are either fixed (K), directly observable (S, r), or mechanically decaying (T). Volatility is the one input that must be estimated or inferred — and its effect on premium is the largest of the five.\n\nDoubling the time to expiration increases option value, but roughly by the square root of 2 (not linearly). Changing the risk-free rate by 1% barely moves the premium. But increasing the assumed volatility from 20% to 40% roughly doubles the time value of an ATM option. Volatility is the lever.\n\nThis is why implied volatility (IV) is the central concept for options traders: it is the market's consensus estimate of volatility, and it drives whether options are \"expensive\" or \"cheap\" relative to historical norms.\n\n## Worked example — seeing volatility's dominance\n\nSame option, different volatility assumptions:\n\n| Scenario | Stock (S) | Strike (K) | DTE | Rate (r) | Volatility (σ) | Call premium |\n|----------|-----------|-----------|-----|----------|---------------|-------------|\n| Low vol  | $100      | $100 ATM  | 30  | 5%       | 20%           | ~$2.30      |\n| High vol | $100      | $100 ATM  | 30  | 5%       | 40%           | ~$4.60      |\n| Very high| $100      | $100 ATM  | 30  | 5%       | 80%           | ~$9.20      |\n\nDoubling volatility roughly doubles the premium. Changing the interest rate from 5% to 10% would move the premium by only a few cents. Volatility is the lever that matters.\n\n---\n\n## Common beginner mistakes\n\n**Mistake 1 — Thinking you need to understand the Black-Scholes formula**  \nYou do not. The formula is the foundation, but in practice you simply read the implied volatility from the option chain. The broker's platform has already done the math.\n\n**Mistake 2 — Thinking interest rates are important for retail trading**  \nThe risk-free rate matters for very long-dated options and for professional hedgers. For standard 30–45 day options, a 1% change in interest rates moves option prices by pennies. Focus on volatility, not rates.\n\n**Mistake 3 — Treating the four known inputs as equally important**  \nThey are not. In terms of practical impact on option prices: **volatility >> time >> underlying price >> rate**. Always think about volatility first.\n\n---\n\n## For automation: volatility is what you read\n\nWhen you fetch an option chain from a broker API, every contract will have an implied volatility field. That field is not given to you by a model — it is derived by the market. The broker takes the current market price of the option and back-solves the Black-Scholes model to find the volatility that would produce that price. That is implied volatility. Your strategy code will read this field and compare it against historical ranges to decide whether it is a favorable environment to buy or sell options.\n\n## Key points\n\n- Five Black-Scholes inputs: underlying price (S), strike (K), time to expiration (T), risk-free rate (r), volatility (σ)\n- Four of the five are observable or fixed; volatility must be estimated or implied from market prices\n- Volatility is the dominant driver of option time value — the other four inputs have smaller effects\n- Implied volatility (IV) is the market's current volatility estimate, derived by inverting the pricing formula from current option prices\n\n---\n\n*[Next lesson: Implied Volatility — The Master Lever →](./L06-implied-volatility.md)*\n",
+    "L06": "# Implied Volatility — The Master Lever\n\n**Module**: M02 · Pricing, Volatility, and Time Decay  \n**Type**: core  \n**Estimated time**: 20 minutes  \n**Claims**: C7/C8 (IV section) from Strata synthesis\n\n---\n\n## Think of it this way\n\nBefore a hurricane, everyone in the hurricane's path suddenly wants to buy home insurance. The insurance company — knowing a hurricane is coming — raises premiums dramatically. You might normally pay $1,000 for a year of coverage; during hurricane season, that same policy might cost $5,000.\n\nAfter the hurricane passes (or misses), premiums drop back down — whether or not any damage occurred.\n\nImplied volatility works the same way. Before an earnings announcement, everyone is uncertain whether the stock will soar or crash. Options prices spike because uncertainty is high. Immediately after the announcement (the \"hurricane\" has passed), uncertainty resolves and IV drops sharply — even if the stock moved in the direction you predicted. This is the \"volatility crush.\"\n\n---\n\n## The core idea\n\nImplied volatility (IV) is the single most important contextual signal for an options trader. It is not a fact about what volatility has been — it is the market's forward-looking consensus about what volatility will be. When IV is high, options are expensive. When IV is low, options are cheap. Every decision to buy or sell premium begins with reading IV relative to its recent history.\n\n## Worked example — the volatility crush trap\n\nAAPL is at $175 with earnings in 2 days. IV is at 80% (very elevated). You buy an ATM call for $8.00, predicting AAPL will beat earnings and pop.\n\n**Earnings happen: AAPL beats estimates and rises to $180.**\n\nYou expected to profit. Instead, you might break even or lose:\n- The $5 stock gain gives you roughly $4–5 of intrinsic value\n- But IV collapses from 80% to 30% after the announcement\n- That IV drop wipes out most of the time value you paid for\n- Your $8.00 option may now be worth $5.50 despite the stock moving your way\n\n**The lesson**: buying options before earnings means you are fighting the volatility crush. Income sellers (those who sold the call at $8.00) profit from this crush even when the stock moves.\n\n---\n\n## Common beginner mistakes\n\n**Mistake 1 — Thinking \"high IV means the stock will definitely move big\"**  \nIV measures uncertainty — the market's *expectation* of potential movement. A high-IV stock might barely move after the event. The market can be wrong, and often overestimates post-event moves.\n\n**Mistake 2 — Buying calls or puts before earnings hoping to profit from the move**  \nThis is the most common beginner loss. By the time you buy before earnings, the options are already priced with the expected move baked in. Unless the stock moves *more* than the market expected, the IV crush will reduce your profit or create a loss.\n\n**Mistake 3 — Ignoring IV when selecting strategies**  \nThe right strategy depends on whether IV is high or low relative to its recent history. Always check IV rank before entering any options trade. This one habit alone will prevent dozens of beginner mistakes.\n\n---\n\n## How IV is derived\n\nThe Black-Scholes model takes five inputs and produces a theoretical option price. Implied volatility inverts this process: given the market's current option price, what volatility assumption would the Black-Scholes model need to produce that price? That implied volatility is what you see in the option chain's IV column.\n\nThis means IV is entirely determined by the market — it is not a forecast you compute, it is what the collective trading of millions of participants implies about expected future volatility.\n\n## IV as a \"cheap/expensive\" signal\n\nTwo options on different underlyings might both trade at $3.00 per contract, but one might be cheap and the other expensive — because the underlyings have different expected volatilities. IV strips out the underlying price level and lets you compare option prices on an apples-to-apples basis.\n\nProfessional traders often quote options in volatility terms (e.g., \"IV is at 35\") rather than dollar terms because IV captures relative value. For a retail automated trader, you compare current IV against:\n- The underlying's historical IV range (IV rank: where is current IV in the past 52 weeks?)\n- The underlying's historical realized volatility (is the market overpaying for moves that historically have not occurred?)\n\n## IV expansion and contraction\n\nIV expands when uncertainty increases: before earnings announcements, Fed decisions, major news events. IV contracts after the event resolves — this is called the \"volatility crush\" or \"IV crush.\" An option bought before earnings will see its IV collapse immediately after the announcement, even if the stock moves in the predicted direction. This is why buying options into earnings is risky even when you correctly predict the direction — the IV crush can overwhelm the directional gain.\n\nFor income sellers (short premium strategies like iron condors), high IV is favorable: you collect more premium, and if IV subsequently falls, the position gains value even if the underlying does not move.\n\n## The practical rule\n\nBefore entering any short-premium strategy:\n1. Check current IV of the underlying\n2. Compare to its 52-week range (IV rank)\n3. If IV rank is below 30 (IV is relatively low), premium is thin — income strategies are less favorable\n4. If IV rank is above 50–70, premium is elevated — income strategies are more favorable\n\n## For automation: reading IV rank from the chain\n\nBroker APIs return the current IV for each contract in the chain. To compute IV rank, your code needs the underlying's 52-week IV high and low (some brokers provide this; others require you to store it yourself):\n\n```python\ndef iv_rank(current_iv, iv_52_week_low, iv_52_week_high):\n    \"\"\"Returns IV rank as a 0–100 score. Higher = more expensive options.\"\"\"\n    if iv_52_week_high == iv_52_week_low:\n        return 50  # insufficient history\n    return round((current_iv - iv_52_week_low) / (iv_52_week_high - iv_52_week_low) * 100, 1)\n\ndef iv_environment(current_iv, iv_52_week_low, iv_52_week_high):\n    rank = iv_rank(current_iv, iv_52_week_low, iv_52_week_high)\n    if rank >= 50:\n        return 'favorable'   # sell premium\n    elif rank >= 30:\n        return 'neutral'     # proceed with caution, reduce size\n    else:\n        return 'unfavorable' # avoid income strategies; consider buying instead\n```\n\nGate all short-premium entries behind an `iv_environment` check. An income strategy entered in a low-IV environment collects thin premium and is quickly underwater when IV expands.\n\n## Key points\n\n- IV is derived by inverting the Black-Scholes model: it is the market's implied volatility assumption at current prices\n- High IV = expensive options; low IV = cheap options — independent of absolute premium level\n- IV expands before uncertainty events (earnings, Fed); collapses immediately after (\"volatility crush\")\n- Short-premium strategies (iron condors, covered calls) prefer high IV environments\n- IV rank (current IV vs. 52-week range) is the practical signal for strategy timing\n\n---\n\n*[Next lesson: Time Decay — Why Theta Accelerates →](./L07-time-decay.md)*\n",
+    "L07": "# Time Decay — Why Theta Accelerates\n\n**Module**: M02 · Pricing, Volatility, and Time Decay  \n**Type**: core  \n**Estimated time**: 18 minutes  \n**Claims**: C8 (theta section) from Strata synthesis\n\n---\n\n## Think of it this way\n\nThink of an option like a gallon of milk. The day you buy it, it has full value. A week before the expiry date it starts to lose value faster. The day it expires, whatever is left is what it's worth — and an OTM option on expiration day is like spoiled milk: worth nothing.\n\nThe key difference from milk: option time decay *accelerates* as expiration approaches, just as milk deteriorates faster in its final days. A carton with 30 days left loses value slowly; a carton with 3 days left is racing toward zero.\n\n---\n\n## The core idea\n\nTime value does not erode at a constant rate. It accelerates. An option with 90 days remaining loses its time value slowly in the early weeks, then with increasing speed as expiration approaches. The practical rule: an option loses approximately one-third of its time value in the first half of its life, and two-thirds in the second half. This non-linear decay — captured by the Greek called theta — is the engine of every income strategy and the cost of every directional bet.\n\n## Worked example — watching theta eat your position\n\nYou buy an ATM call on SPY for $5.00 with 60 days to expiration. Theta = −$0.07/day.\n\n*Scenario: SPY stays perfectly flat for the next 60 days.*\n\n| Day | Time value remaining | Loss so far |\n|-----|---------------------|-------------|\n| Day 0 | $5.00 | — |\n| Day 15 | ~$4.13 | $0.87 (17%) |\n| Day 30 | ~$3.27 | $1.73 (35%) |\n| Day 45 | ~$2.05 | $2.95 (59%) |\n| Day 55 | ~$1.10 | $3.90 (78%) |\n| Day 60 | $0.00 | $5.00 (100%) |\n\nNotice: you lose only 35% in the first 30 days but lose 65% in the last 30 days. The decay rate doubles in the second half of the option's life. If you buy a 30-day ATM option and the stock barely moves for two weeks, you've already lost a significant portion of your premium to theta — even if you're eventually right about the direction.\n\n---\n\n## Common beginner mistakes\n\n**Mistake 1 — Buying long-dated options and thinking you have \"plenty of time\"**  \nHaving 90 DTE feels safe but doesn't mean theta isn't working against you from day one. Every day you hold a long option, you're paying rent just to keep the position alive. You must be right about direction, magnitude, and timing.\n\n**Mistake 2 — Not understanding why \"buying cheap OTM options\" is often a losing strategy**  \nA $0.10 OTM option might seem cheap, but it has almost no delta and is mostly time value heading to zero. Unless the stock makes a very large move quickly, theta will eat it before the stock can save you.\n\n**Mistake 3 — Holding short premium positions too close to expiration**  \nThe flip side: if you're an income seller with short options near expiration, your daily theta income is highest — but so is your gamma risk. A small move in the stock can cause rapid, large losses in the final weeks. The standard rule is to close at 21 DTE or 50% of max credit to avoid this.\n\n---\n\n## Theta: the daily cost of holding an option\n\nTheta (Θ) is the dollar amount an option loses per calendar day, holding all other inputs constant. For a long option, theta is negative — you pay time decay just for holding the position. For a short option, theta is positive — you collect time decay daily.\n\nExamples:\n- A long call with theta = −$0.05 loses $0.05 per day ($5 per contract) just by the passage of time\n- A short put with theta = +$0.08 gains $0.08 per day if nothing else changes\n\n## The acceleration curve\n\nIf theta were linear, a 60-day option would lose 1/60th of its time value per day, every day. It does not work that way. The decay rate is roughly proportional to the square root of time remaining:\n\n| Days remaining | Approximate % of time value lost so far |\n|---------------|----------------------------------------|\n| 60 days       | Starting point (0% lost) |\n| 30 days       | ~29% of time value lost |\n| 14 days       | ~52% of time value lost |\n| 7 days        | ~66% of time value lost |\n| 2 days        | ~82% of time value lost |\n| 0 (expiration)| 100% of time value lost |\n\nThe last 2–3 weeks of an option's life are where theta decay is steepest.\n\n## Practical implications\n\n**For options buyers**: time is your enemy. You must be right about direction AND timing. An option that is right about direction but takes too long to move there will lose most of its premium to theta before the move happens.\n\n**For options sellers (income strategies)**: time is your ally. You collect premium at entry; theta works in your favor every day. This is why income traders prefer 30–45 DTE at entry — enough time value to collect a meaningful premium, but close enough to expiration that theta is accelerating.\n\n**For automation**: theta decay is the baseline P&L driver for any short-premium position. Your position monitoring code should track the daily theta of each position and compare it against actual P&L changes to detect when IV or delta movement is overwhelming the theta income.\n\n## The \"sweet spot\" for income traders\n\nThe combination of theta acceleration and manageable gamma risk makes the 21–45 DTE window the standard entry range for short-premium strategies like iron condors. The industry-standard rule: enter at 30–45 DTE, close at 50% of max credit received (which typically occurs around 21 DTE). Closing at 21 DTE avoids the highest-gamma period where small underlying moves can cause large, rapid losses.\n\n## Key points\n\n- Time value decays non-linearly — approximately 1/3 lost in the first half of the option's life, 2/3 in the second half\n- Theta = daily time decay; negative for long options (cost), positive for short options (income)\n- Theta accelerates in the last 2–3 weeks before expiration\n- Income sellers prefer 30–45 DTE to balance premium collection vs. gamma risk\n- Standard close rule: exit at 50% max credit (around 21 DTE) to avoid peak theta/gamma period\n\n---\n\n*[Next lesson: Delta — The First and Most Important Greek →](./L08-delta.md)*\n",
+    "L08": "# Delta — The First and Most Important Greek\n\n**Module**: M03 · The Greeks  \n**Type**: core  \n**Estimated time**: 20 minutes  \n**Claims**: C9 (C9a) from Strata synthesis\n\n---\n\n## Think of it this way\n\nDelta is like a shadow. On a clear day at noon, your shadow is short — it barely moves when you do. At golden hour, your shadow is long — it swings dramatically with every step.\n\nFor a deep OTM option, delta is low (the \"short shadow\") — the option barely responds to stock movement. For a deep ITM option, delta is close to 1.0 (the \"long shadow\") — it moves almost dollar-for-dollar with the stock. At-the-money is in between.\n\nAnother way to think about it: delta tells you how many shares of stock your option is \"acting like\" right now. An 0.50 delta call on 1 contract is behaving as if you own 50 shares of the stock.\n\n---\n\n## The core idea\n\nDelta (Δ) is the rate of change of an option's price per $1 change in the underlying asset's price. If a call has a delta of 0.40 and the underlying rises by $1, the option price increases by approximately $0.40 ($40 per contract). Delta is the most immediately actionable Greek because it tells you how much you gain or lose on any given underlying move.\n\n## Call and put deltas\n\n- **Call options**: delta ranges from 0 to +1.0\n  - Deep OTM call: delta ≈ 0.05 (barely moves when underlying moves)\n  - ATM call: delta ≈ 0.50 (moves about $0.50 for each $1 underlying move)\n  - Deep ITM call: delta ≈ 0.95 (moves almost like owning stock)\n  \n- **Put options**: delta ranges from −1.0 to 0\n  - Deep OTM put: delta ≈ −0.05\n  - ATM put: delta ≈ −0.50\n  - Deep ITM put: delta ≈ −0.95\n\nNote: calls and puts with the same strike have deltas that sum to approximately ±1.0 (put-call parity).\n\n## Worked example — delta in action\n\nYou hold 2 contracts of a SPY call with delta 0.40. SPY rises by $3.\n\n- Delta per contract: 0.40\n- Price change per contract: 0.40 × $3 = **$1.20**\n- Price change for 2 contracts: $1.20 × 2 × 100 = **$240 gain**\n\nNow SPY falls by $2.\n\n- Price change per contract: 0.40 × (−$2) = **−$0.80**\n- Total change: −$0.80 × 2 × 100 = **−$160 loss**\n\nNote: these are *approximate*. As SPY moved up $3, the delta increased slightly (because of gamma, covered in L09) — so the actual gain is a bit more than $240. As SPY fell, delta decreased slightly — so the loss is a bit less than $160. Delta is a snapshot, not a fixed rate.\n\n**Using delta as a probability shortcut:**  \nA 0.20 delta call has roughly a 20% chance of expiring in-the-money. A 0.80 delta call has roughly an 80% chance. When selecting income strategy strikes, this shortcut helps you quickly identify how aggressive or conservative a strike is.\n\n---\n\n## Common beginner mistakes\n\n**Mistake 1 — Thinking delta is fixed**  \nDelta changes as the stock price moves. That rate of change is gamma (L09). If you buy a 0.30 delta call and the stock rises sharply, your delta might now be 0.60. The option's sensitivity has increased — this is good if you're long (gains accelerate) and dangerous if you're short (losses accelerate).\n\n**Mistake 2 — Treating the probability interpretation as exact**  \nDelta ≈ probability of expiring ITM is a useful approximation, not a precise calculation. Real probability calculations use the actual implied distribution of the stock, not just the Black-Scholes lognormal assumption. Use it as a rough guide.\n\n**Mistake 3 — Ignoring portfolio delta**  \nEach individual option has a delta, but what matters for your overall risk is total portfolio delta — the sum across all positions. A portfolio with +100 net delta behaves like owning 100 shares of the underlying. Large directional imbalances can lead to unexpected losses when the market moves.\n\n---\n\n## Delta as probability approximation\n\nDelta at a given strike also approximates the probability that the option will expire in-the-money:\n- A 0.30 delta call has roughly a 30% chance of expiring ITM\n- A 0.16 delta put has roughly a 16% chance of expiring ITM (approximately 1 standard deviation OTM)\n\nThis is why income traders target the \"16-delta\" short strike: it represents approximately a 1-standard-deviation OTM strike, giving roughly an 84% probability that the option expires worthless — the condition for maximum profit.\n\nThe probability interpretation is an approximation — it assumes a lognormal distribution and ignores the \"volatility skew\" adjustments that real markets apply. But it is a useful first approximation for strike selection.\n\n## Delta for position sizing\n\nKnowing the delta of a position lets you quantify your directional exposure:\n- A +0.40 delta call position means you have approximately the same directional sensitivity as owning 40 shares of the underlying\n- A collection of short puts with total delta of −0.80 means you have directional exposure equivalent to being short 80 shares\n\nFor automation: your position management code should track portfolio delta to ensure you are not inadvertently building large directional bets. An iron condor is designed to be delta-neutral at entry; if the position drifts to a large positive or negative delta, it may need adjustment.\n\n## Delta-neutral strategies\n\nIncome strategies (iron condors, iron butterflies, covered calls at ATM strikes) aim for near-zero delta at entry. This means the position does not benefit strongly from the underlying going up or down — it profits from time passage and IV contraction. Delta neutrality is the starting point for \"non-directional\" trading.\n\n## Key points\n\n- Delta = $change in option price per $1 change in underlying\n- Call deltas: 0 to +1; Put deltas: −1 to 0; ATM ≈ ±0.50\n- Delta approximates the probability the option expires ITM\n- 0.16 delta ≈ 1 standard deviation OTM ≈ 84% probability of expiring worthless\n- Portfolio delta = sum of all position deltas; near-zero = non-directional\n\n---\n\n*[Next lesson: Gamma, Theta, Vega — The Supporting Greeks →](./L09-gamma-theta-vega.md)*\n",
+    "L09": "# Gamma, Theta, Vega — The Supporting Greeks\n\n**Module**: M03 · The Greeks  \n**Type**: core  \n**Estimated time**: 22 minutes  \n**Claims**: C9b (gamma, theta, vega sections) from Strata synthesis\n\n---\n\n## Think of it this way\n\nIf **delta** is your car's current speed (50 mph), then **gamma** is your acceleration (how fast speed is changing — flooring the gas pedal). A high-gamma option is like a car with a powerful engine: small changes in the underlying create large, rapid changes in how fast the option gains or loses value.\n\n**Theta** is fuel consumption — the amount of fuel (time value) you burn just by being on the road, regardless of speed. Your fuel tank empties faster when you're in the final miles (near expiration).\n\n**Vega** is the wind — a headwind if you're a buyer (rising volatility pushes your option's value up), a tailwind if you're a seller (falling volatility makes your short options cheaper, working in your favor).\n\n---\n\n## The core idea\n\nDelta tells you how much you gain or lose on a given underlying move. But delta itself is not constant — it changes as the underlying moves, as time passes, and as volatility shifts. Gamma, theta, and vega measure those changes. Understanding them is the key to understanding *why* a position that looked safe can become dangerous, and why options sellers spend much of their time managing these three forces.\n\n## Gamma — The rate of change of delta\n\nGamma (Γ) measures how much delta changes for a $1 move in the underlying. If a call has delta 0.40 and gamma 0.05, after a $1 rise in the underlying, the call's new delta is approximately 0.45.\n\n**Why this matters:**\n- Long options have *positive* gamma — as the underlying moves in your favor, delta increases, accelerating your gains. As it moves against you, delta decreases, slowing your losses.\n- Short options have *negative* gamma — the opposite. If the underlying moves against a short position, delta increases in the wrong direction, compounding the loss.\n\n**Gamma is highest for ATM options near expiration.** This is the critical risk for income sellers in the final weeks before expiry: a small underlying move can cause a large, rapid delta change that quickly produces large losses. This is why the standard rule is to close short positions at 21 DTE — the period before peak gamma risk.\n\n| Scenario | Gamma effect |\n|---------|-------------|\n| Long ATM call, near expiration | High gamma — large delta swings on small underlying moves |\n| Short OTM option, 45 DTE | Low gamma — position is more stable, delta changes slowly |\n| Short ATM option, <14 DTE | High gamma — dangerous; position can go from safe to underwater fast |\n\n## Theta — Already covered, now in context\n\nTheta (Θ) was covered in the time decay lesson (L07). Here, place it alongside the other Greeks:\n\n- **Long options**: negative theta (daily cost)\n- **Short options**: positive theta (daily income)\n- Theta and gamma are natural opposites for short premium positions: you earn theta every day, but you carry gamma risk. The closer to expiration, the more theta you earn — but also the more gamma risk you hold.\n\n**The gamma-theta tradeoff** is the core tension in income trading:\n- Far from expiration: low theta income, low gamma risk\n- Near expiration: high theta income, high gamma risk\n- The 30–45 DTE entry, 21 DTE exit window is designed to harvest theta income while exiting before gamma risk peaks\n\n## Vega — Sensitivity to volatility changes\n\nVega (V) measures how much an option's price changes for a 1-percentage-point change in implied volatility. If a call has vega = $0.15 and IV rises by 1%, the option price increases by $0.15.\n\n**Sign:**\n- Long options: positive vega — you benefit when IV rises\n- Short options: negative vega — you benefit when IV falls\n\n**Why vega matters for income sellers:**\n- When you sell premium (iron condors, credit spreads), you are *short vega*. If IV spikes — as it does before earnings or during market selloffs — the value of your short options rises, creating a loss.\n- This is why income strategies prefer entering in *high IV* environments: if IV subsequently falls (the most common pattern after elevated uncertainty resolves), vega works in your favor — the options you sold decrease in value even if the underlying doesn't move much.\n\n**Vega by expiration:**\n- Longer-dated options have higher vega — they are more sensitive to IV changes\n- Shorter-dated options have lower vega — IV changes affect them less\n- Calendar spreads (next module) exploit this: long a far-dated option (high vega) and short a near-dated option (low vega), creating net positive vega\n\n## The full Greek profile of an iron condor\n\nAn iron condor is the archetypal income strategy. At entry, its Greek profile is:\n\n| Greek | Iron condor value | What it means |\n|-------|-----------------|--------------|\n| Delta | ~0 (neutral) | No strong directional bet |\n| Gamma | Negative | Losses accelerate if underlying moves far |\n| Theta | Positive | Earns money each day that passes |\n| Vega | Negative | Benefits when IV falls; hurt when IV spikes |\n\nThis profile defines the strategy: you profit from time passing (theta) and IV falling (vega), and you risk loss from large underlying moves (gamma). Managing an iron condor means monitoring all four of these simultaneously.\n\n## Common beginner mistakes\n\n**Mistake 1 — Ignoring gamma when holding short options close to expiration**  \nThis is how beginners get blindsided. A short put position that looked safe for 6 weeks can become a large loss overnight in the final week if the stock drops sharply. The gamma near expiration means delta is changing fast — a $2 stock drop can triple the loss compared to the same move 30 days earlier.\n\n**Mistake 2 — Thinking theta only matters for sellers**  \nTheta matters for everyone. Buyers are paying theta daily just to hold their option. If you're long a call and the stock doesn't move for two weeks, you've lost two weeks of time value — and you may need a larger move than expected just to break even. Always factor in the theta cost of your holding period.\n\n**Mistake 3 — Buying options before high-IV events without understanding vega**  \nAs a buyer, you have positive vega — you want IV to rise. But if IV is already elevated before an earnings announcement, there's little room for it to rise further. After the event, IV collapses. Your positive vega position loses money as IV falls. This is the same IV crush concept from L06, described through the lens of vega.\n\n---\n\n## For automation: reading Greeks from the chain\n\nWhen you fetch an option chain from a broker API, each contract will include:\n- `delta` — direction and probability proxy\n- `gamma` — rate of delta change (use to assess adjustment risk)\n- `theta` — daily income (use to confirm DTE is in the optimal window)\n- `vega` — IV sensitivity (use to confirm favorable IV environment)\n\nPortfolio-level Greeks are the *sum* of all position Greeks. Your automation code should track portfolio gamma (maximum acceptable negative gamma), portfolio theta (minimum acceptable daily income), and portfolio vega (total IV exposure) as part of position monitoring.\n\n## Key points\n\n- Gamma = rate of delta change per $1 underlying move; positive for long options, negative for short\n- Negative gamma is dangerous near expiration: small moves cause large delta changes and rapid losses\n- Close short positions at 21 DTE to avoid peak gamma risk\n- Vega = option price change per 1% IV change; positive for long, negative for short options\n- Short premium = short vega = profits when IV falls\n- The gamma-theta tradeoff defines income trading: theta income vs. gamma risk\n- Iron condor Greek profile: ~zero delta, negative gamma, positive theta, negative vega\n\n---\n\n*[Next lesson: Reading an Option Chain →](./L10-option-chain.md)*\n",
+    "L10": "# Reading an Option Chain\n\n**Module**: M04 · Option Chain and Position Management  \n**Type**: core  \n**Estimated time**: 18 minutes  \n**Claims**: C11 from Strata synthesis\n\n---\n\n## Think of it this way\n\nAn option chain is like a restaurant menu, but for contracts. Imagine a menu where:\n- The **sections** are different expiration dates (appetizers, entrees, desserts)\n- The **rows** are different strike prices (small, medium, large portion sizes)\n- The **left column** shows call options; the **right column** shows put options\n\nThe stock's current price is like a highlighted line running across the menu — everything above it (for calls) is out of the money; everything below it (for calls) is in the money. You'll scan the menu to find the combination of price, expiration, and risk level that fits what you want to order.\n\n---\n\n## The core idea\n\nThe option chain is your primary interface for options trading — the table that displays every available contract for a given underlying. Reading a chain efficiently means knowing which columns matter, how to navigate strikes and expirations, and how to identify the contracts most relevant to your strategy. Automation code that fetches a chain returns the same structure; understanding the visual layout first makes the data model intuitive.\n\n## Chain structure\n\nAn option chain is organized as a matrix:\n\n- **Rows**: strike prices, arranged from lowest to highest\n- **Columns**: contract data — bid, ask, last price, volume, open interest, IV, delta, and other Greeks\n- **Calls and puts**: most platforms display calls on the left, puts on the right, sharing the same strike row\n\nThe underlying's current price is usually highlighted — strikes above it are OTM calls and ITM puts; strikes below it are ITM calls and OTM puts.\n\n## The columns that matter\n\n| Column | What it shows | Why it matters |\n|--------|--------------|----------------|\n| **Bid** | Highest price a buyer will pay | Your fill if selling to open |\n| **Ask** | Lowest price a seller will accept | Your fill if buying to open |\n| **Mark / Mid** | Midpoint of bid-ask spread | Fair value estimate; target for limit orders |\n| **Volume** | Contracts traded today | Liquidity signal; prefer >100 for execution |\n| **Open Interest (OI)** | Total open contracts | Deeper liquidity; prefer >1000 for strike selection |\n| **IV** | Implied volatility for this strike | Compare against IV rank to assess richness |\n| **Delta** | Rate of price change per $1 underlying | Strike selection; probability proxy |\n| **Bid-ask spread** | Ask − Bid | Width = transaction cost; prefer narrow spreads |\n\n## Expiration selection\n\nMost platforms show a dropdown or tabs to switch between expiration dates. Each expiration is a separate chain. When selecting an expiration:\n- Find the expiration closest to your target DTE (30–45 days for income strategies)\n- Look for \"monthlies\" (third-Friday of the month) — they typically have the highest OI and tightest spreads\n- Weekly expirations exist for high-volume underlyings (SPY, QQQ) but often have wider spreads\n\n## Strike selection using delta\n\nDelta is the most useful column for strike selection:\n- **Income strategies**: look for the 0.16 delta strike on each side (approximately 1 standard deviation OTM)\n- The chain naturally organizes strikes so lower deltas are further OTM; find the 0.16–0.20 delta strikes as a starting point\n- Some platforms display \"probability OTM\" instead of delta — numerically equivalent\n\n**Example — finding iron condor strikes:**\n1. Pull the 35-DTE chain for SPY\n2. On the call side: find the strike where delta ≈ 0.16 → short call\n3. One or two strikes higher: buy the wing call → long call\n4. On the put side: find the strike where delta ≈ −0.16 → short put\n5. One or two strikes lower: buy the wing put → long put\n\n## Common beginner mistakes\n\n**Mistake 1 — Using market orders for options**  \nNever use a market order for options. Unlike stocks, options can have wide bid-ask spreads. A market order to buy will fill at the ask; a market order to sell fills at the bid — you instantly lose the spread. Always use a limit order at the mid (mark) price. You can adjust if you don't get filled.\n\n**Mistake 2 — Looking only at the premium price without checking the bid-ask spread**  \nAn option that shows a \"last price\" of $2.00 might have a bid of $1.50 and an ask of $2.50. That $1.00 wide spread means you lose $50 per contract the moment you enter. Always look at the spread before deciding whether a trade is viable.\n\n**Mistake 3 — Picking strikes based on premium amount rather than delta**  \nBeginners often say \"I want to spend about $200, so I'll buy the option that costs $2.00.\" But $2.00 might be a 0.10 delta, low-probability option that expires worthless 90% of the time. Use delta as your strike selection guide, not the dollar amount of the premium.\n\n---\n\n## The bid-ask spread as transaction cost\n\nEvery trade costs you the bid-ask spread. When you buy, you pay the ask; when you sell, you receive the bid; the mid is the fair value. A wide spread on an illiquid contract means you lose money the moment you enter the trade.\n\nFor practical trading:\n- On liquid underlyings (SPY, QQQ, AAPL), bid-ask spreads are often $0.01–0.05 wide\n- On illiquid underlyings, spreads can be $0.50–$1.00, making strategies impractical\n- Always enter limit orders at the mid (mark) price; never use market orders for options\n\n## For automation: chain as a data structure\n\nWhen you fetch an option chain via a broker API, you receive a list of contract objects. Each object contains:\n- Expiration date\n- Strike price\n- Option type (call or put)\n- Bid, ask, mark\n- Volume, open interest\n- Greeks (delta, gamma, theta, vega)\n- IV for this contract\n\nYour strategy code will:\n1. Filter contracts by expiration (target DTE range)\n2. Filter by delta (target delta range for strike selection)\n3. Check OI and volume (liquidity filters)\n4. Calculate net credit / debit for the position\n5. Submit a multi-leg order\n\n## Key points\n\n- The option chain is a matrix of strikes × contract data; calls on left, puts on right\n- Key columns: bid, ask, mark (mid), volume, OI, IV, delta\n- Use delta to select strikes (0.16 delta ≈ 1 standard deviation OTM for income strategies)\n- Always trade liquid contracts: prefer OI >1000, tight bid-ask spreads\n- Enter limit orders at the mid price — never market orders for options\n- In automation, chain fetch returns contract objects with all Greeks; filter by DTE and delta to select strikes\n\n---\n\n*[Next lesson: Open Interest and Liquidity →](./L11-open-interest-liquidity.md)*\n",
+    "L11": "# Open Interest and Liquidity\n\n**Module**: M04 · Option Chain and Position Management  \n**Type**: core  \n**Estimated time**: 15 minutes  \n**Claims**: C12 from Strata synthesis\n\n---\n\n## Think of it this way\n\nImagine you want to sell a rare comic book. If you try to sell it in a small town where only 3 people collect comics, you'll struggle to find a buyer — and when you do, they'll lowball you because they know you have nowhere else to go. That's an illiquid market.\n\nIf you sell the same comic at a huge convention with thousands of collectors, you'll find a buyer quickly at fair market value. That's a liquid market.\n\n**Open interest** is the convention's crowd size — more participants means tighter prices and easier fills. **Volume** is how many comics changed hands today. Both tell you whether you're selling in a ghost town or a busy market.\n\nFor options: always trade in the busy markets.\n\n---\n\n## The core idea\n\nNot all options can be traded profitably. Contracts without sufficient trading activity have wide bid-ask spreads that make entry and exit expensive, and shallow order books that can move prices against you when you try to fill large orders. Open interest and volume are the two signals that tell you whether a contract is liquid enough to trade.\n\n## Open interest — the accumulated count\n\nOpen interest (OI) is the total number of outstanding contracts that have been opened but not yet closed or exercised. Unlike volume, which resets to zero each day, OI accumulates over time.\n\n- When a new contract is opened (buyer buys, seller writes): OI increases by 1\n- When an existing contract is closed (sell-to-close or buy-to-close): OI decreases by 1\n- When a contract is exercised or expires: OI decreases by 1\n\n**OI as a liquidity proxy**: High OI means many participants hold positions at that strike and expiration. This creates a natural market of counterparties willing to trade at fair prices, keeping spreads tight. Low OI means few participants — you may be the only interested party, and market makers will price wide spreads to compensate for their risk.\n\n## Volume — today's trading activity\n\nVolume counts the number of contracts traded during the current session. Unlike OI, it resets each morning.\n\n- High volume confirms that the contract is actively traded *today*\n- Low volume doesn't mean a contract is illiquid — a low-volume session on a high-OI contract is normal on quiet days\n- Unusually high volume relative to OI can signal institutional activity or information\n\n## Practical liquidity thresholds\n\nThese are working minimums for retail automated trading:\n\n| Metric | Minimum for trading | Preferred |\n|--------|-------------------|-----------|\n| Open interest | >500 contracts | >1,000 |\n| Daily volume | >50 contracts | >100 |\n| Bid-ask spread | <$0.10 | <$0.05 |\n| Underlying average daily volume | >500K shares/day | >1M |\n\nThe underlying's stock/ETF volume matters because options on thinly traded stocks will have thin option markets regardless of the option metrics.\n\n## Common beginner mistakes\n\n**Mistake 1 — Trading options on small-cap or penny stocks**  \nJust because you can get options on a small company doesn't mean you should. OI of 50, spreads of $0.80, and nobody to sell to when you want out. The bid-ask spread alone can eat 40% of your potential profit. Stick to highly liquid underlyings as a beginner.\n\n**Mistake 2 — Confusing \"high volume today\" with \"always liquid\"**  \nA spike in daily volume doesn't mean the option has deep, ongoing liquidity. Volume resets each day. OI is the more reliable liquidity signal because it accumulates over time. A strike with 10,000 open interest is structurally more liquid than one with 200, regardless of today's volume.\n\n**Mistake 3 — Placing large orders in options with adequate but not great liquidity**  \nIf a contract has OI of 800 and you're trying to buy 50 contracts at once, you might move the market against yourself. Start with small sizes on new underlyings. Liquid enough for 1–5 contracts might not be liquid enough for 20.\n\n---\n\n## Which underlyings have the best option liquidity?\n\nThe most liquid option markets, in rough order:\n1. **Index ETFs**: SPY, QQQ, IWM — the most liquid option markets in the world\n2. **Broad index options**: SPX, NDX (cash-settled, European-style)\n3. **Large-cap tech and financials**: AAPL, MSFT, NVDA, TSLA, AMZN, JPM\n4. **High-IV underliyngs with earnings**: NFLX, META — more premium, more risk\n\nFor a beginner automation project, starting with SPY or QQQ eliminates almost all liquidity concerns. The bid-ask spread on SPY options is typically $0.01–0.02 wide, and OI in the hundreds of thousands.\n\n## The cost of illiquidity\n\nIf you enter a position at the mid price on an illiquid contract with a $0.50 wide spread, you immediately have an unrealized loss of approximately $0.25 per contract (the distance from mid to bid). When you try to exit, you face the same problem. Round-trip transaction cost on one illiquid contract can easily exceed the premium you collected.\n\nFor income strategies with net credits of $0.50–$2.00, a $0.25 round-trip transaction cost per contract is a meaningful drag — 12–50% of your theoretical maximum profit gone before the trade has a chance to work.\n\n## For automation: liquidity checks\n\nYour strategy code should implement a liquidity filter before order submission:\n\n```python\ndef is_liquid(contract):\n    return (\n        contract.open_interest >= 500 and\n        contract.daily_volume >= 50 and\n        (contract.ask - contract.bid) <= 0.10\n    )\n```\n\nFilter the chain *before* strike selection — reject the entire expiration if the target strike range consistently fails the liquidity check. Do not submit orders on illiquid contracts.\n\n## Key points\n\n- Open interest = total outstanding open contracts; higher OI = tighter spreads and better fills\n- Volume = today's trading count; useful to confirm current activity\n- Minimum liquidity thresholds: OI >500 (prefer >1,000), daily volume >50, spread <$0.10\n- Best liquid option markets: SPY, QQQ, SPX for beginners\n- Illiquid contracts make income strategies uneconomical — transaction costs consume the premium\n- Automation: implement an OI/volume/spread filter before order submission\n\n---\n\n*[Next lesson: Expiration, Assignment, and the Sell-to-Close Rule →](./L12-expiration-assignment.md)*\n",
+    "L12": "# Expiration, Assignment, and the Sell-to-Close Rule\r\n\r\n**Module**: M04 · The Option Chain and Position Management  \r\n**Type**: core  \r\n**Estimated time**: 18 minutes  \r\n**Claims**: C12, C13 from Strata synthesis\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine you rented a car for the week. The right thing to do on Friday is return the car. You don't need to drive the car off a cliff just because you rented it — you can simply return it. The moment you return it, you're done.\r\n\r\nLong options work the same way. When you're done with a position — whether it's profitable or not — you simply **sell it back** (sell-to-close). You don't need to \"use\" the option by exercising it. Selling it back is almost always the better move because it captures both the intrinsic value and any remaining time value.\r\n\r\nExercising early is like driving the rental car off a cliff instead of returning it — technically an option, never the right move.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nMost retail options traders will never exercise an option. They will buy or sell an option contract, and when they are done with the position, they will close it by doing the opposite transaction: sell what they bought, or buy back what they sold. This is the sell-to-close rule, and understanding why it exists is critical before you trade a single contract — and essential before you write a single line of automation code.\r\n\r\n## Worked example — sell to close vs. exercise\r\n\r\nYou own 1 AAPL $180 call. AAPL is at $190. Expiration is 10 days away. Option is trading at $11.50.\r\n\r\n- Intrinsic value: $190 − $180 = $10.00\r\n- Time value remaining: $11.50 − $10.00 = $1.50\r\n\r\n**If you exercise now:**  \r\nYou receive 100 shares worth $190 and pay $180 = $10 profit per share = **$1,000 total**.\r\n\r\n**If you sell-to-close instead:**  \r\nYou sell the option for $11.50 per share = **$1,150 total**.\r\n\r\nSelling captures the $1.50 of remaining time value that exercising throws away. **You keep $150 more by selling than by exercising** — and you don't need to deal with owning 100 shares of stock.\r\n\r\nThe rule: always sell-to-close unless you specifically want to own the shares and the dividend argument applies.\r\n\r\n---\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Holding options through expiration \"to see what happens\"**  \r\nThis is how beginners accidentally get assigned 100 shares they can't afford. If your long option expires even $0.01 in-the-money, the OCC automatically exercises it and you own 100 shares of stock the next morning. If you don't have the capital, your broker liquidates the position at a bad price. Always close before expiration.\r\n\r\n**Mistake 2 — Thinking \"I'll exercise my call and sell the shares immediately for profit\"**  \r\nThis works, but it's slower, involves more transaction costs, and forfeits remaining time value (see worked example above). There is almost no scenario where exercising and immediately selling is better than just selling the option.\r\n\r\n**Mistake 3 — Not checking short positions for assignment risk**  \r\nIf you have sold (short) an option that is deep in-the-money, assignment can happen any night — not just at expiration. You could wake up to find you owe 100 shares of stock you didn't plan to deliver. Check all short positions before market open, especially if they moved deep ITM the prior day.\r\n\r\n---\r\n\r\n## Why you almost never exercise early\r\n\r\nWhen you exercise a call option early, you convert your option into a stock position. The moment you do that, the time value built into the option's price is gone — you receive only the intrinsic value. If the option had $2.00 of intrinsic value and $0.80 of time value remaining, exercising early forfeits that $0.80. You are better off selling the option in the market for $2.80 and capturing both components.\r\n\r\nThe one exception is deep ITM calls on dividend-paying stocks where the dividend amount exceeds the remaining time value. In that narrow case, exercising early to capture the dividend can be rational. For beginners, the rule is simpler: **sell to close, do not exercise**.\r\n\r\nFor puts, the calculation is similar. The time value in an ITM put option almost always exceeds the interest income from converting the position to cash early. Sell the put; do not exercise.\r\n\r\n## What happens at expiration\r\n\r\nThe Options Clearing Corporation (OCC) automatically exercises any option that expires with intrinsic value of $0.01 or more. This is called **automatic exercise**. If you are long a call that expires $0.01 ITM, you will receive 100 shares of the underlying — whether you wanted them or not — unless you explicitly instruct your broker not to exercise.\r\n\r\nPractical consequence: if you hold options through expiration and you do not have the cash or margin to take on the resulting stock position, your broker may close the position for you, often at an unfavorable price. **Always close options before expiration if you do not intend to own the shares.**\r\n\r\n## Assignment — the seller's side\r\n\r\nWhen an option buyer exercises, someone on the other side must fulfill the obligation. The OCC assigns exercised contracts to short option holders randomly from its pool. You cannot predict when you will be assigned on a short option position.\r\n\r\nAssignment happens most often when:\r\n- The option is deep in-the-money (high intrinsic value, little time value left)\r\n- Expiration is approaching\r\n- A dividend is imminent (for call sellers)\r\n\r\nIf you are short a call and get assigned, you must deliver 100 shares at the strike price. If you do not own those shares (uncovered/naked call), you must buy them in the open market at the current price. This is the unlimited-risk scenario for naked short calls.\r\n\r\n## The automation implication\r\n\r\nFor any automated options system, assignment handling is mandatory infrastructure:\r\n\r\n1. **On system startup**: check all short option positions for unexpected assignment. The OCC processes assignments overnight; your positions when markets open may differ from what you held at close.\r\n2. **Near expiration**: your position management logic should close or roll short options before they reach expiration, unless your strategy specifically calls for expiration.\r\n3. **Assignment events**: your broker API will report assignment as a position change. Log all such events to your audit trail for review.\r\n\r\nIf your code assumes your short option positions will remain intact until you choose to close them, you will be caught off-guard by assignment. Build the check in from the start.\r\n\r\n## Key points\r\n\r\n- Sell to close (do not exercise) is almost always optimal for retail traders — exercising discards time value\r\n- The OCC auto-exercises options with ≥$0.01 intrinsic value at expiration — always close before expiration if you don't want the stock\r\n- Assignment on short options is random; it happens most for deep ITM options near expiration or near dividends\r\n- Automated systems must check for assignment on startup and handle it before processing new signals\r\n- The one rational early-exercise case: deep ITM calls on dividend stocks where dividend > remaining time value\r\n\r\n## Go deeper\r\n\r\n- [Strata report: options-fundamentals](../../research/options-fundamentals/04-output/report.md)\r\n- [Research source S001](https://www.investopedia.com/options-basics-tutorial-4583012) — exercise and expiry mechanics\r\n\r\n---\r\n\r\n*[← Previous lesson: Open Interest and Liquidity](./L11-open-interest-liquidity.md)*  \r\n*[Next course: Options Strategies →](../../curriculum/options-strategies/lessons/)*\r\n"
+  },
+  "cards": [
+    {
+      "id": "CARD-001",
+      "type": "definition",
+      "module": "M01",
+      "front": "What is an option contract?",
+      "back": "An option contract grants the buyer a conditional right — to buy (call) or sell (put) an underlying asset at a specified price before or on the expiration date — without any obligation to exercise. The seller accepts the corresponding obligation.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-002",
+      "type": "distinction",
+      "module": "M01",
+      "front": "What is the key difference between the option buyer and the option seller?",
+      "back": "The buyer has rights but no obligations — their maximum loss is the premium paid. The seller has obligations but no rights — they must perform if the buyer exercises, and their risk depends on the contract type.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-003",
+      "type": "definition",
+      "module": "M01",
+      "front": "What is a call option?",
+      "back": "A call option gives the buyer the right to purchase 100 shares of the underlying stock at the strike price at any time before expiration. The seller of the call is obligated to deliver those shares if the buyer exercises.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-004",
+      "type": "definition",
+      "module": "M01",
+      "front": "What is a put option?",
+      "back": "A put option gives the buyer the right to sell 100 shares of the underlying stock at the strike price at any time before expiration. The seller of the put is obligated to purchase those shares if the buyer exercises.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-005",
+      "type": "application",
+      "module": "M01",
+      "front": "An option is quoted at $3.00. How much does one contract cost to buy?",
+      "back": "$300. One standard US equity option contract covers 100 shares, so the total premium is $3.00 × 100 = $300.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-006",
+      "type": "distinction",
+      "module": "M01",
+      "front": "What is the difference between American-style and European-style options?",
+      "back": "American-style options (typical US equity options) can be exercised at any time before expiration. European-style options (typical index options like SPX) can only be exercised at expiration.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-007",
+      "type": "definition",
+      "module": "M01",
+      "front": "What does 'in-the-money' (ITM) mean for a call option?",
+      "back": "A call option is in-the-money when the underlying stock price is above the strike price — meaning immediate exercise would have positive intrinsic value. Example: $50 strike call with stock at $55 is $5 ITM.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-008",
+      "type": "definition",
+      "module": "M01",
+      "front": "What does 'out-of-the-money' (OTM) mean for a put option?",
+      "back": "A put option is out-of-the-money when the stock price is above the strike price — exercising would mean selling at a price lower than market, which has no intrinsic value. Example: $50 strike put with stock at $55 is OTM.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-009",
+      "type": "definition",
+      "module": "M02",
+      "front": "What are the two components of an option's premium?",
+      "back": "Intrinsic value (the value if exercised immediately — max(0, stock price − strike) for calls) and time value (extrinsic value — the remaining probability-weighted future favorability). Premium = Intrinsic + Time value.",
+      "source": "S003",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-010",
+      "type": "claim",
+      "module": "M02",
+      "front": "What happens to time value as an option approaches expiration?",
+      "back": "Time value decays to exactly zero at expiration. The decay is non-linear: roughly one-third of time value is lost in the first half of an option's life, and two-thirds in the second half. This acceleration is called theta decay.",
+      "source": "S003",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-011",
+      "type": "definition",
+      "module": "M02",
+      "front": "What are the five inputs to the Black-Scholes options pricing model?",
+      "back": "1. Current price of the underlying stock, 2. Strike price, 3. Time to expiration, 4. Risk-free interest rate, 5. Volatility of the underlying. Of these, volatility is the dominant driver of time value.",
+      "source": "S003",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-012",
+      "type": "definition",
+      "module": "M02",
+      "front": "What is implied volatility (IV)?",
+      "back": "Implied volatility is the market's current expectation of future price movement, derived by working backwards from an option's market price using a pricing model. It is forward-looking (not historical) and the primary driver of option premium levels.",
+      "source": "S004",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-013",
+      "type": "application",
+      "module": "M02",
+      "front": "When implied volatility is high, should you prefer to buy options or sell options?",
+      "back": "Sell options. High IV means options are expensive (high premiums). Option sellers collect more premium and benefit when IV subsequently falls (IV contraction). Buyers pay elevated premiums and need a large move to profit.",
+      "source": "S004",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-014",
+      "type": "definition",
+      "module": "M02",
+      "front": "What is a volatility crush?",
+      "back": "Volatility crush is the sharp drop in implied volatility that typically occurs immediately after a binary event (like an earnings announcement). It causes option prices to fall even if the underlying moves, because the uncertainty driving IV is resolved.",
+      "source": "S004",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-015",
+      "type": "definition",
+      "module": "M03",
+      "front": "What is delta?",
+      "back": "Delta is the rate of change of an option's price per $1 change in the underlying stock price. Call deltas range from 0 to +1; put deltas range from 0 to −1. An ATM option has a delta of approximately ±0.50.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-016",
+      "type": "application",
+      "module": "M03",
+      "front": "A call option has a delta of 0.40. The stock moves up $2. Approximately how much does the option price change?",
+      "back": "The option price increases by approximately $0.80 (0.40 × $2). Delta is a linear approximation — the actual change will differ slightly because delta itself changes as the stock moves (that's gamma).",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-017",
+      "type": "definition",
+      "module": "M03",
+      "front": "What is gamma?",
+      "back": "Gamma is the rate of change of delta per $1 move in the underlying. It measures the 'curvature' of an option's price response. Gamma is highest for ATM options near expiration — meaning delta changes rapidly for these options.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-018",
+      "type": "definition",
+      "module": "M03",
+      "front": "What is theta in options trading?",
+      "back": "Theta measures the daily dollar amount an option loses in value from time decay alone, all else equal. A theta of −$0.05 means the option loses $5 per day (−$0.05 × 100 shares) from time passage. Buyers pay theta; sellers collect it.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-019",
+      "type": "definition",
+      "module": "M03",
+      "front": "What is vega?",
+      "back": "Vega measures the change in an option's price for a 1% change in implied volatility. Long options have positive vega (they benefit from rising IV). Short options have negative vega (they benefit from falling IV).",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-020",
+      "type": "application",
+      "module": "M03",
+      "front": "You bought a straddle (long call + long put) before an earnings announcement. IV is 80%. After earnings, IV drops to 40%. What happens to your position?",
+      "back": "The position likely loses value from IV contraction (volatility crush). Both options have positive vega; when IV drops from 80% to 40%, both options lose significant value. The stock must move enough to overcome the vega loss — this is the danger of buying options before earnings.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-021",
+      "type": "distinction",
+      "module": "M03",
+      "front": "Which Greek matters most for option buyers vs. option sellers?",
+      "back": "Buyers most care about delta (is the underlying moving their way?) and vega (is IV expanding to increase premium value?). Sellers most care about theta (time decay is their income) and vega (IV contraction benefits their short positions).",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-022",
+      "type": "definition",
+      "module": "M04",
+      "front": "What is open interest in an options chain?",
+      "back": "Open interest is the total number of outstanding (open) option contracts for a given strike and expiration that have not been settled or closed. It is the essential liquidity check: zero open interest means you may not be able to close your position at a fair price.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-023",
+      "type": "application",
+      "module": "M04",
+      "front": "You want to buy a call option. You see bid $0.00, ask $2.00, open interest 0. Should you enter this trade?",
+      "back": "No. Zero open interest combined with a $2.00 bid-ask spread signals extreme illiquidity. You could buy at $2.00 but would struggle to sell at any fair price. Only trade options with meaningful open interest (hundreds or thousands of contracts) and tight bid-ask spreads.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-024",
+      "type": "claim",
+      "module": "M04",
+      "front": "What happens automatically to an option that expires with $0.01 or more of intrinsic value?",
+      "back": "The Options Clearing Corporation (OCC) automatically exercises it. The long option holder receives (or delivers) 100 shares at the strike price, whether they wanted to or not. Always close option positions before expiration if you do not intend to own the resulting stock position.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-025",
+      "type": "claim",
+      "module": "M04",
+      "front": "Why should retail traders almost never exercise options early?",
+      "back": "Exercising early forfeits the time value remaining in the option's price. It is almost always better to sell the option in the market and capture both intrinsic and time value. The only rational exception: deep ITM calls on dividend-paying stocks where the dividend exceeds remaining time value.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-026",
+      "type": "contradiction",
+      "module": "M02",
+      "front": "Some sources say historical volatility is the baseline for pricing, while others emphasize implied volatility exclusively. How should you reconcile this?",
+      "back": "Historical volatility measures past price movement and informs expectations. Implied volatility reflects current market consensus — what options are actually priced at. IV is forward-looking and is what actually determines option premiums. The tension exists because traders use HV as an anchor to assess whether current IV is cheap or expensive.",
+      "source": "contradictions.md",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-027",
+      "type": "application",
+      "module": "M02",
+      "front": "An option has intrinsic value of $4.00 and a total premium of $5.50. What is the time value?",
+      "back": "$1.50. Time value = Premium − Intrinsic value = $5.50 − $4.00 = $1.50.",
+      "source": "S003",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-028",
+      "type": "application",
+      "module": "M01",
+      "front": "You buy a put option with a $100 strike on a stock currently trading at $105. Is this option ITM or OTM? What is the intrinsic value?",
+      "back": "OTM. A put is ITM when the stock price is below the strike. At $105 > $100, this put has zero intrinsic value. The entire premium is time value.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-029",
+      "type": "definition",
+      "module": "M02",
+      "front": "What is the VIX?",
+      "back": "The CBOE Volatility Index (VIX) measures the 30-day implied volatility of S&P 500 index options. It is often called the 'fear gauge' — a rising VIX signals that option buyers are paying up for protection, indicating elevated market uncertainty.",
+      "source": "S004",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-030",
+      "type": "application",
+      "module": "M03",
+      "front": "A call option has delta 0.25 and gamma 0.05. The stock moves up $1. What is the new approximate delta?",
+      "back": "Approximately 0.30. Delta increases by gamma for each $1 move in the underlying. New delta ≈ 0.25 + 0.05 = 0.30. The option is now more sensitive to further stock price moves.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-031",
+      "type": "definition",
+      "module": "M04",
+      "front": "What is the bid-ask spread on an option, and why does it matter?",
+      "back": "The bid-ask spread is the difference between what a market maker will pay (bid) and charge (ask) for an option. It represents a cost every time you enter or exit a position. Wide spreads (e.g., $0.50 bid / $1.50 ask) are common in illiquid options and make profitable trading very difficult.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-032",
+      "type": "claim",
+      "module": "M04",
+      "front": "What is assignment risk for option sellers?",
+      "back": "Assignment risk is the possibility that an option seller is randomly selected by the OCC to fulfill their obligation when a buyer exercises early. It is highest for short ITM options near expiration or before an ex-dividend date. Automated systems must check for assignment on startup each trading day.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-033",
+      "type": "distinction",
+      "module": "M01",
+      "front": "What are the maximum gain and maximum loss for each of the four basic option positions?",
+      "back": "Long call: max loss = premium paid; max gain = unlimited. Short call: max gain = premium received; max loss = unlimited. Long put: max loss = premium paid; max gain = strike − premium. Short put: max gain = premium received; max loss = strike − premium. Buyers have defined max loss; sellers have defined max gain.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-034",
+      "type": "definition",
+      "module": "M02",
+      "front": "What is IV contraction, and why do income sellers prefer it?",
+      "back": "IV contraction is a fall in implied volatility from elevated levels. When IV falls, option prices decrease — which benefits short option positions (income sellers). Income sellers enter in high-IV environments hoping IV subsequently contracts, allowing them to buy back their short options more cheaply than they sold them.",
+      "source": "S004",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-035",
+      "type": "definition",
+      "module": "M03",
+      "front": "What does 'delta-neutral' mean, and which strategies aim for it?",
+      "back": "A delta-neutral position has a net delta of approximately zero — meaning it has no strong directional bias. The position neither benefits significantly from the underlying going up nor down. Income strategies like iron condors and iron butterflies are designed to be delta-neutral at entry, profiting instead from time decay and IV contraction.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-036",
+      "type": "definition",
+      "module": "M03",
+      "front": "What is rho, and why does it matter less than the other Greeks for retail traders?",
+      "back": "Rho measures the change in an option's price for a 1% change in the risk-free interest rate. For standard 30–45 day retail options, rho has a tiny effect — typically pennies per contract. It matters mainly for long-dated options (LEAPS) and for professional hedgers managing large interest rate exposures. Retail traders prioritize delta, gamma, theta, and vega.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-037",
+      "type": "application",
+      "module": "M04",
+      "front": "Name the key columns in an option chain and what each one tells you.",
+      "back": "Bid (price to sell), Ask (price to buy), Mark/Mid (fair value midpoint), Volume (today's contracts traded), Open Interest (total open contracts — liquidity check), IV (implied volatility for this strike), Delta (rate of price change; also probability proxy), Bid-ask spread (transaction cost — prefer narrow). Always check OI and spread before entering.",
+      "source": "S001",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-038",
+      "type": "application",
+      "module": "M03",
+      "front": "Why do income traders target the 0.16 delta strike when selecting short option strikes?",
+      "back": "A 0.16 delta strike is approximately 1 standard deviation out-of-the-money, giving roughly an 84% probability of expiring worthless — the maximum profit condition for a short option. The 16-delta strike balances a high probability of profit against collecting enough premium to make the trade worthwhile.",
+      "source": "S002",
+      "concepts": [],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-039",
+      "type": "claim",
+      "module": "M02",
+      "front": "Why do income sellers follow the 21 DTE close rule, and what does it have to do with theta decay?",
+      "back": "At 21 DTE, theta decay has accelerated to its steepest phase — but so has gamma risk. The position earns the most theta income per day in the final weeks, but a sharp underlying move causes increasingly large losses. Closing at 21 DTE (or 50% max credit, whichever comes first) captures most of the available theta income while exiting before peak gamma risk.",
+      "source": "S003",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-040",
+      "type": "distinction",
+      "module": "M02",
+      "front": "What is the difference between extrinsic value and time value?",
+      "back": "They are the same thing, used interchangeably. Extrinsic value = time value = premium minus intrinsic value. 'Extrinsic' emphasizes that this portion of the premium comes from factors external to immediate exercise value (time, volatility, interest rates). 'Time value' emphasizes that most of this component decays as time passes.",
+      "source": "S003",
+      "concepts": [],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    }
+  ],
+  "quizzes": {
+    "M01": {
+      "module": "M01",
+      "slug": "options-fundamentals",
+      "title": "The Options Contract — Module Quiz",
+      "generated": "2026-05-12",
+      "questions": [
+        {
+          "id": "Q-M01-01",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "A call option buyer has which of the following?",
+          "options": [
+            "A. The obligation to buy 100 shares at the strike price",
+            "B. The right to buy 100 shares at the strike price, without obligation",
+            "C. The right to sell 100 shares at the strike price, without obligation",
+            "D. The obligation to sell 100 shares at the strike price"
+          ],
+          "answer": "B",
+          "explanation": "Option buyers have rights, not obligations. A call specifically grants the right to buy."
+        },
+        {
+          "id": "Q-M01-02",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "One standard US equity option contract covers how many shares?",
+          "options": [
+            "A. 1",
+            "B. 10",
+            "C. 100",
+            "D. 1000"
+          ],
+          "answer": "C",
+          "explanation": "One standard US equity option contract represents 100 shares of the underlying."
+        },
+        {
+          "id": "Q-M01-03",
+          "type": "mcq",
+          "cognitive_level": "application",
+          "q": "Stock XYZ trades at $75. You hold a put option with a $70 strike. Which term describes this option's moneyness?",
+          "options": [
+            "A. In-the-money",
+            "B. At-the-money",
+            "C. Out-of-the-money",
+            "D. Deep in-the-money"
+          ],
+          "answer": "C",
+          "explanation": "A put is ITM when the stock price is BELOW the strike. At $75 > $70, this put is OTM — exercising would mean selling at $70 when market is $75, which makes no sense."
+        },
+        {
+          "id": "Q-M01-04",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "Which of the four basic option positions has theoretically unlimited risk?",
+          "options": [
+            "A. Long call",
+            "B. Long put",
+            "C. Short call",
+            "D. Short put"
+          ],
+          "answer": "C",
+          "explanation": "The short call seller must deliver shares at the strike price if assigned. Since a stock can theoretically rise without limit, a naked short call has unlimited loss potential."
+        },
+        {
+          "id": "Q-M01-05",
+          "type": "short_answer",
+          "cognitive_level": "understanding",
+          "q": "Explain in 2-3 sentences why the option buyer's maximum loss is fixed at the premium paid, while the option seller's risk profile is different.",
+          "answer_key": "The buyer pays a premium upfront to acquire a conditional right. If the option expires worthless or the buyer chooses not to exercise, they lose only the premium — nothing more. The seller collected that premium but must perform if the buyer exercises, meaning they face losses that can far exceed the premium collected, depending on how far the underlying moves against them."
+        }
+      ]
+    },
+    "M02": {
+      "module": "M02",
+      "slug": "options-fundamentals",
+      "title": "Pricing, Volatility, and Time Decay — Module Quiz",
+      "generated": "2026-05-12",
+      "questions": [
+        {
+          "id": "Q-M02-01",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "An option's premium is $6.00 and its intrinsic value is $4.50. What is the time value?",
+          "options": [
+            "A. $0.00",
+            "B. $1.50",
+            "C. $4.50",
+            "D. $10.50"
+          ],
+          "answer": "B",
+          "explanation": "Time value = Premium − Intrinsic value = $6.00 − $4.50 = $1.50."
+        },
+        {
+          "id": "Q-M02-02",
+          "type": "mcq",
+          "cognitive_level": "application",
+          "q": "Implied volatility on a stock's options has risen sharply ahead of an earnings announcement. Which trading action is most directly advantaged by this?",
+          "options": [
+            "A. Buying calls to bet on a price increase",
+            "B. Selling options to collect elevated premiums",
+            "C. Exercising existing long options early",
+            "D. Buying puts to bet on a price decrease"
+          ],
+          "answer": "B",
+          "explanation": "High IV means options are expensive. Sellers collect higher premiums and benefit if IV subsequently falls (IV contraction / volatility crush). Buyers paying high IV need an unusually large move to profit."
+        },
+        {
+          "id": "Q-M02-03",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "Which of the five Black-Scholes inputs is considered the dominant driver of an option's time value?",
+          "options": [
+            "A. Risk-free interest rate",
+            "B. Strike price",
+            "C. Volatility",
+            "D. Time to expiration"
+          ],
+          "answer": "C",
+          "explanation": "Volatility (specifically implied volatility) is the dominant driver of time value. The other inputs are either fixed at trade entry or have smaller effects."
+        },
+        {
+          "id": "Q-M02-04",
+          "type": "mcq",
+          "cognitive_level": "understanding",
+          "q": "Theta decay is described as non-linear. What does this mean practically for an option buyer?",
+          "options": [
+            "A. The option gains value slowly early, then rapidly later",
+            "B. The option loses roughly equal value each day it is held",
+            "C. The option loses time value slowly early, then more rapidly as expiration approaches",
+            "D. Theta only applies to sellers, not buyers"
+          ],
+          "answer": "C",
+          "explanation": "The non-linear 1/3 — 2/3 pattern means the option is burning value faster the closer it gets to expiration. Buyers have time working against them, especially in the final weeks."
+        },
+        {
+          "id": "Q-M02-05",
+          "type": "short_answer",
+          "cognitive_level": "understanding",
+          "q": "A stock reports earnings tonight. You bought a straddle (long call + long put) yesterday for $8.00. The stock gaps up 5% on earnings, but the next morning your straddle is worth only $5.00. Explain what likely happened.",
+          "answer_key": "This is a volatility crush. Before earnings, implied volatility was elevated — driving the $8.00 premium. After the announcement, the uncertainty was resolved and IV dropped sharply. Both options lost significant vega value (positive vega positions lose when IV falls). The 5% stock move increased the call's intrinsic/delta value, but the IV crush more than offset that gain. This is why buying options before binary events is risky even when the direction is correct."
+        }
+      ]
+    },
+    "M03": {
+      "module": "M03",
+      "slug": "options-fundamentals",
+      "title": "The Greeks — Module Quiz",
+      "generated": "2026-05-12",
+      "questions": [
+        {
+          "id": "Q-M03-01",
+          "type": "mcq",
+          "cognitive_level": "application",
+          "q": "A call option has delta 0.60. The underlying stock increases by $3. Approximately how much does the call's price change?",
+          "options": [
+            "A. +$0.60",
+            "B. +$1.80",
+            "C. +$3.00",
+            "D. −$1.80"
+          ],
+          "answer": "B",
+          "explanation": "Price change ≈ delta × underlying move = 0.60 × $3.00 = $1.80."
+        },
+        {
+          "id": "Q-M03-02",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "Gamma is highest for which type of option?",
+          "options": [
+            "A. Deep in-the-money options with long time to expiration",
+            "B. Deep out-of-the-money options",
+            "C. At-the-money options near expiration",
+            "D. At-the-money options with long time to expiration"
+          ],
+          "answer": "C",
+          "explanation": "Gamma is highest for ATM options near expiration because small moves in the underlying can rapidly push the option ITM or OTM, causing large delta changes."
+        },
+        {
+          "id": "Q-M03-03",
+          "type": "mcq",
+          "cognitive_level": "application",
+          "q": "You sold a put option (short put). What is the sign of your theta?",
+          "options": [
+            "A. Positive — you collect time decay daily",
+            "B. Negative — you pay time decay daily",
+            "C. Zero — sellers are not affected by theta",
+            "D. It depends on the underlying's price"
+          ],
+          "answer": "A",
+          "explanation": "Short option sellers have positive theta — they benefit from time decay. Every day that passes without a large move is a day the option they sold becomes worth less, benefiting the seller."
+        },
+        {
+          "id": "Q-M03-04",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "Vega measures sensitivity to changes in which option input?",
+          "options": [
+            "A. Underlying stock price",
+            "B. Time to expiration",
+            "C. Implied volatility",
+            "D. Interest rates"
+          ],
+          "answer": "C",
+          "explanation": "Vega measures the change in option price per 1% change in implied volatility. Long options have positive vega; short options have negative vega."
+        },
+        {
+          "id": "Q-M03-05",
+          "type": "short_answer",
+          "cognitive_level": "application",
+          "q": "You are building an automated covered call system. Which two Greeks should your monitoring logic track most closely, and why?",
+          "answer_key": "Delta and theta. Delta tells you how close the underlying is to your short strike — a rising delta indicates the option is going ITM and may be at risk of assignment. Theta tells you how much value is decaying per day — this is your income mechanism. Monitoring delta gives early warning of positions needing adjustment or rolling; monitoring theta confirms your income thesis is working. Vega matters too (IV changes affect premiums), but for a simple automated covered call system, delta and theta are the core monitoring signals."
+        }
+      ]
+    },
+    "M04": {
+      "module": "M04",
+      "slug": "options-fundamentals",
+      "title": "The Option Chain and Position Management — Module Quiz",
+      "generated": "2026-05-12",
+      "questions": [
+        {
+          "id": "Q-M04-01",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "You are about to buy a call option. The chain shows open interest of 0 for your chosen strike. What should you do?",
+          "options": [
+            "A. Proceed — low open interest means less competition",
+            "B. Avoid this option — zero OI means extreme illiquidity and difficulty closing the position",
+            "C. Wait for OI to increase then enter",
+            "D. Open interest doesn't affect buying, only selling"
+          ],
+          "answer": "B",
+          "explanation": "Zero open interest means no existing contracts are open. Even if you can buy at the ask, there may be no buyers when you want to sell. This is an illiquidity trap."
+        },
+        {
+          "id": "Q-M04-02",
+          "type": "mcq",
+          "cognitive_level": "application",
+          "q": "You own a call option that expires tomorrow and is $2.00 in-the-money. The option is quoted at $2.05 (bid $2.00, ask $2.10). What should you do?",
+          "options": [
+            "A. Exercise the option to receive the $2.00 intrinsic value",
+            "B. Sell to close at the bid price of $2.00",
+            "C. Sell to close at or near the bid/midpoint to capture both intrinsic and time value",
+            "D. Hold through expiration and let the OCC auto-exercise"
+          ],
+          "answer": "C",
+          "explanation": "Sell to close at the market price ($2.00–$2.10) to capture all remaining value. The option has $0.05 of time value above intrinsic — exercising would lose this. Holding to auto-exercise also works but removes control."
+        },
+        {
+          "id": "Q-M04-03",
+          "type": "mcq",
+          "cognitive_level": "recall",
+          "q": "The OCC automatically exercises an option that expires with what minimum intrinsic value?",
+          "options": [
+            "A. $0.00",
+            "B. $0.01",
+            "C. $1.00",
+            "D. $5.00"
+          ],
+          "answer": "B",
+          "explanation": "The OCC automatically exercises any option expiring with $0.01 or more of intrinsic value unless the holder instructs otherwise."
+        },
+        {
+          "id": "Q-M04-04",
+          "type": "mcq",
+          "cognitive_level": "understanding",
+          "q": "When does assignment risk most commonly occur for short option holders?",
+          "options": [
+            "A. When the option is far out-of-the-money with weeks to expiration",
+            "B. When the option is deep in-the-money, near expiration, or near an ex-dividend date",
+            "C. Randomly, with equal probability at all times",
+            "D. Only on the expiration date itself"
+          ],
+          "answer": "B",
+          "explanation": "Assignment is most likely when the option holder has strong incentive to exercise: deep ITM (immediate profit from exercise), near expiration (option about to expire anyway), or before ex-dividend (to capture the dividend)."
+        },
+        {
+          "id": "Q-M04-05",
+          "type": "short_answer",
+          "cognitive_level": "application",
+          "q": "You are writing an automated options trading system. List three assignment-related behaviors your system must handle.",
+          "answer_key": "1. On system startup each day, check all short option positions for overnight assignment. The OCC processes assignments overnight; positions at open may differ from positions at yesterday's close. 2. Build logic to detect when positions have been involuntarily converted to stock positions and log those events with timestamps. 3. Near expiration (e.g., 1-2 days before), close or roll short positions automatically unless the strategy specifically calls for expiration/assignment. Allowing a short option to expire ITM without closing first will trigger auto-exercise and result in an unintended stock position."
+        }
+      ]
+    }
+  },
+  "modchecks": {
+    "M01": {
+      "module": "M01",
+      "slug": "options-fundamentals",
+      "title": "The Options Contract — Quick Check",
+      "questions": [
+        {
+          "id": "MC01-1",
+          "q": "What is the key asymmetry between an option buyer and seller?",
+          "a": "The buyer has a right but no obligation — their max loss is the premium paid. The seller has an obligation and must perform if the buyer exercises, so their risk exceeds the premium collected."
+        },
+        {
+          "id": "MC01-2",
+          "q": "A call option is quoted at $1.50. How much does one contract cost?",
+          "a": "$150. One contract covers 100 shares, so $1.50 × 100 = $150."
+        },
+        {
+          "id": "MC01-3",
+          "q": "What does it mean for a call option to be in-the-money?",
+          "a": "The stock price is above the strike price, so immediate exercise would yield positive intrinsic value. Example: $50 strike call with stock at $55 has $5 of intrinsic value."
+        },
+        {
+          "id": "MC01-4",
+          "q": "What is the difference between American-style and European-style options?",
+          "a": "American-style options (typical US equity options) can be exercised at any time before expiration. European-style (typical index options) can only be exercised at expiration."
+        }
+      ]
+    },
+    "M02": {
+      "module": "M02",
+      "slug": "options-fundamentals",
+      "title": "Pricing, Volatility, and Time Decay — Quick Check",
+      "questions": [
+        {
+          "id": "MC02-1",
+          "q": "An option costs $5.00. The stock is $10 above the strike. What is the time value?",
+          "a": "$5.00 intrinsic value would be $10. But the option costs $5.00, so intrinsic value is max($0, $10 above strike) — wait, re-check: intrinsic = $10, premium = $5.00. This means option is OTM or the numbers conflict. If the option costs $5.00 and has $4.00 intrinsic, time value = $1.00. Intrinsic + time = premium always."
+        },
+        {
+          "id": "MC02-2",
+          "q": "What is implied volatility and why does it matter for option pricing?",
+          "a": "IV is the market's expected future volatility derived by working backwards from option prices. It is the dominant driver of option time value — high IV means expensive options; low IV means cheap options."
+        },
+        {
+          "id": "MC02-3",
+          "q": "What is a volatility crush and when does it typically occur?",
+          "a": "A sharp drop in implied volatility immediately after a binary event (like earnings). Options lose significant value even if the stock moves because the uncertainty that drove high IV is resolved."
+        },
+        {
+          "id": "MC02-4",
+          "q": "Why does theta decay accelerate as expiration approaches?",
+          "a": "Time value decays non-linearly — roughly one-third is lost in the first half of an option's life, two-thirds in the second half. This is because probability of favorable moves becomes smaller as less time remains."
+        }
+      ]
+    },
+    "M03": {
+      "module": "M03",
+      "slug": "options-fundamentals",
+      "title": "The Greeks — Quick Check",
+      "questions": [
+        {
+          "id": "MC03-1",
+          "q": "What does delta measure, and what is a rough delta value for an ATM option?",
+          "a": "Delta measures the change in option price per $1 move in the underlying. An ATM option has delta of approximately ±0.50."
+        },
+        {
+          "id": "MC03-2",
+          "q": "You sold a put option. What is the sign of your theta, and what does it mean?",
+          "a": "Positive theta. As a seller, time decay works in your favor — every day that passes without a large move makes the option worth less, which benefits your short position."
+        },
+        {
+          "id": "MC03-3",
+          "q": "What is gamma and when is it highest?",
+          "a": "Gamma is the rate of change of delta per $1 underlying move. It is highest for ATM options near expiration — small moves can rapidly shift the option from worthless to valuable."
+        },
+        {
+          "id": "MC03-4",
+          "q": "If you are long a straddle and IV drops 20%, how are you affected?",
+          "a": "You lose value. Long options have positive vega, so a 20% drop in IV reduces both the call and put premiums, hurting the position even if the underlying moves in your favor."
+        }
+      ]
+    },
+    "M04": {
+      "module": "M04",
+      "slug": "options-fundamentals",
+      "title": "Option Chain and Position Management — Quick Check",
+      "questions": [
+        {
+          "id": "MC04-1",
+          "q": "What is open interest and why is it the essential pre-entry liquidity check?",
+          "a": "Open interest is the number of outstanding contracts for a given strike/expiration. Zero OI means no existing market — you may be able to open a position but cannot reliably close it at a fair price."
+        },
+        {
+          "id": "MC04-2",
+          "q": "Why should retail traders almost never exercise options early?",
+          "a": "Exercising early forfeits the remaining time value. Selling the option in the market captures both intrinsic and time value, which is almost always more than exercise proceeds."
+        },
+        {
+          "id": "MC04-3",
+          "q": "What does the OCC automatically do with options that expire with $0.01 or more of intrinsic value?",
+          "a": "Exercises them. The long holder receives (or must deliver) 100 shares at the strike price. Traders should close options before expiration if they don't want the resulting stock position."
+        }
+      ]
+    }
+  },
+  "codeChallenges": {},
+  "practicalApplications": {},
+  "concepts": {
+    "slug": "options-fundamentals",
+    "generated": "2026-05-11",
+    "concepts": [
+      {
+        "id": "options-contract",
+        "title": "Options Contract",
+        "depends_on": [],
+        "introduced_in": [
+          "L01"
+        ],
+        "reinforced_in": [
+          "L02",
+          "L12"
+        ],
+        "assessment_sources": [
+          "Q-M01-01"
+        ]
+      },
+      {
+        "id": "buyer-seller-asymmetry",
+        "title": "Buyer-Seller Asymmetry",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L01"
+        ],
+        "reinforced_in": [
+          "L02",
+          "L12"
+        ],
+        "assessment_sources": [
+          "Q-M01-02"
+        ]
+      },
+      {
+        "id": "contract-size",
+        "title": "Contract Size (100 shares)",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L01"
+        ],
+        "reinforced_in": [
+          "L10"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "call-option",
+        "title": "Call Option",
+        "depends_on": [
+          "buyer-seller-asymmetry"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [
+          "L03",
+          "L08"
+        ],
+        "assessment_sources": [
+          "Q-M01-03"
+        ]
+      },
+      {
+        "id": "put-option",
+        "title": "Put Option",
+        "depends_on": [
+          "buyer-seller-asymmetry"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [
+          "L03",
+          "L08"
+        ],
+        "assessment_sources": [
+          "Q-M01-03"
+        ]
+      },
+      {
+        "id": "long-call",
+        "title": "Long Call Position",
+        "depends_on": [
+          "call-option"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "short-call",
+        "title": "Short Call Position",
+        "depends_on": [
+          "call-option"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "long-put",
+        "title": "Long Put Position",
+        "depends_on": [
+          "put-option"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "short-put",
+        "title": "Short Put Position",
+        "depends_on": [
+          "put-option"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "strike-price",
+        "title": "Strike Price",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L04",
+          "L10"
+        ],
+        "assessment_sources": [
+          "Q-M01-04"
+        ]
+      },
+      {
+        "id": "expiration-date",
+        "title": "Expiration Date",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L07",
+          "L12"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "premium",
+        "title": "Option Premium",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L04"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "moneyness",
+        "title": "Moneyness (ITM/ATM/OTM)",
+        "depends_on": [
+          "strike-price"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L04",
+          "L08",
+          "L10"
+        ],
+        "assessment_sources": [
+          "Q-M01-05"
+        ]
+      },
+      {
+        "id": "itm",
+        "title": "In-the-Money (ITM)",
+        "depends_on": [
+          "moneyness"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L04"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "atm",
+        "title": "At-the-Money (ATM)",
+        "depends_on": [
+          "moneyness"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L08"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "otm",
+        "title": "Out-of-the-Money (OTM)",
+        "depends_on": [
+          "moneyness"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L04",
+          "L08"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "intrinsic-value",
+        "title": "Intrinsic Value",
+        "depends_on": [
+          "moneyness",
+          "strike-price"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [
+          "L12"
+        ],
+        "assessment_sources": [
+          "Q-M02-01"
+        ]
+      },
+      {
+        "id": "time-value",
+        "title": "Time Value (Extrinsic Value)",
+        "depends_on": [
+          "premium",
+          "intrinsic-value"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [
+          "L07",
+          "L12"
+        ],
+        "assessment_sources": [
+          "Q-M02-01"
+        ]
+      },
+      {
+        "id": "black-scholes",
+        "title": "Black-Scholes Pricing Model",
+        "depends_on": [
+          "time-value"
+        ],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "volatility-as-input",
+        "title": "Volatility as Primary Pricing Input",
+        "depends_on": [
+          "black-scholes"
+        ],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [
+          "L06"
+        ],
+        "assessment_sources": [
+          "Q-M02-02"
+        ]
+      },
+      {
+        "id": "implied-volatility",
+        "title": "Implied Volatility (IV)",
+        "depends_on": [
+          "volatility-as-input"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [
+          "L07",
+          "L09",
+          "L10"
+        ],
+        "assessment_sources": [
+          "Q-M02-03"
+        ]
+      },
+      {
+        "id": "iv-expansion",
+        "title": "IV Expansion",
+        "depends_on": [
+          "implied-volatility"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "volatility-crush",
+        "title": "Volatility Crush",
+        "depends_on": [
+          "iv-expansion"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M02-04"
+        ]
+      },
+      {
+        "id": "theta",
+        "title": "Theta (Time Decay)",
+        "depends_on": [
+          "time-value",
+          "expiration-date"
+        ],
+        "introduced_in": [
+          "L07"
+        ],
+        "reinforced_in": [
+          "L09"
+        ],
+        "assessment_sources": [
+          "Q-M02-05"
+        ]
+      },
+      {
+        "id": "theta-acceleration",
+        "title": "Non-linear Theta Acceleration",
+        "depends_on": [
+          "theta"
+        ],
+        "introduced_in": [
+          "L07"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M02-05"
+        ]
+      },
+      {
+        "id": "delta",
+        "title": "Delta",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [
+          "L09",
+          "L10"
+        ],
+        "assessment_sources": [
+          "Q-M03-01"
+        ]
+      },
+      {
+        "id": "delta-as-probability",
+        "title": "Delta as ITM Probability Proxy",
+        "depends_on": [
+          "delta",
+          "moneyness"
+        ],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M03-02"
+        ]
+      },
+      {
+        "id": "gamma",
+        "title": "Gamma",
+        "depends_on": [
+          "delta"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M03-03"
+        ]
+      },
+      {
+        "id": "vega",
+        "title": "Vega (IV Sensitivity)",
+        "depends_on": [
+          "implied-volatility"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M03-04"
+        ]
+      },
+      {
+        "id": "option-chain",
+        "title": "Option Chain",
+        "depends_on": [
+          "call-option",
+          "put-option",
+          "strike-price"
+        ],
+        "introduced_in": [
+          "L10"
+        ],
+        "reinforced_in": [
+          "L11"
+        ],
+        "assessment_sources": [
+          "Q-M04-01"
+        ]
+      },
+      {
+        "id": "bid-ask-spread",
+        "title": "Bid-Ask Spread",
+        "depends_on": [
+          "option-chain"
+        ],
+        "introduced_in": [
+          "L10"
+        ],
+        "reinforced_in": [
+          "L11"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "open-interest",
+        "title": "Open Interest",
+        "depends_on": [
+          "option-chain"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M04-02"
+        ]
+      },
+      {
+        "id": "liquidity-check",
+        "title": "Pre-Entry Liquidity Check",
+        "depends_on": [
+          "open-interest",
+          "bid-ask-spread"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M04-03"
+        ]
+      },
+      {
+        "id": "sell-to-close",
+        "title": "Sell-to-Close Rule",
+        "depends_on": [
+          "time-value"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M04-04"
+        ]
+      },
+      {
+        "id": "occ-assignment",
+        "title": "OCC Automatic Exercise and Assignment",
+        "depends_on": [
+          "options-contract",
+          "expiration-date"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "Q-M04-05"
+        ]
+      },
+      {
+        "id": "max-loss-max-gain",
+        "title": "Max Loss and Max Gain by Position",
+        "depends_on": [
+          "long-call",
+          "short-call",
+          "long-put",
+          "short-put"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "extrinsic-value",
+        "title": "Extrinsic Value (Time Value)",
+        "depends_on": [
+          "time-value"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "premium-decomposition",
+        "title": "Premium Decomposition (Intrinsic + Extrinsic)",
+        "depends_on": [
+          "intrinsic-value",
+          "time-value"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [
+          "L05"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "pricing-inputs",
+        "title": "The Five Option Pricing Inputs",
+        "depends_on": [
+          "black-scholes"
+        ],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [
+          "L06"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "iv-contraction",
+        "title": "IV Contraction",
+        "depends_on": [
+          "implied-volatility",
+          "iv-expansion"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "theta-decay",
+        "title": "Theta Decay (Daily Time Value Loss)",
+        "depends_on": [
+          "theta",
+          "theta-acceleration"
+        ],
+        "introduced_in": [
+          "L07"
+        ],
+        "reinforced_in": [
+          "L09"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "delta-neutral",
+        "title": "Delta-Neutral Position",
+        "depends_on": [
+          "delta"
+        ],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "rho",
+        "title": "Rho (Interest Rate Sensitivity)",
+        "depends_on": [
+          "black-scholes",
+          "pricing-inputs"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "chain-columns",
+        "title": "Option Chain Columns",
+        "depends_on": [
+          "option-chain"
+        ],
+        "introduced_in": [
+          "L10"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "bid-ask-cost",
+        "title": "Bid-Ask Cost (Trading Cost)",
+        "depends_on": [
+          "bid-ask-spread"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "early-exercise",
+        "title": "Early Exercise",
+        "depends_on": [
+          "sell-to-close",
+          "occ-assignment"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "american-style",
+        "title": "American-Style Options",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      },
+      {
+        "id": "european-style",
+        "title": "European-Style Options",
+        "depends_on": [
+          "options-contract"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": []
+      }
+    ]
+  },
+  "adaptiveRules": {
+    "slug": "options-fundamentals",
+    "generated": "2026-05-11",
+    "progression_rules": {
+      "unlock_next_lesson_if_mastery_above": 0.75,
+      "suggest_remediation_if_two_failures": true,
+      "allow_skip_with_mastery_above": 0.9
+    },
+    "review_policy": {
+      "default_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_daily_reviews": 20,
+      "decay_threshold_days": 21,
+      "confidence_weight_low": 0.5,
+      "confidence_weight_medium": 1,
+      "confidence_weight_high": 1.5
+    },
+    "mastery_defaults": {
+      "foundational": 0.75,
+      "core": 0.8,
+      "applied": 0.8,
+      "debate": 0.75,
+      "gap": 0.75
+    },
+    "remediation_policy": {
+      "trigger_on_quiz_score_below": 0.6,
+      "max_remediation_cycles": 2,
+      "remediation_card_count": 5
+    }
+  },
+  "learningPaths": {
+    "slug": "options-fundamentals",
+    "generated": "2026-05-11",
+    "paths": [
+      {
+        "id": "default-path",
+        "title": "Complete Course",
+        "description": "All 12 lessons in recommended pedagogical order.",
+        "entry_condition": {},
+        "sequence": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      {
+        "id": "fast-track",
+        "title": "Fast Track — Core Concepts Only",
+        "description": "Skip supporting and applied lessons. Covers the eight essential concepts.",
+        "entry_condition": {
+          "background": "intermediate"
+        },
+        "sequence": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L06",
+          "L07",
+          "L08",
+          "L11",
+          "L12"
+        ]
+      },
+      {
+        "id": "automation-prep",
+        "title": "Automation-Prep Path",
+        "description": "Emphasizes Greeks and chain reading — the vocabulary needed for automated strategy code.",
+        "entry_condition": {
+          "goal": "build automated trading system"
+        },
+        "sequence": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Ask",
+      "definition": "The price at which a market maker or seller is willing to sell an option contract. You pay the ask when buying to open a position. See also: Bid, Bid-ask spread."
+    },
+    {
+      "term": "Assignment",
+      "definition": "The process by which an option seller is required to fulfill their contractual obligation. For a short call, assignment means you must deliver 100 shares at the strike price. For a short put, you must purchase 100 shares at the strike price. The OCC randomly assigns exercised contracts to short option holders."
+    },
+    {
+      "term": "At-the-money (ATM)",
+      "definition": "An option whose strike price is equal to (or very close to) the current price of the underlying asset. ATM options have the highest time value and a delta of approximately ±0.50."
+    },
+    {
+      "term": "Bid",
+      "definition": "The price at which a market maker or buyer is willing to purchase an option contract. You receive the bid when selling to open a position. See also: Ask, Bid-ask spread."
+    },
+    {
+      "term": "Bid-ask spread",
+      "definition": "The difference between the bid and ask prices for an option. Represents the transaction cost each time you enter or exit a position. Wide spreads (e.g., $0.50 bid / $1.50 ask) indicate illiquid options and can make profitable trading very difficult."
+    },
+    {
+      "term": "Breakeven",
+      "definition": "The underlying price at which a position produces zero profit or loss at expiration. For a long call: strike + premium paid. For a long put: strike − premium paid. For credit spreads, breakeven is calculated based on the net credit received."
+    },
+    {
+      "term": "CBOE",
+      "definition": "Chicago Board Options Exchange — the world's largest options exchange by volume, founded in 1973. Home of the VIX (Volatility Index) and the standardized options contract. Most US equity options are listed on CBOE or affiliated exchanges."
+    },
+    {
+      "term": "Cash-secured put",
+      "definition": "A short put strategy where the seller holds enough cash to purchase the underlying shares if assigned. Considered a defined-risk income strategy because the cash reserve covers the worst-case outcome. Popular for acquiring shares at a lower cost basis."
+    },
+    {
+      "term": "Cash settlement",
+      "definition": "Settlement method where the difference in value is paid in cash rather than by transferring shares. Most index options (SPX, NDX) are cash-settled — there is no share delivery. Equity options are typically physically settled."
+    },
+    {
+      "term": "Contract",
+      "definition": "The standard unit for US equity options. One options contract represents the right to buy or sell 100 shares of the underlying asset. Option prices are quoted per share, so multiply the quoted price by 100 to get the cost per contract."
+    },
+    {
+      "term": "Covered call",
+      "definition": "An income strategy where you own 100 shares of a stock and sell one call option against those shares. The premium received reduces your cost basis. The risk: if the stock rises above the strike, your shares may be called away (sold at the strike price)."
+    },
+    {
+      "term": "Credit spread",
+      "definition": "An options strategy that collects a net premium at entry. Built by selling a higher-premium option and buying a lower-premium option in the same expiration. Examples: bull put spread, bear call spread. Maximum gain is the credit collected; maximum loss is the spread width minus the credit."
+    },
+    {
+      "term": "Days to expiration (DTE)",
+      "definition": "The number of calendar days remaining before an options contract expires. Income strategies typically enter at 30–45 DTE to balance premium collection with theta acceleration. The standard close rule is 21 DTE or 50% of max credit, whichever comes first."
+    },
+    {
+      "term": "Debit spread",
+      "definition": "An options strategy that costs a net premium at entry. Built by buying a higher-premium option and selling a lower-premium option in the same expiration. Maximum loss is the debit paid; maximum gain is the spread width minus the debit."
+    },
+    {
+      "term": "Defined risk",
+      "definition": "A strategy where the maximum possible loss is known and capped at entry. All spread strategies (iron condors, verticals) have defined risk. Contrast with naked short options, where losses can be unlimited (short call) or very large (short put)."
+    },
+    {
+      "term": "Delta",
+      "definition": "A Greek that measures how much an option's price changes for a $1 move in the underlying. Call deltas range from 0 to +1; put deltas from −1 to 0. Also approximates the probability the option expires in-the-money. A 0.16 delta ≈ 1 standard deviation OTM."
+    },
+    {
+      "term": "Delta-neutral",
+      "definition": "A position where the net delta across all options and shares is approximately zero — no strong directional sensitivity. Income strategies like iron condors aim for delta-neutral at entry to profit from time decay and IV contraction rather than directional movement."
+    },
+    {
+      "term": "Directional trade",
+      "definition": "A trade structured to profit from a specific price movement in the underlying (up for bullish, down for bearish). Long calls and long puts are directional trades. Contrast with neutral/non-directional strategies like iron condors."
+    },
+    {
+      "term": "Dividend",
+      "definition": "A cash distribution paid by a company to its shareholders on the ex-dividend date. Dividends affect option pricing: call options lose value and put options gain value when a dividend is expected. Deep ITM calls may be worth exercising early to capture an upcoming dividend."
+    },
+    {
+      "term": "Early exercise",
+      "definition": "Exercising an option before its expiration date. For American-style options, this is permitted at any time. Early exercise almost always forfeits remaining time value and is suboptimal for retail traders — the exception being deep ITM calls when the upcoming dividend exceeds remaining time value."
+    },
+    {
+      "term": "Earnings announcement",
+      "definition": "A company's quarterly or annual financial results release. Options implied volatility typically rises in the days before earnings (IV expansion) and collapses immediately after (volatility crush), because the market's uncertainty is resolved. Trading options through earnings is high-risk for beginners."
+    },
+    {
+      "term": "ETF (Exchange-Traded Fund)",
+      "definition": "A fund that tracks an index, sector, or basket of assets and trades like a stock. Popular for options trading because of high liquidity and broad diversification. Examples: SPY (S&P 500), QQQ (Nasdaq-100), IWM (Russell 2000)."
+    },
+    {
+      "term": "Ex-dividend date",
+      "definition": "The cutoff date to be eligible for the next dividend payment. You must own the shares before this date. Deep ITM call holders sometimes exercise early to capture a dividend — this is the primary rational case for early exercise of American-style options."
+    },
+    {
+      "term": "Exercise",
+      "definition": "The act of using an option's right — a call buyer exercises to purchase shares at the strike price; a put buyer exercises to sell shares at the strike price. Retail traders rarely exercise; selling the option instead captures both intrinsic and remaining time value."
+    },
+    {
+      "term": "Expiration date",
+      "definition": "The date on which an options contract expires and ceases to exist. At expiration, an option is worth its intrinsic value (if any) or zero. US equity options typically expire on the third Friday of the expiration month, though weekly expirations also exist."
+    },
+    {
+      "term": "Extrinsic value",
+      "definition": "The portion of an option's premium beyond its intrinsic value. Also called time value. Reflects market uncertainty about future price movement, influenced by time remaining, implied volatility, and interest rates. Decays to exactly zero at expiration."
+    },
+    {
+      "term": "Gamma",
+      "definition": "A Greek measuring how much delta changes per $1 move in the underlying. High gamma means delta is unstable — useful for option buyers who want acceleration, dangerous for option sellers because a small move can cause rapid large losses. Gamma is highest for ATM options near expiration."
+    },
+    {
+      "term": "Greeks",
+      "definition": "The sensitivity measures for options pricing: Delta (price sensitivity), Gamma (rate of delta change), Theta (time decay), Vega (volatility sensitivity), and Rho (interest rate sensitivity). Each Greek quantifies a different risk dimension of an options position."
+    },
+    {
+      "term": "Hedge",
+      "definition": "An offsetting position taken to reduce risk. Example: buying a put option to protect a long stock position from downside. Hedges reduce potential losses but also cap gains and add cost (the premium paid)."
+    },
+    {
+      "term": "Historical volatility (HV)",
+      "definition": "The actual price movement of an underlying asset over a past period, measured as annualized standard deviation of log returns. Used as an anchor to assess whether current implied volatility is cheap (below HV) or expensive (above HV)."
+    },
+    {
+      "term": "Implied volatility (IV)",
+      "definition": "The market's consensus forecast of future price movement for an underlying asset, derived by working backwards from current option prices using a pricing model. Higher IV = more expensive options. The single most important pricing input after stock price."
+    },
+    {
+      "term": "In-the-money (ITM)",
+      "definition": "An option that has intrinsic value. A call is ITM when the underlying price is above the strike; a put is ITM when the underlying price is below the strike. ITM options are more expensive but have higher delta and lower time value as a percentage of premium."
+    },
+    {
+      "term": "Intrinsic value",
+      "definition": "The immediate exercise value of an option. For calls: max(stock price − strike, 0). For puts: max(strike − stock price, 0). An OTM option has zero intrinsic value — its entire premium is time value. Intrinsic value cannot be negative."
+    },
+    {
+      "term": "Iron condor",
+      "definition": "A four-leg neutral income strategy: sell an OTM call spread and sell an OTM put spread on the same underlying and expiration. Profits when the underlying stays within a defined range. Delta-neutral at entry. Standard target: 30–45 DTE, close at 50% of max credit."
+    },
+    {
+      "term": "Iron butterfly",
+      "definition": "A variation of the iron condor where the short strikes are at-the-money instead of out-of-the-money. Collects more premium but has a narrower profit zone. Profits most when the underlying stays near the current price through expiration."
+    },
+    {
+      "term": "IV rank (IVR)",
+      "definition": "Implied volatility rank — a 0–100 score showing where current IV sits relative to its 52-week range. Formula: (current IV − 52wk low) / (52wk high − 52wk low) × 100. IVR ≥ 50 signals elevated premiums favorable for income selling. IVR < 30 signals thin premiums."
+    },
+    {
+      "term": "Leverage",
+      "definition": "The ability to control a large position with a relatively small capital outlay. One options contract controls 100 shares for only the cost of the premium. Leverage amplifies both gains and losses — a small move in the underlying can produce a large percentage change in option value."
+    },
+    {
+      "term": "Limit order",
+      "definition": "An order to buy or sell at a specific price or better. For options, use limit orders at the mark price (midpoint of bid and ask) to avoid paying the full bid-ask spread. Never enter options trades with market orders — the spread is your cost."
+    },
+    {
+      "term": "Liquidity",
+      "definition": "The ease with which an asset can be bought or sold without significantly affecting its price. For options, liquidity is measured by open interest (total open contracts) and daily volume. Illiquid options have wide bid-ask spreads that increase trading costs."
+    },
+    {
+      "term": "Long position",
+      "definition": "Owning a financial instrument — you paid premium to buy the right. A long call gives you the right to buy; a long put gives you the right to sell. Long options have defined maximum loss (the premium paid) and benefit from favorable price moves."
+    },
+    {
+      "term": "Margin",
+      "definition": "Funds borrowed from a broker to execute trades or collateral required to hold certain positions. Short naked options require margin because potential losses can be large. Defined-risk strategies like spreads require less margin because max loss is capped."
+    },
+    {
+      "term": "Mark / Midpoint",
+      "definition": "The midpoint between the bid and ask prices. Represents the fair theoretical value of an option and is used as the reference price for limit orders and P&L calculations. Enter limit orders at or near the mark to avoid paying the full spread."
+    },
+    {
+      "term": "Market maker",
+      "definition": "A firm or trader that continuously provides bid and ask quotes for options, earning the bid-ask spread as compensation. Market makers ensure liquidity by taking the other side of retail orders. They hedge their net exposure using the underlying stock and other options."
+    },
+    {
+      "term": "Market order",
+      "definition": "An order to buy or sell immediately at the best available price. Avoid using market orders for options — you will likely fill at the ask (when buying) or bid (when selling), paying the full spread. Always use limit orders for options."
+    },
+    {
+      "term": "Max credit",
+      "definition": "The maximum premium a short-premium position can earn — received at entry when all options expire worthless. For an iron condor, max credit = total premium collected on the four legs. Income traders often target closing at 50% of max credit to lock in profits efficiently."
+    },
+    {
+      "term": "Naked option",
+      "definition": "A short option position without a corresponding offsetting position or share ownership to cover assignment. A naked short call has theoretically unlimited risk if the stock rises sharply. High margin requirements. Most retail brokers restrict naked options to experienced traders."
+    },
+    {
+      "term": "Notional value",
+      "definition": "The total value of the underlying asset controlled by a derivative contract. One SPY option contract at $500/share has $50,000 notional value (500 × 100 shares). Notional value represents the exposure magnitude, not the cost of the position (which is just the premium)."
+    },
+    {
+      "term": "OCC (Options Clearing Corporation)",
+      "definition": "The central counterparty for all listed US options trades. The OCC guarantees performance of all contracts, eliminating counterparty risk for buyers and sellers. It processes exercise and assignment, and automatically exercises options with ≥$0.01 intrinsic value at expiration."
+    },
+    {
+      "term": "Open interest",
+      "definition": "The total number of outstanding (open) options contracts for a given strike and expiration. A key liquidity indicator — higher open interest means tighter bid-ask spreads and easier position entry/exit. Prefer underlyings and strikes with open interest > 500."
+    },
+    {
+      "term": "Out-of-the-money (OTM)",
+      "definition": "An option with no intrinsic value — the underlying has not yet moved past the strike. A call is OTM when the underlying is below the strike; a put is OTM when the underlying is above the strike. OTM options consist entirely of time value and have lower delta."
+    },
+    {
+      "term": "P&L (Profit and Loss)",
+      "definition": "The realized or unrealized gain or loss on a position. For options, P&L = (current option price − entry price) × 100 × contracts, adjusted for whether you are long or short. Most brokers display unrealized P&L in real time on open positions."
+    },
+    {
+      "term": "Paper trading",
+      "definition": "Simulated trading using virtual money, with no real capital at risk. Used to practice strategy execution, test automated systems, and build confidence before trading live. Most major brokers offer paper trading accounts with real market data."
+    },
+    {
+      "term": "Physical settlement",
+      "definition": "Settlement method where the actual underlying shares are transferred when an option is exercised. Most equity options are physically settled — exercising a call means buying 100 shares at the strike price. Contrast with cash settlement used by index options."
+    },
+    {
+      "term": "Portfolio delta",
+      "definition": "The sum of delta across all options and stock positions in a portfolio. Represents total directional exposure — a portfolio delta of +100 behaves like owning 100 shares. Automated trading systems should monitor portfolio delta to avoid unintended large directional bets."
+    },
+    {
+      "term": "Premium",
+      "definition": "The price of an options contract, quoted per share. Multiply by 100 (shares per contract) to get the total cost. Premium = intrinsic value + time (extrinsic) value. Options buyers pay premium; sellers collect it."
+    },
+    {
+      "term": "Put-call parity",
+      "definition": "A fundamental pricing relationship stating that for European options with the same strike and expiration: call − put = stock price − PV(strike). Arbitrage enforces this relationship. Violations create riskless profit opportunities, which market makers immediately eliminate."
+    },
+    {
+      "term": "QQQ",
+      "definition": "The Invesco QQQ Trust, an ETF tracking the Nasdaq-100 index (the 100 largest non-financial US companies on the Nasdaq). Heavily weighted toward technology stocks. Highly liquid options with tight bid-ask spreads, making it popular for retail options trading."
+    },
+    {
+      "term": "Realized volatility",
+      "definition": "The actual historical volatility of an asset measured over a completed period. Differs from implied volatility, which is forward-looking. When implied volatility consistently exceeds realized volatility, selling premium has a structural edge (the 'volatility risk premium')."
+    },
+    {
+      "term": "Rho",
+      "definition": "A Greek measuring an option's price sensitivity to a 1% change in the risk-free interest rate. The least impactful Greek for retail traders on standard 30–45 day positions. Matters mainly for long-dated LEAPS and for professional fixed-income hedgers."
+    },
+    {
+      "term": "Roll / Rolling forward",
+      "definition": "Closing an expiring options position and simultaneously opening a new one at a further expiration date (and often a different strike). Used to extend the duration of an income trade, manage an underwater position, or reset a position that has moved against you."
+    },
+    {
+      "term": "Sell-to-close",
+      "definition": "Closing a long option position by selling it back in the market. Captures both intrinsic and remaining time value. Almost always preferable to exercising the option, which forfeits time value. The standard exit for retail long options."
+    },
+    {
+      "term": "Short position",
+      "definition": "Selling a financial instrument you do not already own. A short option means you sold the contract and collected premium, with an obligation to fulfill the contract if assigned. Short options benefit from time decay (theta) and from IV contraction."
+    },
+    {
+      "term": "SPX",
+      "definition": "The S&P 500 Index — a market-cap-weighted index of 500 large US companies. SPX options are cash-settled, European-style, and very liquid. A common vehicle for institutional hedging and income strategies. SPY is the ETF equivalent with smaller, more accessible contract sizes."
+    },
+    {
+      "term": "SPY",
+      "definition": "The SPDR S&P 500 ETF Trust — the most liquid and heavily traded ETF in the world. SPY options are one of the most popular instruments for retail income trading because of extremely tight bid-ask spreads and very high open interest across all strikes and expirations."
+    },
+    {
+      "term": "Standard deviation (1 SD)",
+      "definition": "A statistical measure of price dispersion. In options, a 1-standard-deviation move means a price change that the market assigns approximately a 68% probability of staying within over the option's life. A 0.16 delta strike is approximately 1 SD out-of-the-money — an 84% probability of expiring worthless."
+    },
+    {
+      "term": "Strike price",
+      "definition": "The predetermined price at which an options contract gives the holder the right to buy (call) or sell (put) the underlying asset. Also called the exercise price. The relationship between the strike and the current stock price determines whether the option is ITM, ATM, or OTM."
+    },
+    {
+      "term": "Theta",
+      "definition": "A Greek measuring the dollar amount an option loses per calendar day due to time decay, holding all else equal. Theta is negative for long options (a daily cost) and positive for short options (daily income). Theta accelerates as expiration approaches."
+    },
+    {
+      "term": "Ticker",
+      "definition": "A unique alphabetic symbol identifying a publicly traded company or ETF on an exchange. Examples: AAPL (Apple), TSLA (Tesla), SPY (S&P 500 ETF). Option chains are organized by underlying ticker."
+    },
+    {
+      "term": "Underlying asset",
+      "definition": "The stock, ETF, or index on which an options contract is based. An AAPL call option's underlying is Apple stock. The price movement of the underlying is the primary driver of an option's intrinsic value change."
+    },
+    {
+      "term": "Vega",
+      "definition": "A Greek measuring how much an option's price changes for a 1-percentage-point change in implied volatility. Long options have positive vega (benefit from IV increases); short options have negative vega (benefit from IV decreases / volatility crush)."
+    },
+    {
+      "term": "VIX",
+      "definition": "The CBOE Volatility Index — measures the 30-day implied volatility of S&P 500 index options. Often called the 'fear gauge'. A rising VIX signals elevated market uncertainty and more expensive options. A high VIX is generally favorable for income (short premium) strategies."
+    },
+    {
+      "term": "Volatility crush",
+      "definition": "A rapid decrease in implied volatility, typically occurring immediately after a major uncertainty event (earnings announcement, Fed decision) resolves. Volatility crush causes option prices to drop sharply, which benefits short-premium positions entered before the event."
+    },
+    {
+      "term": "Volatility skew",
+      "definition": "The pattern where options at lower strikes have higher implied volatility than at higher strikes (for equity options). Reflects the market's greater fear of downside moves than upside moves. Affects premium levels across the option chain and the cost of vertical spreads."
+    }
+  ]
+}

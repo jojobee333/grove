@@ -1,0 +1,257 @@
+{
+  "topic": "Options Fundamentals",
+  "slug": "options-fundamentals",
+  "strata_source": "research/options-fundamentals/",
+  "generated": "2026-05-11",
+  "learner": {
+    "goal": "build automated trading system",
+    "background": "beginner",
+    "session_time_min": 20
+  },
+  "summary": "A 12-lesson course that builds the complete mechanical vocabulary for options trading — from what a contract is, through premium pricing, the Greeks, and chain reading — designed for a complete beginner who will go on to trade and automate strategies.",
+  "total_lessons": 12,
+  "total_estimated_hours": 4.0,
+  "learning_plan": {
+    "milestone_lessons": ["L02", "L07", "L09", "L12"],
+    "suggested_schedule": "3 lessons per week for 4 weeks",
+    "paths": ["default-path", "fast-track"]
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "title": "The Options Contract",
+      "strata_theme": "Theme 1: Asymmetry as the foundational concept; Theme 2: Four basic positions",
+      "description": "What an option contract is, why it exists, and how the four basic positions (long call, short call, long put, short put) differ in risk and reward",
+      "objectives": [
+        "Explain what makes an option contract different from owning stock",
+        "Describe the asymmetry between buyer and seller and why it matters for risk management",
+        "Draw the payoff diagram for each of the four basic positions from first principles"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L01",
+          "title": "What an Option Is — The Asymmetry That Changes Everything",
+          "strata_claim": "C1, C2",
+          "type": "core",
+          "estimated_minutes": 18,
+          "description": "An option grants the buyer a conditional right without obligation; the seller accepts the corresponding obligation. This asymmetry — not the mechanics — is the conceptual core of all options trading.",
+          "prerequisites": [],
+          "teaches_concepts": ["options-contract", "buyer-seller-asymmetry", "contract-size"],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.80,
+          "difficulty": 1,
+          "unlock_rule": "always",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L02",
+          "title": "Calls and Puts — The Four Basic Positions",
+          "strata_claim": "C3, C4",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "A call gives the buyer the right to buy at the strike price. A put gives the buyer the right to sell. Combining buyer and seller perspectives across both types yields four positions with distinct payoff structures.",
+          "prerequisites": ["L01"],
+          "teaches_concepts": ["call-option", "put-option", "long-call", "short-call", "long-put", "short-put", "max-loss-max-gain"],
+          "reinforces_concepts": ["buyer-seller-asymmetry"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L03",
+          "title": "Strike, Expiration, and Moneyness",
+          "strata_claim": "C6",
+          "type": "core",
+          "estimated_minutes": 15,
+          "description": "The six vocabulary terms every options trader must master before reading a chain or understanding any strategy: strike price, expiration, premium, intrinsic value, time value, and moneyness (ITM/ATM/OTM).",
+          "prerequisites": ["L02"],
+          "teaches_concepts": ["strike-price", "expiration-date", "premium", "moneyness", "itm", "atm", "otm"],
+          "reinforces_concepts": ["call-option", "put-option"],
+          "mastery_threshold": 0.80,
+          "difficulty": 1,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Pricing, Volatility, and Time Decay",
+      "strata_theme": "Theme 3: Premium decomposition; Theme 4: IV as pricing lever; Theme 5: Theta acceleration",
+      "description": "How options are priced, why implied volatility is the master lever, and why time decay is non-linear and accelerates toward expiration — the three pricing concepts behind every strategy decision",
+      "objectives": [
+        "Decompose any option's premium into intrinsic value and time value",
+        "Explain why implied volatility, not historical volatility, drives current option prices",
+        "Describe the non-linear shape of theta decay and its practical implications for buyers vs. sellers"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L04",
+          "title": "Premium Anatomy — Intrinsic Value and Time Value",
+          "strata_claim": "C5",
+          "type": "core",
+          "estimated_minutes": 18,
+          "description": "Before expiration, every option's price decomposes into intrinsic value (immediate exercise value) and time value (probability-weighted future favorability). At expiration, time value reaches exactly zero.",
+          "prerequisites": ["L03"],
+          "teaches_concepts": ["intrinsic-value", "time-value", "extrinsic-value", "premium-decomposition"],
+          "reinforces_concepts": ["moneyness", "strike-price", "expiration-date"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L05",
+          "title": "How Options Are Priced — The Five Inputs",
+          "strata_claim": "C7",
+          "type": "core",
+          "estimated_minutes": 15,
+          "description": "The Black-Scholes model established that option price depends on five inputs: underlying price, strike, time to expiration, risk-free rate, and volatility. Volatility is the dominant driver of time value.",
+          "prerequisites": ["L04"],
+          "teaches_concepts": ["black-scholes", "pricing-inputs", "volatility-as-input"],
+          "reinforces_concepts": ["time-value", "premium-decomposition"],
+          "mastery_threshold": 0.75,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 7, 14]
+        },
+        {
+          "id": "L06",
+          "title": "Implied Volatility — The Master Lever",
+          "strata_claim": "C8 (IV portion of C7)",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "Implied volatility is derived by inverting the pricing model: it is the volatility assumption that produces the market's current option price. High IV = expensive options; low IV = cheap options. IV is forward-looking and the primary signal for strategy selection.",
+          "prerequisites": ["L05"],
+          "teaches_concepts": ["implied-volatility", "iv-expansion", "iv-contraction", "volatility-crush"],
+          "reinforces_concepts": ["pricing-inputs", "time-value"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L07",
+          "title": "Time Decay — Why Theta Accelerates",
+          "strata_claim": "C8 (theta portion)",
+          "type": "core",
+          "estimated_minutes": 18,
+          "description": "Time value decays non-linearly: options lose roughly one-third of their time value in the first half of their life and two-thirds in the second half. This acceleration is the practical reason income sellers prefer shorter-dated positions.",
+          "prerequisites": ["L06"],
+          "teaches_concepts": ["theta", "theta-decay", "theta-acceleration"],
+          "reinforces_concepts": ["time-value", "implied-volatility"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "The Greeks",
+      "strata_theme": "Theme 6: Greeks as the risk vocabulary",
+      "description": "Delta, Gamma, Theta, and Vega — the four risk measures that translate Black-Scholes mathematics into actionable trading decisions",
+      "objectives": [
+        "Calculate approximate option price changes using delta for a given underlying move",
+        "Explain why gamma matters most for ATM options near expiration",
+        "Identify which Greek is most important for income sellers vs. buyers"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L08",
+          "title": "Delta — The First and Most Important Greek",
+          "strata_claim": "C9 (C9a)",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "Delta is the rate of change of option price per $1 move in the underlying. Call deltas range 0 to 1; put deltas range 0 to -1. Delta also approximates the probability the option expires ITM — the most actionable single number for beginners.",
+          "prerequisites": ["L03", "L04"],
+          "teaches_concepts": ["delta", "delta-as-probability", "delta-neutral"],
+          "reinforces_concepts": ["moneyness", "itm", "atm", "otm"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L09",
+          "title": "Gamma, Theta, Vega — The Supporting Greeks",
+          "strata_claim": "C9 (C9b, C9c)",
+          "type": "applied",
+          "estimated_minutes": 20,
+          "description": "Gamma measures how fast delta changes. Theta measures daily time decay cost. Vega measures sensitivity to implied volatility. Together with delta, these four Greeks describe every dimension of an option's risk.",
+          "prerequisites": ["L08", "L07"],
+          "teaches_concepts": ["gamma", "vega", "rho"],
+          "reinforces_concepts": ["delta", "theta", "theta-decay", "implied-volatility"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "The Option Chain and Position Management",
+      "strata_theme": "Theme 7: Chain literacy; Theme 8: Sell-to-close discipline",
+      "description": "How to read an option chain, why open interest is the essential liquidity check, and the rules for closing and managing positions — including why you should almost never exercise",
+      "objectives": [
+        "Identify the key columns in an option chain and explain the significance of each",
+        "Apply the open interest liquidity check before entering any position",
+        "Explain the sell-to-close rule and the conditions under which early exercise is rational"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L10",
+          "title": "Reading an Option Chain",
+          "strata_claim": "C11",
+          "type": "applied",
+          "estimated_minutes": 20,
+          "description": "An option chain displays all available contracts for a given underlying by expiration and strike. Standard columns: Strike, Bid, Ask, Last, Volume, Open Interest, IV, Delta. Synthesized from sourced liquidity principles — marked moderate confidence.",
+          "prerequisites": ["L08"],
+          "teaches_concepts": ["option-chain", "bid-ask-spread", "chain-columns"],
+          "reinforces_concepts": ["delta", "implied-volatility", "moneyness"],
+          "mastery_threshold": 0.75,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L11",
+          "title": "Open Interest and Liquidity",
+          "strata_claim": "C10",
+          "type": "core",
+          "estimated_minutes": 15,
+          "description": "Open interest is the essential pre-entry liquidity check: if OI is zero for a strike, you can open the position but cannot reliably close it at a fair price. Bid-ask spread is the practical cost of trading. Stick to liquid underlyings and near-ATM strikes.",
+          "prerequisites": ["L10"],
+          "teaches_concepts": ["open-interest", "liquidity-check", "bid-ask-cost"],
+          "reinforces_concepts": ["option-chain", "bid-ask-spread"],
+          "mastery_threshold": 0.80,
+          "difficulty": 1,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L12",
+          "title": "Expiration, Assignment, and the Sell-to-Close Rule",
+          "strata_claim": "C12, C13",
+          "type": "core",
+          "estimated_minutes": 18,
+          "description": "Sell to close — never exercise early — is the rule for retail traders. Exercising early destroys time value. The OCC automatically exercises any option expiring $0.01 ITM. Assignment is random for short option holders.",
+          "prerequisites": ["L11"],
+          "teaches_concepts": ["sell-to-close", "early-exercise", "occ-assignment", "american-style", "european-style"],
+          "reinforces_concepts": ["time-value", "intrinsic-value", "buyer-seller-asymmetry"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    }
+  ]
+}

@@ -121,5 +121,9 @@ Update `state.json`:
 - `source_counts` with new totals
 - `last_action`: "Sourcing session — added N sources, addressed N gaps"
 - `next_action`: "Continue sourcing" OR "Begin analysis — use /research-analyze"
-- If sourcing complete: set `progress.sourcing_complete: true` and `phase: "analysis"`
+- If any stop condition was met, set `sourcing_stop_signal: true` — do not write `phase`
 - Add a history row
+
+**Note:** The `phase` field is owned by the Strata orchestrator. This sub-skill must
+never write `phase`. When invoked standalone (without Strata), treat `sourcing_stop_signal`
+as an advisory flag for the user rather than a state transition.

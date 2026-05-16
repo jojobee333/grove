@@ -94,9 +94,10 @@ Rules:
 ## State update on finish
 
 Update `state.json`:
-- `phase`: `output`
-- `progress.synthesis_complete`: `true`
 - `questions.answered`: [count of Q-numbers with at least one claim]
 - `last_action`: "Synthesis complete — N claims written, narrative drafted"
 - `next_action`: "Write final output — use /research-write"
 - Add history row
+
+**Note:** The `phase` and `progress` fields are owned by the Strata orchestrator. This
+sub-skill must never write `phase` or `progress.synthesis_complete`.

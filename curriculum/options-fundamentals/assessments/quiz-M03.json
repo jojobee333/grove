@@ -1,0 +1,56 @@
+{
+  "module": "M03",
+  "slug": "options-fundamentals",
+  "title": "The Greeks — Module Quiz",
+  "generated": "2026-05-12",
+  "questions": [
+    {
+      "id": "Q-M03-01",
+      "type": "mcq",
+      "cognitive_level": "application",
+      "q": "A call option has delta 0.60. The underlying stock increases by $3. Approximately how much does the call's price change?",
+      "options": ["A. +$0.60", "B. +$1.80", "C. +$3.00", "D. −$1.80"],
+      "answer": "B",
+      "explanation": "Price change ≈ delta × underlying move = 0.60 × $3.00 = $1.80."
+    },
+    {
+      "id": "Q-M03-02",
+      "type": "mcq",
+      "cognitive_level": "recall",
+      "q": "Gamma is highest for which type of option?",
+      "options": [
+        "A. Deep in-the-money options with long time to expiration",
+        "B. Deep out-of-the-money options",
+        "C. At-the-money options near expiration",
+        "D. At-the-money options with long time to expiration"
+      ],
+      "answer": "C",
+      "explanation": "Gamma is highest for ATM options near expiration because small moves in the underlying can rapidly push the option ITM or OTM, causing large delta changes."
+    },
+    {
+      "id": "Q-M03-03",
+      "type": "mcq",
+      "cognitive_level": "application",
+      "q": "You sold a put option (short put). What is the sign of your theta?",
+      "options": ["A. Positive — you collect time decay daily", "B. Negative — you pay time decay daily", "C. Zero — sellers are not affected by theta", "D. It depends on the underlying's price"],
+      "answer": "A",
+      "explanation": "Short option sellers have positive theta — they benefit from time decay. Every day that passes without a large move is a day the option they sold becomes worth less, benefiting the seller."
+    },
+    {
+      "id": "Q-M03-04",
+      "type": "mcq",
+      "cognitive_level": "recall",
+      "q": "Vega measures sensitivity to changes in which option input?",
+      "options": ["A. Underlying stock price", "B. Time to expiration", "C. Implied volatility", "D. Interest rates"],
+      "answer": "C",
+      "explanation": "Vega measures the change in option price per 1% change in implied volatility. Long options have positive vega; short options have negative vega."
+    },
+    {
+      "id": "Q-M03-05",
+      "type": "short_answer",
+      "cognitive_level": "application",
+      "q": "You are building an automated covered call system. Which two Greeks should your monitoring logic track most closely, and why?",
+      "answer_key": "Delta and theta. Delta tells you how close the underlying is to your short strike — a rising delta indicates the option is going ITM and may be at risk of assignment. Theta tells you how much value is decaying per day — this is your income mechanism. Monitoring delta gives early warning of positions needing adjustment or rolling; monitoring theta confirms your income thesis is working. Vega matters too (IV changes affect premiums), but for a simple automated covered call system, delta and theta are the core monitoring signals."
+    }
+  ]
+}

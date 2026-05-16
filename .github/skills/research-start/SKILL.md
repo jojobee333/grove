@@ -58,8 +58,17 @@ research/[topic-slug]/
    - What will the output be used for, and by whom?
    - Any constraints? (deadline, source requirements, topics to avoid)
 
-3. Write `00-intake/brief.md` from their answers using the template in
-   [brief template](../../research/topic-name/00-intake/brief.md).
+3. Write `00-intake/brief.md` from their answers using this structure:
+
+```markdown
+# Research Brief — [Topic Name]
+
+**Main research question:** [from user]
+**Output will be used for:** [from user]
+**Output audience:** [from user]
+**Constraints:** [deadline, source requirements, topics to avoid — from user]
+**Output format requested:** [report / summary / both / other]
+```
 
 4. Draft `00-intake/plan.md` — break the main question into 4-6 answerable
    sub-questions, propose a source strategy, and estimate source volume needed.

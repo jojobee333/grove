@@ -18,6 +18,7 @@ import { saveFeynmanEntry, getFeynmanEntry }                    from './modules/
 import { selectSpeedRoundCards, recordSprintResult, computeSprintStats, SPRINT_DURATION_MS } from './modules/speed-round.js';
 import { reorderByStruggle }                                    from './modules/adaptive-sequencer.js';
 import { saveHighlight, removeHighlight, getHighlights }        from './modules/highlights.js';
+import { lookup as glossaryLookup, searchTerms as glossarySearch, listAll as glossaryListAll } from './modules/glossary.js';
 
 // ── STATE ──────────────────────────────────────────────────
 let course = null;
@@ -31,6 +32,7 @@ let concepts = { concepts: [] };
 let adaptiveRules = {};
 let learningPaths = { paths: [] };
 let practicalApplications = {};
+let glossary = [];
 let speedRound = { queue: [], current: 0, results: [], startMs: 0, cardStartMs: 0, timerInterval: null };
 let currentLessonId = null;
 
@@ -85,6 +87,7 @@ function initFromBundle(data) {
   adaptiveRules = data.adaptiveRules || {};
   learningPaths = data.learningPaths || { paths: [] };
   practicalApplications = data.practicalApplications || {};
+  glossary = data.glossary || [];
   // Pre-populate assessments so no per-module file loading is needed
   Object.assign(assessments, data.quizzes || {});
   loadProgress();
@@ -112,6 +115,8 @@ function initFromBundle(data) {
   if (ncode) ncode.style.display = hasChallenges ? '' : 'none';
   const hasApplications = Object.values(data.practicalApplications || {}).some(m => m.applications?.length > 0);
   if (napps) napps.style.display = hasApplications ? '' : 'none';
+  const nglossary = document.getElementById('nav-glossary');
+  if (nglossary) nglossary.style.display = glossary.length > 0 ? '' : 'none';
   const nnotes = document.getElementById('nav-notes');
   if (nnotes) nnotes.style.display = '';
   const nmistakes = document.getElementById('nav-mistakes');
@@ -359,6 +364,70 @@ function selectPath(pathId) {
   renderPaths();
 }
 
+// ── GLOSSARY ───────────────────────────────────────────────
+function renderGlossaryView(query) {
+  const main = document.getElementById('main');
+  if (!glossary.length) {
+    main.innerHTML = '<div class="card"><h1>Glossary</h1><p>No glossary available for this course.</p></div>';
+    return;
+  }
+  const q = (query ?? '').trim();
+  const terms = q ? glossarySearch(glossary, q) : glossaryListAll(glossary);
+
+  // Group by first letter for the full (unfiltered) view
+  const useGroups = !q;
+  let contentHtml;
+  if (useGroups) {
+    const groups = {};
+    for (const entry of terms) {
+      const letter = entry.term[0].toUpperCase();
+      if (!groups[letter]) groups[letter] = [];
+      groups[letter].push(entry);
+    }
+    contentHtml = Object.keys(groups).sort().map(letter => `
+      <div class="glossary-group">
+        <div class="glossary-letter" id="glossary-${letter}">${letter}</div>
+        ${groups[letter].map(e => `
+          <div class="glossary-entry">
+            <dt class="glossary-term">${e.term}</dt>
+            <dd class="glossary-def">${e.definition}</dd>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  } else {
+    if (!terms.length) {
+      contentHtml = `<p class="text-muted" style="margin-top:1rem">No terms match "<strong>${q}</strong>".</p>`;
+    } else {
+      contentHtml = terms.map(e => `
+        <div class="glossary-entry">
+          <dt class="glossary-term">${e.term}</dt>
+          <dd class="glossary-def">${e.definition}</dd>
+        </div>
+      `).join('');
+    }
+  }
+
+  main.innerHTML = `
+    <h1>Glossary</h1>
+    <p class="text-muted" style="margin-bottom:1rem">Domain vocabulary for this course — ${glossary.length} terms.</p>
+    <div style="margin-bottom:1.5rem">
+      <input
+        id="glossary-search"
+        type="search"
+        placeholder="Search terms…"
+        value="${q.replace(/"/g, '&quot;')}"
+        oninput="renderGlossaryView(this.value)"
+        style="width:100%;max-width:400px;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:6px;font-size:14px;background:var(--surface);color:var(--text)"
+        aria-label="Search glossary terms"
+      >
+    </div>
+    <dl class="glossary-list" id="glossary-list">
+      ${contentHtml}
+    </dl>
+  `;
+}
+
 // ── SIDEBAR ────────────────────────────────────────────────
 function buildSidebar() {
   const nav = document.getElementById('module-nav');
@@ -385,7 +454,7 @@ function updateOverallProgress() {
 
 // ── VIEWS ──────────────────────────────────────────────────
 function showView(view) {
-  ['plan','cards','code','applications','notes','mistakes','progress','paths'].forEach(v => {
+  ['plan','cards','code','applications','notes','mistakes','progress','paths','glossary'].forEach(v => {
     const el = document.getElementById('nav-' + v);
     if (el) el.classList.toggle('active', v === view);
   });
@@ -402,6 +471,7 @@ function showView(view) {
   if (view === 'mistakes') renderMistakesView();
   if (view === 'progress') renderProgress();
   if (view === 'paths')    renderPaths();
+  if (view === 'glossary') renderGlossaryView();
 }
 
 function showModule(moduleId) {

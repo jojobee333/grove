@@ -1,0 +1,257 @@
+{
+  "topic": "Options Automation",
+  "slug": "options-automation",
+  "strata_source": "research/options-automation/",
+  "generated": "2026-05-27",
+  "learner": {
+    "goal": "build automated trading system",
+    "background": "beginner",
+    "session_time_min": 20
+  },
+  "summary": "A 12-lesson course that bridges options knowledge and systematic execution — from understanding why automation matters through to building a complete, deployable automated options strategy in Python. Designed for beginners who have completed options-fundamentals.",
+  "total_lessons": 12,
+  "total_estimated_hours": 4.5,
+  "learning_plan": {
+    "milestone_lessons": ["L03", "L06", "L09", "L12"],
+    "suggested_schedule": "3 lessons per week for 4 weeks",
+    "paths": ["default-path", "fast-track"]
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "title": "The Automation Foundation",
+      "strata_theme": "Theme 1: Why systematic execution outperforms discretionary; Theme 2: Broker APIs and data feeds",
+      "description": "What automated trading is, why it matters for options, how broker APIs work, and how to fetch and parse real option chain data",
+      "objectives": [
+        "Explain the key advantages of systematic over discretionary options trading",
+        "Describe how a broker API handles market data requests and order placement",
+        "Fetch and parse a live option chain using Python"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L01",
+          "title": "Why Automate — The Case for Systematic Options Trading",
+          "strata_claim": "CA01",
+          "type": "core",
+          "estimated_minutes": 18,
+          "description": "Manual options trading is vulnerable to emotional overrides, inconsistent rule application, and missed timing. Automation enforces rules with perfect consistency, enables backtesting, and removes discretionary drift.",
+          "prerequisites": [],
+          "teaches_concepts": ["systematic-trading", "automation-advantages", "discretionary-vs-systematic"],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.75,
+          "difficulty": 1,
+          "unlock_rule": "always",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L02",
+          "title": "Broker API Fundamentals — Market Data and Order Infrastructure",
+          "strata_claim": "CA02",
+          "type": "core",
+          "estimated_minutes": 22,
+          "description": "Every automated options system depends on a broker API for two things: reading market data (option chains, quotes, positions) and placing orders. Understanding the request/response cycle and authentication is the prerequisite for everything else.",
+          "prerequisites": ["L01"],
+          "teaches_concepts": ["broker-api", "market-data-feed", "rest-api", "authentication", "rate-limits"],
+          "reinforces_concepts": ["systematic-trading"],
+          "mastery_threshold": 0.75,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L03",
+          "title": "Fetching and Parsing an Option Chain",
+          "strata_claim": "CA03",
+          "type": "applied",
+          "estimated_minutes": 25,
+          "description": "An option chain is a structured dataset of every contract for a given underlying. Fetching, filtering, and navigating a chain programmatically is the foundation of every signal-generation and order-entry workflow.",
+          "prerequisites": ["L02"],
+          "teaches_concepts": ["option-chain-structure", "chain-filtering", "strike-selection", "expiry-selection"],
+          "reinforces_concepts": ["broker-api", "moneyness", "delta"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Signal Generation and Order Execution",
+      "strata_theme": "Theme 3: Entry signals; Theme 4: Order types and multi-leg execution",
+      "description": "How to identify trade opportunities programmatically, what order types are available for options, and how to execute single and multi-leg orders reliably",
+      "objectives": [
+        "Build a simple IV-based entry signal in Python",
+        "Distinguish between market, limit, and complex (combo) order types",
+        "Submit a multi-leg spread order via API and handle common rejection errors"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L04",
+          "title": "Identifying Opportunities — Signal Generation Basics",
+          "strata_claim": "CA04",
+          "type": "core",
+          "estimated_minutes": 22,
+          "description": "A signal is a condition that triggers a trade entry. For options, the most useful signals combine IV rank (is premium expensive or cheap?) with a directional or neutral market view. This lesson builds a minimal IV-rank signal generator.",
+          "prerequisites": ["L03"],
+          "teaches_concepts": ["signal-generation", "iv-rank-signal", "entry-conditions", "screening"],
+          "reinforces_concepts": ["implied-volatility", "option-chain-structure"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L05",
+          "title": "Order Types for Options — Market, Limit, and Complex Orders",
+          "strata_claim": "CA05",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "Options have wide bid-ask spreads. Market orders are almost always a mistake. Limit orders at or near the midpoint are the standard. Complex orders (combo orders) submit both legs of a spread simultaneously to avoid leg risk.",
+          "prerequisites": ["L04"],
+          "teaches_concepts": ["market-order", "limit-order", "combo-order", "midpoint-pricing", "leg-risk"],
+          "reinforces_concepts": ["bid-ask-spread", "option-chain-structure"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L06",
+          "title": "Executing Multi-Leg Orders — Spreads and Combinations",
+          "strata_claim": "CA06",
+          "type": "applied",
+          "estimated_minutes": 25,
+          "description": "Iron condors, vertical spreads, and straddles require 2–4 legs to execute. Automated systems must assemble the full combo order, handle partial fills, and retry with adjusted limit prices. This lesson walks through a complete iron condor order submission.",
+          "prerequisites": ["L05"],
+          "teaches_concepts": ["multi-leg-order", "combo-order-assembly", "partial-fills", "retry-logic"],
+          "reinforces_concepts": ["iron-condor", "vertical-spreads", "leg-risk"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Position Management and Risk",
+      "strata_theme": "Theme 5: Real-time position tracking; Theme 6: Greeks-based risk monitoring; Theme 7: Sizing and limits",
+      "description": "How to monitor open positions in real-time, track portfolio Greeks, manage delta exposure, and enforce risk limits that prevent catastrophic losses",
+      "objectives": [
+        "Build a position tracker that updates P&L and Greeks in real-time",
+        "Calculate and monitor portfolio delta, theta, and vega exposure",
+        "Implement position sizing rules and hard stop conditions"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L07",
+          "title": "Position Tracking — Monitoring Open Positions",
+          "strata_claim": "CA07",
+          "type": "applied",
+          "estimated_minutes": 22,
+          "description": "An automated system must continuously know what it owns, at what cost, and what it's currently worth. This lesson builds a position register that polls the broker API and maintains a local state of all open option positions.",
+          "prerequisites": ["L06"],
+          "teaches_concepts": ["position-register", "pnl-tracking", "mark-to-market", "position-polling"],
+          "reinforces_concepts": ["broker-api", "multi-leg-order"],
+          "mastery_threshold": 0.80,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L08",
+          "title": "Risk Management — Sizing, Limits, and Stop Conditions",
+          "strata_claim": "CA08",
+          "type": "core",
+          "estimated_minutes": 22,
+          "description": "Position sizing determines how much capital is allocated per trade. Hard stop conditions define when the system must close a position regardless of other signals. These two rules prevent the single-trade loss that wipes out months of gains.",
+          "prerequisites": ["L07"],
+          "teaches_concepts": ["position-sizing", "max-loss-rule", "stop-conditions", "portfolio-limits", "kelly-criterion"],
+          "reinforces_concepts": ["pnl-tracking", "defined-risk"],
+          "mastery_threshold": 0.85,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L09",
+          "title": "Delta Management — Monitoring and Adjusting Portfolio Greeks",
+          "strata_claim": "CA09",
+          "type": "applied",
+          "estimated_minutes": 25,
+          "description": "A multi-position options portfolio accumulates directional exposure (delta) across all legs. Monitoring aggregate portfolio delta and vega allows the system to flag when exposure drifts beyond defined limits and trigger adjustments.",
+          "prerequisites": ["L08"],
+          "teaches_concepts": ["portfolio-delta", "portfolio-vega", "greek-aggregation", "delta-neutrality", "greek-limits"],
+          "reinforces_concepts": ["delta", "gamma", "vega", "theta", "position-register"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Automation in Practice",
+      "strata_theme": "Theme 8: Rolling positions programmatically; Theme 9: Backtesting; Theme 10: Complete system integration",
+      "description": "How to automate rolling decisions, backtest a complete strategy against historical data, and wire all components into a production-ready automated options system",
+      "objectives": [
+        "Implement automated rolling logic with credit checks and thesis validation",
+        "Run a backtest of a defined options strategy against historical option chain data",
+        "Integrate all prior components into a complete, runnable automated options strategy"
+      ],
+      "has_assessment": true,
+      "lessons": [
+        {
+          "id": "L10",
+          "title": "Rolling and Adjusting Positions Programmatically",
+          "strata_claim": "CA10",
+          "type": "applied",
+          "estimated_minutes": 22,
+          "description": "Rolling is the most common position adjustment in income strategies. This lesson implements automated roll logic that checks DTE, delta, and net credit before executing — the same criteria covered manually in options-strategies L06.",
+          "prerequisites": ["L09"],
+          "teaches_concepts": ["automated-rolling", "roll-credit-check", "roll-triggers", "roll-execution"],
+          "reinforces_concepts": ["rolling", "covered-call", "cash-secured-put", "position-register"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14]
+        },
+        {
+          "id": "L11",
+          "title": "Backtesting an Options Strategy",
+          "strata_claim": "CA11",
+          "type": "applied",
+          "estimated_minutes": 28,
+          "description": "Backtesting applies a strategy's entry and exit rules to historical option chain data and measures the hypothetical P&L. This lesson builds a minimal backtest loop for a short iron condor strategy using historical data.",
+          "prerequisites": ["L10"],
+          "teaches_concepts": ["backtesting", "historical-option-data", "backtest-loop", "slippage", "forward-bias"],
+          "reinforces_concepts": ["iron-condor", "entry-conditions", "stop-conditions"],
+          "mastery_threshold": 0.80,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 7, 14]
+        },
+        {
+          "id": "L12",
+          "title": "Putting It Together — A Complete Automated Options Strategy",
+          "strata_claim": "CA12",
+          "type": "applied",
+          "estimated_minutes": 30,
+          "description": "The capstone lesson wires together every prior component: signal generation, order execution, position tracking, risk management, rolling logic, and a monitoring loop. The result is a minimal but complete automated options trading system.",
+          "prerequisites": ["L11"],
+          "teaches_concepts": ["system-integration", "main-loop", "monitoring", "paper-trading", "deployment-checklist"],
+          "reinforces_concepts": ["all-prior-automation-concepts"],
+          "mastery_threshold": 0.85,
+          "difficulty": 4,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [1, 3, 7, 14, 30]
+        }
+      ]
+    }
+  ]
+}

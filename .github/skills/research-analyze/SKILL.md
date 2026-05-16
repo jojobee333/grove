@@ -101,9 +101,16 @@ Gap entry format:
 ## Deciding whether to stop or get more sources
 
 If you find a **critical gap** — a main research question from `plan.md` has zero
-sources addressing it — stop and tell the user:
-> "Gap G00N is critical and unaddressed. Recommend using `/research-source`
-> focused on [specific search strategy] before completing analysis."
+sources addressing it — write it to `state.json.open_issues` and continue analysis:
+
+```json
+{ "type": "critical_gap", "gap_id": "G00N", "q_number": "Q3",
+  "search_strategy": "[suggested search terms]" }
+```
+
+Do not tell the user directly — the Strata orchestrator reads `open_issues` and handles
+the fill loop. When invoked standalone (without Strata), surface the critical gap to the
+user after writing it to `open_issues`.
 
 If gaps are peripheral or the research question has adequate coverage → continue.
 
@@ -116,8 +123,9 @@ Write a summary paragraph at the top of `themes.md`:
 > finding is [X]. The most significant unresolved contradiction is [Y]."
 
 Update `state.json`:
-- `phase`: `synthesis`
-- `progress.analysis_complete`: `true`
 - `last_action`: "Analysis complete — N themes, N contradictions, N gaps identified"
 - `next_action`: "Begin synthesis — use /research-synthesize"
 - Add history row
+
+**Note:** The `phase` and `progress` fields are owned by the Strata orchestrator. This
+sub-skill must never write `phase` or `progress.analysis_complete`.

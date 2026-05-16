@@ -137,11 +137,12 @@ Never inflate confidence to make the output sound more certain than it is.
 ## State update on finish
 
 Update `state.json`:
-- `phase`: `complete`
-- `progress.output_complete`: `true`
 - `last_action`: "Output complete — summary and report written"
 - `next_action`: "Research complete — review output"
 - Add history row
+
+**Note:** The `phase` and `progress` fields are owned by the Strata orchestrator. This
+sub-skill must never write `phase` or `progress.output_complete`.
 
 Then tell the user:
 - Where to find the output files

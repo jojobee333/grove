@@ -1,0 +1,66 @@
+{
+  "module": "M04",
+  "slug": "options-fundamentals",
+  "title": "The Option Chain and Position Management — Module Quiz",
+  "generated": "2026-05-12",
+  "questions": [
+    {
+      "id": "Q-M04-01",
+      "type": "mcq",
+      "cognitive_level": "recall",
+      "q": "You are about to buy a call option. The chain shows open interest of 0 for your chosen strike. What should you do?",
+      "options": [
+        "A. Proceed — low open interest means less competition",
+        "B. Avoid this option — zero OI means extreme illiquidity and difficulty closing the position",
+        "C. Wait for OI to increase then enter",
+        "D. Open interest doesn't affect buying, only selling"
+      ],
+      "answer": "B",
+      "explanation": "Zero open interest means no existing contracts are open. Even if you can buy at the ask, there may be no buyers when you want to sell. This is an illiquidity trap."
+    },
+    {
+      "id": "Q-M04-02",
+      "type": "mcq",
+      "cognitive_level": "application",
+      "q": "You own a call option that expires tomorrow and is $2.00 in-the-money. The option is quoted at $2.05 (bid $2.00, ask $2.10). What should you do?",
+      "options": [
+        "A. Exercise the option to receive the $2.00 intrinsic value",
+        "B. Sell to close at the bid price of $2.00",
+        "C. Sell to close at or near the bid/midpoint to capture both intrinsic and time value",
+        "D. Hold through expiration and let the OCC auto-exercise"
+      ],
+      "answer": "C",
+      "explanation": "Sell to close at the market price ($2.00–$2.10) to capture all remaining value. The option has $0.05 of time value above intrinsic — exercising would lose this. Holding to auto-exercise also works but removes control."
+    },
+    {
+      "id": "Q-M04-03",
+      "type": "mcq",
+      "cognitive_level": "recall",
+      "q": "The OCC automatically exercises an option that expires with what minimum intrinsic value?",
+      "options": ["A. $0.00", "B. $0.01", "C. $1.00", "D. $5.00"],
+      "answer": "B",
+      "explanation": "The OCC automatically exercises any option expiring with $0.01 or more of intrinsic value unless the holder instructs otherwise."
+    },
+    {
+      "id": "Q-M04-04",
+      "type": "mcq",
+      "cognitive_level": "understanding",
+      "q": "When does assignment risk most commonly occur for short option holders?",
+      "options": [
+        "A. When the option is far out-of-the-money with weeks to expiration",
+        "B. When the option is deep in-the-money, near expiration, or near an ex-dividend date",
+        "C. Randomly, with equal probability at all times",
+        "D. Only on the expiration date itself"
+      ],
+      "answer": "B",
+      "explanation": "Assignment is most likely when the option holder has strong incentive to exercise: deep ITM (immediate profit from exercise), near expiration (option about to expire anyway), or before ex-dividend (to capture the dividend)."
+    },
+    {
+      "id": "Q-M04-05",
+      "type": "short_answer",
+      "cognitive_level": "application",
+      "q": "You are writing an automated options trading system. List three assignment-related behaviors your system must handle.",
+      "answer_key": "1. On system startup each day, check all short option positions for overnight assignment. The OCC processes assignments overnight; positions at open may differ from positions at yesterday's close. 2. Build logic to detect when positions have been involuntarily converted to stock positions and log those events with timestamps. 3. Near expiration (e.g., 1-2 days before), close or roll short positions automatically unless the strategy specifically calls for expiration/assignment. Allowing a short option to expire ITM without closing first will trigger auto-exercise and result in an unintended stock position."
+    }
+  ]
+}
