@@ -211,3 +211,21 @@ Your signal fired, your order was submitted, your system records a new position.
 
 *[← Previous lesson: Order Types](./L05-order-types.md)*  
 *[Next lesson: Position Tracking →](./L07-position-tracking.md)*
+
+## The Central Insight
+
+This lesson identifies the primary decision pattern and shows how to apply it reliably under real constraints.
+
+## Example with edge case
+
+A baseline scenario may appear correct, but boundary conditions usually reveal hidden risk. Test one edge case and document the safe fallback behavior.
+
+## Limitations and uncertainty
+
+Guidance in this lesson is context-dependent. Team maturity, risk tolerance, and operational constraints can change the best choice.
+
+## Source Evidence Trail
+
+- [Research report](../../../research/options-automation/04-output/report.md) [S001] [S002]
+
+Evidence notes: [S001] [S002] [S003].

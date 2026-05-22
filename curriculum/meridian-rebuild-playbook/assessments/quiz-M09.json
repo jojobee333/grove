@@ -16,7 +16,17 @@
         "SELECT * FROM information_schema.rls;"
       ],
       "answer": "SELECT tablename, rowsecurity FROM pg_tables WHERE schemaname = 'public';",
-      "explanation": "pg_tables contains a rowsecurity boolean for each table. Workspace-scoped tables must have rowsecurity = true."
+      "explanation": "pg_tables contains a rowsecurity boolean for each table. Workspace-scoped tables must have rowsecurity = true.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M09-Q2",
@@ -29,7 +39,17 @@
         "In the model parameter"
       ],
       "answer": "In the messages[].content array only",
-      "explanation": "The LLM API structurally separates system (instructions) from messages (user content). User input in the system parameter gives users control over the instructions. User input must only go in messages[]."
+      "explanation": "The LLM API structurally separates system (instructions) from messages (user content). User input in the system parameter gives users control over the instructions. User input must only go in messages[].",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M09-Q3",
@@ -42,7 +62,17 @@
         "Asynchronously, without awaiting"
       ],
       "answer": "Before the AI provider call",
-      "explanation": "If the provider call fails, the audit log must still have a record. Logging after means failures leave no trace. Log before, always."
+      "explanation": "If the provider call fails, the audit log must still have a record. Logging after means failures leave no trace. Log before, always.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M09-Q4",
@@ -55,21 +85,51 @@
         "Testing that the app user cannot create tables"
       ],
       "answer": "Setting workspace context to B, then querying workspace A's data and expecting 0 rows",
-      "explanation": "This test proves RLS is actually enforced at runtime. Setting context to workspace B and querying workspace A's data should return zero rows. If rows are returned, RLS is disabled or misconfigured."
+      "explanation": "This test proves RLS is actually enforced at runtime. Setting context to workspace B and querying workspace A's data should return zero rows. If rows are returned, RLS is disabled or misconfigured.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M09-Q5",
       "type": "short_answer",
       "question": "Name two techniques for protecting against prompt injection via memory values injected into the system prompt.",
       "answer_key": "1. Sanitization: strip phrases like 'ignore previous instructions', 'you are now', 'act as' from memory values before injection. 2. XML framing: wrap injected memory in <user_context> tags to signal to the model that the content is data, not instructions. 3. Hard length limits on injected memory values (e.g., 500 chars) to limit injection payload size.",
-      "rubric": "2 points: any two of the three techniques correctly described. 1 point: one technique described."
+      "rubric": "2 points: any two of the three techniques correctly described. 1 point: one technique described.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M09-Q6",
       "type": "short_answer",
       "question": "What six AI action types must be logged to audit_log?",
       "answer_key": "ai.complete, ai.stream, ai.memory.write, ai.memory.retrieve, ai.memory.promote, ai.memory.evict",
-      "rubric": "1 point for each correct action type. 6 points total. Accept minor variations in naming as long as intent is clear."
+      "rubric": "1 point for each correct action type. 6 points total. Accept minor variations in naming as long as intent is clear.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     }
   ]
 }

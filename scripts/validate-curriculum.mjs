@@ -163,8 +163,8 @@ if (existsSync(assessmentsDir)) {
       for (const challenge of data.challenges ?? []) {
         if (!challenge.id) { err(`${file}: challenge missing id`); continue; }
         totalChallenges++;
-        if (challenge.language && !['python', 'javascript'].includes(challenge.language))
-          err(`${file}/${challenge.id}: language must be "python" or "javascript"`);
+        if (challenge.language && !['python', 'javascript', 'rust'].includes(challenge.language))
+          err(`${file}/${challenge.id}: language must be "python", "javascript", or "rust"`);
         if (!Array.isArray(challenge.test_cases) || challenge.test_cases.length === 0)
           err(`${file}/${challenge.id}: must have at least one test case`);
         for (const tc of challenge.test_cases ?? []) {

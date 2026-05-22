@@ -20,7 +20,12 @@
       "explanation": "String concatenation fails when base_dir has a trailing slash, or subdir has a leading slash, or on Windows. `pathlib.Path` with the `/` operator handles all cases correctly, is cross-platform, and is part of the standard library since Python 3.4. os.path.join() also works but is less readable than pathlib.",
       "lesson_ref": "L07",
       "claim_ref": "C7",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "pathlib",
+        "context-managers",
+        "script-structure"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "If an exception is raised before f.close() is reached, the close() call is skipped and the file handle leaks until the garbage collector collects the object — which may be indefinitely in CPython with circular references. The `with` statement's __exit__ is guaranteed to run even when exceptions occur, making it the correct pattern.",
       "lesson_ref": "L07",
       "claim_ref": "C8",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "pathlib",
+        "context-managers",
+        "script-structure"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "mktemp() has two problems: 1) TOCTOU race condition between name generation and file creation (B), and 2) no automatic cleanup (C). Use `tempfile.NamedTemporaryFile()` (as a context manager) or `tempfile.TemporaryDirectory()` which create the resource atomically and clean up on __exit__.",
       "lesson_ref": "L07",
       "claim_ref": "C8",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "pathlib",
+        "context-managers",
+        "script-structure"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "The four-tier configuration priority stack from highest to lowest is: CLI > environment variables > config file > hardcoded defaults. CLI flags always win because they represent the user's explicit, per-run intent. The script must implement this ordering in code — it does not happen automatically.",
       "lesson_ref": "L08",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "config-layering",
+        "secrets-management",
+        "pathlib"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "Once a secret is committed to a git repository, it exists in the git history permanently — even if the file is later deleted and a new commit pushes an empty secret. Secrets belong in environment variables only. The risk is not file permissions (D) but version control exposure.",
       "lesson_ref": "L08",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "config-layering",
+        "secrets-management",
+        "pathlib"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +125,12 @@
       "explanation": "`parents=True` creates all intermediate directories in the path. `exist_ok=True` suppresses the FileExistsError if the directory already exists. Without `parents=True`, mkdir() fails if parent directories don't exist. makedirs() and create() are not pathlib methods.",
       "lesson_ref": "L07",
       "claim_ref": "C7",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "pathlib",
+        "context-managers",
+        "script-structure"
+      ]
     },
     {
       "id": "Q07",
@@ -117,7 +147,12 @@
       },
       "lesson_ref": "L08",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "config-layering",
+        "secrets-management",
+        "pathlib"
+      ]
     },
     {
       "id": "Q08",
@@ -136,7 +171,12 @@
       },
       "lesson_ref": "L07",
       "claim_ref": "C7",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "pathlib",
+        "context-managers",
+        "script-structure"
+      ]
     },
     {
       "id": "Q09",
@@ -149,7 +189,12 @@
         "C": "Simply re-asserts that env vars are best practice without engaging with the specific argument"
       },
       "lesson_ref": "L08",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "config-layering",
+        "secrets-management",
+        "pathlib"
+      ]
     }
   ]
 }

@@ -20,7 +20,13 @@
       "explanation": "Reification means the action becomes a first-class object. That object can carry an execute() and undo() method. A history stack stores executed commands; undo pops and calls undo(). Synchronicity (A), immutability (C), and file logging (D) are not what enables this.",
       "lesson_ref": "L16",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "command-pattern",
+        "action-reification",
+        "undo-replay",
+        "workflow-coordination"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "Reification means the queue can hold, inspect, and re-execute any command through a uniform interface. The business logic inside execute() is unchanged — retry policy is managed externally by the queue. A, C, D are incorrect characterizations.",
       "lesson_ref": "L16",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "command-pattern",
+        "action-reification",
+        "undo-replay",
+        "workflow-coordination"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,12 @@
       "explanation": "The traceability cost is implicit control flow. With Observer, firing an event triggers subscriber code that is invisible from the subject. Debugging requires knowing all registered observers. A describes messaging infrastructure. C is an implementation concern. D is wrong — Observer decouples subject from subscriber types.",
       "lesson_ref": "L17",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "observer-pattern",
+        "notification-fanout",
+        "traceability-cost"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +85,12 @@
       "explanation": "This directly illustrates C4: directness is lost (implicit flow from Order to its subscribers) but coordination is controlled (Order doesn't need to enumerate or call each service). A, C, D mischaracterize Observer's mechanics.",
       "lesson_ref": "L17",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "observer-pattern",
+        "notification-fanout",
+        "traceability-cost"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +106,13 @@
       "explanation": "State is justified when condition-heavy logic spreads across many methods and adding a state means modifying many places. If there are three states but only one method, an if-elif is simpler. A uses state count as a proxy — wrong. C and D describe performance and persistence, not the structural pressure.",
       "lesson_ref": "L18",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "state-pattern",
+        "finite-state-model",
+        "traceability-cost",
+        "command-pattern"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +128,13 @@
       "explanation": "Document transitions between states over its lifecycle (Draft → Review → Published) — that is State. OrderProcessor selects an algorithm per order at the point of use without lifecycle transitions — that is Strategy. C has them reversed. A and D collapse the distinction.",
       "lesson_ref": "L18",
       "claim_ref": "C4",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "state-pattern",
+        "finite-state-model",
+        "traceability-cost",
+        "command-pattern"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +150,12 @@
       "explanation": "Observer is justified when a document change must fan out to multiple independent consumers (UI rendering, undo stack, network sync) that shouldn't be coupled to the document. This is a distinct pressure from what Command addresses. A uses count as proxy. C and D are different concerns.",
       "lesson_ref": "L17",
       "claim_ref": "C4",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "observer-pattern",
+        "notification-fanout",
+        "traceability-cost"
+      ]
     },
     {
       "id": "Q08",
@@ -134,7 +173,13 @@
       },
       "lesson_ref": "L16",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "command-pattern",
+        "action-reification",
+        "undo-replay",
+        "workflow-coordination"
+      ]
     },
     {
       "id": "Q09",
@@ -152,7 +197,13 @@
       },
       "lesson_ref": "L18",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "state-pattern",
+        "finite-state-model",
+        "traceability-cost",
+        "command-pattern"
+      ]
     },
     {
       "id": "Q10",
@@ -165,7 +216,16 @@
         "C": "Names all three without pressure assignment or composition reasoning"
       },
       "lesson_ref": "L16-L18",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "command-pattern",
+        "action-reification",
+        "undo-replay",
+        "workflow-coordination",
+        "state-pattern",
+        "finite-state-model",
+        "traceability-cost"
+      ]
     }
   ]
 }

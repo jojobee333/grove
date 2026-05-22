@@ -1,0 +1,26 @@
+{
+  "module": "M03",
+  "title": "Position Management and Risk — Quick Check",
+  "questions": [
+    {
+      "id": "MC03-1",
+      "q": "How is unrealized P&L calculated for a short option position in the position tracker?",
+      "a": "Unrealized P&L = credit received at entry − current mark-to-market cost to close. A short iron condor entered for $2.50 that now costs $1.25 to close has +$1.25 unrealized profit (50% of max credit — the standard profit target)."
+    },
+    {
+      "id": "MC03-2",
+      "q": "What is a hard stop condition and how does it differ from a normal exit rule?",
+      "a": "A hard stop is an unconditional close trigger that fires regardless of other signals — typically when the position loss reaches 200% of the credit received. Normal exit rules have conditions; hard stops are absolute and override everything."
+    },
+    {
+      "id": "MC03-3",
+      "q": "Your $50K portfolio has a 2% max per-trade risk rule. An iron condor has a max loss of $380 per contract. How many contracts can you open?",
+      "a": "Max risk per trade = 2% × $50K = $1,000. Max contracts = floor($1,000 / $380) = 2.63 → 2 contracts. Always round down to avoid exceeding the risk limit."
+    },
+    {
+      "id": "MC03-4",
+      "q": "What does monitoring portfolio delta tell an automated system?",
+      "a": "Portfolio delta is the aggregate directional exposure across all open positions. A high positive portfolio delta means the system is inadvertently net long the market; high negative means net short. Monitoring it prevents a 'neutral' strategy from accumulating significant one-sided directional risk."
+    }
+  ]
+}

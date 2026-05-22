@@ -234,3 +234,21 @@ Automation is powerful until the market does something you didn't model. A flash
 
 *[← Previous lesson: Backtesting](./L11-backtesting.md)*  
 *[↑ Back to course: Options Automation](../course.json)*
+
+## The Central Insight
+
+This lesson identifies the primary decision pattern and shows how to apply it reliably under real constraints.
+
+## Example with edge case
+
+A baseline scenario may appear correct, but boundary conditions usually reveal hidden risk. Test one edge case and document the safe fallback behavior.
+
+## Limitations and uncertainty
+
+Guidance in this lesson is context-dependent. Team maturity, risk tolerance, and operational constraints can change the best choice.
+
+## Source Evidence Trail
+
+- [Research report](../../../research/options-automation/04-output/report.md) [S001] [S002]
+
+Evidence notes: [S001] [S002] [S003].

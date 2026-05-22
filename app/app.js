@@ -19,6 +19,9 @@ import { selectSpeedRoundCards, recordSprintResult, computeSprintStats, SPRINT_D
 import { reorderByStruggle }                                    from './modules/adaptive-sequencer.js';
 import { saveHighlight, removeHighlight, getHighlights }        from './modules/highlights.js';
 import { lookup as glossaryLookup, searchTerms as glossarySearch, listAll as glossaryListAll } from './modules/glossary.js';
+import { insertNoteFormat, noteToolbarHTML, renderMarkdownNote } from './modules/note-formatting.js';
+import { detectFunctionName, evalJavaScript, evalPython, evalRust, renderTestResults } from './modules/code-execution.js';
+import { toggleNotesPanel as toggleNotesPanelModule, toggleNotesDock as toggleNotesDockModule, initNotesPanelDrag } from './modules/notes-panel.js';
 
 // ── STATE ──────────────────────────────────────────────────
 let course = null;
@@ -2364,129 +2367,6 @@ function submitQuiz(moduleId) {
   }
 }
 
-// ── CODE EXECUTION ENGINE ──────────────────────────────────
-function detectFunctionName(code, language) {
-  const pattern = language === 'python'
-    ? /^def\s+([a-zA-Z_]\w*)\s*\(/m
-    : language === 'rust'
-      ? /^(?:pub\s+)?fn\s+([a-zA-Z_]\w*)\s*\(/m
-      : /^(?:function\s+([a-zA-Z_]\w*)|(?:const|let|var)\s+([a-zA-Z_]\w*)\s*=\s*(?:function|\())/m;
-  const m = code.match(pattern);
-  return m ? (m[1] || m[2]) : null;
-}
-
-async function evalJavaScript(code, testCases, fnName) {
-  const results = [];
-  for (const tc of testCases) {
-    try {
-      const runner = new Function(`${code}\nreturn String(${fnName}(${tc.input}));`);
-      const actual = runner();
-      const passed = actual.trim() === String(tc.expected_output).trim();
-      results.push({ name: tc.name, passed, actual, expected: tc.expected_output, visibility: tc.visibility });
-    } catch (err) {
-      results.push({ name: tc.name, passed: false, actual: `Error: ${err.message}`, expected: tc.expected_output, visibility: tc.visibility });
-    }
-  }
-  return results;
-}
-
-async function evalPython(code, testCases, fnName) {
-  const results = [];
-  let pyodide;
-  try {
-    pyodide = await loadPyodide();
-  } catch (e) {
-    return testCases.map(tc => ({ name: tc.name, passed: false, actual: 'Pyodide failed to load (check internet for first-time setup)', expected: tc.expected_output, visibility: tc.visibility }));
-  }
-  for (const tc of testCases) {
-    try {
-      const script = `${code}\nstr(${fnName}(${tc.input}))`;
-      const actual = pyodide.runPython(script);
-      const passed = String(actual).trim() === String(tc.expected_output).trim();
-      results.push({ name: tc.name, passed, actual: String(actual), expected: tc.expected_output, visibility: tc.visibility });
-    } catch (err) {
-      const msg = err.message?.split('\n').pop() || err.message;
-      results.push({ name: tc.name, passed: false, actual: `Error: ${msg}`, expected: tc.expected_output, visibility: tc.visibility });
-    }
-  }
-  return results;
-}
-
-async function evalRust(code, testCases, fnName) {
-  // Build a main() that calls the function for each test case and prints the result.
-  // Each output lands on its own line so we can match by index.
-  const testCalls = testCases
-    .map(tc => `println!("{}", ${fnName}(${tc.input}));`)
-    .join('\n    ');
-  const wrapped = `${code}\n\nfn main() {\n    ${testCalls}\n}`;
-
-  let stdout;
-  try {
-    const resp = await fetch('https://play.rust-lang.org/execute', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        channel: 'stable',
-        edition: '2021',
-        mode: 'debug',
-        crateType: 'bin',
-        tests: false,
-        code: wrapped,
-      }),
-    });
-    if (!resp.ok) throw new Error(`Playground returned HTTP ${resp.status}`);
-    const json = await resp.json();
-    if (!json.success) {
-      // Surface the last compiler error line to keep the message readable
-      const errLine = (json.stderr ?? '')
-        .split('\nerror')
-        .pop()
-        ?.trim()
-        .split('\n')[0] ?? json.stderr ?? 'Compile error';
-      return testCases.map(tc => ({
-        name: tc.name, passed: false,
-        actual: `Compile error: ${errLine}`,
-        expected: tc.expected_output, visibility: tc.visibility,
-      }));
-    }
-    stdout = json.stdout ?? '';
-  } catch (e) {
-    return testCases.map(tc => ({
-      name: tc.name, passed: false,
-      actual: `Network error: ${e.message}`,
-      expected: tc.expected_output, visibility: tc.visibility,
-    }));
-  }
-
-  const lines = stdout.trimEnd().split('\n');
-  return testCases.map((tc, i) => {
-    const actual = (lines[i] ?? '').trim();
-    const passed = actual === String(tc.expected_output).trim();
-    return { name: tc.name, passed, actual, expected: tc.expected_output, visibility: tc.visibility };
-  });
-}
-
-function renderTestResults(results, challengeId) {
-  const passed = results.filter(r => r.passed).length;
-  const total  = results.length;
-  const allPassed = passed === total;
-  const summaryClass = allPassed ? 'all-passed' : 'some-failed';
-  const summaryIcon  = allPassed ? '✓' : '✗';
-
-  const rows = results.map(r => {
-    const icon = r.passed ? '✓' : '✗';
-    const cls  = r.passed ? 'passed' : 'failed';
-    const hidden = r.visibility === 'hidden' ? ' <span style="font-size:11px;opacity:0.6">(hidden)</span>' : '';
-    const detail = r.passed ? '' : `<div style="font-size:11px;margin-top:2px;color:var(--muted)">Got: <code>${r.actual}</code> · Expected: <code>${r.expected}</code></div>`;
-    return `<div class="test-result ${cls}">${icon} ${r.name}${hidden}${detail}</div>`;
-  }).join('');
-
-  return `
-    <div class="test-result-summary ${summaryClass}">${summaryIcon} ${passed}/${total} tests passed</div>
-    ${rows}
-  `;
-}
-
 // ── FEYNMAN MODE ───────────────────────────────────────────
 function saveFeynmanText(lessonId) {
   const area = document.getElementById('feynman-area');
@@ -2835,177 +2715,14 @@ document.addEventListener('keyup', e => {
 // ── STICKY NOTES PANEL ─────────────────────────────────────
 
 function toggleNotesPanel() {
-  const panel = document.getElementById('notes-panel');
-  if (!panel) return;
-  const isOpen = panel.classList.toggle('notes-panel-open');
-  if (isOpen && currentLessonId) {
-    // Sync the panel textarea with the lesson note area value
-    const panelArea = document.getElementById('notes-panel-area');
-    const mainArea  = document.getElementById('lesson-note-area');
-    if (panelArea && mainArea) panelArea.value = mainArea.value;
-  }
+  toggleNotesPanelModule({ getCurrentLessonId: () => currentLessonId });
 }
-
-// ── DRAGGABLE NOTES PANEL ──────────────────────────────────
-(function setupNotesDrag() {
-  let dragging = false;
-  let startX = 0, startY = 0, panelX = 0, panelY = 0;
-
-  document.addEventListener('mousedown', e => {
-    const header = e.target.closest('.notes-panel-header');
-    if (!header) return;
-    const panel = document.getElementById('notes-panel');
-    // Only drag when the panel is floating (undocked)
-    if (!panel || !panel.classList.contains('notes-panel-floating')) return;
-    const rect = panel.getBoundingClientRect();
-    startX = e.clientX;
-    startY = e.clientY;
-    panelX = rect.left;
-    panelY = rect.top;
-    dragging = true;
-    e.preventDefault();
-  });
-
-  document.addEventListener('mousemove', e => {
-    if (!dragging) return;
-    const panel = document.getElementById('notes-panel');
-    if (!panel) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    const maxX = window.innerWidth  - panel.offsetWidth  - 4;
-    const maxY = window.innerHeight - panel.offsetHeight - 4;
-    panel.style.left = Math.max(4, Math.min(maxX, panelX + dx)) + 'px';
-    panel.style.top  = Math.max(4, Math.min(maxY, panelY + dy)) + 'px';
-  });
-
-  document.addEventListener('mouseup', () => { dragging = false; });
-})();
 
 /** Toggle the panel between docked (fixed corner) and floating (draggable anywhere). */
 function toggleNotesDock() {
-  const panel = document.getElementById('notes-panel');
-  const btn   = document.getElementById('notes-dock-btn');
-  if (!panel) return;
-
-  const SVG_UNDOCK = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1h4v4"/><path d="M11 1L6 6"/><path d="M5 11H1V7"/><path d="M1 11l5-5"/></svg>';
-  const SVG_DOCK   = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H7V1"/><path d="M7 5L12 0"/><path d="M1 7h4v4"/><path d="M5 7L0 12"/></svg>';
-
-  const isNowFloating = panel.classList.toggle('notes-panel-floating');
-  if (isNowFloating) {
-    // Undock: switch from bottom/left CSS to absolute top/left at current position
-    const rect = panel.getBoundingClientRect();
-    panel.style.bottom = 'auto';
-    panel.style.left   = rect.left + 'px';
-    panel.style.top    = rect.top  + 'px';
-    if (btn) { btn.innerHTML = SVG_DOCK;   btn.title = 'Dock panel';   btn.setAttribute('aria-label', 'Dock notes panel'); }
-  } else {
-    // Dock: clear inline position overrides — CSS rules snap it back to bottom-left
-    panel.style.bottom = '';
-    panel.style.left   = '';
-    panel.style.top    = '';
-    if (btn) { btn.innerHTML = SVG_UNDOCK; btn.title = 'Float panel';  btn.setAttribute('aria-label', 'Undock notes panel'); }
-  }
+  toggleNotesDockModule();
 }
 
-
-// ── NOTE FORMATTING TOOLBAR ────────────────────────────────
-
-/**
- * Insert or toggle markdown formatting at the cursor in a textarea.
- * Block types (h1, h2, h3, ul, ol) prefix each selected line.
- * Inline types (bold, italic, code) wrap/unwrap the selection.
- */
-function insertNoteFormat(type, targetId) {
-  const ta = document.getElementById(targetId);
-  if (!ta) return;
-  const start = ta.selectionStart;
-  const end   = ta.selectionEnd;
-  const val   = ta.value;
-  const sel   = val.slice(start, end);
-  let newVal, newStart, newEnd;
-
-  if (['h1','h2','h3','ul','ol'].includes(type)) {
-    const prefix = { h1: '# ', h2: '## ', h3: '### ', ul: '- ', ol: '1. ' }[type];
-    const lineStart  = val.lastIndexOf('\n', start - 1) + 1;
-    const lineEndIdx = val.indexOf('\n', end);
-    const lineEnd    = lineEndIdx === -1 ? val.length : lineEndIdx;
-    const prefixed   = val.slice(lineStart, lineEnd).split('\n').map(line =>
-      line.startsWith(prefix) ? line.slice(prefix.length) : prefix + line
-    ).join('\n');
-    newVal   = val.slice(0, lineStart) + prefixed + val.slice(lineEnd);
-    newStart = lineStart;
-    newEnd   = lineStart + prefixed.length;
-  } else {
-    const markers = { bold: '**', italic: '_', code: '`' };
-    const m = markers[type];
-    if (!m) return;
-    if (sel.startsWith(m) && sel.endsWith(m) && sel.length >= m.length * 2) {
-      newVal   = val.slice(0, start) + sel.slice(m.length, -m.length) + val.slice(end);
-      newStart = start;
-      newEnd   = end - m.length * 2;
-    } else {
-      newVal   = val.slice(0, start) + m + sel + m + val.slice(end);
-      newStart = start + m.length;
-      newEnd   = end + m.length;
-    }
-  }
-
-  ta.value = newVal;
-  ta.setSelectionRange(newStart, newEnd);
-  ta.focus();
-  ta.dispatchEvent(new Event('input', { bubbles: true }));
-}
-
-/** Returns the HTML string for a formatting toolbar targeting a given textarea id. */
-function noteToolbarHTML(targetId) {
-  return `<div class="note-toolbar" role="toolbar" aria-label="Note formatting">
-    <button class="note-tb-btn" title="Heading 1" onmousedown="event.preventDefault()" onclick="insertNoteFormat('h1','${targetId}')">H1</button>
-    <button class="note-tb-btn" title="Heading 2" onmousedown="event.preventDefault()" onclick="insertNoteFormat('h2','${targetId}')">H2</button>
-    <span class="note-tb-sep"></span>
-    <button class="note-tb-btn note-tb-b" title="Bold" onmousedown="event.preventDefault()" onclick="insertNoteFormat('bold','${targetId}')"><strong>B</strong></button>
-    <button class="note-tb-btn note-tb-i" title="Italic" onmousedown="event.preventDefault()" onclick="insertNoteFormat('italic','${targetId}')"><em>I</em></button>
-    <button class="note-tb-btn" title="Inline code" onmousedown="event.preventDefault()" onclick="insertNoteFormat('code','${targetId}')" style="font-family:monospace;letter-spacing:-1px">\`\`</button>
-    <span class="note-tb-sep"></span>
-    <button class="note-tb-btn" title="Bullet list" onmousedown="event.preventDefault()" onclick="insertNoteFormat('ul','${targetId}')">• List</button>
-    <button class="note-tb-btn" title="Numbered list" onmousedown="event.preventDefault()" onclick="insertNoteFormat('ol','${targetId}')">1. List</button>
-  </div>`;
-}
-
-/** Tiny safe markdown renderer for displaying saved notes. XSS-safe via early HTML escaping. */
-function renderMarkdownNote(text) {
-  if (!text?.trim()) return '';
-  const esc    = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const inline = s => s
-    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/_([^_\n]+)_/g, '<em>$1</em>')
-    .replace(/`([^`\n]+)`/g, '<code>$1</code>');
-  const lines = text.split('\n');
-  const out = [];
-  let inUl = false, inOl = false;
-  const closeList = () => {
-    if (inUl) { out.push('</ul>'); inUl = false; }
-    if (inOl) { out.push('</ol>'); inOl = false; }
-  };
-  for (const raw of lines) {
-    const line = esc(raw);
-    const h3 = line.match(/^### (.+)/);
-    const h2 = line.match(/^## (.+)/);
-    const h1 = line.match(/^# (.+)/);
-    const ul = line.match(/^- (.+)/);
-    const ol = line.match(/^\d+\. (.+)/);
-    if (!ul && inUl) { out.push('</ul>'); inUl = false; }
-    if (!ol && inOl) { out.push('</ol>'); inOl = false; }
-    if (h3)        { closeList(); out.push(`<h3>${inline(h3[1])}</h3>`); }
-    else if (h2)   { closeList(); out.push(`<h2>${inline(h2[1])}</h2>`); }
-    else if (h1)   { closeList(); out.push(`<h1>${inline(h1[1])}</h1>`); }
-    else if (ul)   { if (!inUl) { out.push('<ul>'); inUl = true; } out.push(`<li>${inline(ul[1])}</li>`); }
-    else if (ol)   { if (!inOl) { out.push('<ol>'); inOl = true; } out.push(`<li>${inline(ol[1])}</li>`); }
-    else if (!line.trim()) out.push('<div class="note-blank-line"></div>');
-    else           out.push(`<p>${inline(line)}</p>`);
-  }
-  closeList();
-  return out.join('\n');
-}
 
 // ── GLOBAL BINDINGS (expose functions used in inline HTML onclick attributes) ──
 Object.assign(window, {
@@ -3042,6 +2759,7 @@ document.addEventListener('keydown', e => {
 
 // ── STARTUP: auto-load from home page ─────────────────────
 initPomodoro();
+initNotesPanelDrag();
 (function autoLoad() {
   const params = new URLSearchParams(window.location.search);
   const slug   = params.get('course');

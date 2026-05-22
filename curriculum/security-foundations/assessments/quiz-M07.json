@@ -20,7 +20,12 @@
       "explanation": "LogonType=3 is network authentication (SMB/WMI/lateral movement path). LmPackageName=NTLM on a domain controller is suspicious — domain-joined hosts default to Kerberos. NTLM to a DC suggests pass-the-hash, Kerberos downgrade forcing, or a misconfigured client. Interactive logon is LogonType=2. RDP is LogonType=10. Service logon is LogonType=5.",
       "lesson_ref": "L13",
       "claim_ref": "C7",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "key-exchange",
+        "diffie-hellman",
+        "symmetric-encryption"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "AV, backup, and Defender all legitimately access LSASS — baselining these is the tuning work. 0x1010 includes memory read access (read_process_memory), which IS sufficient for credential operations. The correct triage is: is this source image in our exclusion list? If not, check its parent and child processes via Sysmon Event 1 and the ProcessGUID correlation. A is too aggressive. C is incorrect — 0x1010 includes read access. D eliminates critical coverage.",
       "lesson_ref": "L13",
       "claim_ref": "C7",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "key-exchange",
+        "diffie-hellman",
+        "symmetric-encryption"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "DCSync uses the DS-Replication-Get-Changes-All right (AccessMask 0x100) against the domainDNS object. Legitimate replication is performed by DC computer accounts. When a non-DC account (user, workstation, service) performs this, it indicates DCSync. B describes Kerberoasting. A describes lateral movement. D is a persistence mechanism, not DCSync.",
       "lesson_ref": "L13",
       "claim_ref": "C7",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "key-exchange",
+        "diffie-hellman",
+        "symmetric-encryption"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "Windows PID is a 16-bit value reused after process exit. In a high-churn environment (thousands of process creations/terminations per day), PIDs may be reused within the correlation window. Sysmon assigns a unique GUID at process creation that is embedded in all subsequent events for that process, solving the reuse problem. A is not meaningful. C is correct for some enterprise SIEM configurations but is not the core advantage. D is not what ProcessGUID contains.",
       "lesson_ref": "L14",
       "claim_ref": "C10",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "forward-secrecy",
+        "key-exchange",
+        "diffie-hellman"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "IFEO Debugger hijacking: Windows launches the 'Debugger' value executable before the target process. Accessibility tools like magnify.exe, sethc.exe, and utilman.exe are available before logon. Setting Debugger=cmd.exe under magnify gives an attacker a SYSTEM-level shell accessible from the login screen with no credentials required.",
       "lesson_ref": "L14",
       "claim_ref": "C10",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "forward-secrecy",
+        "key-exchange",
+        "diffie-hellman"
+      ]
     },
     {
       "id": "Q06",
@@ -102,7 +127,12 @@
       },
       "lesson_ref": "L14",
       "claim_ref": "C10",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "forward-secrecy",
+        "key-exchange",
+        "diffie-hellman"
+      ]
     },
     {
       "id": "Q07",
@@ -115,7 +145,12 @@
         "C": "Generic response about multiple log sources without grounding in specific events."
       },
       "lesson_ref": "L14",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "forward-secrecy",
+        "key-exchange",
+        "diffie-hellman"
+      ]
     }
   ]
 }

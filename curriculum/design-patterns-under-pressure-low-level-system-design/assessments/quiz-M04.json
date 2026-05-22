@@ -20,7 +20,13 @@
       "explanation": "Service Layer is justified when the same multi-step operation (validate, load, check, update, notify) must be coordinated consistently across multiple entry points. A is a persistence concern, C is a complexity concern unrelated to patterns, and D describes a symptom of anemic domain model, not a Service Layer justification.",
       "lesson_ref": "L10",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "boundary-isolation",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "Service Layer owns orchestration (sequencing, coordination). Business rules belong in domain objects. When Service Layer absorbs rules, domain objects become data bags — the anemic domain model. A, C, D describe different but incorrect boundaries.",
       "lesson_ref": "L10",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "boundary-isolation",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,12 @@
       "explanation": "Special Case replaces repeated null checks with a polymorphic object (GuestUser) that provides correct default behavior through the same interface — callers no longer branch. A centralizes but doesn't eliminate the check. C and D prevent the case from arising rather than handling it with the pattern.",
       "lesson_ref": "L11",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "special-case",
+        "edge-case-localization",
+        "boundary-isolation"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +85,12 @@
       "explanation": "The pressure is scattered, repeated edge-case handling that must stay consistent. When the same null/sentinel check appears in many places, any policy change requires touching all of them. Special Case localizes the policy once. A describes complexity, not recurrence. C is a style preference. D is a boundary issue, not a Special Case trigger.",
       "lesson_ref": "L11",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "special-case",
+        "edge-case-localization",
+        "boundary-isolation"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +106,14 @@
       "explanation": "C3 is about boundary instability and mismatch. A third-party API with changing response formats is the clearest example of an unstable, mismatched boundary where structural isolation pays. A describes a stable boundary. C is not a structural-pattern justification. D applies data mapper before domain complexity warrants it.",
       "lesson_ref": "L12",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "structural-pattern-selection",
+        "boundary-mismatch",
+        "service-layer",
+        "special-case",
+        "registry-pattern"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +129,14 @@
       "explanation": "Coherent composition addresses each distinct pressure with its own pattern. Service Layer owns orchestration; Special Case owns the null policy. Merging them (A, C) or picking one (D) leaves one pressure unaddressed or mixes concerns.",
       "lesson_ref": "L12",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "structural-pattern-selection",
+        "boundary-mismatch",
+        "service-layer",
+        "special-case",
+        "registry-pattern"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +152,14 @@
       "explanation": "The patterns address different pressures: Service Layer = use-case coordination (sequencing operations), Registry = lookup (finding a shared object without threading it through call trees). Pressure maps to pattern. A uses complexity as a proxy — incorrect. C and D are blanket preferences, not pressure-based reasoning.",
       "lesson_ref": "L12",
       "claim_ref": "C3",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "structural-pattern-selection",
+        "boundary-mismatch",
+        "service-layer",
+        "special-case",
+        "registry-pattern"
+      ]
     },
     {
       "id": "Q08",
@@ -134,7 +177,12 @@
       },
       "lesson_ref": "L11",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "special-case",
+        "edge-case-localization",
+        "boundary-isolation"
+      ]
     },
     {
       "id": "Q09",
@@ -153,7 +201,13 @@
       },
       "lesson_ref": "L10",
       "claim_ref": "C3",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "boundary-isolation",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q10",
@@ -166,7 +220,17 @@
         "C": "Recommends one approach without comparative evaluation of the alternatives"
       },
       "lesson_ref": "L10-L12",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "boundary-isolation",
+        "force-based-selection",
+        "structural-pattern-selection",
+        "boundary-mismatch",
+        "special-case",
+        "registry-pattern"
+      ]
     }
   ]
 }

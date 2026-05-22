@@ -1,0 +1,134 @@
+{
+  "course": "options-strategies",
+  "module": "M04",
+  "title": "Volatility Strategies and Strategy Automation Hooks",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "Q-S-M04-01",
+      "type": "mcq",
+      "question": "Starbucks (SBUX) is at $52. You buy the $52 straddle for $4.85 total premium (call + put). What are the two breakeven prices at expiration?",
+      "options": [
+        "$47.15 and $56.85",
+        "$52.00 and $56.85",
+        "$47.15 and $52.00",
+        "$48.00 and $56.00"
+      ],
+      "answer": "$47.15 and $56.85",
+      "explanation": "Straddle breakevens = strike ± total premium = $52 − $4.85 = $47.15 (downside) and $52 + $4.85 = $56.85 (upside). The stock must move beyond either point for the straddle to profit.",
+      "difficulty": "application",
+      "lesson_ref": "L10",
+      "concepts": [
+        "straddle",
+        "straddle-breakeven",
+        "volatility-buying",
+        "implied-volatility",
+        "vega",
+        "theta"
+      ]
+    },
+    {
+      "id": "Q-S-M04-02",
+      "type": "mcq",
+      "question": "Starbucks is at $52. You buy the $52C/$48P strangle for $5.85 total ($3.30 call + $2.55 put). What is the upside breakeven?",
+      "options": [
+        "$57.85",
+        "$52.00",
+        "$53.85",
+        "$56.00"
+      ],
+      "answer": "$57.85",
+      "explanation": "Upside breakeven for a strangle = call strike + total premium = $52 + $5.85 = $57.85. This is a wider breakeven than the straddle because the call is already OTM, requiring a larger move.",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "concepts": [
+        "strangle",
+        "strangle-breakeven",
+        "otm-strangle",
+        "straddle",
+        "volatility-buying",
+        "implied-volatility"
+      ]
+    },
+    {
+      "id": "Q-S-M04-03",
+      "type": "mcq",
+      "question": "When is a strangle preferred over a straddle for buying volatility?",
+      "options": [
+        "When you expect the stock to make a small move",
+        "When you want the lowest possible breakeven points",
+        "When you want to pay less premium and are willing to accept wider breakevens",
+        "When IV is very high and options are expensive"
+      ],
+      "answer": "When you want to pay less premium and are willing to accept wider breakevens",
+      "explanation": "A strangle uses OTM options on both sides — cheaper than buying ATM options for a straddle. The trade-off is that the underlying must make a larger move to hit the wider breakeven prices.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "concepts": [
+        "strangle",
+        "strangle-breakeven",
+        "otm-strangle",
+        "straddle",
+        "volatility-buying",
+        "implied-volatility"
+      ]
+    },
+    {
+      "id": "Q-S-M04-04",
+      "type": "mcq",
+      "question": "An iron condor and a short strangle both profit from the same general condition. What key advantage does the iron condor have over the short strangle?",
+      "options": [
+        "The iron condor collects more premium",
+        "The iron condor has defined maximum loss; the short strangle has uncapped risk",
+        "The iron condor has a wider profit zone",
+        "The iron condor profits from volatility expansion"
+      ],
+      "answer": "The iron condor has defined maximum loss; the short strangle has uncapped risk",
+      "explanation": "The short strangle sells naked options — if the underlying makes a large move, losses are theoretically unlimited. The iron condor adds long options as wings (spread structure) that define the maximum loss, making it appropriate for retail traders.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L10",
+      "concepts": [
+        "straddle",
+        "straddle-breakeven",
+        "volatility-buying",
+        "implied-volatility",
+        "vega",
+        "theta"
+      ]
+    },
+    {
+      "id": "Q-S-M04-05",
+      "type": "short_answer",
+      "question": "Describe how the covered call's entry conditions could be expressed as a set of code rules (entry signal, position sizing, and exit trigger). Use specific field names you would check in an option chain.",
+      "answer_key": "Entry signal: stock_price > 50-day-SMA AND iv_rank > 30 AND dte >= 21. Select a call with delta between 0.25 and 0.35, dte between 21 and 45. Position sizing: max 5% of portfolio per position, already holding 100 shares of underlying. Exit triggers: (1) buy_to_close if option value drops to 50% of credit received (profit target), (2) buy_to_close if dte <= 7 (time risk), (3) buy_to_close if underlying rises within 1% of strike (assignment risk). Valid answers will include specific measurable conditions for entry, strike selection, sizing, and exit — the key point is that every rule maps to a checkable field.",
+      "difficulty": "synthesis",
+      "lesson_ref": "L12",
+      "concepts": [
+        "strategy-as-code",
+        "entry-rules",
+        "exit-rules",
+        "automation-readiness",
+        "covered-call",
+        "iron-condor",
+        "straddle",
+        "strangle"
+      ]
+    },
+    {
+      "id": "Q-M04-SR-06",
+      "type": "short_answer",
+      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "call-option",
+        "put-option",
+        "implied-volatility",
+        "theta",
+        "short-call",
+        "short-put",
+        "max-loss-max-gain",
+        "vega"
+      ]
+    }
+  ]
+}

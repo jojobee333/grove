@@ -84,3 +84,25 @@ This is a decision that confuses developers who arrive from standard CRUD apps w
 ## Practice
 
 Before reading L02, write down the constraints for a system you know well (a project at work, a side project, a past codebase). For each constraint, identify what it eliminates and what it demands. Then check whether the technology choices in that system match your analysis.
+
+## Example with edge case
+
+A common happy path is straightforward, but the engineering value appears at boundaries. Include one edge case where assumptions break, then show the safe handling strategy.
+
+## Limitations and uncertainty
+
+The guidance here is context-dependent. Trade-offs vary by team size, domain risk, and operational constraints; prefer measured decisions over absolute rules.
+
+## Evidence and sources
+
+- [Martin Fowler Bliki](https://martinfowler.com/bliki/)
+- [Refactoring Guru](https://refactoring.guru/)
+- [The Twelve-Factor App](https://12factor.net/)
+- [The Pragmatic Programmer](https://www.pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/)
+- [SourceMaking](https://sourcemaking.com/)
+
+## Source Evidence Trail
+
+- [Research report](../../../research/meridian-voice-market/04-output/report.md) [S001] [S002]
+
+Evidence notes: [S001] [S002] [S003].

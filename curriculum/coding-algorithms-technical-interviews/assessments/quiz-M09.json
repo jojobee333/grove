@@ -20,7 +20,12 @@
       "explanation": "`list.insert(0, x)` shifts every existing element one position right: O(k) for a list of k elements. Over n insertions: 0+1+2+...+(n-1) = O(n²). Fix: `result.append(x)` then `result.reverse()` — O(n) total.",
       "lesson_ref": "L28",
       "claim_ref": "L28",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "python-hidden-costs",
+        "language-hidden-costs",
+        "big-o"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "Python strings are immutable. Each `result += s` allocates a new string object of length len(result)+len(s) and copies all characters. Total copies: sum of lengths = O(n²) in the worst case (equal-length strings). Fix: `''.join(string_list)` — O(n) total.",
       "lesson_ref": "L30",
       "claim_ref": "L30",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "string-concat-trap",
+        "language-hidden-costs",
+        "python-hidden-costs"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,11 @@
       "explanation": "Java int: MAX_VALUE = 2,147,483,647. lo+hi = 3,000,000,000 overflows to a negative value (wraps around). mid = negative/2 = negative. Fix: `int mid = lo + (hi - lo) / 2;` — no overflow since hi-lo ≤ MAX_VALUE.",
       "lesson_ref": "L29",
       "claim_ref": "L29",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "language-hidden-costs",
+        "python-hidden-costs"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +82,11 @@
       "explanation": "JavaScript's default sort converts elements to strings and sorts lexicographically. '10' < '100' < '2' < '9' (string comparison). Fix: `arr.sort((a, b) => a - b)` for ascending numeric sort. This is one of the most common interview bugs in JavaScript.",
       "lesson_ref": "L29",
       "claim_ref": "L29",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "language-hidden-costs",
+        "python-hidden-costs"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +102,11 @@
       "explanation": "Counter is a subclass of dict but returns 0 (the default) for missing keys rather than raising KeyError. This makes it convenient for frequency comparisons without explicit membership checks: `if c[char] > 0:` won't crash for unseen characters.",
       "lesson_ref": "L06",
       "claim_ref": "L06",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "language-hidden-costs",
+        "hash-map"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +122,12 @@
       "explanation": "At depth d, path has d characters. Creating a new string at each depth: 1+2+...+n = O(n²) total allocations for a single root-to-leaf path. In backtracking with many branches, this multiplies. Fix: use a list, append/pop, and `''.join(path)` only at leaf nodes.",
       "lesson_ref": "L30",
       "claim_ref": "L30",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "string-concat-trap",
+        "language-hidden-costs",
+        "python-hidden-costs"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +143,12 @@
       "explanation": "`list(d.keys())` materialises all keys into a new list — O(n). Then `[0]` is O(1). The overall operation is O(n). All of insert, delete, and `in` on a dict are O(1) average. To get the first key in O(1), use `next(iter(d))`.",
       "lesson_ref": "L28",
       "claim_ref": "L28",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "python-hidden-costs",
+        "language-hidden-costs",
+        "big-o"
+      ]
     },
     {
       "id": "Q08",
@@ -133,7 +165,12 @@
         "partial_credit": "Two correct pairs"
       },
       "lesson_ref": "L28",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "python-hidden-costs",
+        "language-hidden-costs",
+        "big-o"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +187,11 @@
         "partial_credit": "Explains the difference without identifying the interview-specific locations"
       },
       "lesson_ref": "L29",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "language-hidden-costs",
+        "python-hidden-costs"
+      ]
     },
     {
       "id": "Q10",
@@ -163,7 +204,13 @@
         "C": "Only one language covered well, or traps identified without concrete examples"
       },
       "lesson_ref": "L28-L30",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "python-hidden-costs",
+        "language-hidden-costs",
+        "big-o",
+        "string-concat-trap"
+      ]
     }
   ]
 }

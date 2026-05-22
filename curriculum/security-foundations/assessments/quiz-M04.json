@@ -20,7 +20,12 @@
       "explanation": "Static RSA key exchange encrypts the session key using the server's long-term public key. The private key decrypts the session key for any recorded session. With the recorded ciphertext and the private key, all past sessions can be decrypted retroactively. This is the 'harvest now, decrypt later' threat model. C is wrong — the session key is recoverable from the recorded handshake. D is wrong — public key certificates contain the key type and the subpoena obtains the corresponding private key.",
       "lesson_ref": "L07",
       "claim_ref": "C12",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "dns-architecture",
+        "protocol-attack-surface",
+        "trust-assumption-model"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "Forward secrecy comes from ephemeral key exchange. ECDHE generates an independent key pair for each session; these are discarded after the session. Compromise of the server's long-term key cannot decrypt past sessions. A and C affect strength, not forward secrecy. D affects authentication mode, not key exchange independence.",
       "lesson_ref": "L07",
       "claim_ref": "C12",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "dns-architecture",
+        "protocol-attack-surface",
+        "trust-assumption-model"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "Speed is the issue. SHA-256 computes at GPU-parallel rates because it was designed for performance. bcrypt/Argon2id are designed to be slow (100–300ms per hash). A stolen bcrypt database is cracked at 100k hashes/second; SHA-256 at 10 billion/second — a factor of 100,000x difference. A is incorrect. C is a contributing factor but not the primary reason. D is incorrect — SHA-256 is one-way.",
       "lesson_ref": "L08",
       "claim_ref": "C13",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "dns-attacks",
+        "dns-architecture",
+        "protocol-attack-surface"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "HMAC-SHA256 with a server-side secret key produces a fixed 32-byte output (well under bcrypt's 72-byte limit), adds server-side key stretching (compromise of the hash database alone is insufficient without the HMAC key), and salt is still handled by bcrypt. A and D reduce functionality without adding security. C passes 128 hex characters which exceeds bcrypt's limit — problem not solved.",
       "lesson_ref": "L08",
       "claim_ref": "C13",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "dns-attacks",
+        "dns-architecture",
+        "protocol-attack-surface"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "RFC 5280 requires four checks: signature, validity period, revocation status, and path length. Skipping revocation means a certificate whose private key was compromised and subsequently revoked will still be accepted. The attacker holds the compromised key and can impersonate the server. A requires checking why the CA was authorised. B is caught by date checking. D is caught by path length checking.",
       "lesson_ref": "L08",
       "claim_ref": "C14",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "dns-attacks",
+        "dns-architecture",
+        "protocol-attack-surface"
+      ]
     },
     {
       "id": "Q06",
@@ -102,7 +127,12 @@
       },
       "lesson_ref": "L08",
       "claim_ref": "C13",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "dns-attacks",
+        "dns-architecture",
+        "protocol-attack-surface"
+      ]
     },
     {
       "id": "Q07",
@@ -115,7 +145,12 @@
         "C": "Vague response that equates forward secrecy with full communications security."
       },
       "lesson_ref": "L07",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "dns-architecture",
+        "protocol-attack-surface",
+        "trust-assumption-model"
+      ]
     }
   ]
 }

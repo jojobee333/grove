@@ -1,0 +1,213 @@
+{
+  "id": "quiz-M06",
+  "type": "module",
+  "module": "M06",
+  "title": "Assessment: Pressure-First Abstraction Decisions",
+  "generated": "2026-05-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "CL-13 recommends abstraction primarily when:",
+      "options": {
+        "A": "You can imagine future needs",
+        "B": "Real variation pressure is visible",
+        "C": "A style guide suggests DRY",
+        "D": "Two files look similar once"
+      },
+      "correct": "B",
+      "explanation": "Pressure-first design defers abstraction until variation is real.",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "difficulty": "application",
+      "concepts": [
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication",
+        "speculative-generality",
+        "pattern-overuse-cost",
+        "change-economics"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "YAGNI's warning is mainly about:",
+      "options": {
+        "A": "No design before release",
+        "B": "Costs of implementing speculative features or abstractions",
+        "C": "Avoiding tests",
+        "D": "Avoiding refactor"
+      },
+      "correct": "B",
+      "explanation": "YAGNI emphasizes upfront and carry costs of unused structure.",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "difficulty": "analysis",
+      "concepts": [
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication",
+        "speculative-generality",
+        "pattern-overuse-cost",
+        "change-economics"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "In contradiction C002 resolution, essential duplication should be:",
+      "options": {
+        "A": "Kept forever",
+        "B": "Consolidated when concept stability is clear",
+        "C": "Removed immediately regardless of context",
+        "D": "Ignored"
+      },
+      "correct": "B",
+      "explanation": "Essential duplication is a candidate for consolidation once pressure validates it.",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "difficulty": "application",
+      "concepts": [
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication",
+        "speculative-generality",
+        "pattern-overuse-cost",
+        "change-economics"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "The key risk of premature consolidation is:",
+      "options": {
+        "A": "Higher test speed",
+        "B": "Artificial coupling that blocks later divergence",
+        "C": "Lower maintainability",
+        "D": "More compile errors only"
+      },
+      "correct": "B",
+      "explanation": "WET and speculative generality warnings target this coupling trap.",
+      "lesson_ref": "L12",
+      "claim_ref": "CL-13",
+      "difficulty": "application",
+      "concepts": [
+        "duplication-threshold",
+        "refactor-on-pressure",
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "Which workflow aligns with pressure-first refactoring?",
+      "options": {
+        "A": "Abstract before first implementation",
+        "B": "Observe divergence, name stable concept, then consolidate",
+        "C": "Duplicate until system rewrite",
+        "D": "Never refactor"
+      },
+      "correct": "B",
+      "explanation": "This is the sequence taught in L12.",
+      "lesson_ref": "L12",
+      "claim_ref": "CL-13",
+      "difficulty": "analysis",
+      "concepts": [
+        "duplication-threshold",
+        "refactor-on-pressure",
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "How should DRY be used under this module's model?",
+      "options": {
+        "A": "As an always-on rule",
+        "B": "As a consolidation move after variation evidence",
+        "C": "As anti-pattern",
+        "D": "Only in UI code"
+      },
+      "correct": "B",
+      "explanation": "DRY is conditional on stable shared concept pressure.",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "difficulty": "analysis",
+      "concepts": [
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication",
+        "speculative-generality",
+        "pattern-overuse-cost",
+        "change-economics"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "short_answer",
+      "question": "Give one concrete criterion for deciding accidental vs essential duplication.",
+      "answer_key": {
+        "required_points": [
+          "Criterion tied to expected divergence/stability",
+          "Not purely stylistic similarity",
+          "Decision linked to future change path"
+        ],
+        "full_credit": "Operational criterion with change forecast rationale",
+        "partial_credit": "Heuristic without decision boundary"
+      },
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "difficulty": "application",
+      "concepts": [
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication",
+        "speculative-generality",
+        "pattern-overuse-cost",
+        "change-economics"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "short_answer",
+      "question": "Describe a refactor-on-pressure plan using the L12 sequence.",
+      "answer_key": {
+        "required_points": [
+          "Observe repeated variation",
+          "Define stable abstraction boundary",
+          "Consolidate with minimal coupling increase"
+        ],
+        "full_credit": "Clear sequence with pressure checkpoints",
+        "partial_credit": "General refactor advice"
+      },
+      "lesson_ref": "L12",
+      "claim_ref": "CL-13",
+      "difficulty": "application",
+      "concepts": [
+        "duplication-threshold",
+        "refactor-on-pressure",
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication"
+      ]
+    },
+    {
+      "type": "essay",
+      "prompt": "Your team debates DRY enforcement versus deliberate duplication. Propose a timing policy that avoids speculative generality while preserving convergence.",
+      "guidance": "Top responses include variation-stability criteria, convergence triggers, and rollback strategy if abstraction proves premature.",
+      "rubric": {
+        "A": "Operational timing policy with clear triggers and anti-coupling safeguards",
+        "B": "Balanced policy but weak trigger specificity",
+        "C": "Always-DRY or always-WET absolutism"
+      },
+      "lesson_ref": "L12",
+      "claim_ref": "CL-13",
+      "difficulty": "analysis",
+      "id": "Q09",
+      "concepts": [
+        "duplication-threshold",
+        "refactor-on-pressure",
+        "pressure-first-abstraction",
+        "essential-vs-accidental-duplication"
+      ]
+    }
+  ]
+}

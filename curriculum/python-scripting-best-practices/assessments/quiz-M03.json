@@ -20,7 +20,15 @@
       "explanation": "Type annotations are machine-verifiable contracts about types. Docstrings communicate intent, expected behavior in edge cases, and reasoning that no type checker can verify. `list[str]` tells mypy the return type; it does not tell a human reader whether an empty list means 'no results found' or 'something went wrong'.",
       "lesson_ref": "L05",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "docstrings",
+        "type-annotations",
+        "type-annotation-policy",
+        "quality-toolchain",
+        "ruff",
+        "mypy"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +44,12 @@
       "explanation": "TypedDict defines a dict with named, typed keys — mypy verifies that callers provide all required keys with correct types. dict[str, Any] loses all type information. dict[str, str | int | bool] allows any key name. Mapping[str, object] is too broad. TypedDict is the precise tool for dicts with known shapes.",
       "lesson_ref": "L06",
       "claim_ref": "C10",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "modern-type-syntax",
+        "type-annotations",
+        "type-annotation-policy"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +65,12 @@
       "explanation": "PEP 604 (Python 3.10) introduced `X | Y` as equivalent to `Union[X, Y]` and `Optional[X]`. `str | None` is the modern preferred form — shorter and requires no imports. B and C are backwards. D is wrong — & is intersection (not in standard typing), | is union.",
       "lesson_ref": "L06",
       "claim_ref": "C10",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "modern-type-syntax",
+        "type-annotations",
+        "type-annotation-policy"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +86,12 @@
       "explanation": "Protocol enables structural typing — any class with a matching write() method satisfies the Protocol, without inheritance. Union with specific types is brittle (misses future classes). ABC requires all writable classes to explicitly inherit from it. Any loses all type safety.",
       "lesson_ref": "L06",
       "claim_ref": "C10",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "modern-type-syntax",
+        "type-annotations",
+        "type-annotation-policy"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +107,15 @@
       "explanation": "The 'D' ruff rule group includes D100 (missing docstring in public module), D101, D102, D103 for classes and functions. A missing public function docstring triggers a lint error that fails `ruff check`. A, C, and D are incorrect.",
       "lesson_ref": "L05",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "docstrings",
+        "type-annotations",
+        "type-annotation-policy",
+        "quality-toolchain",
+        "ruff",
+        "mypy"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +131,12 @@
       "explanation": "Final[T] is a typing construct telling mypy to flag reassignment as a type error. It does not affect Python runtime behavior — Python has no built-in constant enforcement. The annotation serves two purposes: static analysis prevention of reassignment, and a signal to human readers that the value is intended as a constant.",
       "lesson_ref": "L06",
       "claim_ref": "C10",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "modern-type-syntax",
+        "type-annotations",
+        "type-annotation-policy"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +155,15 @@
       },
       "lesson_ref": "L05",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "docstrings",
+        "type-annotations",
+        "type-annotation-policy",
+        "quality-toolchain",
+        "ruff",
+        "mypy"
+      ]
     },
     {
       "id": "Q08",
@@ -138,7 +182,12 @@
       },
       "lesson_ref": "L06",
       "claim_ref": "C10",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "modern-type-syntax",
+        "type-annotations",
+        "type-annotation-policy"
+      ]
     },
     {
       "id": "Q09",
@@ -151,7 +200,16 @@
         "C": "Restates that all three are important without distinguishing their different purposes"
       },
       "lesson_ref": "L05-L06",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "docstrings",
+        "type-annotations",
+        "type-annotation-policy",
+        "quality-toolchain",
+        "ruff",
+        "mypy",
+        "modern-type-syntax"
+      ]
     }
   ]
 }

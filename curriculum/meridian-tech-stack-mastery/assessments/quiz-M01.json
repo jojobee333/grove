@@ -20,7 +20,11 @@
       "explanation": "strict: true is a shorthand, not a feature. It activates nine individual flags (noImplicitAny, strictNullChecks, strictFunctionTypes, etc.) simultaneously. This distinction matters because you can also enable individual flags selectively, though doing so selectively gives weaker guarantees than enabling all nine.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "typescript-strict-mode",
+        "strict-sub-flags"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +40,11 @@
       "explanation": "esbuild — Vite's transpilation engine — processes files independently. It cannot see cross-file type information. isolatedModules: true makes TypeScript enforce that each file is self-contained: no const enum declarations cross file boundaries, and type-only imports use import type. Without it, some TypeScript constructs would compile with tsc but silently fail with esbuild.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "typescript-strict-mode",
+        "strict-sub-flags"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +60,11 @@
       "explanation": "Without strictNullChecks, null and undefined are subtypes of every type. A function returning User | null passes type checks anywhere a User is expected — the caller never needs to handle the null case. Meridian's API responses, Drizzle query results, and JWT payload fields all have nullable shapes that require explicit guard handling.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "typescript-strict-mode",
+        "strict-sub-flags"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +80,13 @@
       "explanation": "TypeScript's generic inference requires the curried create<State>()(() => ...) form because it resolves the State generic in two passes: first from the explicit type argument, then from the callback. Without currying, TypeScript resolves the generic from the callback's inferred return type, which causes set to lose its typed constraint and fall back to any.",
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "library-strict-dependency",
+        "z-infer",
+        "drizzle-types",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +102,13 @@
       "explanation": "Drizzle's table definitions are plain TypeScript objects with type-level metadata. $inferSelect reads this at the type system level — zero codegen, change the table definition and the type updates automatically. Prisma's generated client (node_modules/.prisma) must be regenerated via prisma generate after every schema.prisma change.",
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "library-strict-dependency",
+        "z-infer",
+        "drizzle-types",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +124,13 @@
       "explanation": "The critical distinction: IDE auto-complete and code review catch what they can see. But when z.infer<> returns any due to a conditional type resolution failure, the editor shows 'any' — which is a valid type. The reviewer sees typed-looking code. The test passes (any is assignable everywhere). The bug is invisible until runtime. This is the silent degradation class that strict mode prevents.",
       "lesson_ref": "L02",
       "claim_ref": "C1",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "library-strict-dependency",
+        "z-infer",
+        "drizzle-types",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +149,13 @@
       },
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "library-strict-dependency",
+        "z-infer",
+        "drizzle-types",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q08",
@@ -139,7 +175,14 @@
       },
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "schema-as-type",
+        "drizzle-zod",
+        "z-infer",
+        "drizzle-types",
+        "control-vs-abstraction"
+      ]
     },
     {
       "id": "Q09",
@@ -152,7 +195,14 @@
         "C": "Makes the general argument without specific library evidence"
       },
       "lesson_ref": "L01-L02",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "typescript-strict-mode",
+        "strict-sub-flags",
+        "library-strict-dependency",
+        "z-infer",
+        "drizzle-types"
+      ]
     }
   ]
 }

@@ -72,6 +72,21 @@ This writes `curriculum/<slug>/bundle.json`.
 # Validate a course against the v3 schema
 node scripts/validate-curriculum.mjs <slug>
 
+# Evaluate one course's effectiveness (content quality + optional outcomes)
+node scripts/evaluate-course-effectiveness.mjs <slug>
+
+# Evaluate all courses and generate a scoreboard report
+node scripts/evaluate-course-effectiveness.mjs --all
+
+# Evaluate all courses without the agentic material-quality workflow
+node scripts/evaluate-course-effectiveness.mjs --all --no-agentic
+
+# Evaluate with an explicit calibration profile file
+node scripts/evaluate-course-effectiveness.mjs --all --calibration scripts/evaluation-calibration.json
+
+# Auto-add missing concept tags to quiz questions
+node scripts/add-quiz-concept-tags.mjs --all --write
+
 # Migrate an existing v2 course.json to v3 (idempotent)
 node scripts/migrate-course-v2-to-v3.mjs <slug>
 
@@ -79,6 +94,8 @@ node scripts/migrate-course-v2-to-v3.mjs <slug>
 node --test tests/build-bundle.test.mjs
 node --test tests/planner.test.mjs
 ```
+
+See `docs/course-effectiveness-evaluation.md` for the repeatable evaluation loop and scoring rubric.
 
 ---
 

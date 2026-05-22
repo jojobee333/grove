@@ -20,7 +20,13 @@
       "explanation": "subscribe(listener): React registers a callback it will invoke when the external store changes, triggering a re-render. It must return a cleanup function. getSnapshot(): React calls this during rendering to read the current state. If getSnapshot returns the same reference between renders, React skips reconciliation. The separation of 'when to re-render' (subscribe) from 'what to render' (getSnapshot) is the key design.",
       "lesson_ref": "L08",
       "claim_ref": "C4",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "use-sync-external-store",
+        "react-18-state",
+        "immutability",
+        "concurrent-rendering"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "The issue: `getSnapshot = () => ({ a: state.a, b: state.b })` creates a new object reference on every call. useSyncExternalStore uses reference equality: new reference = state changed = re-render. This causes the component to re-render on EVERY store update, even unrelated ones. useShallow wraps with a shallow comparison: it returns the previous reference if all selected values are equal (===), preventing spurious re-renders.",
       "lesson_ref": "L08",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "use-sync-external-store",
+        "react-18-state",
+        "immutability",
+        "concurrent-rendering"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,12 @@
       "explanation": "Lexical is architecturally DOM-dependent at its core — it's designed as a browser editor. document.createElement creates the DOM nodes Lexical manages, MutationObserver watches for DOM changes, and the Selection API manages cursor position. Next.js Server Components execute in Node.js where none of these APIs exist. There's no workaround that preserves Server Component semantics; the only option is ssr: false in a Client Component.",
       "lesson_ref": "L09",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "vite-spa",
+        "react-18-state",
+        "use-sync-external-store"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +85,13 @@
       "explanation": "The complete chain: (1) EventSource.onmessage receives delta chunk. (2) appendChunk calls Zustand's set() with a function that returns a new state object (key: new object, not mutation). (3) Zustand calls its useSyncExternalStore listeners, triggering React's re-render machinery. (4) React calls getSnapshot() — new object reference confirms state changed. (5) React re-renders the streaming component with the updated accumulated content.",
       "lesson_ref": "L08",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "use-sync-external-store",
+        "react-18-state",
+        "immutability",
+        "concurrent-rendering"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +107,12 @@
       "explanation": "Server Components execute, render to HTML, and terminate. They have no persistent lifecycle — no useEffect, no cleanup, no component instance that persists. Y.WebsocketProvider needs to maintain a persistent connection, handle reconnection events, sync awareness state, and be cleaned up on unmount. All of this requires client-side lifecycle management inside useEffect. This is why WebSocket providers belong in Client Components.",
       "lesson_ref": "L09",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "vite-spa",
+        "react-18-state",
+        "use-sync-external-store"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +128,12 @@
       "explanation": "The SPA trade-off: the initial HTML shell contains almost no content, so search engine crawlers see a mostly empty page. For Meridian's authenticated workspace, this is acceptable — workspace content is private and has no SEO value. But a product with public pages (marketing site, public shared notes, documentation) would lose SEO entirely. The SSR benefit only applies where public crawlability matters.",
       "lesson_ref": "L09",
       "claim_ref": "C3",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "vite-spa",
+        "react-18-state",
+        "use-sync-external-store"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +152,13 @@
       },
       "lesson_ref": "L08",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "use-sync-external-store",
+        "react-18-state",
+        "immutability",
+        "concurrent-rendering"
+      ]
     },
     {
       "id": "Q08",
@@ -138,7 +177,12 @@
       },
       "lesson_ref": "L09",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "vite-spa",
+        "react-18-state",
+        "use-sync-external-store"
+      ]
     },
     {
       "id": "Q09",
@@ -151,7 +195,14 @@
         "C": "States that React 18 requires these choices without explaining the concurrent rendering mechanism"
       },
       "lesson_ref": "L08-L09",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "use-sync-external-store",
+        "react-18-state",
+        "immutability",
+        "concurrent-rendering",
+        "vite-spa"
+      ]
     }
   ]
 }

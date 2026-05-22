@@ -20,7 +20,16 @@
       "explanation": "String does not implement Copy, so assignment moves ownership to s2. After the move, s1 is no longer valid and using it is a compile error. This is the ownership rule: each value has exactly one owner.",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "ownership-rules",
+        "move-semantics",
+        "copy-trait",
+        "clone",
+        "drop",
+        "raii",
+        "stack-heap"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +45,16 @@
       "explanation": "i32 is a fixed-size scalar stored on the stack, so it implements Copy. String, Vec, and Box own heap data and implement Drop instead of Copy — these are always moved.",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "ownership-rules",
+        "move-semantics",
+        "copy-trait",
+        "clone",
+        "drop",
+        "raii",
+        "stack-heap"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +70,16 @@
       "explanation": "Rust's borrow rule: you may have EITHER one mutable reference OR any number of immutable references, but not both at the same time. This prevents data races at compile time.",
       "lesson_ref": "L05",
       "claim_ref": "C2",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "reference",
+        "borrow",
+        "mutable-reference",
+        "borrow-rules",
+        "nll",
+        "dangling-reference",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +95,17 @@
       "explanation": "A function taking &str can be called with a string literal (&'static str) or with &my_string (Deref coercion converts &String to &str automatically). Taking &String restricts callers unnecessarily.",
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "string",
+        "str-slice",
+        "string-slice",
+        "deref-coercion",
+        "string-methods",
+        "borrow",
+        "reference",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +121,16 @@
       "explanation": "The borrow checker tracks lifetimes and ensures references never outlive the data they point to. This eliminates use-after-free and dangling pointer bugs entirely at compile time.",
       "lesson_ref": "L05",
       "claim_ref": "C4",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "reference",
+        "borrow",
+        "mutable-reference",
+        "borrow-rules",
+        "nll",
+        "dangling-reference",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +146,16 @@
       "explanation": "Rust calls the Drop trait implementation (equivalent to a destructor) automatically when a value leaves its scope. There is no garbage collector and no manual free() — the compiler inserts the cleanup at the exact right point.",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "ownership-rules",
+        "move-semantics",
+        "copy-trait",
+        "clone",
+        "drop",
+        "raii",
+        "stack-heap"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +174,16 @@
       },
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "ownership-rules",
+        "move-semantics",
+        "copy-trait",
+        "clone",
+        "drop",
+        "raii",
+        "stack-heap"
+      ]
     },
     {
       "id": "Q08",
@@ -137,7 +201,17 @@
       },
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "string",
+        "str-slice",
+        "string-slice",
+        "deref-coercion",
+        "string-methods",
+        "borrow",
+        "reference",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +224,22 @@
         "C": "Only mentions performance without addressing safety guarantees."
       },
       "lesson_ref": "L04-L05",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "ownership-rules",
+        "move-semantics",
+        "copy-trait",
+        "clone",
+        "drop",
+        "raii",
+        "stack-heap",
+        "reference",
+        "borrow",
+        "mutable-reference",
+        "borrow-rules",
+        "nll",
+        "dangling-reference"
+      ]
     }
   ]
 }

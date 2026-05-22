@@ -20,7 +20,15 @@
       "explanation": "The thread::spawn call gives no lifetime guarantee — the spawned thread may run past the end of the enclosing function. Without move, captured references could dangle. Moving ownership into the thread eliminates this risk.",
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "thread-spawn",
+        "join-handle",
+        "move-closure-thread",
+        "send-trait",
+        "move-closure",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +44,15 @@
       "explanation": ".join() blocks until the thread finishes and returns a Result: Ok(T) where T is the closure's return value, or Err if the thread panicked (the panic payload is a Box<dyn Any>).",
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "thread-spawn",
+        "join-handle",
+        "move-closure-thread",
+        "send-trait",
+        "move-closure",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +68,17 @@
       "explanation": "mpsc = Multiple Producer, Single Consumer. The Sender<T> can be cloned to allow multiple producers, but there is only one Receiver<T>. If you need multiple consumers, you need a different channel type (e.g., from the crossbeam crate).",
       "lesson_ref": "L26",
       "claim_ref": "C7",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "mpsc-channel",
+        "sender",
+        "receiver",
+        "channel-send",
+        "channel-recv",
+        "multiple-producers",
+        "thread-spawn",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +94,18 @@
       "explanation": "Rc<T> uses non-atomic (non-thread-safe) reference counting, so it doesn't implement Send. The compiler rejects sending Rc<T> to another thread at compile time. Arc<T> uses atomic operations to make reference counting thread-safe.",
       "lesson_ref": "L27",
       "claim_ref": "C7",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "arc",
+        "mutex",
+        "mutex-lock",
+        "mutex-guard",
+        "sync-trait",
+        "deadlock",
+        "ownership-rules",
+        "raii",
+        "send-trait"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +121,18 @@
       "explanation": "MutexGuard implements Drop — when it goes out of scope, the lock is automatically released. This is RAII: you cannot forget to unlock because the unlock is tied to the guard's lifetime, not a manual call.",
       "lesson_ref": "L27",
       "claim_ref": "C7",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "arc",
+        "mutex",
+        "mutex-lock",
+        "mutex-guard",
+        "sync-trait",
+        "deadlock",
+        "ownership-rules",
+        "raii",
+        "send-trait"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +148,18 @@
       "explanation": "Arc<Mutex<T>> requires calling .lock() to acquire the Mutex guard, which returns a MutexGuard<T> that derefs to T. Then .push() is called on the guard. The lock is released when the guard drops at end of statement.",
       "lesson_ref": "L27",
       "claim_ref": "C7",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "arc",
+        "mutex",
+        "mutex-lock",
+        "mutex-guard",
+        "sync-trait",
+        "deadlock",
+        "ownership-rules",
+        "raii",
+        "send-trait"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +178,15 @@
       },
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "thread-spawn",
+        "join-handle",
+        "move-closure-thread",
+        "send-trait",
+        "move-closure",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q08",
@@ -136,7 +203,17 @@
       },
       "lesson_ref": "L26",
       "claim_ref": "C7",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "mpsc-channel",
+        "sender",
+        "receiver",
+        "channel-send",
+        "channel-recv",
+        "multiple-producers",
+        "thread-spawn",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q09",
@@ -149,7 +226,22 @@
         "C": "Describes Arc/Mutex correctly but doesn't explain Send/Sync or the ownership connection."
       },
       "lesson_ref": "L25-L27",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "thread-spawn",
+        "join-handle",
+        "move-closure-thread",
+        "send-trait",
+        "move-closure",
+        "ownership-rules",
+        "arc",
+        "mutex",
+        "mutex-lock",
+        "mutex-guard",
+        "sync-trait",
+        "deadlock",
+        "raii"
+      ]
     }
   ]
 }

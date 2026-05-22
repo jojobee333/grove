@@ -1,0 +1,135 @@
+{
+  "course": "options-automation",
+  "module": "M02",
+  "title": "Signal Generation and Order Execution",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "Q-A-M02-01",
+      "type": "mcq",
+      "question": "IV rank is 72 for SPY. What does this indicate about the current premium environment?",
+      "options": [
+        "IV is at the lowest point of the past year — options are cheap",
+        "IV is in the 72nd percentile of its 52-week range — options are expensive relative to history",
+        "The stock has moved 72% over the past year",
+        "72% of options expire worthless"
+      ],
+      "answer": "IV is in the 72nd percentile of its 52-week range — options are expensive relative to history",
+      "explanation": "IV rank = (current IV − 52w low) / (52w high − 52w low) × 100. A value of 72 means IV is currently in the top 28% of its year-long range. High IV rank = good environment for selling premium (collecting more credit than usual).",
+      "difficulty": "comprehension",
+      "lesson_ref": "L04",
+      "concepts": [
+        "signal-generation",
+        "iv-rank-signal",
+        "entry-conditions",
+        "screening",
+        "implied-volatility",
+        "option-chain-structure"
+      ]
+    },
+    {
+      "id": "Q-A-M02-02",
+      "type": "mcq",
+      "question": "Your automated system places an iron condor as four separate limit orders (one per leg). The two put legs fill but the two call legs do not. What problem does this create?",
+      "options": [
+        "No problem — partial fills are standard and the puts will expire worthless",
+        "Leg risk: you now hold an open bull put spread without the complementary bear call spread",
+        "The order will automatically complete when the call legs fill the next day",
+        "The broker will cancel the unfilled legs automatically"
+      ],
+      "answer": "Leg risk: you now hold an open bull put spread without the complementary bear call spread",
+      "explanation": "Submitting each leg separately creates leg risk — a partially filled iron condor is just a bull put spread with unintended naked call exposure. The solution is a combo/complex order that submits all four legs atomically.",
+      "difficulty": "application",
+      "lesson_ref": "L06",
+      "concepts": [
+        "multi-leg-order",
+        "combo-order-assembly",
+        "partial-fills",
+        "retry-logic",
+        "iron-condor",
+        "vertical-spreads",
+        "leg-risk"
+      ]
+    },
+    {
+      "id": "Q-A-M02-03",
+      "type": "mcq",
+      "question": "Your iron condor limit order at the mid-price has not filled after 30 seconds. What is the correct next action?",
+      "options": [
+        "Cancel and re-submit as a market order to guarantee a fill",
+        "Wait indefinitely — the order will eventually fill",
+        "Adjust the limit price slightly toward the market (e.g. by $0.02) and resubmit",
+        "Cancel the order and skip the trade for the day"
+      ],
+      "answer": "Adjust the limit price slightly toward the market (e.g. by $0.02) and resubmit",
+      "explanation": "The standard approach is a price-improvement retry loop: move the limit price incrementally toward the natural price (for buyers: toward the ask; for sellers: toward the bid), up to a maximum of 3–5 attempts. Never use market orders for options.",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "concepts": [
+        "market-order",
+        "limit-order",
+        "combo-order",
+        "midpoint-pricing",
+        "leg-risk",
+        "bid-ask-spread",
+        "option-chain-structure"
+      ]
+    },
+    {
+      "id": "Q-A-M02-04",
+      "type": "mcq",
+      "question": "When should an automated signal generator fire an entry signal for a short iron condor?",
+      "options": [
+        "Any time during market hours regardless of IV",
+        "Only when IV is below its 52-week average",
+        "When IV rank is above a threshold, DTE is in the target window, and the underlying has no upcoming binary events",
+        "Immediately after any large intraday price move"
+      ],
+      "answer": "When IV rank is above a threshold, DTE is in the target window, and the underlying has no upcoming binary events",
+      "explanation": "Short premium strategies need all three conditions: elevated IV (ensures you collect enough premium), appropriate DTE (targets the theta decay sweet spot), and no upcoming catalysts (earnings, FOMC) that could cause the large move that would breach your wings.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L04",
+      "concepts": [
+        "signal-generation",
+        "iv-rank-signal",
+        "entry-conditions",
+        "screening",
+        "implied-volatility",
+        "option-chain-structure"
+      ]
+    },
+    {
+      "id": "Q-A-M02-05",
+      "type": "short_answer",
+      "question": "Write the pseudocode (not Python syntax, just logic) for a complete `execute_iron_condor(ticker, chain)` function that: selects strikes, assembles the combo order, submits it, and handles an unfilled state.",
+      "answer_key": "select put_short = strike with delta closest to -0.16 in chain; select put_long = strike 5 points below put_short; select call_short = strike with delta closest to +0.16 in chain; select call_long = strike 5 points above call_short; net_credit = mid_price(call_short) + mid_price(put_short) - mid_price(call_long) - mid_price(put_long); submit combo order with limit = net_credit; for attempt in 1..5: wait 15 seconds; if filled: record position and return; adjust limit by -0.02 (accepting slightly less credit); resubmit; if still not filled after 5 attempts: cancel and log('missed trade', ticker). Never submit legs separately.",
+      "difficulty": "synthesis",
+      "lesson_ref": "L06",
+      "concepts": [
+        "multi-leg-order",
+        "combo-order-assembly",
+        "partial-fills",
+        "retry-logic",
+        "iron-condor",
+        "vertical-spreads",
+        "leg-risk"
+      ]
+    },
+    {
+      "id": "Q-M02-SR-06",
+      "type": "short_answer",
+      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "systematic-trading",
+        "automation-advantages",
+        "discretionary-vs-systematic",
+        "broker-api",
+        "market-data-feed",
+        "rest-api",
+        "authentication",
+        "rate-limits"
+      ]
+    }
+  ]
+}

@@ -20,7 +20,11 @@
       "explanation": "DP requires both properties. Optimal substructure: maximum profit on days 1..i depends on optimal decisions on days 1..i-1. Overlapping subproblems: without caching, the naive recursion recomputes the same sub-results. A sorted array or integer answer does not by itself indicate DP.",
       "lesson_ref": "L24",
       "claim_ref": "L24",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "dynamic-programming",
+        "divide-and-conquer"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +40,12 @@
       "explanation": "fib(n) without caching has O(2^n) calls (exponential branching). With caching, each unique argument n is computed exactly once. There are exactly n+1 unique arguments (0..n). Total time: O(n) calls × O(1) per call = O(n).",
       "lesson_ref": "L25",
       "claim_ref": "L25",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "memoization",
+        "dynamic-programming",
+        "recursion-space"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +61,13 @@
       "explanation": "In 1D DP, dp[cap] = max(dp[cap], dp[cap-weight]+value). Forward iteration: when computing dp[cap], dp[cap-weight] may already reflect the current item being added this iteration → item counted twice (unbounded knapsack). Reverse ensures dp[cap-weight] is from the previous item's state.",
       "lesson_ref": "L26",
       "claim_ref": "L26",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "tabulation",
+        "dp-space-optimization",
+        "dynamic-programming",
+        "memoization"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,13 @@
       "explanation": "DP recurrence: dp[0]=0, dp[v] = min(dp[v-c]+1) for each coin c. dp[6] via paths: dp[3]+1=2 (using coin 3 twice). Greedy takes 4 first, leaving 2, then 1+1. DP finds 3+3=2 coins. This is the canonical counterexample showing greedy fails on non-canonical coin sets.",
       "lesson_ref": "L26",
       "claim_ref": "L26",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "tabulation",
+        "dp-space-optimization",
+        "dynamic-programming",
+        "memoization"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +105,13 @@
       "explanation": "LCS recurrence: dp[i][j] = dp[i-1][j-1]+1 if match, else max(dp[i-1][j], dp[i][j-1]). Only row i-1 is needed to compute row i. Keep two 1D arrays (or one with careful update order), reducing space from O(m×n) to O(n) (or O(min(m,n)) by iterating over the shorter string).",
       "lesson_ref": "L26",
       "claim_ref": "L26",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "tabulation",
+        "dp-space-optimization",
+        "dynamic-programming",
+        "memoization"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +127,12 @@
       "explanation": "After selling (sold state), you must wait one day (rest state) before buying again (→ holding state). The available transitions differ per state: you can only buy when in rest, sell when holding, etc. 1D dp[i] can't distinguish these — you need dp[i][state].",
       "lesson_ref": "L27",
       "claim_ref": "L27",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "dp-state",
+        "dynamic-programming",
+        "tabulation"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +148,12 @@
       "explanation": "Top-down is lazy: it only computes a subproblem when first accessed. If the optimal solution requires only a fraction of all subproblems, top-down avoids the rest. Bottom-up fills the entire table even if most entries are unused. This matters for sparse problems like game trees.",
       "lesson_ref": "L25",
       "claim_ref": "L25",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "memoization",
+        "dynamic-programming",
+        "recursion-space"
+      ]
     },
     {
       "id": "Q08",
@@ -136,7 +173,12 @@
         "partial_credit": "Correct code but missing complexity analysis or incorrect complexity"
       },
       "lesson_ref": "L25",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "memoization",
+        "dynamic-programming",
+        "recursion-space"
+      ]
     },
     {
       "id": "Q09",
@@ -154,7 +196,11 @@
         "partial_credit": "Two stages correctly described"
       },
       "lesson_ref": "L24",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "dynamic-programming",
+        "divide-and-conquer"
+      ]
     },
     {
       "id": "Q10",
@@ -167,7 +213,14 @@
         "C": "Describes one approach as universally better without engaging the tradeoff"
       },
       "lesson_ref": "L25-L26",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "memoization",
+        "dynamic-programming",
+        "recursion-space",
+        "tabulation",
+        "dp-space-optimization"
+      ]
     }
   ]
 }

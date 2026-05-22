@@ -20,7 +20,11 @@
       "explanation": "ruff, mypy, and pytest all support pyproject.toml configuration under [tool.ruff], [tool.mypy], and [tool.pytest.ini_options] respectively. Separate config files still work but add unnecessary fragmentation. A, C, and D are factually incorrect.",
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "pyproject-config",
+        "quality-toolchain"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +40,13 @@
       "explanation": "Ruff is a linter/formatter — it checks style, formatting, and some static code issues but does not perform type inference. Mypy is a static type checker — it would flag `result.upper()` as a potential AttributeError because result could be None. This illustrates why both tools are necessary.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "quality-toolchain",
+        "ruff",
+        "mypy",
+        "pytest"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,13 @@
       "explanation": "The cost of adopting mypy --strict scales with codebase size. Starting from the first commit means the 'annotation debt' is always zero — every added function must be annotated before the check passes. A, C, and D are incorrect.",
       "lesson_ref": "L01",
       "claim_ref": "C11",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "quality-toolchain",
+        "ruff",
+        "mypy",
+        "pytest"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +84,11 @@
       "explanation": "tomllib.load() requires a binary file object — it validates UTF-8 encoding at the binary level. Opening in text mode ('r') raises a TypeError. D is wrong because tomllib is specifically designed for TOML files. A is incorrect because TOML and JSON are different formats.",
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "pyproject-config",
+        "quality-toolchain"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,13 @@
       "explanation": "The NullHandler pattern is the correct library pattern — it discards records by default but allows the importing application to configure its own handlers for the library's logger. A, C, and D all configure logging from within the library, which overrides the importing application's logging setup.",
       "lesson_ref": "L01",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "quality-toolchain",
+        "ruff",
+        "mypy",
+        "pytest"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +126,13 @@
       "explanation": "Ruff can check annotation syntax and flag missing annotations, but it does not perform type inference — it cannot verify that a function receiving str | None is called safely. Mypy performs full static type checking including cross-file inference. They serve different purposes.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "quality-toolchain",
+        "ruff",
+        "mypy",
+        "pytest"
+      ]
     },
     {
       "id": "Q07",
@@ -118,7 +150,11 @@
       },
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "pyproject-config",
+        "quality-toolchain"
+      ]
     },
     {
       "id": "Q08",
@@ -136,7 +172,13 @@
       },
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "quality-toolchain",
+        "ruff",
+        "mypy",
+        "pytest"
+      ]
     },
     {
       "id": "Q09",
@@ -149,7 +191,14 @@
         "C": "Lists tools with descriptions but does not distinguish failure modes or address objections"
       },
       "lesson_ref": "L01-L02",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "quality-toolchain",
+        "ruff",
+        "mypy",
+        "pytest",
+        "pyproject-config"
+      ]
     }
   ]
 }

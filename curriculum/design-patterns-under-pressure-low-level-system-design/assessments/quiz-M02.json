@@ -20,7 +20,13 @@
       "explanation": "The object is acquiring its own dependency — construction coupling. DI resolves this by pushing the dependency in from outside rather than letting the object pull it. DI doesn't remove databases (A), fix coordination (C), or normalize interfaces (D).",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "configuration-boundary",
+        "pressure-diagnosis"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "The composition root is the one place where the specific implementations are wired together. Scattering configuration logic across many classes reintroduces construction coupling even when DI interfaces are used. A, C, D describe adjacent but different concepts.",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "configuration-boundary",
+        "pressure-diagnosis"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,14 @@
       "explanation": "Plugin's distinct value is confining 'which implementation for this environment' to one extension boundary. DI handles construction wiring but does not prevent environment selection logic from leaking into many classes. A, C, D are incorrect characterizations.",
       "lesson_ref": "L05",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary",
+        "configuration-boundary",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +87,14 @@
       "explanation": "Plugin is deployment-time variation (environment config determines which implementation loads). Strategy is runtime behavioral variation (logic within the running application selects the algorithm). A has them reversed. C and D are incorrect.",
       "lesson_ref": "L05",
       "claim_ref": "C2",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary",
+        "configuration-boundary",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +110,13 @@
       "explanation": "Prototype is justified when constructing from scratch is expensive and the configured state of an existing instance is the valuable part. Subclass count (A), language features (C), and threading (D) are not the relevant pressure.",
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "prototype",
+        "cloning-tradeoff",
+        "runtime-variation",
+        "tradeoff-triage"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +132,14 @@
       "explanation": "Adding Plugin infrastructure before any second implementation exists or is concretely planned is the clearest case of paying indirection cost before pressure is real. A, C, D all have clear present pressures justifying the patterns.",
       "lesson_ref": "L05",
       "claim_ref": "C2",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary",
+        "configuration-boundary",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +155,13 @@
       "explanation": "Contradiction 2 is specifically about form vs. problem: the notification fan-out problem persists, but modern languages can solve it with callbacks/event emitters without a ConcreteObserver class hierarchy. A, C, D either overstate obsolescence or misidentify the pattern.",
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "prototype",
+        "cloning-tradeoff",
+        "runtime-variation",
+        "tradeoff-triage"
+      ]
     },
     {
       "id": "Q08",
@@ -135,7 +180,14 @@
       },
       "lesson_ref": "L05",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary",
+        "configuration-boundary",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q09",
@@ -153,7 +205,13 @@
       },
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "configuration-boundary",
+        "pressure-diagnosis"
+      ]
     },
     {
       "id": "Q10",
@@ -166,7 +224,17 @@
         "C": "Names all three mechanisms without pressure mapping or recommendation justification"
       },
       "lesson_ref": "L04-L06",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "configuration-boundary",
+        "pressure-diagnosis",
+        "prototype",
+        "cloning-tradeoff",
+        "runtime-variation",
+        "tradeoff-triage"
+      ]
     }
   ]
 }

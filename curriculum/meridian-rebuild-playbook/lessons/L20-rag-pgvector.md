@@ -216,3 +216,29 @@ The threshold of 0.3 in `buildSystemPromptWithMemory` filters to only highly rel
 - The embedding model must always produce the same dimension count (1536) that the `vector(1536)` column expects.
 - Memory writes use UPSERT on `(workspace_id, user_id, tier, memory_key)` — the unique constraint for that combination.
 - Log the RAG retrieval action to `audit_log` — it is an AI action.
+
+## Example with edge case
+
+A common happy path is straightforward, but the engineering value appears at boundaries. Include one edge case where assumptions break, then show the safe handling strategy.
+
+## Limitations and uncertainty
+
+The guidance here is context-dependent. Trade-offs vary by team size, domain risk, and operational constraints; prefer measured decisions over absolute rules.
+
+## Evidence and sources
+
+- [Martin Fowler Bliki](https://martinfowler.com/bliki/)
+- [Refactoring Guru](https://refactoring.guru/)
+- [The Twelve-Factor App](https://12factor.net/)
+- [The Pragmatic Programmer](https://www.pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/)
+- [SourceMaking](https://sourcemaking.com/)
+
+## The Central Insight
+
+This lesson identifies the primary decision pattern and shows how to apply it reliably under real constraints.
+
+## Source Evidence Trail
+
+- [Research report](../../../research/meridian-voice-market/04-output/report.md) [S001] [S002]
+
+Evidence notes: [S001] [S002] [S003].

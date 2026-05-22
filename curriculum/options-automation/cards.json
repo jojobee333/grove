@@ -1,0 +1,222 @@
+{
+  "course": "options-automation",
+  "version": "1.0",
+  "cards": [
+    {
+      "id": "CARD-A001",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What are the three core advantages of automated options trading over discretionary trading?",
+      "back": "1. Consistency: rules execute identically every time — no emotional overrides. 2. Scalability: a system can monitor multiple underlyings and manage more positions than any individual. 3. Backtestability: systematic rules can be applied to historical data to validate the strategy before live deployment.",
+      "type": "claim",
+      "tags": ["automation", "systematic-trading"]
+    },
+    {
+      "id": "CARD-A002",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What is 'discretionary drift' and why does automation eliminate it?",
+      "back": "Discretionary drift is the gradual modification of a strategy's rules based on recent results or emotion — holding a losing position too long, skipping a trade, or moving a stop. Automation eliminates it by executing the pre-coded rules without exception, preserving the strategy's edge.",
+      "type": "definition",
+      "tags": ["discretionary-drift", "systematic-trading"]
+    },
+    {
+      "id": "CARD-A003",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What are the two primary functions a broker API provides for an automated options system?",
+      "back": "1. Market data: real-time or delayed quotes, option chains, position data. 2. Order management: place, modify, and cancel orders programmatically. Both typically require OAuth2 or API key authentication and respect rate limits.",
+      "type": "definition",
+      "tags": ["broker-api", "market-data"]
+    },
+    {
+      "id": "CARD-A004",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "Why do broker APIs enforce rate limits and what does your automated system need to do about them?",
+      "back": "Rate limits prevent server overload and protect against runaway bots. Your system must implement request throttling (pause between requests), exponential backoff on 429 responses, and queue management so burst activity doesn't exceed limits.",
+      "type": "application",
+      "tags": ["rate-limits", "broker-api"]
+    },
+    {
+      "id": "CARD-A005",
+      "module": "M01",
+      "lesson": "L03",
+      "front": "What are the four key fields you extract from an option chain when selecting strikes for an automated strategy?",
+      "back": "1. Strike price. 2. Expiration date. 3. Delta (for strike selection, e.g. 0.16–0.30 for OTM options). 4. Bid/ask spread and mid-price (for limit order entry). Optionally: IV rank, OI, and volume for liquidity filtering.",
+      "type": "application",
+      "tags": ["option-chain", "strike-selection"]
+    },
+    {
+      "id": "CARD-A006",
+      "module": "M01",
+      "lesson": "L03",
+      "front": "How do you programmatically select the nearest expiration between 21 and 45 days from today in an option chain?",
+      "back": "Filter chain expirations to `21 <= dte <= 45`, then sort by DTE ascending and take the first result. DTE = (expiration_date − today).days. Always prefer the expiration with the most liquidity (highest OI) within that window.",
+      "type": "application",
+      "tags": ["expiry-selection", "dte", "option-chain"]
+    },
+    {
+      "id": "CARD-A007",
+      "module": "M02",
+      "lesson": "L04",
+      "front": "What is IV rank and how is it used as an entry signal?",
+      "back": "IV rank = (current IV − 52-week low IV) / (52-week high IV − 52-week low IV) × 100. A value above 50 means IV is elevated relative to its recent history — premium is expensive. Automated income strategies typically enter when IV rank > 30–50 (sell premium when IV is high).",
+      "type": "definition",
+      "tags": ["iv-rank", "entry-signal"]
+    },
+    {
+      "id": "CARD-A008",
+      "module": "M02",
+      "lesson": "L04",
+      "front": "What is the minimal structure of a Python signal generator for options?",
+      "back": "`check_entry(ticker)` → fetch IV rank and chain → apply entry conditions (iv_rank threshold, dte window, delta target) → return True/False. The signal generator should be stateless and callable on a schedule. It does NOT place orders — that is a separate module.",
+      "type": "application",
+      "tags": ["signal-generation", "python"]
+    },
+    {
+      "id": "CARD-A009",
+      "module": "M02",
+      "lesson": "L05",
+      "front": "Why should you never use market orders for options in an automated system?",
+      "back": "Options have wide bid-ask spreads. A market order fills at the ask (buying) or bid (selling), costing you the full spread. For a spread with a $0.40 bid-ask, a market order costs $40 per contract extra vs. a mid-price limit order. In an automated system that trades frequently, this slippage destroys the edge.",
+      "type": "claim",
+      "tags": ["limit-order", "slippage", "order-types"]
+    },
+    {
+      "id": "CARD-A010",
+      "module": "M02",
+      "lesson": "L05",
+      "front": "What is a combo (complex) order and why does it eliminate leg risk?",
+      "back": "A combo order submits all legs of a spread simultaneously as a single order, ensuring either all legs fill or none do. This eliminates leg risk — the risk of one leg filling while the other does not, leaving you with an unintended naked position.",
+      "type": "definition",
+      "tags": ["combo-order", "leg-risk"]
+    },
+    {
+      "id": "CARD-A011",
+      "module": "M02",
+      "lesson": "L06",
+      "front": "What is the standard retry loop for an option order that hasn't filled?",
+      "back": "Submit at midpoint limit → wait N seconds → if unfilled, move limit by $0.01–0.05 toward the ask (buying) or bid (selling) → repeat up to 3–5 times → cancel if still unfilled and log a missed trade. Never hold an open option order indefinitely.",
+      "type": "application",
+      "tags": ["retry-logic", "partial-fills", "order-execution"]
+    },
+    {
+      "id": "CARD-A012",
+      "module": "M02",
+      "lesson": "L06",
+      "front": "What information must you store in a position register after an order fills?",
+      "back": "Position ID, underlying, legs (strike, expiry, type, quantity, side), fill price per leg, net debit/credit, entry date, DTE at entry, current mark-to-market value, unrealized P&L, and current Greeks (delta, theta, vega).",
+      "type": "application",
+      "tags": ["position-register", "order-execution"]
+    },
+    {
+      "id": "CARD-A013",
+      "module": "M03",
+      "lesson": "L07",
+      "front": "What is mark-to-market (MTM) for an option position and how is it calculated?",
+      "back": "MTM is the current value of a position at today's market prices. For a short iron condor: MTM = current mid-price of all four legs × 100. Unrealized P&L = credit received − current MTM. Updated each polling cycle using live quotes.",
+      "type": "definition",
+      "tags": ["mark-to-market", "pnl-tracking"]
+    },
+    {
+      "id": "CARD-A014",
+      "module": "M03",
+      "lesson": "L07",
+      "front": "What is the recommended polling interval for a position tracker and why does it matter?",
+      "back": "1–5 minutes during market hours. Too frequent (sub-second) exhausts API rate limits; too infrequent (15+ minutes) misses risk events. Many retail brokers impose 1–5 req/minute for quote data, so cache quotes and batch requests.",
+      "type": "application",
+      "tags": ["position-polling", "rate-limits"]
+    },
+    {
+      "id": "CARD-A015",
+      "module": "M03",
+      "lesson": "L08",
+      "front": "What is the Kelly Criterion used for in options position sizing?",
+      "back": "Kelly Criterion calculates optimal fraction of capital to risk per trade: f = (p × b − q) / b, where p = win probability, q = 1−p, b = win/loss ratio. In practice, use fractional Kelly (25–50%) because full Kelly is too volatile. Caps maximum loss per trade.",
+      "type": "definition",
+      "tags": ["kelly-criterion", "position-sizing"]
+    },
+    {
+      "id": "CARD-A016",
+      "module": "M03",
+      "lesson": "L08",
+      "front": "What is a 'hard stop condition' in automated options risk management?",
+      "back": "A hard stop is an unconditional close trigger that executes regardless of other signals. Examples: (1) position P&L reaches −200% of credit (max loss rule), (2) underlying gaps past a spread wing at open, (3) portfolio loss exceeds daily drawdown limit. Hard stops override all other logic.",
+      "type": "definition",
+      "tags": ["stop-conditions", "risk-management"]
+    },
+    {
+      "id": "CARD-A017",
+      "module": "M03",
+      "lesson": "L09",
+      "front": "What is portfolio delta and why does an automated system monitor it?",
+      "back": "Portfolio delta is the sum of delta × position size across all open options positions. It measures the net directional exposure of the entire portfolio to a $1 move in the aggregate market. Monitoring it prevents excessive one-sided exposure that turns a neutral strategy into a directional bet.",
+      "type": "definition",
+      "tags": ["portfolio-delta", "greek-aggregation"]
+    },
+    {
+      "id": "CARD-A018",
+      "module": "M03",
+      "lesson": "L09",
+      "front": "When should an automated system trigger a delta-neutralizing adjustment?",
+      "back": "When portfolio delta exceeds a configured threshold (e.g. ±0.30 per $10K of notional). The system then adds a hedge — typically a small long or short stock or futures position — to bring delta back within limits. Some systems close the most delta-offending position instead.",
+      "type": "application",
+      "tags": ["delta-neutrality", "greek-limits"]
+    },
+    {
+      "id": "CARD-A019",
+      "module": "M04",
+      "lesson": "L10",
+      "front": "What three conditions should trigger an automated roll of a covered call?",
+      "back": "1. DTE <= 10 (theta decay flattens; roll to extend collection). 2. Delta of the short call has risen above 0.50 (position is approaching assignment risk). 3. Net credit is available (rolling generates a positive credit, confirming the thesis still holds).",
+      "type": "application",
+      "tags": ["automated-rolling", "roll-triggers"]
+    },
+    {
+      "id": "CARD-A020",
+      "module": "M04",
+      "lesson": "L10",
+      "front": "What is the 'credit check' before executing an automated roll and why is it required?",
+      "back": "Before submitting the roll order, the system calculates the net credit: (premium of new option − premium of old option). If the net credit is negative (you'd pay a debit to roll), the system should NOT roll — it would extend a position at a cost. This prevents compounding losses.",
+      "type": "application",
+      "tags": ["roll-credit-check", "automated-rolling"]
+    },
+    {
+      "id": "CARD-A021",
+      "module": "M04",
+      "lesson": "L11",
+      "front": "What is the difference between look-ahead bias and forward bias in backtesting?",
+      "back": "Look-ahead bias: using data not available at decision time (e.g. tomorrow's close to decide today's entry). Forward bias: broader category — any leakage of future information into the backtest. Both cause artificially inflated performance. Prevention: ensure all signals use only data timestamped before the decision moment.",
+      "type": "definition",
+      "tags": ["backtesting", "forward-bias"]
+    },
+    {
+      "id": "CARD-A022",
+      "module": "M04",
+      "lesson": "L11",
+      "front": "What is slippage in options backtesting and how do you model it?",
+      "back": "Slippage is the difference between the theoretical fill price (mid-price) and the actual fill price. Model conservatively: assume fills at 25–50% of the bid-ask spread away from mid. For a $0.40 wide spread, assume fills at mid ± $0.10–0.20 per leg.",
+      "type": "definition",
+      "tags": ["slippage", "backtesting"]
+    },
+    {
+      "id": "CARD-A023",
+      "module": "M04",
+      "lesson": "L12",
+      "front": "What are the five core modules of a complete automated options strategy?",
+      "back": "1. Signal generator (when to enter). 2. Order executor (how to enter). 3. Position tracker (what you own and its current value). 4. Risk manager (sizing, stops, Greek limits). 5. Monitoring loop (coordinates modules, runs on schedule, logs all activity).",
+      "type": "synthesis",
+      "tags": ["system-integration", "architecture"]
+    },
+    {
+      "id": "CARD-A024",
+      "module": "M04",
+      "lesson": "L12",
+      "front": "Why should you always run a new automated options system in paper trading mode first?",
+      "back": "Paper trading exposes: (1) API integration bugs, (2) order assembly errors, (3) edge cases in risk logic, (4) unexpected latency or rate-limit hits — all without real capital at risk. Run for at least 20–30 trades before going live. A backtest validates the strategy logic; paper trading validates the system.",
+      "type": "application",
+      "tags": ["paper-trading", "deployment"]
+    }
+  ]
+}

@@ -15,15 +15,48 @@
         "It doesn't support UTF-8 encoding"
       ],
       "correct": 1,
-      "explanation": "Synchronous I/O blocks the event loop. While reading, all other connections wait. Use fs/promises or callbacks instead."
+      "explanation": "Synchronous I/O blocks the event loop. While reading, all other connections wait. Use fs/promises or callbacks instead.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q02",
       "type": "mcq",
       "prompt": "process.env.API_KEY in TypeScript has type:",
-      "options": ["string", "string | null", "string | undefined", "unknown"],
+      "options": [
+        "string",
+        "string | null",
+        "string | undefined",
+        "unknown"
+      ],
       "correct": 2,
-      "explanation": "TypeScript types all process.env values as string | undefined because they may not be set."
+      "explanation": "TypeScript types all process.env values as string | undefined because they may not be set.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q03",
@@ -36,7 +69,21 @@
         "Use process.cwd() as a substitute"
       ],
       "correct": 2,
-      "explanation": "__dirname doesn't exist in ESM. You derive it: const __dirname = path.dirname(fileURLToPath(import.meta.url))"
+      "explanation": "__dirname doesn't exist in ESM. You derive it: const __dirname = path.dirname(fileURLToPath(import.meta.url))",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q04",
@@ -49,7 +96,21 @@
         "As a string in req.text"
       ],
       "correct": 2,
-      "explanation": "The body is a readable stream. You must collect 'data' events and assemble the full body, then parse it."
+      "explanation": "The body is a readable stream. You must collect 'data' events and assemble the full body, then parse it.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q05",
@@ -62,21 +123,84 @@
         "The response sends with empty body automatically"
       ],
       "correct": 1,
-      "explanation": "You must always call res.end(). Failing to do so keeps the connection open until the client or server times out."
+      "explanation": "You must always call res.end(). Failing to do so keeps the connection open until the client or server times out.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q06",
       "type": "short_answer",
       "prompt": "Write a Node.js HTTP handler that returns a 200 JSON response { ok: true }.",
-      "answer_key": "res.writeHead(200, { 'Content-Type': 'application/json' });\nres.end(JSON.stringify({ ok: true }));"
+      "answer_key": "res.writeHead(200, { 'Content-Type': 'application/json' });\nres.end(JSON.stringify({ ok: true }));",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q07",
       "type": "mcq",
       "prompt": "Which signal should a Node.js server listen for to handle graceful shutdown in a container?",
-      "options": ["SIGKILL", "SIGSTOP", "SIGTERM", "SIGHUP"],
+      "options": [
+        "SIGKILL",
+        "SIGSTOP",
+        "SIGTERM",
+        "SIGHUP"
+      ],
       "correct": 2,
-      "explanation": "Containers send SIGTERM before stopping. SIGKILL cannot be caught. Handling SIGTERM lets you close the server cleanly."
+      "explanation": "Containers send SIGTERM before stopping. SIGKILL cannot be caught. Handling SIGTERM lets you close the server cleanly.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
+    },
+    {
+      "id": "Q-M11-SR-08",
+      "type": "short_answer",
+      "prompt": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof"
+      ]
     }
   ]
 }

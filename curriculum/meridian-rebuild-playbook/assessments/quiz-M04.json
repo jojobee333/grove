@@ -9,17 +9,47 @@
       "id": "M04-Q1",
       "type": "mcq",
       "question": "What bcrypt cost factor does Meridian require for password hashing?",
-      "options": ["8", "10", "12", "14"],
+      "options": [
+        "8",
+        "10",
+        "12",
+        "14"
+      ],
       "answer": "12",
-      "explanation": "Cost factor 12 is the architecture minimum. Cost 10 (Node.js default) is too low for production. Cost 12 adds ~400ms per hash — expensive for an attacker, acceptable for a login."
+      "explanation": "Cost factor 12 is the architecture minimum. Cost 10 (Node.js default) is too low for production. Cost 12 adds ~400ms per hash — expensive for an attacker, acceptable for a login.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M04-Q2",
       "type": "mcq",
       "question": "What JWT claim carries the user ID in Meridian?",
-      "options": ["id", "userId", "sub", "user"],
+      "options": [
+        "id",
+        "userId",
+        "sub",
+        "user"
+      ],
       "answer": "sub",
-      "explanation": "The `sub` (subject) claim is the standard JWT claim for identifying the subject of the token. In Meridian, it contains the user's UUID as a string."
+      "explanation": "The `sub` (subject) claim is the standard JWT claim for identifying the subject of the token. In Meridian, it contains the user's UUID as a string.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M04-Q3",
@@ -32,7 +62,17 @@
         "To warm up the bcrypt cache"
       ],
       "answer": "To prevent timing attacks that could enumerate valid email addresses",
-      "explanation": "Without a dummy hash, 'user not found' returns instantly while 'wrong password' takes 400ms. This timing difference allows an attacker to determine which emails are registered."
+      "explanation": "Without a dummy hash, 'user not found' returns instantly while 'wrong password' takes 400ms. This timing difference allows an attacker to determine which emails are registered.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M04-Q4",
@@ -45,14 +85,50 @@
         "A bcrypt hash of the token"
       ],
       "answer": "A SHA-256 hash of the token",
-      "explanation": "Storing the raw token means a Redis breach reveals all active sessions. SHA-256 hashes are stored; the client holds the raw token. If Redis is compromised, the attacker gets useless hashes."
+      "explanation": "Storing the raw token means a Redis breach reveals all active sessions. SHA-256 hashes are stored; the client holds the raw token. If Redis is compromised, the attacker gets useless hashes.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M04-Q5",
       "type": "short_answer",
       "question": "Describe what happens in a refresh token reuse attack and how Meridian detects it.",
       "answer_key": "An attacker steals a refresh token and uses it after the legitimate user has already rotated it. Meridian detects this because the Redis key (rt:{userId}) is already gone when the attacker's request arrives — the legitimate user already deleted it during rotation. The server sees a missing Redis key as a reuse signal and revokes all active tokens for the user.",
-      "rubric": "Full credit: explains stolen token scenario, Redis key already missing, and revoke-all response. Partial: understands reuse detection but misses the revoke-all consequence."
+      "rubric": "Full credit: explains stolen token scenario, Redis key already missing, and revoke-all response. Partial: understands reuse detection but misses the revoke-all consequence.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
+    },
+    {
+      "id": "Q-M04-SR-06",
+      "type": "short_answer",
+      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     }
   ]
 }

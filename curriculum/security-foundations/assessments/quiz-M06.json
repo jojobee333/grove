@@ -20,7 +20,13 @@
       "explanation": "Sysmon Events 19 (WMI filter created), 20 (WMI consumer created), 21 (WMI binding created) collectively cover all three components required for WMI-based persistence. You need all three events to detect complete WMI subscriptions. Events 1/3/10 are process/network/LSASS events. Events 12/13/14 are registry events. Events 4624/4625/4769 are Windows Security log authentication events.",
       "lesson_ref": "L11",
       "claim_ref": "C8",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "cbc-attacks",
+        "symmetric-encryption",
+        "aes-modes",
+        "protocol-attack-surface"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "The /etc/cron.d directory is used by legitimate software packages (monitoring agents, backup tools, system services) to install their scheduled tasks. An attacker's malicious cron entry in the same directory looks syntactically and positionally identical to these legitimate entries. Detection requires baselining — not just checking whether cron jobs exist. A, C, D are incorrect.",
       "lesson_ref": "L11",
       "claim_ref": "C8",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "cbc-attacks",
+        "symmetric-encryption",
+        "aes-modes",
+        "protocol-attack-surface"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,12 @@
       "explanation": "Sysmon Events 12/13 cover registry operations. Event 12 fires on key creation/deletion. Event 13 fires on value set. The Run key writes are value set operations — Event 13 with TargetObject matching the Run key path is the correct detection.",
       "lesson_ref": "L12",
       "claim_ref": "C8",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "aead-encryption",
+        "cbc-attacks",
+        "symmetric-encryption"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +85,12 @@
       "explanation": "The exclusion-list (baselining) pattern: enable broad monitoring, learn what 'normal' looks like over days of observation, add targeted exclusions for confirmed-good entries, alert on deviations. A eliminates coverage. B is fragile — unknown malware signatures will evade. D delays detection rather than eliminating noise.",
       "lesson_ref": "L12",
       "claim_ref": "C8",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "aead-encryption",
+        "cbc-attacks",
+        "symmetric-encryption"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +106,12 @@
       "explanation": "Two independent IoCs: (1) FHS violation — persistent process running from /tmp is anomalous regardless of cron context; (2) baseline deviation — a cron job not present in the baseline snapshot is a new entry requiring investigation. A and D identify properties that are not inherently suspicious. B is weak — most malware uses legitimate-looking names.",
       "lesson_ref": "L12",
       "claim_ref": "C8",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "aead-encryption",
+        "cbc-attacks",
+        "symmetric-encryption"
+      ]
     },
     {
       "id": "Q06",
@@ -103,7 +130,13 @@
       },
       "lesson_ref": "L11",
       "claim_ref": "C8",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "cbc-attacks",
+        "symmetric-encryption",
+        "aes-modes",
+        "protocol-attack-surface"
+      ]
     },
     {
       "id": "Q07",
@@ -121,7 +154,12 @@
       },
       "lesson_ref": "L12",
       "claim_ref": "C8",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "aead-encryption",
+        "cbc-attacks",
+        "symmetric-encryption"
+      ]
     }
   ]
 }

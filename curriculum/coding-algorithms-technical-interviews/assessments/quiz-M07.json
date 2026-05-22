@@ -20,7 +20,12 @@
       "explanation": "Call stack depth = maximum number of simultaneously active recursive calls = path from root to deepest node = tree height h. For a balanced binary tree, h = O(log n), so call stack space = O(log n). Only one root-to-leaf path is active at a time.",
       "lesson_ref": "L21",
       "claim_ref": "L21",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "recursion-space",
+        "dfs",
+        "big-o"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "Degenerate tree = each node has only one child. The single path from root to leaf has length n-1. The entire path is on the call stack simultaneously. Space = O(n). This is why you cannot always claim O(log n) recursive space for trees.",
       "lesson_ref": "L21",
       "claim_ref": "L21",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "recursion-space",
+        "dfs",
+        "big-o"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "The OS imposes a hard limit on the C call stack (typically ~8MB, ~20K–40K Python frames). `sys.setrecursionlimit` raises Python's internal limit but not the OS limit. Converting to iterative with a `stack = []` list moves depth tracking to the heap (no OS limit). BFS changes the traversal order and may not be valid for all use cases.",
       "lesson_ref": "L22",
       "claim_ref": "L22",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "recursion-limit",
+        "recursion-space",
+        "dfs"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,11 @@
       "explanation": "BFS space = maximum queue size = maximum width of the graph. For a 'star' tree with n-1 leaves: after processing the root, all n-1 leaves are enqueued simultaneously. Queue space = O(n). This is the worst case for BFS, and the best case for DFS (O(1) for this tree).",
       "lesson_ref": "L23",
       "claim_ref": "L23",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "bfs",
+        "recursion-space"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +103,11 @@
       "explanation": "Balanced binary tree: DFS stack depth = O(log n) (tree height). BFS queue at bottom level = O(n/2) = O(n). DFS wins for balanced trees. For a linear chain: DFS = O(n) stack, BFS = O(1) queue (BFS wins). For a star: DFS = O(1), BFS = O(n) (DFS wins again — D would also work).",
       "lesson_ref": "L23",
       "claim_ref": "L23",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "bfs",
+        "recursion-space"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +123,12 @@
       "explanation": "f(5000) calls f(4999) which calls f(4998) ... down to f(0). All calls are live simultaneously: f(5000) hasn't returned yet when f(0) is executing. Stack depth = n+1 frames. Python's default limit is 1000; `sys.setrecursionlimit` can raise this and the error at n=5000 confirms the limit is somewhere around 5000.",
       "lesson_ref": "L21",
       "claim_ref": "L21",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "recursion-space",
+        "dfs",
+        "big-o"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +144,12 @@
       "explanation": "DFS call stack depth = maximum depth of the DFS tree = maximum path length in the grid. In the worst case (infinite recursion allowed), a single DFS path visits all m×n cells (e.g. a spiral). Call stack space = O(m×n). This is why grid DFS Python solutions often hit recursion limits.",
       "lesson_ref": "L22",
       "claim_ref": "L22",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "recursion-limit",
+        "recursion-space",
+        "dfs"
+      ]
     },
     {
       "id": "Q08",
@@ -134,7 +167,12 @@
         "partial_credit": "Correct concept but missing visited check or wrong push order"
       },
       "lesson_ref": "L22",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "recursion-limit",
+        "recursion-space",
+        "dfs"
+      ]
     },
     {
       "id": "Q09",
@@ -151,7 +189,11 @@
         "partial_credit": "Correct tradeoff stated without both correct application examples"
       },
       "lesson_ref": "L23",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "bfs",
+        "recursion-space"
+      ]
     },
     {
       "id": "Q10",
@@ -164,7 +206,13 @@
         "C": "Identifies the issue without a concrete corrected formulation"
       },
       "lesson_ref": "L21-L23",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "recursion-space",
+        "dfs",
+        "big-o",
+        "bfs"
+      ]
     }
   ]
 }

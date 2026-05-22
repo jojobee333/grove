@@ -20,7 +20,13 @@
       "explanation": "The core distinction: OT's correctness requires a central server to act as the total order arbiter — it sees every operation and computes the required transformation. Two OT clients can't merge operations without going through this central server first. CRDT operations carry their own identity (client ID + Lamport clock) and the math guarantees that any subset applied in any order produces the same result — no central coordinator required.",
       "lesson_ref": "L10",
       "claim_ref": "C6",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "ot-vs-crdt",
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "This is a critical conceptual distinction. y-websocket is a dumb relay — it receives binary Yjs update blobs and broadcasts them to all connected clients in the same room. It has no understanding of document content, no conflict resolution logic, and no storage. The CRDT property of Yjs means correctness is guaranteed by the operation structure, not the relay's intelligence.",
       "lesson_ref": "L10",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "ot-vs-crdt",
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,13 @@
       "explanation": "The chain of constraints: offline editing → needs conflict-free convergence without central server → CRDT algorithm → Yjs implementation → editor must integrate with Yjs → the quality of that integration matters for a production workspace product. @lexical/yjs is first-party (Meta develops both) — it's tested, supported, and updated together. y-prosemirror is maintained by a third party, creating a dependency risk for a core architectural integration.",
       "lesson_ref": "L10",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "ot-vs-crdt",
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +86,13 @@
       "explanation": "This is one of CRDT's key practical benefits. The Y.Doc continues accepting local operations offline — they're valid CRDT operations with unique identities. WebsocketProvider maintains an internal queue of unsent updates. On reconnect, it automatically flushes the queue. Remote peers apply incoming updates using Yjs's merge algorithm — because CRDT operations are commutative, the order in which queued vs live edits are applied doesn't matter.",
       "lesson_ref": "L11",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "lexical-yjs",
+        "crdt",
+        "yjs",
+        "ot-vs-crdt"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +108,13 @@
       "explanation": "With CollaborationPlugin, Yjs is the authoritative source of document state. The plugin bootstraps the editor from the Y.XmlFragment, which either contains the current collaborative document state (if other peers are connected or y-indexeddb has a local cache) or starts empty. Any pre-loaded editorState would be overwritten by this — but setting it to non-null first would cause a brief flash of wrong content or a state conflict.",
       "lesson_ref": "L11",
       "claim_ref": "C5",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "lexical-yjs",
+        "crdt",
+        "yjs",
+        "ot-vs-crdt"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +130,13 @@
       "explanation": "CRDT handles the correctness concern: any operation set applied in any order converges. But practical infrastructure needs remain: (1) A server enables peer discovery — two users editing the same doc need a meeting point. (2) When all peers go offline, a server stores the document state. (3) A peer reconnecting after a week would need to replay thousands of individual operations — a server-stored snapshot enables efficient sync. These are infrastructure concerns, not algorithmic ones.",
       "lesson_ref": "L10",
       "claim_ref": "C6",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "ot-vs-crdt",
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +155,13 @@
       },
       "lesson_ref": "L11",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "lexical-yjs",
+        "crdt",
+        "yjs",
+        "ot-vs-crdt"
+      ]
     },
     {
       "id": "Q08",
@@ -138,7 +180,14 @@
       },
       "lesson_ref": "L10-L11",
       "claim_ref": "C5",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "ot-vs-crdt",
+        "crdt",
+        "yjs",
+        "immutability",
+        "lexical-yjs"
+      ]
     },
     {
       "id": "Q09",
@@ -151,7 +200,14 @@
         "C": "High-level lifecycle described but component responsibilities not clearly attributed"
       },
       "lesson_ref": "L10-L11",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "ot-vs-crdt",
+        "crdt",
+        "yjs",
+        "immutability",
+        "lexical-yjs"
+      ]
     }
   ]
 }

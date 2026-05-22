@@ -20,7 +20,16 @@
       "explanation": "Service Layer = use case coordination (orchestration). Domain Model = business rules and invariants. Repository and Data Mapper address query abstraction and object-relational separation respectively. UoW handles transaction scope.",
       "lesson_ref": "L25",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "enterprise-pattern-stack",
+        "responsibility-layering",
+        "service-layer",
+        "domain-model",
+        "data-mapper",
+        "repository",
+        "unit-of-work"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +45,16 @@
       "explanation": "Responsibility layering means each pattern addresses a distinct force with no overlap. It prevents stacking because the test is 'which pressure does this pattern own?' — if another pattern already owns that pressure, one of them is redundant. A, C, D describe different concepts.",
       "lesson_ref": "L25",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "enterprise-pattern-stack",
+        "responsibility-layering",
+        "service-layer",
+        "domain-model",
+        "data-mapper",
+        "repository",
+        "unit-of-work"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +70,16 @@
       "explanation": "A structural enterprise stack without Domain Model richness is an Anemic Domain Model pattern — objects exist but hold no behavior. The symptom is rule duplication across services and no invariant protection. A, C, D describe different missing elements.",
       "lesson_ref": "L25",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "enterprise-pattern-stack",
+        "responsibility-layering",
+        "service-layer",
+        "domain-model",
+        "data-mapper",
+        "repository",
+        "unit-of-work"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +95,14 @@
       "explanation": "Undo/redo is Command's core lifecycle feature — execute() creates the action, undo() reverses it, a history stack manages the sequence. Observer handles notification fan-out; State handles mode transitions. No combination is needed for undo specifically.",
       "lesson_ref": "L26",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "workflow-pattern-stack",
+        "editor-composition",
+        "command-pattern",
+        "observer-pattern",
+        "state-pattern"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +118,14 @@
       "explanation": "The sequence is: user triggers a Command (the edit), execute() runs, then an event fires (Observer) to update all components. Command owns the action lifecycle; Observer owns the notification fan-out. No overlap. A is wrong — they naturally sequence. C, D conflate their responsibilities.",
       "lesson_ref": "L26",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "workflow-pattern-stack",
+        "editor-composition",
+        "command-pattern",
+        "observer-pattern",
+        "state-pattern"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +141,14 @@
       "explanation": "Accidental complexity is design-introduced difficulty. The detection test is: can a layer be removed without breaking any behavior? If yes, it is accidental structure. A, C, D describe other sources of complexity unrelated to pattern-over-application.",
       "lesson_ref": "L27",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "composition-heuristics",
+        "accidental-complexity",
+        "responsibility-layering",
+        "premature-indirection",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +164,14 @@
       "explanation": "The heuristic is pressure-driven and incremental: one pattern per one new real pressure. Proactive addition (A) and phase-based addition (C) are not pressure-first. Line counts (D) are a proxy, not an indicator of the actual force.",
       "lesson_ref": "L27",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "composition-heuristics",
+        "accidental-complexity",
+        "responsibility-layering",
+        "premature-indirection",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q08",
@@ -138,7 +193,14 @@
       },
       "lesson_ref": "L27",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "composition-heuristics",
+        "accidental-complexity",
+        "responsibility-layering",
+        "premature-indirection",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q09",
@@ -157,7 +219,14 @@
       },
       "lesson_ref": "L27",
       "claim_ref": "C6",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "composition-heuristics",
+        "accidental-complexity",
+        "responsibility-layering",
+        "premature-indirection",
+        "force-based-selection"
+      ]
     },
     {
       "id": "Q10",
@@ -170,7 +239,20 @@
         "C": "Recommends one approach without cost analysis or trigger example"
       },
       "lesson_ref": "L25-L27",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "enterprise-pattern-stack",
+        "responsibility-layering",
+        "service-layer",
+        "domain-model",
+        "data-mapper",
+        "repository",
+        "unit-of-work",
+        "composition-heuristics",
+        "accidental-complexity",
+        "premature-indirection",
+        "force-based-selection"
+      ]
     }
   ]
 }

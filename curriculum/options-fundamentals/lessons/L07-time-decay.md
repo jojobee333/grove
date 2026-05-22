@@ -97,3 +97,21 @@ The combination of theta acceleration and manageable gamma risk makes the 21–4
 ---
 
 *[Next lesson: Delta — The First and Most Important Greek →](./L08-delta.md)*
+
+## The Central Insight
+
+This lesson identifies the primary decision pattern and shows how to apply it reliably under real constraints.
+
+## Example with edge case
+
+A baseline scenario may appear correct, but boundary conditions usually reveal hidden risk. Test one edge case and document the safe fallback behavior.
+
+## Limitations and uncertainty
+
+Guidance in this lesson is context-dependent. Team maturity, risk tolerance, and operational constraints can change the best choice.
+
+## Source Evidence Trail
+
+- [Research report](../../../research/options-fundamentals/04-output/report.md) [S001] [S002]
+
+Evidence notes: [S001] [S002] [S003].

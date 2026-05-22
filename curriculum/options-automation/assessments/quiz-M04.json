@@ -1,0 +1,138 @@
+{
+  "course": "options-automation",
+  "module": "M04",
+  "title": "Automation in Practice",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "Q-A-M04-01",
+      "type": "mcq",
+      "question": "Your automated system checks a short covered call for rolling eligibility. The check returns: DTE=8, delta=0.35, net_roll_credit=−$0.15. What should the system do?",
+      "options": [
+        "Roll immediately — DTE is below 10 and delta is high",
+        "Do NOT roll — the net roll credit is negative (a debit would be paid to roll)",
+        "Roll only the delta condition triggers",
+        "Close the position entirely and open a new covered call"
+      ],
+      "answer": "Do NOT roll — the net roll credit is negative (a debit would be paid to roll)",
+      "explanation": "All three roll conditions must be met: DTE <= 10 ✓, delta >= 0.30 ✓, BUT net credit must be positive. A negative credit means you pay to extend the position — this compounds the loss. The system should NOT roll; it should either hold or close.",
+      "difficulty": "application",
+      "lesson_ref": "L10",
+      "concepts": [
+        "automated-rolling",
+        "roll-credit-check",
+        "roll-triggers",
+        "roll-execution",
+        "rolling",
+        "covered-call",
+        "cash-secured-put",
+        "position-register"
+      ]
+    },
+    {
+      "id": "Q-A-M04-02",
+      "type": "mcq",
+      "question": "In a backtest of a short iron condor strategy, you notice the backtest P&L is extremely high — far better than the live results later. What is the most likely cause?",
+      "options": [
+        "The strategy is genuinely better in theory than in practice",
+        "The backtest used mid-price fills instead of modeling bid-ask slippage",
+        "The backtest period was too short",
+        "Iron condors are only profitable in backtests"
+      ],
+      "answer": "The backtest used mid-price fills instead of modeling bid-ask slippage",
+      "explanation": "The most common backtest inflation is assuming mid-price fills. In live trading, you fill closer to the bid (selling) or ask (buying). For a spread with a $0.30 wide market, mid-price is $0.15 away from the real fill. Across many trades this materially overstates profitability.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "concepts": [
+        "backtesting",
+        "historical-option-data",
+        "backtest-loop",
+        "slippage",
+        "forward-bias",
+        "iron-condor",
+        "entry-conditions",
+        "stop-conditions"
+      ]
+    },
+    {
+      "id": "Q-A-M04-03",
+      "type": "mcq",
+      "question": "What is the purpose of running an automated options system in paper trading mode before live deployment?",
+      "options": [
+        "Paper trading generates the same profits as live trading with no risk",
+        "Paper trading validates the system's code and API integration without risking real capital",
+        "Paper trading is required by brokers for all automated strategies",
+        "Paper trading generates a backtest report automatically"
+      ],
+      "answer": "Paper trading validates the system's code and API integration without risking real capital",
+      "explanation": "Backtesting validates the strategy logic on historical data. Paper trading validates the system: order assembly, API calls, error handling, position tracker, risk manager — all running in real-time. Bugs that don't show up in backtesting appear in paper trading before they cost real money.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
+      "concepts": [
+        "system-integration",
+        "main-loop",
+        "monitoring",
+        "paper-trading",
+        "deployment-checklist",
+        "all-prior-automation-concepts"
+      ]
+    },
+    {
+      "id": "Q-A-M04-04",
+      "type": "mcq",
+      "question": "An automated iron condor backtest shows a max drawdown of 35% during a volatile period. What does this tell you about deploying the live system?",
+      "options": [
+        "Nothing — backtests are unreliable and should be ignored",
+        "The system will have exactly 35% drawdown in live trading",
+        "You need to set your real risk limits and position sizing to survive a drawdown exceeding 35%",
+        "The strategy is too risky to deploy and should be abandoned"
+      ],
+      "answer": "You need to set your real risk limits and position sizing to survive a drawdown exceeding 35%",
+      "explanation": "Historical drawdown is a lower bound, not a ceiling. Live conditions may produce worse drawdowns than the backtest period. Size positions such that a drawdown exceeding the historical maximum (e.g. 50%+) does not wipe the account or force premature strategy abandonment.",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "concepts": [
+        "backtesting",
+        "historical-option-data",
+        "backtest-loop",
+        "slippage",
+        "forward-bias",
+        "iron-condor",
+        "entry-conditions",
+        "stop-conditions"
+      ]
+    },
+    {
+      "id": "Q-A-M04-05",
+      "type": "short_answer",
+      "question": "Describe the main_loop() of a complete automated options system. List the steps executed in each iteration, the conditions that trigger each module, and any safeguards against runaway execution.",
+      "answer_key": "Steps per iteration: (1) Check market hours — skip if market closed. (2) Poll position tracker — fetch current quotes, update MTM and Greeks for all open positions. (3) Run risk manager — check exit conditions (profit target, stop loss, DTE exit, Greek limits) and close positions if triggered. (4) Run signal generator — check entry conditions for each watch-list ticker. (5) Run order executor for any new signals — verify no duplicate positions exist first. (6) Log all decisions and state. (7) Sleep for polling_interval (e.g. 5 minutes). Safeguards: max_trades_per_day counter, max_open_positions limit, circuit-breaker that halts new entries if daily drawdown exceeds threshold, all errors caught and logged rather than crashing the loop.",
+      "difficulty": "synthesis",
+      "lesson_ref": "L12",
+      "concepts": [
+        "system-integration",
+        "main-loop",
+        "monitoring",
+        "paper-trading",
+        "deployment-checklist",
+        "all-prior-automation-concepts"
+      ]
+    },
+    {
+      "id": "Q-M04-SR-06",
+      "type": "short_answer",
+      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "systematic-trading",
+        "automation-advantages",
+        "discretionary-vs-systematic",
+        "broker-api",
+        "market-data-feed",
+        "rest-api",
+        "authentication",
+        "rate-limits"
+      ]
+    }
+  ]
+}

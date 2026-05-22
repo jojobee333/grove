@@ -20,7 +20,13 @@
       "explanation": "NTLM authenticates by verifying the response to a challenge computed using the NTLM hash. The hash is functionally equivalent to the password for authentication purposes — possessing the hash is sufficient to authenticate. This is the fundamental design vulnerability. A is incorrect — NTLM hashes are not reversibly encrypted. C conflates different authentication protocols. D is not the mechanism.",
       "lesson_ref": "L15",
       "claim_ref": "C9",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "tls-versions",
+        "forward-secrecy",
+        "aead-encryption",
+        "cbc-attacks"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "Domain admins authenticating to key servers should use Kerberos from known workstations. NTLM from an unexpected IP is the primary PTH detection signature. The investigation should focus on 10.10.5.99: what process made the NTLM auth? (Sysmon Event 10 on 10.10.5.99 for LSASS around the same time). C cannot be assumed without confirmation. D would show LogonType=5.",
       "lesson_ref": "L15",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "tls-versions",
+        "forward-secrecy",
+        "aead-encryption",
+        "cbc-attacks"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,13 @@
       "explanation": "Kerberoasting requests RC4 tickets (EncryptionType=0x17) rather than AES (0x12) because RC4 is crackable offline. A sweep targeting multiple service accounts in a short window from one IP indicates automated Kerberoasting tooling. AES-encrypted tickets are not practically crackable. A identifies TGT requests (different attack). D identifies success but not the specific pattern.",
       "lesson_ref": "L15",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "tls-versions",
+        "forward-secrecy",
+        "aead-encryption",
+        "cbc-attacks"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +86,11 @@
       "explanation": "PowerShell Execution Policy restricts which .ps1 files can be run. It does not restrict interactive input, code entered via -Command, encoded command strings (`-EncodedCommand`), or IEX (Invoke-Expression). This is why execution policy is not a security boundary — Microsoft documented this explicitly. The effective detection is Script Block Logging (Event 4104).",
       "lesson_ref": "L16",
       "claim_ref": "C19",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "hash-functions",
+        "sha2-family"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +106,11 @@
       "explanation": "Effective layering requires each control to protect against a different mechanism. Passing one does not bypass another. An attacker with a stolen hash (bypasses password) still faces MFA. Even with credentials, they must pivot from a PAW. Even on a PAW with credentials, admin group membership has expired. Each control fails independently and is sufficient to interrupt the kill chain.",
       "lesson_ref": "L16",
       "claim_ref": "C19",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "hash-functions",
+        "sha2-family"
+      ]
     },
     {
       "id": "Q06",
@@ -103,7 +129,13 @@
       },
       "lesson_ref": "L15",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "tls-versions",
+        "forward-secrecy",
+        "aead-encryption",
+        "cbc-attacks"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +148,11 @@
         "C": "Acknowledges both prevention and detection without a structured argument or examples."
       },
       "lesson_ref": "L16",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "hash-functions",
+        "sha2-family"
+      ]
     }
   ]
 }

@@ -20,7 +20,11 @@
       "explanation": "BFS explores in layers: all nodes at distance 1, then 2, etc. The first time it reaches T, the path used is guaranteed to be via the minimum number of edges. DFS does not have this property — it may find a longer path first. Dijkstra's is needed for weighted graphs.",
       "lesson_ref": "L12",
       "claim_ref": "L12",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "bfs",
+        "tree-traversal"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +40,11 @@
       "explanation": "BST property: all left descendants < node < all right descendants. In-order (left, root, right) processes nodes in ascending order. This is the basis for BST-based sorting and finding the kth smallest element.",
       "lesson_ref": "L11",
       "claim_ref": "L11",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "tree-traversal",
+        "bst-invariant"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +60,12 @@
       "explanation": "Gray = on the current DFS call stack (currently being processed). An edge from U to gray V means V is an ancestor of U in the DFS tree — this creates a directed cycle. This is the cycle-detection mechanism in directed graph DFS.",
       "lesson_ref": "L13",
       "claim_ref": "L13",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "dfs",
+        "cycle-detection",
+        "tree-traversal"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +81,13 @@
       "explanation": "Kahn's adds a node to result only when its in-degree reaches 0. If len(result) < n, at least one node's in-degree never reached 0, which means it was part of a cycle where no node in the cycle could go first.",
       "lesson_ref": "L14",
       "claim_ref": "L14",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "topological-sort",
+        "bfs",
+        "dfs",
+        "cycle-detection"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +103,11 @@
       "explanation": "Multi-source BFS computes shortest distance from the nearest source in one pass. Example: '01 Matrix' finds the shortest distance to the nearest 0 for every cell. Single-source BFS would require running BFS from each source separately, giving O(S × (V+E)).",
       "lesson_ref": "L12",
       "claim_ref": "L12",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "bfs",
+        "tree-traversal"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +123,11 @@
       "explanation": "Post-order naturally computes two child results then derives the parent result: `return 1 + max(maxDepth(left), maxDepth(right))`. Both left and right results are needed before the parent can return. BFS level-order also works but requires more code.",
       "lesson_ref": "L11",
       "claim_ref": "L11",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "tree-traversal",
+        "bst-invariant"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +143,13 @@
       "explanation": "In topological order, if A depends on B, B must come first. DFS finishes B (and all its descendants) before finishing A — so B has a later finish time. Reversing means later-finish = earlier position, giving B before A.",
       "lesson_ref": "L14",
       "claim_ref": "L14",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "topological-sort",
+        "bfs",
+        "dfs",
+        "cycle-detection"
+      ]
     },
     {
       "id": "Q08",
@@ -133,7 +166,11 @@
         "partial_credit": "Identifies that nodes are revisited without explaining the cycle cause or consequence"
       },
       "lesson_ref": "L12",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "bfs",
+        "tree-traversal"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +187,13 @@
         "partial_credit": "Correctly addresses one requirement"
       },
       "lesson_ref": "L14",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "topological-sort",
+        "bfs",
+        "dfs",
+        "cycle-detection"
+      ]
     },
     {
       "id": "Q10",
@@ -163,7 +206,15 @@
         "C": "Describes one traversal well but not the other, or gives only vague 'usually BFS/DFS is better for X' answers"
       },
       "lesson_ref": "L11-L14",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "tree-traversal",
+        "bst-invariant",
+        "topological-sort",
+        "bfs",
+        "dfs",
+        "cycle-detection"
+      ]
     }
   ]
 }

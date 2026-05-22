@@ -20,7 +20,12 @@
       "explanation": "React 18's concurrent renderer can interrupt rendering mid-flight to handle a higher-priority update, then resume. If external state is mutable and changes between the interruption and resumption, components rendered before and after the interruption read different values from the 'same' state — different UI sections show inconsistent data. This is only possible with mutable state.",
       "lesson_ref": "L03",
       "claim_ref": "C4",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "immutability",
+        "concurrent-rendering",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "The gap problem: React renders, useEffect hasn't run yet to subscribe, state changes. Or: React renders, yields, external state changes, React resumes — useState still holds the old snapshot. useSyncExternalStore calls getSnapshot() during the render itself, guaranteeing the component sees the current state at render time. This is the fundamental fix for external store tearing.",
       "lesson_ref": "L03",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "immutability",
+        "concurrent-rendering",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "Commutativity is the key property for offline editing. If A+B = B+A, then two peers who each accumulated different sequences of operations while offline can, upon reconnecting, apply each other's operations in any order and arrive at the same document state. No central authority needs to serialize the operations — correct convergence is guaranteed by the operation structure itself.",
       "lesson_ref": "L04",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "Zustand's getSnapshot() returns the current state object. If set() mutates the existing object and returns it, getSnapshot() returns the same reference before and after the mutation. React uses reference equality: same reference = no change = no re-render. The user sees a frozen streaming UI even as tokens arrive. The fix: always return a new object from set to produce a new reference.",
       "lesson_ref": "L03",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "immutability",
+        "concurrent-rendering",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "Each Yjs operation outside a transaction immediately fires all observers and creates a binary update to broadcast. Two operations = two observer firings = two network updates. Inside transact(), all operations are batched: observers fire exactly once after the transaction commits, and remote peers receive one merged binary update. This is more efficient and produces cleaner observer logic.",
       "lesson_ref": "L04",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +125,12 @@
       "explanation": "Lexical's EditorState is read by multiple concurrent consumers: React re-renders it to produce DOM, the @lexical/yjs binding reads it to produce Yjs operations, the undo stack captures it for history. A mutable state could change between these reads. Freezing it means every consumer works from the same stable snapshot, and the editor.update() callback is the exclusive write path.",
       "lesson_ref": "L04",
       "claim_ref": "C5",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +149,12 @@
       },
       "lesson_ref": "L03",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "immutability",
+        "concurrent-rendering",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q08",
@@ -137,7 +172,12 @@
       },
       "lesson_ref": "L04",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "crdt",
+        "yjs",
+        "immutability"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +190,14 @@
         "C": "Makes the connection at a high level without explaining the enforcement mechanisms or failure modes"
       },
       "lesson_ref": "L03-L04",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "immutability",
+        "concurrent-rendering",
+        "typescript-strict-mode",
+        "crdt",
+        "yjs"
+      ]
     }
   ]
 }

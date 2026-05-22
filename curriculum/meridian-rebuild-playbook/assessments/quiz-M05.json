@@ -16,7 +16,17 @@
         "Zod → auth → workspace → Helmet → JSON → handler"
       ],
       "answer": "Helmet → CORS → rateLimit → JSON → auth → workspace → Zod → handler",
-      "explanation": "Security headers (Helmet) must be first. Rate limiting before body parsing (prevents large body DoS). Auth before workspace (workspace check requires knowing who the user is). Zod immediately before handler logic."
+      "explanation": "Security headers (Helmet) must be first. Rate limiting before body parsing (prevents large body DoS). Auth before workspace (workspace check requires knowing who the user is). Zod immediately before handler logic.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M05-Q2",
@@ -29,7 +39,17 @@
         "{ valid: false, errors: string[] }"
       ],
       "answer": "{ success: false, error: ZodError }",
-      "explanation": "safeParse never throws. It returns { success: true, data } on success and { success: false, error } on failure. The error is a ZodError with structured issue details."
+      "explanation": "safeParse never throws. It returns { success: true, data } on success and { success: false, error } on failure. The error is a ZodError with structured issue details.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M05-Q3",
@@ -42,21 +62,51 @@
         "From the JWT claims — never from anywhere else"
       ],
       "answer": "From req.params or verified middleware — never from req.body",
-      "explanation": "A client can put any workspaceId in req.body. Trusting it allows users to scope requests to workspaces they don't belong to. req.params is controlled by route patterns and verified by membership checks."
+      "explanation": "A client can put any workspaceId in req.body. Trusting it allows users to scope requests to workspaces they don't belong to. req.params is controlled by route patterns and verified by membership checks.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M05-Q4",
       "type": "short_answer",
       "question": "What is the four-parameter Express error handler signature, and what happens inside it for a ZodError vs a generic error?",
       "answer_key": "(err, req, res, next) => void. For a ZodError: return res.status(400).json({ errors: err.errors }). For AuthenticationError: return res.status(401). For AuthorizationError: return res.status(403). For all other errors: log the error, return res.status(500).json({ error: 'Internal server error' }).",
-      "rubric": "Full credit: correct four-parameter signature, 400 for Zod, correct status for at least two other error types, 500 fallback."
+      "rubric": "Full credit: correct four-parameter signature, 400 for Zod, correct status for at least two other error types, 500 fallback.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     },
     {
       "id": "M05-Q5",
       "type": "short_answer",
       "question": "Why is `SET LOCAL` required instead of `SET` in tenant middleware, and what goes wrong with `SET`?",
       "answer_key": "SET is session-level: the setting persists for the entire lifetime of the database connection. In a connection pool, connections are reused between requests. Using SET means the next request that reuses the connection inherits the previous request's workspace_id, causing cross-tenant context leakage. SET LOCAL is transaction-scoped and automatically resets when the transaction ends.",
-      "rubric": "Full credit: explains connection pool reuse AND transaction scope of SET LOCAL. Partial: mentions one but not both."
+      "rubric": "Full credit: explains connection pool reuse AND transaction scope of SET LOCAL. Partial: mentions one but not both.",
+      "concepts": [
+        "access-control-test",
+        "ai-action-trail",
+        "ai-input-sanitization",
+        "algorithm-selection",
+        "architectural-constraints",
+        "architecture-decision-records",
+        "atip-readiness",
+        "audit-logging"
+      ]
     }
   ]
 }

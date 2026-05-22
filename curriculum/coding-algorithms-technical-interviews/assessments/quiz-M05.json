@@ -20,7 +20,11 @@
       "explanation": "With `while lo < hi`, when the loop exits, `lo == hi`. The loop maintains: everything left of `lo` is False and everything from `lo` onward may be True. At termination, `lo` is the leftmost True position (or n if no True exists).",
       "lesson_ref": "L15",
       "claim_ref": "L15",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "binary-search",
+        "sorting-preprocessing"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +40,11 @@
       "explanation": "Binary search on answer space: lo = lower bound of valid answers (often 1 or 0), hi = upper bound + 1 (exclusive, e.g. max(piles)+1 in Koko problem). The monotone predicate ensures the standard leftmost-True template applies.",
       "lesson_ref": "L15",
       "claim_ref": "L15",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "binary-search",
+        "sorting-preprocessing"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +60,12 @@
       "explanation": "A min-heap of size K holds the K largest elements seen so far. The root is the smallest of those K elements — i.e. the Kth largest. For each new element: if larger than root, pop and push. O(log K) per insertion. Max-heap of size K would give the largest, not the Kth largest from root.",
       "lesson_ref": "L16",
       "claim_ref": "L16",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "heap",
+        "top-k-pattern",
+        "frequency-counting"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +81,12 @@
       "explanation": "Python has no built-in max-heap. The standard pattern: push `-value` to make larger values sort first (min-heap treats -10 as smaller than -5, so -10 is at root → actual max 10 is at root). Negate again on pop to recover the original value.",
       "lesson_ref": "L16",
       "claim_ref": "L16",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "heap",
+        "top-k-pattern",
+        "frequency-counting"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +102,10 @@
       "explanation": "Stack before index 3: [2, 1, 2] (indices 0,1,2). Process 4: pop while stack top < 4: pop 2 (NGE=4), pop 1 (NGE=4), pop 2 (NGE=4). Stack empty, push 4. Stack = [4]. 4 has no NGE yet since it hasn't been popped.",
       "lesson_ref": "L17",
       "claim_ref": "L17",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "monotonic-stack"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +121,10 @@
       "explanation": "Amortised analysis: over all n iterations of the outer for loop, each element is pushed exactly once and popped at most once. Total push+pop operations = O(2n) = O(n), regardless of how many pops happen per iteration.",
       "lesson_ref": "L17",
       "claim_ref": "L17",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "monotonic-stack"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +140,10 @@
       "explanation": "The monotonic stack recognition pattern: 'nearest element to the left/right that satisfies some ordering property (greater/smaller/equal).' Examples: Daily Temperatures (next warmer), Largest Rectangle in Histogram (nearest shorter bar), Next Greater Element.",
       "lesson_ref": "L17",
       "claim_ref": "L17",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "monotonic-stack"
+      ]
     },
     {
       "id": "Q08",
@@ -133,7 +160,11 @@
         "partial_credit": "Correctly describes one variant"
       },
       "lesson_ref": "L15",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "binary-search",
+        "sorting-preprocessing"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +181,12 @@
         "partial_credit": "States O(n) without justification but correctly describes when to use heapify"
       },
       "lesson_ref": "L16",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "heap",
+        "top-k-pattern",
+        "frequency-counting"
+      ]
     },
     {
       "id": "Q10",
@@ -163,7 +199,12 @@
         "C": "Accurately describes 2 of 3 tools or gives signals without concrete examples"
       },
       "lesson_ref": "L15-L17",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "binary-search",
+        "sorting-preprocessing",
+        "monotonic-stack"
+      ]
     }
   ]
 }

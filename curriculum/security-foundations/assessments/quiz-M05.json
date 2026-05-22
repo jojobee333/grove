@@ -20,7 +20,12 @@
       "explanation": "SUID causes the process to run with the file owner's effective UID (root in this case), regardless of who launches it. If custom_tool has any exploitable behaviour (shell spawn, arbitrary file read/write), it becomes a root escalation path. A and C are incorrect — SUID is specifically designed to elevate privileges for the caller. D is incorrect.",
       "lesson_ref": "L09",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "dns-c2-detection",
+        "dns-attacks",
+        "dns-architecture"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "vim allows shell escapes via `:!command` — any editor with this capability becomes a full shell if run as root. Combined with NOPASSWD (no password verification), this allows privilege escalation with zero friction. The intent was to allow nginx config editing, but vim as the tool grants unrestricted root shell access. A is not the core issue. C and D miss the escalation path.",
       "lesson_ref": "L09",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "dns-c2-detection",
+        "dns-attacks",
+        "dns-architecture"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,11 @@
       "explanation": "The FHS creates a predictable map: legitimate services live under /usr, /opt, /usr/local. Nothing legitimate runs long-term from /tmp. Any persistent process running from /tmp violates FHS norms and is anomalous. A is incorrect — /tmp executability depends on mount options (not guaranteed). C is incorrect — noexec is not a universal default. D is trivially bypassed.",
       "lesson_ref": "L10",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "symmetric-encryption",
+        "aes-modes"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +82,11 @@
       "explanation": "`find -mtime -1` returns files modified within the last 1 day. This is the correct incidentinvestigation command for filesystem timeline analysis. A lists all /etc files but does not filter by time. C is invalid syntax and won't work. D requires a pre-existing backup and is comparison-based, not a time filter.",
       "lesson_ref": "L10",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "symmetric-encryption",
+        "aes-modes"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +102,11 @@
       "explanation": "B correctly filters for failed password events, extracts field 11 (source IP in sshd log format), counts unique IPs, and sorts by frequency descending. A does not extract the IP field. C uses journalctl with field position that may vary and does not aggregate by count. D shows real-time failures but does not summarise.",
       "lesson_ref": "L10",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "symmetric-encryption",
+        "aes-modes"
+      ]
     },
     {
       "id": "Q06",
@@ -102,7 +124,12 @@
       },
       "lesson_ref": "L09",
       "claim_ref": "C4",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "dns-c2-detection",
+        "dns-attacks",
+        "dns-architecture"
+      ]
     },
     {
       "id": "Q07",
@@ -120,7 +147,11 @@
       },
       "lesson_ref": "L10",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "symmetric-encryption",
+        "aes-modes"
+      ]
     }
   ]
 }

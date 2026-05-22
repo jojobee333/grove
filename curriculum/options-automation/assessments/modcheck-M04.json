@@ -1,0 +1,26 @@
+{
+  "module": "M04",
+  "title": "Automation in Practice — Quick Check",
+  "questions": [
+    {
+      "id": "MC04-1",
+      "q": "What three conditions must ALL be true before an automated system rolls a covered call?",
+      "a": "1. DTE is at or below the roll threshold (e.g. ≤10 days). 2. The short call delta has risen above the threshold (e.g. ≥0.50). 3. The roll generates a net credit (rolling would produce positive cash flow). If any condition fails — especially the credit check — do not roll."
+    },
+    {
+      "id": "MC04-2",
+      "q": "What is the most common reason a backtest overstates options strategy profitability?",
+      "a": "Assuming mid-price fills without modeling bid-ask slippage. In live trading, actual fills are worse than mid-price. For options with wide spreads, this slippage can reduce apparent profitability by 20–40% over many trades."
+    },
+    {
+      "id": "MC04-3",
+      "q": "Why is paper trading an essential step before live deployment, even after a successful backtest?",
+      "a": "Backtesting validates strategy logic on historical data. Paper trading validates the live system: API connectivity, order assembly, error handling, real-time position tracking, and risk manager logic — all running against live market data without real capital at risk."
+    },
+    {
+      "id": "MC04-4",
+      "q": "What is the purpose of a circuit-breaker in the automated system's main loop?",
+      "a": "A circuit-breaker halts new position entries when a portfolio-level condition is breached — typically daily drawdown exceeding a threshold (e.g. −5%). It prevents the system from compounding losses by continuing to open new trades during an adverse market event."
+    }
+  ]
+}

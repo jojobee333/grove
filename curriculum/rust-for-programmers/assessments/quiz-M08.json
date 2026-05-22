@@ -20,7 +20,18 @@
       "explanation": "FnOnce closures consume a captured variable by moving it out. Since the value is gone after the first call, the closure can only be called once. Fn can be called any number of times; FnMut requires a mutable capture.",
       "lesson_ref": "L22",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "closure",
+        "closure-capture",
+        "move-closure",
+        "fn-trait",
+        "fn-mut-trait",
+        "fn-once-trait",
+        "higher-order",
+        "borrow",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +47,18 @@
       "explanation": "Iterator adapters are lazy: they return a new iterator struct but perform no computation until a consuming adaptor calls next(). This avoids allocating intermediate collections and lets the compiler optimize the entire chain into a single loop.",
       "lesson_ref": "L23",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "iterator-trait",
+        "next-method",
+        "lazy-iterator",
+        "iter",
+        "into-iter",
+        "iter-mut",
+        "consuming-adaptor",
+        "trait",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +74,19 @@
       "explanation": ".enumerate() wraps each element in a (index, value) tuple, where index is a usize starting at 0. This is the idiomatic way to iterate with position: `for (i, val) in v.iter().enumerate() { ... }`",
       "lesson_ref": "L24",
       "claim_ref": "C6",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "map-adaptor",
+        "filter-adaptor",
+        "enumerate",
+        "zip",
+        "flat-map",
+        "collect",
+        "iterator-chain",
+        "closure",
+        "hashmap",
+        "consuming-adaptor"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +102,18 @@
       "explanation": ".iter() borrows the Vec and yields shared references &T. .into_iter() consumes the Vec (takes ownership) and yields owned values T. After .into_iter(), the original Vec can no longer be used.",
       "lesson_ref": "L23",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "iterator-trait",
+        "next-method",
+        "lazy-iterator",
+        "iter",
+        "into-iter",
+        "iter-mut",
+        "consuming-adaptor",
+        "trait",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +129,19 @@
       "explanation": ".collect() is a consuming adaptor that drives the entire iterator chain, calling next() until exhausted, and assembles the results into the specified collection type. Without a consuming adaptor, the chain does nothing.",
       "lesson_ref": "L24",
       "claim_ref": "C6",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "map-adaptor",
+        "filter-adaptor",
+        "enumerate",
+        "zip",
+        "flat-map",
+        "collect",
+        "iterator-chain",
+        "closure",
+        "hashmap",
+        "consuming-adaptor"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +157,19 @@
       "explanation": ".filter_map(|x| x) calls the closure on each element; if it returns Some(v), v is included; if None, the element is skipped. Options A panics on None; option B works but is verbose; option C (flat_map) works here but filter_map is more idiomatic.",
       "lesson_ref": "L24",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "map-adaptor",
+        "filter-adaptor",
+        "enumerate",
+        "zip",
+        "flat-map",
+        "collect",
+        "iterator-chain",
+        "closure",
+        "hashmap",
+        "consuming-adaptor"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +188,19 @@
       },
       "lesson_ref": "L24",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "map-adaptor",
+        "filter-adaptor",
+        "enumerate",
+        "zip",
+        "flat-map",
+        "collect",
+        "iterator-chain",
+        "closure",
+        "hashmap",
+        "consuming-adaptor"
+      ]
     },
     {
       "id": "Q08",
@@ -138,7 +219,18 @@
       },
       "lesson_ref": "L22",
       "claim_ref": "C6",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "closure",
+        "closure-capture",
+        "move-closure",
+        "fn-trait",
+        "fn-mut-trait",
+        "fn-once-trait",
+        "higher-order",
+        "borrow",
+        "ownership-rules"
+      ]
     },
     {
       "id": "Q09",
@@ -151,7 +243,27 @@
         "C": "Describes lazy evaluation but doesn't connect to zero-cost or inlining."
       },
       "lesson_ref": "L23-L24",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "iterator-trait",
+        "next-method",
+        "lazy-iterator",
+        "iter",
+        "into-iter",
+        "iter-mut",
+        "consuming-adaptor",
+        "trait",
+        "ownership-rules",
+        "map-adaptor",
+        "filter-adaptor",
+        "enumerate",
+        "zip",
+        "flat-map",
+        "collect",
+        "iterator-chain",
+        "closure",
+        "hashmap"
+      ]
     }
   ]
 }

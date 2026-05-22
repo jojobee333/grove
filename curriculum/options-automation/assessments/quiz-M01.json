@@ -1,0 +1,132 @@
+{
+  "course": "options-automation",
+  "module": "M01",
+  "title": "The Automation Foundation",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "Q-A-M01-01",
+      "type": "mcq",
+      "question": "Which of the following best describes 'discretionary drift' in manual options trading?",
+      "options": [
+        "The natural widening of bid-ask spreads in low-volume markets",
+        "Gradual deviation from a strategy's rules due to emotion or recent results",
+        "The increase in option premium as expiration approaches",
+        "The difference between theoretical and actual fill prices"
+      ],
+      "answer": "Gradual deviation from a strategy's rules due to emotion or recent results",
+      "explanation": "Discretionary drift describes how traders gradually bend their own rules — holding losing positions too long, skipping valid entries, or moving stop levels. Automation eliminates this by executing coded rules without exception.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "concepts": [
+        "systematic-trading",
+        "automation-advantages",
+        "discretionary-vs-systematic"
+      ]
+    },
+    {
+      "id": "Q-A-M01-02",
+      "type": "mcq",
+      "question": "A broker API returns HTTP 429 when your system makes a market data request. What should your system do?",
+      "options": [
+        "Retry immediately with the same request",
+        "Wait with exponential backoff and retry",
+        "Switch to a different broker API",
+        "Place the order using a market order instead"
+      ],
+      "answer": "Wait with exponential backoff and retry",
+      "explanation": "HTTP 429 = Too Many Requests (rate limit exceeded). The correct pattern is exponential backoff: wait, then retry with increasing delays (e.g. 1s, 2s, 4s). Retrying immediately will cause more 429s and may result in temporary IP bans.",
+      "difficulty": "application",
+      "lesson_ref": "L02",
+      "concepts": [
+        "broker-api",
+        "market-data-feed",
+        "rest-api",
+        "authentication",
+        "rate-limits",
+        "systematic-trading"
+      ]
+    },
+    {
+      "id": "Q-A-M01-03",
+      "type": "mcq",
+      "question": "You are building an automated iron condor system. Which delta targets are appropriate for the two short strikes?",
+      "options": [
+        "0.50 delta (ATM) on both sides",
+        "0.01 delta (deep OTM) on both sides",
+        "0.15–0.20 delta on each short strike",
+        "Any delta — just pick the highest premium"
+      ],
+      "answer": "0.15–0.20 delta on each short strike",
+      "explanation": "A 0.15–0.20 delta corresponds to approximately 15–20% probability of expiring ITM, providing a wide profit zone. ATM options would create too narrow a profit zone; deep OTM options collect negligible premium. Delta targeting is the standard programmatic strike selection method.",
+      "difficulty": "application",
+      "lesson_ref": "L03",
+      "concepts": [
+        "option-chain-structure",
+        "chain-filtering",
+        "strike-selection",
+        "expiry-selection",
+        "broker-api",
+        "moneyness",
+        "delta"
+      ]
+    },
+    {
+      "id": "Q-A-M01-04",
+      "type": "mcq",
+      "question": "When programmatically selecting an expiration for an automated options strategy, what is the preferred DTE window?",
+      "options": [
+        "0–7 DTE (weeklies only)",
+        "21–45 DTE",
+        "90–120 DTE",
+        "The furthest available expiration"
+      ],
+      "answer": "21–45 DTE",
+      "explanation": "The 21–45 DTE window balances theta decay rate (fast enough to collect premium efficiently) with time buffer (enough DTE to manage positions before expiration). Options under 21 DTE have gamma risk that's hard to manage; over 45 DTE collects premium too slowly.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L03",
+      "concepts": [
+        "option-chain-structure",
+        "chain-filtering",
+        "strike-selection",
+        "expiry-selection",
+        "broker-api",
+        "moneyness",
+        "delta"
+      ]
+    },
+    {
+      "id": "Q-A-M01-05",
+      "type": "short_answer",
+      "question": "Describe the minimal set of steps a Python function `fetch_and_filter_chain(ticker, target_dte_min, target_dte_max, delta_target)` should perform to return a filtered option chain ready for strike selection.",
+      "answer_key": "1. Authenticate and call the broker API chain endpoint for the ticker. 2. Filter expirations to those within [target_dte_min, target_dte_max] days. 3. Select the expiration with the most OI (most liquid) within the window. 4. For each option in that expiration, keep only contracts where abs(delta) is within a range around delta_target (e.g. ±0.05). 5. Return the filtered list sorted by delta (descending for calls, ascending absolute value for puts).",
+      "difficulty": "synthesis",
+      "lesson_ref": "L03",
+      "concepts": [
+        "option-chain-structure",
+        "chain-filtering",
+        "strike-selection",
+        "expiry-selection",
+        "broker-api",
+        "moneyness",
+        "delta"
+      ]
+    },
+    {
+      "id": "Q-M01-SR-06",
+      "type": "short_answer",
+      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "systematic-trading",
+        "automation-advantages",
+        "discretionary-vs-systematic",
+        "broker-api",
+        "market-data-feed",
+        "rest-api",
+        "authentication",
+        "rate-limits"
+      ]
+    }
+  ]
+}

@@ -20,7 +20,12 @@
       "explanation": "Without the `if __name__ == '__main__'` guard, `main()` is a module-level call that runs on every import. When the test file imports from myscript, `main()` executes immediately, triggering all its side effects (network calls, file writes, etc.). This is why the guard is required for testability.",
       "lesson_ref": "L03",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "script-structure",
+        "main-guard",
+        "pyproject-config"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "logging.basicConfig() is a no-op if root logger handlers already exist. If called before argument parsing, it uses the default level (WARNING). The subsequent call with args.log_level is ignored. This means --log-level DEBUG would have no effect, breaking level-controlled observability.",
       "lesson_ref": "L03",
       "claim_ref": "C5",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "script-structure",
+        "main-guard",
+        "pyproject-config"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,13 @@
       "explanation": "print() always produces output and carries no metadata. Logging output can be filtered by level at runtime (--log-level WARNING suppresses INFO), automatically includes timestamp and source module, and can be redirected to files/rotating handlers. B is partially true but not the primary issue. D is a minor concern, not the core difference.",
       "lesson_ref": "L04",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "structured-logging",
+        "log-levels",
+        "module-logger",
+        "script-structure"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +84,12 @@
       "explanation": "asyncio.run(main()) is the canonical pattern for async scripts since Python 3.7. It creates an event loop, runs the coroutine to completion, and closes the loop. asyncio.run() is not deprecated — loop.run_until_complete() is the older pattern it replaced.",
       "lesson_ref": "L03",
       "claim_ref": "C5",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "script-structure",
+        "main-guard",
+        "pyproject-config"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +105,13 @@
       "explanation": "basicConfig() configures the root logger, which is shared across the entire process. A library calling basicConfig() runs before the importing application can configure its own logging. The application's subsequent basicConfig() call is a no-op (handlers already exist), so the library has permanently configured all logging, including the application's own loggers.",
       "lesson_ref": "L04",
       "claim_ref": "C4",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "structured-logging",
+        "log-levels",
+        "module-logger",
+        "script-structure"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +127,13 @@
       "explanation": "With %-style formatting, the string is only built if the message will actually be emitted. At WARNING level, DEBUG messages are discarded before formatting — expensive_fn() is still called (that's the argument), but str() conversion is deferred. With f-strings (A and D), the full string is built and expensive_fn() is evaluated before the logger even checks the level.",
       "lesson_ref": "L04",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "structured-logging",
+        "log-levels",
+        "module-logger",
+        "script-structure"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +152,12 @@
       },
       "lesson_ref": "L03",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "script-structure",
+        "main-guard",
+        "pyproject-config"
+      ]
     },
     {
       "id": "Q08",
@@ -137,7 +175,13 @@
       },
       "lesson_ref": "L04",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "structured-logging",
+        "log-levels",
+        "module-logger",
+        "script-structure"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +194,15 @@
         "C": "Simply restates that the skeleton is best practice without engaging with the specific objection"
       },
       "lesson_ref": "L03-L04",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "script-structure",
+        "main-guard",
+        "pyproject-config",
+        "structured-logging",
+        "log-levels",
+        "module-logger"
+      ]
     }
   ]
 }

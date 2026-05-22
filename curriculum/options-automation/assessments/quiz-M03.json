@@ -1,0 +1,138 @@
+{
+  "course": "options-automation",
+  "module": "M03",
+  "title": "Position Management and Risk",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "Q-A-M03-01",
+      "type": "mcq",
+      "question": "Your automated position tracker records a short iron condor entered for $2.50 credit. The current MTM value of all four legs combined is $1.25. What is the unrealized P&L?",
+      "options": [
+        "−$1.25 (loss)",
+        "+$1.25 (profit)",
+        "+$2.50 (profit)",
+        "−$2.50 (loss)"
+      ],
+      "answer": "+$1.25 (profit)",
+      "explanation": "Unrealized P&L for a short position = credit received − current MTM cost to close = $2.50 − $1.25 = +$1.25. The position has decayed 50% in value, which is a standard profit target trigger for iron condors.",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "concepts": [
+        "position-register",
+        "pnl-tracking",
+        "mark-to-market",
+        "position-polling",
+        "broker-api",
+        "multi-leg-order"
+      ]
+    },
+    {
+      "id": "Q-A-M03-02",
+      "type": "mcq",
+      "question": "Which of the following is a 'hard stop' condition that should override ALL other logic in an automated risk manager?",
+      "options": [
+        "The underlying has moved 1% against the short strike",
+        "The position has lost 200% of the credit received (max loss reached)",
+        "DTE has dropped to 21 days",
+        "IV rank has fallen below 30"
+      ],
+      "answer": "The position has lost 200% of the credit received (max loss reached)",
+      "explanation": "A hard stop is an unconditional close trigger. Losing 200% of credit (the typical max loss rule) means the spread has moved significantly against you and further holding risks more. DTE of 21 and IV changes are management considerations, not unconditional stops.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "concepts": [
+        "position-sizing",
+        "max-loss-rule",
+        "stop-conditions",
+        "portfolio-limits",
+        "kelly-criterion",
+        "pnl-tracking",
+        "defined-risk"
+      ]
+    },
+    {
+      "id": "Q-A-M03-03",
+      "type": "mcq",
+      "question": "Your portfolio has 5 open iron condors. You calculate portfolio delta = +0.45 per $10K notional, exceeding your +0.30 limit. What is the appropriate automated response?",
+      "options": [
+        "Close all positions immediately",
+        "Do nothing — delta will naturally return to zero at expiration",
+        "Add a delta-reducing hedge (e.g. small long put position) or close the most delta-offending position",
+        "Open more iron condors on different underlyings to average out the delta"
+      ],
+      "answer": "Add a delta-reducing hedge (e.g. small long put position) or close the most delta-offending position",
+      "explanation": "When portfolio delta exceeds the configured limit, the system should reduce directional exposure. The least disruptive approach is a small hedge (e.g. buying a cheap put). Alternatively, close the position contributing the most delta. Opening more positions adds more risk, not less.",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "concepts": [
+        "portfolio-delta",
+        "portfolio-vega",
+        "greek-aggregation",
+        "delta-neutrality",
+        "greek-limits",
+        "delta",
+        "gamma",
+        "vega",
+        "theta",
+        "position-register"
+      ]
+    },
+    {
+      "id": "Q-A-M03-04",
+      "type": "mcq",
+      "question": "You are sizing a new iron condor position. Your portfolio is $50K, maximum per-trade risk is 2%, and the max loss per contract is $350. How many contracts should your system open?",
+      "options": [
+        "1 contract",
+        "2 contracts",
+        "7 contracts",
+        "14 contracts"
+      ],
+      "answer": "2 contracts",
+      "explanation": "Max capital at risk per trade = 2% × $50K = $1,000. Max loss per contract = $350. Max contracts = floor($1,000 / $350) = 2.86 → round down to 2. Never round up — that would exceed the risk limit.",
+      "difficulty": "application",
+      "lesson_ref": "L08",
+      "concepts": [
+        "position-sizing",
+        "max-loss-rule",
+        "stop-conditions",
+        "portfolio-limits",
+        "kelly-criterion",
+        "pnl-tracking",
+        "defined-risk"
+      ]
+    },
+    {
+      "id": "Q-A-M03-05",
+      "type": "short_answer",
+      "question": "Describe the data structure of a position register entry for a short iron condor. Include at minimum: the fields needed for P&L tracking, Greeks monitoring, and the exit condition check.",
+      "answer_key": "Minimum fields: position_id, underlying, entry_date, expiration_date, dte_at_entry, legs: [{side: 'short'|'long', type: 'call'|'put', strike, fill_price}], net_credit_received, current_mtm, unrealized_pnl, portfolio_delta_contribution, portfolio_theta_contribution, status: 'open'|'closed', close_trigger (profit_target|stop_loss|dte_exit|manual). The exit condition check needs: (unrealized_pnl >= net_credit_received * 0.50) → profit target; (unrealized_pnl <= -net_credit_received * 2.00) → stop loss; (current_dte <= 7) → DTE exit.",
+      "difficulty": "synthesis",
+      "lesson_ref": "L07",
+      "concepts": [
+        "position-register",
+        "pnl-tracking",
+        "mark-to-market",
+        "position-polling",
+        "broker-api",
+        "multi-leg-order"
+      ]
+    },
+    {
+      "id": "Q-M03-SR-06",
+      "type": "short_answer",
+      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "systematic-trading",
+        "automation-advantages",
+        "discretionary-vs-systematic",
+        "broker-api",
+        "market-data-feed",
+        "rest-api",
+        "authentication",
+        "rate-limits"
+      ]
+    }
+  ]
+}

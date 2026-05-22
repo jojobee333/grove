@@ -1,0 +1,413 @@
+{
+  "slug": "options-strategies",
+  "concepts": [
+    {
+      "id": "call-option",
+      "title": "Call Option (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L02", "L07"],
+      "assessment_sources": []
+    },
+    {
+      "id": "put-option",
+      "title": "Put Option (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L02", "L07"],
+      "assessment_sources": []
+    },
+    {
+      "id": "implied-volatility",
+      "title": "Implied Volatility (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L03", "L04", "L08", "L09", "L10", "L11"],
+      "assessment_sources": []
+    },
+    {
+      "id": "theta",
+      "title": "Theta — Time Decay (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L03", "L04", "L05", "L06", "L08", "L09", "L10", "L11"],
+      "assessment_sources": []
+    },
+    {
+      "id": "short-call",
+      "title": "Short Call (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L04"],
+      "assessment_sources": []
+    },
+    {
+      "id": "short-put",
+      "title": "Short Put (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L05"],
+      "assessment_sources": []
+    },
+    {
+      "id": "max-loss-max-gain",
+      "title": "Max Loss / Max Gain (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L07"],
+      "assessment_sources": []
+    },
+    {
+      "id": "vega",
+      "title": "Vega — Volatility Sensitivity (prerequisite)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L10"],
+      "assessment_sources": []
+    },
+    {
+      "id": "strategy-classification",
+      "title": "Strategy Classification Matrix",
+      "depends_on": [],
+      "introduced_in": ["L01"],
+      "reinforced_in": ["L02", "L03"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "market-outlook",
+      "title": "Market Outlook (Directional + Volatility)",
+      "depends_on": [],
+      "introduced_in": ["L01"],
+      "reinforced_in": ["L02", "L03", "L10", "L11"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "risk-defined-strategy",
+      "title": "Risk-Defined vs. Open-Ended Strategies",
+      "depends_on": ["strategy-classification"],
+      "introduced_in": ["L01"],
+      "reinforced_in": ["L07", "L08", "L09"],
+      "assessment_sources": ["M01", "M03"]
+    },
+    {
+      "id": "bull-call-spread",
+      "title": "Bull Call Spread",
+      "depends_on": ["strategy-classification"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L07"],
+      "assessment_sources": ["M01", "M03"]
+    },
+    {
+      "id": "bear-put-spread",
+      "title": "Bear Put Spread",
+      "depends_on": ["strategy-classification"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L07"],
+      "assessment_sources": ["M01", "M03"]
+    },
+    {
+      "id": "married-put",
+      "title": "Married Put",
+      "depends_on": ["strategy-classification"],
+      "introduced_in": ["L02"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "collar",
+      "title": "Collar Strategy",
+      "depends_on": ["strategy-classification"],
+      "introduced_in": ["L02"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "iron-condor-overview",
+      "title": "Iron Condor (Overview)",
+      "depends_on": ["strategy-classification", "market-outlook"],
+      "introduced_in": ["L03"],
+      "reinforced_in": ["L09", "L12"],
+      "assessment_sources": ["M01", "M03"]
+    },
+    {
+      "id": "butterfly",
+      "title": "Butterfly Spread",
+      "depends_on": ["strategy-classification"],
+      "introduced_in": ["L03"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "straddle-overview",
+      "title": "Straddle (Overview)",
+      "depends_on": ["strategy-classification", "market-outlook"],
+      "introduced_in": ["L03"],
+      "reinforced_in": ["L10", "L11"],
+      "assessment_sources": ["M01", "M04"]
+    },
+    {
+      "id": "strangle-overview",
+      "title": "Strangle (Overview)",
+      "depends_on": ["strategy-classification", "market-outlook"],
+      "introduced_in": ["L03"],
+      "reinforced_in": ["L11"],
+      "assessment_sources": ["M01", "M04"]
+    },
+    {
+      "id": "covered-call",
+      "title": "Covered Call",
+      "depends_on": ["strategy-classification"],
+      "introduced_in": ["L04"],
+      "reinforced_in": ["L06", "L12"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "covered-call-pnl",
+      "title": "Covered Call P&L Calculation",
+      "depends_on": ["covered-call"],
+      "introduced_in": ["L04"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "capped-upside",
+      "title": "Capped Upside in Covered Calls",
+      "depends_on": ["covered-call"],
+      "introduced_in": ["L04"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "cash-secured-put",
+      "title": "Cash-Secured Put",
+      "depends_on": ["covered-call"],
+      "introduced_in": ["L05"],
+      "reinforced_in": ["L06", "L12"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "put-call-parity-practical",
+      "title": "Put-Call Parity (Practical Application)",
+      "depends_on": ["covered-call", "cash-secured-put"],
+      "introduced_in": ["L05"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "acquisition-strategy",
+      "title": "Using CSP to Acquire Stock at a Discount",
+      "depends_on": ["cash-secured-put"],
+      "introduced_in": ["L05"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "rolling-options",
+      "title": "Rolling Options Positions",
+      "depends_on": ["covered-call", "cash-secured-put"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "roll-out",
+      "title": "Rolling Out (to Later Expiration)",
+      "depends_on": ["rolling-options"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "roll-up",
+      "title": "Rolling Up (to Higher Strike)",
+      "depends_on": ["rolling-options"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "roll-down",
+      "title": "Rolling Down (to Lower Strike)",
+      "depends_on": ["rolling-options"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "vertical-spread",
+      "title": "Vertical Spread (General)",
+      "depends_on": ["risk-defined-strategy"],
+      "introduced_in": ["L07"],
+      "reinforced_in": ["L08", "L09"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "bull-call-spread-mechanics",
+      "title": "Bull Call Spread Mechanics & Calculations",
+      "depends_on": ["vertical-spread", "bull-call-spread"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "bear-put-spread-mechanics",
+      "title": "Bear Put Spread Mechanics & Calculations",
+      "depends_on": ["vertical-spread", "bear-put-spread"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "net-debit",
+      "title": "Net Debit (Spread Entry Cost)",
+      "depends_on": ["vertical-spread"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "bull-put-spread",
+      "title": "Bull Put Spread",
+      "depends_on": ["vertical-spread"],
+      "introduced_in": ["L08"],
+      "reinforced_in": ["L09"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "bear-call-spread",
+      "title": "Bear Call Spread",
+      "depends_on": ["vertical-spread"],
+      "introduced_in": ["L08"],
+      "reinforced_in": ["L09"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "net-credit",
+      "title": "Net Credit (Spread Entry Income)",
+      "depends_on": ["vertical-spread"],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "credit-spread-mechanics",
+      "title": "Credit Spread Mechanics & Calculations",
+      "depends_on": ["bull-put-spread", "bear-call-spread"],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "iron-condor",
+      "title": "Iron Condor (Full Mechanics)",
+      "depends_on": ["bull-put-spread", "bear-call-spread", "iron-condor-overview"],
+      "introduced_in": ["L09"],
+      "reinforced_in": ["L12"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "iron-condor-pnl",
+      "title": "Iron Condor P&L and Profit Zone",
+      "depends_on": ["iron-condor"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "profit-zone",
+      "title": "Profit Zone (Between Short Strikes)",
+      "depends_on": ["iron-condor"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "wings",
+      "title": "Wings (Protective Long Options in Condor/Butterfly)",
+      "depends_on": ["iron-condor"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "straddle",
+      "title": "Straddle (Full Mechanics)",
+      "depends_on": ["straddle-overview"],
+      "introduced_in": ["L10"],
+      "reinforced_in": ["L11", "L12"],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "straddle-breakeven",
+      "title": "Straddle Breakeven Calculation",
+      "depends_on": ["straddle"],
+      "introduced_in": ["L10"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "volatility-buying",
+      "title": "Volatility-Buying Strategies",
+      "depends_on": ["straddle", "strangle"],
+      "introduced_in": ["L10"],
+      "reinforced_in": ["L11"],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "strangle",
+      "title": "Strangle (Full Mechanics)",
+      "depends_on": ["straddle", "strangle-overview"],
+      "introduced_in": ["L11"],
+      "reinforced_in": ["L12"],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "strangle-breakeven",
+      "title": "Strangle Breakeven Calculation",
+      "depends_on": ["strangle"],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "otm-strangle",
+      "title": "OTM Strangle vs. Straddle Trade-off",
+      "depends_on": ["strangle", "straddle"],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "strategy-as-code",
+      "title": "Expressing Strategy Rules as Code",
+      "depends_on": ["covered-call", "iron-condor", "straddle", "strangle"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "entry-rules",
+      "title": "Entry Conditions as Code Rules",
+      "depends_on": ["strategy-as-code"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "exit-rules",
+      "title": "Exit Conditions as Code Rules",
+      "depends_on": ["strategy-as-code"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "automation-readiness",
+      "title": "Strategy Automation Readiness",
+      "depends_on": ["entry-rules", "exit-rules"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    }
+  ]
+}

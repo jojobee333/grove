@@ -8,9 +8,28 @@
       "id": "q01",
       "type": "mcq",
       "prompt": "What is the output order? console.log('A'); setTimeout(()=>console.log('C'),0); Promise.resolve().then(()=>console.log('B'));",
-      "options": ["A, B, C", "A, C, B", "B, A, C", "C, A, B"],
+      "options": [
+        "A, B, C",
+        "A, C, B",
+        "B, A, C",
+        "C, A, B"
+      ],
       "correct": 0,
-      "explanation": "A is synchronous. B is a microtask (Promise.then) — runs before the next macrotask. C is a macrotask (setTimeout)."
+      "explanation": "A is synchronous. B is a microtask (Promise.then) — runs before the next macrotask. C is a macrotask (setTimeout).",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q02",
@@ -23,7 +42,21 @@
         "When more than half reject"
       ],
       "correct": 1,
-      "explanation": "Promise.all rejects immediately when any promise rejects. Promise.allSettled waits for all and never rejects."
+      "explanation": "Promise.all rejects immediately when any promise rejects. Promise.allSettled waits for all and never rejects.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q03",
@@ -36,7 +69,21 @@
         "await is not valid inside forEach"
       ],
       "correct": 1,
-      "explanation": "forEach ignores returned Promises. It fires all async callbacks concurrently and moves on. Use for...of with await for sequential execution."
+      "explanation": "forEach ignores returned Promises. It fires all async callbacks concurrently and moves on. Use for...of with await for sequential execution.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q04",
@@ -49,7 +96,21 @@
         "They always run in parallel automatically"
       ],
       "correct": 1,
-      "explanation": "Awaiting sequentially (option A) runs them in series. Promise.all starts both simultaneously and awaits both results."
+      "explanation": "Awaiting sequentially (option A) runs them in series. Promise.all starts both simultaneously and awaits both results.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q05",
@@ -62,21 +123,84 @@
         "Processes pending I/O only"
       ],
       "correct": 2,
-      "explanation": "After each macrotask completes, the event loop runs ALL pending microtasks before picking up the next macrotask."
+      "explanation": "After each macrotask completes, the event loop runs ALL pending microtasks before picking up the next macrotask.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q06",
       "type": "short_answer",
       "prompt": "Write an async function that fetches a user and their posts in parallel and returns both.",
-      "answer_key": "async function getUserWithPosts(id) {\n  const [user, posts] = await Promise.all([fetchUser(id), fetchPosts(id)]);\n  return { user, posts };\n}"
+      "answer_key": "async function getUserWithPosts(id) {\n  const [user, posts] = await Promise.all([fetchUser(id), fetchPosts(id)]);\n  return { user, posts };\n}",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
     },
     {
       "id": "q07",
       "type": "mcq",
       "prompt": "An async function always returns:",
-      "options": ["The returned value directly", "A Promise", "void", "A generator"],
+      "options": [
+        "The returned value directly",
+        "A Promise",
+        "void",
+        "A generator"
+      ],
       "correct": 1,
-      "explanation": "async functions always return a Promise, even if you return a plain value or never explicitly return."
+      "explanation": "async functions always return a Promise, even if you return a plain value or never explicitly return.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof",
+        "js-type-coercion",
+        "js-strict-equality",
+        "js-array-methods",
+        "js-spread-rest"
+      ]
+    },
+    {
+      "id": "Q-M06-SR-08",
+      "type": "short_answer",
+      "prompt": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "host-environments",
+        "js-engine",
+        "ts-erased-types",
+        "js-var-hoisting",
+        "js-tdz",
+        "js-block-scope",
+        "js-primitive-types",
+        "js-typeof"
+      ]
     }
   ]
 }

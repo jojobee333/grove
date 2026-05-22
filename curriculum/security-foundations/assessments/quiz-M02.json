@@ -20,7 +20,12 @@
       "explanation": "DGA malware generates hundreds of pseudo-random domain names and queries them until one resolves. High NXDOMAIN rate + algorithmically-named domains + burst query pattern is the signature. A is plausible but wouldn't produce algorithmically-named domains. C produces different patterns. D produces IP addresses as queries, not random hostnames.",
       "lesson_ref": "L03",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "DNS responses are authenticated only by matching them to the outgoing query's UDP source port and transaction ID. Both are 16-bit values. Guessing both correctly (or exhausting the space) wins the race. Without port randomisation, an attacker needs to guess only the transaction ID. A, C, and D are not the authentication fields DNS uses.",
       "lesson_ref": "L03",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "CAA records specify which CAs are permitted to issue certificates for the domain. Compliant CAs check CAA before issuance. SPF and DMARC restrict email senders, not certificate issuance. DNSSEC authenticates DNS responses but does not restrict certificate issuance.",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "tcp-attacks",
+        "protocol-attack-surface",
+        "trust-assumption-model"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "Sysmon Event 22 logs the querying process (with image path), the query string, and DNS response. Windows DNS Server log records queries by client IP only — no process attribution. Firewall logs capture connection-level data. Event 4624 is a logon event, unrelated to DNS.",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "tcp-attacks",
+        "protocol-attack-surface",
+        "trust-assumption-model"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "A zone transfer (AXFR) replicates the complete zone database, including all A, CNAME, MX, and other records — a full topology map. This is designed for legitimate secondary server replication. A, C, and D are not part of zone transfer data.",
       "lesson_ref": "L03",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q06",
@@ -101,7 +126,12 @@
       },
       "lesson_ref": "L03",
       "claim_ref": "C2",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q07",
@@ -118,7 +148,12 @@
       },
       "lesson_ref": "L03",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     }
   ]
 }

@@ -20,7 +20,13 @@
       "explanation": "File compression is CPU-bound (pure computation). The GIL prevents threads from parallelizing CPU-bound Python code — all threads share one interpreter. ProcessPoolExecutor spawns separate processes, each with their own GIL, enabling true CPU parallelism. asyncio is cooperative and would block the event loop on CPU-heavy work.",
       "lesson_ref": "L10",
       "claim_ref": "C12",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "concurrency-model",
+        "asyncio",
+        "script-structure",
+        "context-managers"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "CancelledError is the propagation mechanism for structured concurrency. If caught and swallowed, the calling TaskGroup or gather() receives a normal completion — not a cancellation. The group may continue waiting for other tasks, and the cancellation chain is broken. Always: `except CancelledError: cleanup(); raise`.",
       "lesson_ref": "L11",
       "claim_ref": "C13",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "graceful-shutdown",
+        "signal-handling",
+        "concurrency-model",
+        "asyncio"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,13 @@
       "explanation": "HTTP fetching is I/O-bound — the process is waiting for network responses. asyncio handles thousands of concurrent waits on a single thread with minimal overhead. 1000 threads (A) consume gigabytes of stack space. 1000 processes (B) is far too heavy for I/O. Sequential (D) serializes 1000 waits rather than overlapping them.",
       "lesson_ref": "L10",
       "claim_ref": "C12",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "concurrency-model",
+        "asyncio",
+        "script-structure",
+        "context-managers"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +86,13 @@
       "explanation": "asyncio.to_thread() runs the blocking function in a ThreadPoolExecutor, yielding control to the event loop while it waits. Calling it directly (A) blocks the entire event loop for all other coroutines. Simply wrapping it in async def (C) doesn't make it async. create_task() (D) requires a coroutine, not a regular function.",
       "lesson_ref": "L10",
       "claim_ref": "C12",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "concurrency-model",
+        "asyncio",
+        "script-structure",
+        "context-managers"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +108,13 @@
       "explanation": "Without a SIGTERM handler, the default action is immediate process termination (SIGTERM's default disposition). No finally blocks run, no context managers are exited, no pending work is flushed. Kubernetes sends SIGTERM, waits for a configurable grace period (default 30s), then sends SIGKILL. A graceful handler must be registered explicitly.",
       "lesson_ref": "L11",
       "claim_ref": "C13",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "graceful-shutdown",
+        "signal-handling",
+        "concurrency-model",
+        "asyncio"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +130,13 @@
       "explanation": "TaskGroup implements structured concurrency: if one task raises, all others are cancelled (via CancelledError) before the exception propagates. asyncio.gather() without return_exceptions=False completes remaining tasks and returns normally — exceptions from completed tasks are returned as results. TaskGroup's behaviour is generally safer for fan-out work.",
       "lesson_ref": "L10",
       "claim_ref": "C12",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "concurrency-model",
+        "asyncio",
+        "script-structure",
+        "context-managers"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +152,13 @@
       "explanation": "loop.add_signal_handler() is not available on Windows — it is a UNIX-specific API. On Windows, use signal.signal(signal.SIGINT, handler) for keyboard interrupt (Ctrl+C), which is the primary graceful shutdown mechanism on Windows. SIGTERM cannot be registered on Windows.",
       "lesson_ref": "L11",
       "claim_ref": "C13",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "graceful-shutdown",
+        "signal-handling",
+        "concurrency-model",
+        "asyncio"
+      ]
     },
     {
       "id": "Q08",
@@ -134,7 +176,13 @@
       },
       "lesson_ref": "L10",
       "claim_ref": "C12",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "concurrency-model",
+        "asyncio",
+        "script-structure",
+        "context-managers"
+      ]
     },
     {
       "id": "Q09",
@@ -153,7 +201,13 @@
       },
       "lesson_ref": "L11",
       "claim_ref": "C13",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "graceful-shutdown",
+        "signal-handling",
+        "concurrency-model",
+        "asyncio"
+      ]
     },
     {
       "id": "Q10",
@@ -166,7 +220,15 @@
         "C": "Uses one concurrency model for all stages without justifying the choice based on workload type"
       },
       "lesson_ref": "L10-L11",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "concurrency-model",
+        "asyncio",
+        "script-structure",
+        "context-managers",
+        "graceful-shutdown",
+        "signal-handling"
+      ]
     }
   ]
 }

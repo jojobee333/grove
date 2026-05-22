@@ -20,7 +20,12 @@
       "explanation": "Hash maps rely on a good hash function to distribute keys uniformly. In pathological cases (all keys hash to the same bucket), lookup degrades to O(n) linked-list traversal. With a good hash function and load-factor management, expected case is O(1).",
       "lesson_ref": "L04",
       "claim_ref": "L04",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "hash-map",
+        "hash-set",
+        "space-time-tradeoff"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,14 @@
       "explanation": "When processing nums[1]=7: check if target-7=2 is in the map. {2:0} is already in the map. Return [0, 1]. The algorithm terminates before 7 is stored, because the complement was found immediately.",
       "lesson_ref": "L05",
       "claim_ref": "L05",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "frequency-counting",
+        "complement-lookup",
+        "index-as-key",
+        "hash-map",
+        "space-time-tradeoff"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,14 @@
       "explanation": "Group-by pattern: transform each element into a canonical key (sorted letters), accumulate all elements sharing that key into a list. `from collections import defaultdict; d=defaultdict(list); d[tuple(sorted(w))].append(w)`.",
       "lesson_ref": "L05",
       "claim_ref": "L05",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "frequency-counting",
+        "complement-lookup",
+        "index-as-key",
+        "hash-map",
+        "space-time-tradeoff"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +87,11 @@
       "explanation": "Counter produces a dict-like object mapping each element to its count. 'a' appears twice, 'b' twice, 'c' once. This is the standard frequency-count pattern for character frequency problems.",
       "lesson_ref": "L06",
       "claim_ref": "L06",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "language-hidden-costs",
+        "hash-map"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +107,11 @@
       "explanation": "Set membership `x in set` is O(1) average (hash-based). List membership `x in list` is O(n) (linear scan). Converting to a set before the loop makes the outer loop O(n) × O(1) = O(n) total.",
       "lesson_ref": "L06",
       "claim_ref": "L06",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "language-hidden-costs",
+        "hash-map"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +127,11 @@
       "explanation": "defaultdict(list) auto-creates an empty list for missing keys, so `d[key].append(value)` works without checking `if key in d` first. defaultdict(int) (not list) initialises to 0 for counting. Performance is equivalent to dict.",
       "lesson_ref": "L06",
       "claim_ref": "L06",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "language-hidden-costs",
+        "hash-map"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +147,14 @@
       "explanation": "When prefix[i] == prefix[j] (both equal k), the subarray nums[j+1..i] has sum 0 (equal 1s and -1s). Storing `first_seen[prefix] = index` lets you compute subarray length as i - first_seen[prefix[i]] in O(1).",
       "lesson_ref": "L05",
       "claim_ref": "L05",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "frequency-counting",
+        "complement-lookup",
+        "index-as-key",
+        "hash-map",
+        "space-time-tradeoff"
+      ]
     },
     {
       "id": "Q08",
@@ -133,7 +171,14 @@
         "partial_credit": "Two patterns correctly named and exemplified"
       },
       "lesson_ref": "L05",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "frequency-counting",
+        "complement-lookup",
+        "index-as-key",
+        "hash-map",
+        "space-time-tradeoff"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +195,11 @@
         "partial_credit": "Identifies the problem without quantifying or without providing the fix"
       },
       "lesson_ref": "L06",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "language-hidden-costs",
+        "hash-map"
+      ]
     },
     {
       "id": "Q10",
@@ -163,7 +212,13 @@
         "C": "Either dismisses the claim without examples or agrees with it without nuance"
       },
       "lesson_ref": "L04-L06",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "hash-map",
+        "hash-set",
+        "space-time-tradeoff",
+        "language-hidden-costs"
+      ]
     }
   ]
 }

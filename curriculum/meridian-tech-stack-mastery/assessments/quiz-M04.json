@@ -20,7 +20,14 @@
       "explanation": "createInsertSchema() reads the Drizzle table definition and produces a Zod schema that matches the insert type — with column types mapped to Zod validators and server-generated fields (id, created_at) still present by default. Combined with .omit() for server-set fields, this schema can be used directly in an Express route.",
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "schema-as-type",
+        "drizzle-zod",
+        "z-infer",
+        "drizzle-types",
+        "control-vs-abstraction"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +43,14 @@
       "explanation": "This is a core tenant isolation rule. req.body is user-controlled input — any value can be placed there. workspaceId must come from req.workspace.id, which was set by tenant middleware after verifying the JWT signature and confirming the user's workspace membership. Accepting it from body would allow a user to claim membership in any workspace.",
       "lesson_ref": "L06",
       "claim_ref": "C9",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "schema-as-type",
+        "drizzle-zod",
+        "z-infer",
+        "drizzle-types",
+        "control-vs-abstraction"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +66,13 @@
       "explanation": "SET LOCAL sets a session variable scoped to the current transaction only. The RLS policy USING clause reads it: workspace_id = current_setting('app.current_workspace_id')::uuid. If SET LOCAL hasn't run, current_setting() returns an empty string, the UUID cast fails or the comparison fails, and the policy blocks all row access. Order is required: SET LOCAL must precede any query it needs to protect.",
       "lesson_ref": "L07",
       "claim_ref": "C9",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "rls",
+        "pgvector",
+        "schema-as-type",
+        "drizzle-zod"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +88,13 @@
       "explanation": "Defense-in-depth means no single failure creates a security breach. RLS at the database level operates independently of application code — even a severely buggy route handler can't bypass it if the SET LOCAL is correct. The explicit WHERE clause operates independently of RLS — even if RLS is temporarily misconfigured or SET LOCAL wasn't run, the application filter prevents data leakage. Two independent failures are required.",
       "lesson_ref": "L07",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "rls",
+        "pgvector",
+        "schema-as-type",
+        "drizzle-zod"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +110,13 @@
       "explanation": "This is a critical security distinction for any pooled connection architecture. SET applies to the database session (the connection itself). When the connection is returned to the pool and reused by the next request (potentially from a different workspace), the previous workspace's context is still active. SET LOCAL is transaction-scoped — it disappears when the transaction ends or is committed, leaving the connection clean for the pool.",
       "lesson_ref": "L07",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "rls",
+        "pgvector",
+        "schema-as-type",
+        "drizzle-zod"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +132,13 @@
       "explanation": "Vector similarity search is a fundamentally different problem from exact lookup or range queries B-trees solve. Cosine distance (the <=> operator) measures the angle between 1536-dimensional vectors — there's no linear ordering to index. HNSW builds a hierarchical graph of approximate neighbours, enabling O(log n) nearest-neighbour queries at the cost of not guaranteeing the absolute nearest neighbours.",
       "lesson_ref": "L07",
       "claim_ref": "C10",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "rls",
+        "pgvector",
+        "schema-as-type",
+        "drizzle-zod"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +157,14 @@
       },
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "schema-as-type",
+        "drizzle-zod",
+        "z-infer",
+        "drizzle-types",
+        "control-vs-abstraction"
+      ]
     },
     {
       "id": "Q08",
@@ -137,7 +182,13 @@
       },
       "lesson_ref": "L07",
       "claim_ref": "C10",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "rls",
+        "pgvector",
+        "schema-as-type",
+        "drizzle-zod"
+      ]
     },
     {
       "id": "Q09",
@@ -150,7 +201,16 @@
         "C": "Correctly identifies the principle but doesn't trace specific derivation chains or bug classes"
       },
       "lesson_ref": "L06-L07",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "schema-as-type",
+        "drizzle-zod",
+        "z-infer",
+        "drizzle-types",
+        "control-vs-abstraction",
+        "rls",
+        "pgvector"
+      ]
     }
   ]
 }

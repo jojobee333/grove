@@ -1,0 +1,541 @@
+{
+  "slug": "options-automation",
+  "concepts": [
+    {
+      "id": "systematic-trading",
+      "title": "Systematic vs. Discretionary Trading",
+      "depends_on": [],
+      "introduced_in": ["L01"],
+      "reinforced_in": ["L02"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "automation-advantages",
+      "title": "Advantages of Automation",
+      "depends_on": ["systematic-trading"],
+      "introduced_in": ["L01"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "discretionary-vs-systematic",
+      "title": "Discretionary Drift",
+      "depends_on": ["systematic-trading"],
+      "introduced_in": ["L01"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "broker-api",
+      "title": "Broker API (Market Data + Order Management)",
+      "depends_on": [],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L07"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "market-data-feed",
+      "title": "Market Data Feed",
+      "depends_on": ["broker-api"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L03"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "rest-api",
+      "title": "REST API Request/Response Cycle",
+      "depends_on": [],
+      "introduced_in": ["L02"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "authentication",
+      "title": "API Authentication (OAuth2 / API Keys)",
+      "depends_on": ["rest-api"],
+      "introduced_in": ["L02"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "rate-limits",
+      "title": "API Rate Limits and Backoff",
+      "depends_on": ["rest-api"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L07"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "option-chain-structure",
+      "title": "Option Chain Structure",
+      "depends_on": ["broker-api", "market-data-feed"],
+      "introduced_in": ["L03"],
+      "reinforced_in": ["L04", "L05"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "chain-filtering",
+      "title": "Programmatic Chain Filtering",
+      "depends_on": ["option-chain-structure"],
+      "introduced_in": ["L03"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "strike-selection",
+      "title": "Delta-Based Strike Selection",
+      "depends_on": ["option-chain-structure"],
+      "introduced_in": ["L03"],
+      "reinforced_in": ["L04"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "expiry-selection",
+      "title": "DTE-Based Expiry Selection",
+      "depends_on": ["option-chain-structure"],
+      "introduced_in": ["L03"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "signal-generation",
+      "title": "Entry Signal Generation",
+      "depends_on": ["option-chain-structure"],
+      "introduced_in": ["L04"],
+      "reinforced_in": ["L12"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "iv-rank-signal",
+      "title": "IV Rank Signal",
+      "depends_on": ["signal-generation"],
+      "introduced_in": ["L04"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "entry-conditions",
+      "title": "Entry Conditions (IV + DTE + No Catalyst)",
+      "depends_on": ["signal-generation", "iv-rank-signal"],
+      "introduced_in": ["L04"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "screening",
+      "title": "Multi-Ticker Screening",
+      "depends_on": ["signal-generation"],
+      "introduced_in": ["L04"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "market-order",
+      "title": "Market Orders for Options (Why to Avoid)",
+      "depends_on": [],
+      "introduced_in": ["L05"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "limit-order",
+      "title": "Limit Orders at Mid-Price",
+      "depends_on": ["market-order"],
+      "introduced_in": ["L05"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "combo-order",
+      "title": "Combo (Complex) Order",
+      "depends_on": ["limit-order"],
+      "introduced_in": ["L05"],
+      "reinforced_in": ["L06"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "midpoint-pricing",
+      "title": "Mid-Price Limit Order Entry",
+      "depends_on": ["limit-order"],
+      "introduced_in": ["L05"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "leg-risk",
+      "title": "Leg Risk in Multi-Leg Orders",
+      "depends_on": ["combo-order"],
+      "introduced_in": ["L05"],
+      "reinforced_in": ["L06"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "multi-leg-order",
+      "title": "Multi-Leg Order Assembly",
+      "depends_on": ["combo-order", "leg-risk"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "combo-order-assembly",
+      "title": "Combo Order Assembly for Spreads",
+      "depends_on": ["multi-leg-order"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "partial-fills",
+      "title": "Partial Fill Handling",
+      "depends_on": ["multi-leg-order"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "retry-logic",
+      "title": "Order Retry Logic (Price Improvement)",
+      "depends_on": ["partial-fills"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "position-register",
+      "title": "Position Register Data Structure",
+      "depends_on": ["multi-leg-order"],
+      "introduced_in": ["L07"],
+      "reinforced_in": ["L09", "L10"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "pnl-tracking",
+      "title": "Real-Time P&L Tracking (MTM)",
+      "depends_on": ["position-register"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "mark-to-market",
+      "title": "Mark-to-Market Valuation",
+      "depends_on": ["pnl-tracking"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "position-polling",
+      "title": "Position Polling Interval and Rate Limits",
+      "depends_on": ["position-register", "rate-limits"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "position-sizing",
+      "title": "Position Sizing (% Risk Rule)",
+      "depends_on": [],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "max-loss-rule",
+      "title": "Max Loss Rule per Position",
+      "depends_on": ["position-sizing"],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "stop-conditions",
+      "title": "Hard Stop Conditions",
+      "depends_on": ["max-loss-rule"],
+      "introduced_in": ["L08"],
+      "reinforced_in": ["L12"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "portfolio-limits",
+      "title": "Portfolio-Level Risk Limits",
+      "depends_on": ["position-sizing"],
+      "introduced_in": ["L08"],
+      "reinforced_in": ["L09"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "kelly-criterion",
+      "title": "Kelly Criterion for Sizing",
+      "depends_on": ["position-sizing"],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "portfolio-delta",
+      "title": "Portfolio Delta Monitoring",
+      "depends_on": ["position-register"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "portfolio-vega",
+      "title": "Portfolio Vega Monitoring",
+      "depends_on": ["position-register"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "greek-aggregation",
+      "title": "Aggregating Greeks Across Positions",
+      "depends_on": ["portfolio-delta", "portfolio-vega"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "delta-neutrality",
+      "title": "Delta Neutrality Management",
+      "depends_on": ["portfolio-delta", "greek-aggregation"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "greek-limits",
+      "title": "Greek Exposure Limits",
+      "depends_on": ["greek-aggregation"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "automated-rolling",
+      "title": "Automated Roll Logic",
+      "depends_on": ["position-register", "retry-logic"],
+      "introduced_in": ["L10"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "roll-credit-check",
+      "title": "Roll Credit Check (Must Be Positive)",
+      "depends_on": ["automated-rolling"],
+      "introduced_in": ["L10"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "roll-triggers",
+      "title": "Roll Trigger Conditions (DTE + Delta + Credit)",
+      "depends_on": ["automated-rolling"],
+      "introduced_in": ["L10"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "roll-execution",
+      "title": "Roll Order Execution",
+      "depends_on": ["roll-triggers", "combo-order-assembly"],
+      "introduced_in": ["L10"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "backtesting",
+      "title": "Options Strategy Backtesting",
+      "depends_on": ["signal-generation", "stop-conditions"],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "historical-option-data",
+      "title": "Historical Option Chain Data",
+      "depends_on": ["backtesting"],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "backtest-loop",
+      "title": "Backtest Loop Structure",
+      "depends_on": ["backtesting"],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "slippage",
+      "title": "Slippage Modeling in Backtests",
+      "depends_on": ["backtesting"],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "forward-bias",
+      "title": "Forward Bias / Look-Ahead Bias",
+      "depends_on": ["backtesting"],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "system-integration",
+      "title": "System Integration (All Modules Wired Together)",
+      "depends_on": ["signal-generation", "multi-leg-order", "position-register", "stop-conditions", "automated-rolling"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "main-loop",
+      "title": "Main Monitoring Loop",
+      "depends_on": ["system-integration"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "monitoring",
+      "title": "Live System Monitoring and Logging",
+      "depends_on": ["main-loop"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "paper-trading",
+      "title": "Paper Trading Validation",
+      "depends_on": ["system-integration"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "deployment-checklist",
+      "title": "Live Deployment Checklist",
+      "depends_on": ["paper-trading", "backtesting"],
+      "introduced_in": ["L12"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "moneyness",
+      "title": "Moneyness (ITM / ATM / OTM)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L03"],
+      "assessment_sources": []
+    },
+    {
+      "id": "delta",
+      "title": "Delta",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L03", "L09"],
+      "assessment_sources": []
+    },
+    {
+      "id": "implied-volatility",
+      "title": "Implied Volatility",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L04"],
+      "assessment_sources": []
+    },
+    {
+      "id": "bid-ask-spread",
+      "title": "Bid-Ask Spread",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L05"],
+      "assessment_sources": []
+    },
+    {
+      "id": "iron-condor",
+      "title": "Iron Condor",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L06", "L11"],
+      "assessment_sources": []
+    },
+    {
+      "id": "vertical-spreads",
+      "title": "Vertical Spreads",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L06"],
+      "assessment_sources": []
+    },
+    {
+      "id": "defined-risk",
+      "title": "Defined Risk",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L08"],
+      "assessment_sources": []
+    },
+    {
+      "id": "gamma",
+      "title": "Gamma",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L09"],
+      "assessment_sources": []
+    },
+    {
+      "id": "vega",
+      "title": "Vega",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L09"],
+      "assessment_sources": []
+    },
+    {
+      "id": "theta",
+      "title": "Theta",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L09"],
+      "assessment_sources": []
+    },
+    {
+      "id": "rolling",
+      "title": "Rolling Options Positions",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L10"],
+      "assessment_sources": []
+    },
+    {
+      "id": "covered-call",
+      "title": "Covered Call",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L10"],
+      "assessment_sources": []
+    },
+    {
+      "id": "cash-secured-put",
+      "title": "Cash-Secured Put",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L10"],
+      "assessment_sources": []
+    },
+    {
+      "id": "all-prior-automation-concepts",
+      "title": "All Prior Automation Concepts (Capstone Reference)",
+      "depends_on": [],
+      "introduced_in": [],
+      "reinforced_in": ["L12"],
+      "assessment_sources": []
+    }
+  ]
+}

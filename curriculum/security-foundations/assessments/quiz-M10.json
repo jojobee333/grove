@@ -20,7 +20,14 @@
       "explanation": "Protected Users enforces Kerberos-only authentication — NTLM is blocked entirely for members. This directly defeats Pass-the-Hash, which requires NTLM. Kerberoasting is addressed indirectly (AES-only, no RC4), but the primary PtH defeat is the NTLM block. Kerberos TGT theft (Pass-the-Ticket) is limited by the 4-hour TGT lifetime but not defeated. DCShadow requires separate mitigations.",
       "lesson_ref": "L30",
       "claim_ref": "C19",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "layered-authentication",
+        "ntlm-kerberos",
+        "pass-the-hash",
+        "kerberoasting",
+        "forward-secrecy"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +43,14 @@
       "explanation": "FIDO2 authenticators sign a challenge that includes the current site's origin (RP ID). A phishing site at a different origin will receive a signed assertion that is only valid for that origin — the legitimate site will reject it. TOTP codes and push approvals are not bound to any origin, so an AiTM proxy can relay them in real time.",
       "lesson_ref": "L30",
       "claim_ref": "C19",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "layered-authentication",
+        "ntlm-kerberos",
+        "pass-the-hash",
+        "kerberoasting",
+        "forward-secrecy"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +66,12 @@
       "explanation": "LOLBins are legitimate, Microsoft-signed binaries that can execute arbitrary code and are therefore trusted by whitelisting solutions. msbuild.exe, certutil.exe, regsvr32.exe, and others are canonical examples. The defence is not blocking the binary (which breaks legitimate use) but detecting anomalous execution context via Sysmon.",
       "lesson_ref": "L29",
       "claim_ref": "C19",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "control-bypass",
+        "least-privilege",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +87,12 @@
       "explanation": "AiTM captures the authenticated session cookie after the user completes MFA — the session cookie is replayable. FIDO2 prevents the authentication from completing at the phishing site because the origin is wrong. HSTS prevents HTTP downgrade but not HTTPS-to-HTTPS proxying. SMS OTP is weaker than TOTP, not stronger.",
       "lesson_ref": "L29",
       "claim_ref": "C19",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "control-bypass",
+        "least-privilege",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +108,13 @@
       "explanation": "NTLM uses the hash directly for authentication — no password needed. A single local admin hash shared across all machines means one captured hash authenticates to all 300 machines. LAPS prevents this by making every machine's local admin password unique. Domain Controllers are not joined with local admin accounts in standard configurations.",
       "lesson_ref": "L28",
       "claim_ref": "C19",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "least-privilege",
+        "linux-permissions",
+        "windows-persistence",
+        "sysmon-detection"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +130,14 @@
       "explanation": "Conditional Access uses a detection signal (anomalous location) to trigger a preventive response (step-up MFA). This is the 'every preventive control paired with detection' principle applied at the authentication layer. It is not least privilege (which is about what you can do, not how you prove identity) nor a second perimeter firewall.",
       "lesson_ref": "L30",
       "claim_ref": "C19",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "layered-authentication",
+        "ntlm-kerberos",
+        "pass-the-hash",
+        "kerberoasting",
+        "forward-secrecy"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +153,13 @@
       "explanation": "Least privilege: minimum rights for the task, at the narrowest scope. File read on one server requires a domain user account with only read NTFS ACL on that folder — no Domain Admin. A Virtual Account cannot access network resources. A gMSA is overkill for single-server local file read. Local admin grants excessive local privilege.",
       "lesson_ref": "L28",
       "claim_ref": "C19",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "least-privilege",
+        "linux-permissions",
+        "windows-persistence",
+        "sysmon-detection"
+      ]
     },
     {
       "id": "Q08",
@@ -135,7 +178,12 @@
       },
       "lesson_ref": "L29",
       "claim_ref": "C19",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "control-bypass",
+        "least-privilege",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q09",
@@ -155,7 +203,16 @@
       },
       "lesson_ref": "L31",
       "claim_ref": "C19",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "detection-imperative",
+        "layered-authentication",
+        "control-bypass",
+        "least-privilege",
+        "sysmon-detection",
+        "dns-c2-detection",
+        "bash-log-analysis"
+      ]
     },
     {
       "id": "Q10",
@@ -168,7 +225,18 @@
         "C": "Mentions bypasses exist but is vague; recommendations are generic (patch, train users); no evidence-based reasoning"
       },
       "lesson_ref": "L28-L31",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "least-privilege",
+        "linux-permissions",
+        "windows-persistence",
+        "sysmon-detection",
+        "detection-imperative",
+        "layered-authentication",
+        "control-bypass",
+        "dns-c2-detection",
+        "bash-log-analysis"
+      ]
     }
   ]
 }

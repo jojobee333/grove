@@ -20,7 +20,12 @@
       "explanation": "Event 7045 (System log) is generated when a new service is installed. 4624 is logon, 4698 is scheduled task created, 4688 is process creation.",
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "windows-event-logs",
+        "ntlm-kerberos",
+        "windows-registry"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "Event 4104 logs the script block content as it is about to execute, after the PowerShell engine has deobfuscated it. A payload like IEX(base64) will have its decoded content captured. Module logging (4103) logs pipeline input/output but may not capture dynamically constructed payloads.",
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "windows-event-logs",
+        "ntlm-kerberos",
+        "windows-registry"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "HKCU Run keys are writable by the current user — no admin required. Any executable registered there runs on every login for that user. HKLM Run keys, Windows Services, and SYSTEM-privileged scheduled tasks all require admin.",
       "lesson_ref": "L26",
       "claim_ref": "C8",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "windows-persistence",
+        "windows-registry",
+        "windows-event-logs"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "WINWORD.EXE should never write to Run keys. This combination is a high-confidence indicator of malicious macro activity — the macro executed code that registered persistence in the user's autostart location.",
       "lesson_ref": "L27",
       "claim_ref": "C8",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "sysmon-detection",
+        "windows-event-logs",
+        "windows-persistence"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "Sysmon Event 1 captures full command line + parent process image + parent command line + SHA256 hash in one record with no extra configuration. Native 4688 requires manually enabling command-line auditing via audit policy; hashes require additional config; parent process requires a separate correlated event.",
       "lesson_ref": "L27",
       "claim_ref": "C7",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "sysmon-detection",
+        "windows-event-logs",
+        "windows-persistence"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +125,12 @@
       "explanation": "Office applications do not legitimately spawn command shells. WINWORD spawning cmd which spawns PowerShell with a base64-encoded argument is the canonical macro malware execution chain. lsass.exe spawning anything would be Process Hollowing/Injection, not macro malware.",
       "lesson_ref": "L27",
       "claim_ref": "C8",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "sysmon-detection",
+        "windows-event-logs",
+        "windows-persistence"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +146,12 @@
       "explanation": "Windows COM resolution searches HKCU\\SOFTWARE\\Classes\\CLSID before HKLM\\SOFTWARE\\Classes\\CLSID. If an attacker registers a CLSID under HKCU, elevated processes loading that COM object find the attacker's DLL first — loading it in the elevated process context. No admin required because HKCU is always user-writable.",
       "lesson_ref": "L26",
       "claim_ref": "C8",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "windows-persistence",
+        "windows-registry",
+        "windows-event-logs"
+      ]
     },
     {
       "id": "Q08",
@@ -135,7 +170,12 @@
       },
       "lesson_ref": "L26",
       "claim_ref": "C8",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "windows-persistence",
+        "windows-registry",
+        "windows-event-logs"
+      ]
     },
     {
       "id": "Q09",
@@ -154,7 +194,12 @@
       },
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "windows-event-logs",
+        "ntlm-kerberos",
+        "windows-registry"
+      ]
     },
     {
       "id": "Q10",
@@ -167,7 +212,14 @@
         "C": "Names events but descriptions are vague; limited false positive awareness; no specific tuning approach"
       },
       "lesson_ref": "L25-L27",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "windows-event-logs",
+        "ntlm-kerberos",
+        "windows-registry",
+        "sysmon-detection",
+        "windows-persistence"
+      ]
     }
   ]
 }

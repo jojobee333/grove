@@ -20,7 +20,13 @@
       "explanation": "The fundamental Registry cost is hidden dependencies — the dependency graph is invisible from the outside. A is wrong (no inheritance required). C conflates Registry with ORM concerns. D is partly true but the root design cost is the visibility problem, not testability per se.",
       "lesson_ref": "L07",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "registry-pattern",
+        "ambient-access",
+        "configuration-boundary",
+        "construction-coupling"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "The narrow justification is: genuinely global scope + measurably high injection overhead. Team preference (A) and service count (C) are not design pressures. Hot-swapping (D) is a runtime variation concern addressed by Strategy or Plugin, not Registry.",
       "lesson_ref": "L07",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "registry-pattern",
+        "ambient-access",
+        "configuration-boundary",
+        "construction-coupling"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,13 @@
       "explanation": "Service Locator is most defensible when the caller genuinely cannot receive the dependency by injection — e.g., a framework instantiates the object and the developer has no access to the constructor call. The other options describe situations where DI is typically still viable.",
       "lesson_ref": "L08",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "service-locator",
+        "dependency-visibility",
+        "ambient-access",
+        "tradeoff-triage"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +86,13 @@
       "explanation": "The research surveyed by this course found no empirical measurement of the point where SL transitions from acceptable convenience to architectural debt. The contextual factors vary too much for a universal rule. A, C, D are factually incorrect.",
       "lesson_ref": "L08",
       "claim_ref": "C3",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "service-locator",
+        "dependency-visibility",
+        "ambient-access",
+        "tradeoff-triage"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +108,13 @@
       "explanation": "State leaking between tests is the most concrete operational signal that the singleton is carrying global mutable state rather than controlling a genuine single-instance lifecycle. Reference count (B) and method count (A) are not indicators. Historical origin (D) is irrelevant.",
       "lesson_ref": "L09",
       "claim_ref": "C5",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "singleton",
+        "global-state-risk",
+        "dependency-visibility",
+        "ambient-access"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +130,13 @@
       "explanation": "The distinction is whether the 'single instance' constraint is a genuine domain requirement (e.g., one printer spooler) or just a convenience for avoiding DI overhead. Thread safety (A) and creation timing (C) are implementation details, not the distinguishing criterion. Interface usage (D) is unrelated.",
       "lesson_ref": "L09",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "singleton",
+        "global-state-risk",
+        "dependency-visibility",
+        "ambient-access"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +152,13 @@
       "explanation": "Applying Singleton to every service 'for consistency' is using it before any single-instance pressure is real — it's cargo-cult architecture. A, C, and D all have genuine single-instance requirements that justify the pattern.",
       "lesson_ref": "L09",
       "claim_ref": "C5",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "singleton",
+        "global-state-risk",
+        "dependency-visibility",
+        "ambient-access"
+      ]
     },
     {
       "id": "Q08",
@@ -134,7 +176,13 @@
       },
       "lesson_ref": "L08",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-locator",
+        "dependency-visibility",
+        "ambient-access",
+        "tradeoff-triage"
+      ]
     },
     {
       "id": "Q09",
@@ -151,7 +199,13 @@
       },
       "lesson_ref": "L09",
       "claim_ref": "C5",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "singleton",
+        "global-state-risk",
+        "dependency-visibility",
+        "ambient-access"
+      ]
     },
     {
       "id": "Q10",
@@ -164,7 +218,16 @@
         "C": "Picks a side (agrees with senior or junior) without contextual differentiation"
       },
       "lesson_ref": "L07-L09",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "registry-pattern",
+        "ambient-access",
+        "configuration-boundary",
+        "construction-coupling",
+        "singleton",
+        "global-state-risk",
+        "dependency-visibility"
+      ]
     }
   ]
 }

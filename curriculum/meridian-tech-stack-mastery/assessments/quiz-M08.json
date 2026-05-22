@@ -20,7 +20,14 @@
       "explanation": "The dependency chain is strict: Zod validates the request has correct shape (before any other processing). JWT verifies identity and extracts workspaceId from the verified payload. SET LOCAL uses that workspaceId to set the RLS context — it needs the verified JWT workspaceId to do its job. If SET LOCAL ran before JWT middleware, there would be no verified workspaceId available to set. RLS then enforces isolation automatically on all subsequent queries.",
       "lesson_ref": "L14",
       "claim_ref": "C13",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt",
+        "rls",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +43,14 @@
       "explanation": "This is the fundamental source-of-trust distinction. User-supplied values (body, params, query) are attacker-controlled. A user can send any JSON body with any workspaceId and claim they belong to that workspace. The JWT, however, was issued by the server after verifying membership and signed with the server's secret. Only the server can produce a valid JWT — the workspaceId in a valid JWT is the server's trusted statement.",
       "lesson_ref": "L14",
       "claim_ref": "C9",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt",
+        "rls",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +66,12 @@
       "explanation": "alg:none is a real attack documented in RFC 8725. Some JWT libraries, when not given an explicit algorithm restriction, accept tokens claiming alg:none and skip verification entirely — the token signature (or lack thereof) is never checked. The attacker can forge arbitrary claims (userId, workspaceId, role) and the server accepts them. Explicitly passing algorithms: ['HS256'] to jwt.verify() ensures only HS256-signed tokens are accepted.",
       "lesson_ref": "L15",
       "claim_ref": "C13",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +87,12 @@
       "explanation": "This is the key confusion attack. RS256 uses asymmetric keys — public key to verify, private key to sign. If the server publishes its public key (common practice) and an attacker creates an HS256 token using that public key as the symmetric HMAC secret, a naive library that accepts both algorithm types might successfully 'verify' it using the public key. Since only one algorithm is expected, specifying it explicitly closes the attack vector entirely.",
       "lesson_ref": "L15",
       "claim_ref": "C13",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +108,12 @@
       "explanation": "bcrypt's cost is an exponent: cost N = 2^N iterations. Each increment doubles the work. Cost 12 = 4,096 iterations ≈ 300ms. Cost 13 = 8,192 iterations ≈ 600ms. The UX impact on legitimate users is a slightly slower login (still sub-second). The security benefit: anyone trying to brute-force password hashes offline now needs twice as much compute per attempt.",
       "lesson_ref": "L15",
       "claim_ref": "C14",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +129,12 @@
       "explanation": "OWASP's password hashing guidance recommends Argon2id first, then bcrypt (cost ≥12) as the acceptable legacy choice. bcrypt's weakness relative to Argon2id is that it's not memory-hard — GPU cracking is more efficient. But at cost 12, it's still expensive enough to make offline attacks impractical for most threat models. Characterizing it as a vulnerability would overstate the risk; characterizing it as the ideal choice would overstate security.",
       "lesson_ref": "L15",
       "claim_ref": "C14",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt"
+      ]
     },
     {
       "id": "Q07",
@@ -119,7 +153,14 @@
       },
       "lesson_ref": "L14",
       "claim_ref": "C13",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt",
+        "rls",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q08",
@@ -138,7 +179,12 @@
       },
       "lesson_ref": "L15",
       "claim_ref": "C13",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt"
+      ]
     },
     {
       "id": "Q09",
@@ -151,7 +197,14 @@
         "C": "Describes the layers correctly but without specific attack surface mapping"
       },
       "lesson_ref": "L14-L15",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "security-layering",
+        "jwt-auth",
+        "bcrypt",
+        "rls",
+        "schema-as-type"
+      ]
     }
   ]
 }

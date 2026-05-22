@@ -20,7 +20,12 @@
       "explanation": "The key insight: every choice between two tools is a choice about how much of a mechanism to expose vs abstract away. The right choice depends on whether Meridian needs direct access to the hidden mechanism. Express vs Fastify, Drizzle vs Prisma, direct Anthropic SDK vs LangChain — each resolves to this same question.",
       "lesson_ref": "L05",
       "claim_ref": "C5",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "Three specific blockers: (1) Prisma's $executeRaw for SET LOCAL is awkward — Drizzle's db.execute(sql`SET LOCAL ...`) is idiomatic. (2) pgvector columns in Prisma require extension type workarounds with type loss; Drizzle exposes them natively as typed column definitions. (3) Prisma requires prisma generate after every schema.prisma change — Drizzle's table definitions are plain TypeScript objects that derive types structurally at compile time.",
       "lesson_ref": "L05",
       "claim_ref": "C7",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "The bottleneck analysis is decisive. A Meridian route that calls PostgreSQL + Anthropic takes 100–5000ms total. The difference between Express (~15k req/s) and Fastify (~65k req/s) matters when routes complete in microseconds — not when they block for 100ms+ on I/O. Where the abstraction layer (Express's complexity) doesn't affect the bottleneck (DB/AI latency), the simpler, more familiar tool wins.",
       "lesson_ref": "L05",
       "claim_ref": "C8",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "The decision framework: what does the Vercel AI SDK abstract away, and does Meridian need direct access to what it hides? It hides Anthropic-specific streaming events, tool call interfaces, and message format details — abstracting them into a provider-neutral API. If you're staying on one provider, that abstraction buys nothing. The hidden mechanism (Anthropic's specific API surface) is exactly what Meridian already uses directly and well.",
       "lesson_ref": "L05",
       "claim_ref": "C11",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "The framework is prescriptive, not a blanket 'control always wins.' When the hidden mechanism (SQL, SET LOCAL specifics) is not something you need direct access to, abstraction is the correct choice. The team's SQL gap is a real constraint. Prisma's excellent nested write handling, automatic join management, and high-DX generated client are all valuable when the pgvector/RLS/no-codegen requirements aren't present.",
       "lesson_ref": "L05",
       "claim_ref": "C7",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     },
     {
       "id": "Q06",
@@ -103,7 +128,12 @@
       },
       "lesson_ref": "L05",
       "claim_ref": "C5",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     },
     {
       "id": "Q07",
@@ -122,7 +152,12 @@
       },
       "lesson_ref": "L05",
       "claim_ref": "C8",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     },
     {
       "id": "Q08",
@@ -135,7 +170,12 @@
         "C": "Makes valid choices but argues from DX or popularity rather than mechanism-access"
       },
       "lesson_ref": "L05",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "control-vs-abstraction",
+        "typescript-strict-mode",
+        "library-strict-dependency"
+      ]
     }
   ]
 }

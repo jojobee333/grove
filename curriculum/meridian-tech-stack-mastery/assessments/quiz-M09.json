@@ -20,7 +20,12 @@
       "explanation": "The three tools are complementary, not competing. pnpm workspaces manages the package registry — which packages exist in the monorepo, how they link to each other, and how their node_modules are deduplicated. Turborepo manages the task execution graph — which tasks in which packages have dependencies, what their build outputs are, and which results can be cached. Docker Compose manages the running service topology — containers, ports, volumes, health checks, service startup order.",
       "lesson_ref": "L16",
       "claim_ref": "C15",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +41,12 @@
       "explanation": "workspace:* is pnpm's local package linking protocol. When @meridian/server has `\"@meridian/db\": \"workspace:*\"`, pnpm symlinks node_modules/@meridian/db to the local db/ package directory. Any change to db/ is immediately visible to server/ during development without any publish/install cycle. This is what makes monorepo cross-package development practical.",
       "lesson_ref": "L16",
       "claim_ref": "C15",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +62,12 @@
       "explanation": "Turborepo adds overhead (configuration complexity, turbo.json maintenance). The signal: sequential builds of packages that could be parallel, causing measurable feedback lag. For Meridian (2 packages + db), the signal is: pnpm build runs db first (correct), then client and server sequentially even though they could build in parallel after db. Turborepo's pipeline with dependsOn: ['^build'] enables this parallelism with caching. Adding it speculatively before the bottleneck materializes is premature complexity.",
       "lesson_ref": "L16",
       "claim_ref": "C15",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +83,12 @@
       "explanation": "The caret prefix means 'in dependencies.' dependsOn: ['^build'] says: before running this package's build task, first ensure build has completed in all packages that this package depends on. This is what creates the correct dependency chain: @meridian/server's build waits for @meridian/db's build to complete, because server depends on db. Without the caret, dependsOn: ['build'] would mean 'run build in this same package first' — a self-dependency that usually doesn't make sense.",
       "lesson_ref": "L16",
       "claim_ref": "C15",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +104,12 @@
       "explanation": "Container started ≠ service ready. The postgres container starts the database process in ~100ms, but PostgreSQL itself takes 2–10 seconds to initialize, run WAL recovery, and begin accepting connections. Without condition: service_healthy, depends_on sees the container is 'up' (process running) and starts the server container, which immediately tries to connect to postgres and fails. pg_isready in the healthcheck exits 0 only when postgres is accepting connections.",
       "lesson_ref": "L16",
       "claim_ref": "C16",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q06",
@@ -103,7 +128,12 @@
       },
       "lesson_ref": "L16",
       "claim_ref": "C16",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q07",
@@ -122,7 +152,12 @@
       },
       "lesson_ref": "L16",
       "claim_ref": "C16",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     },
     {
       "id": "Q08",
@@ -135,7 +170,12 @@
         "C": "Argues all three are necessary without differentiating their scopes"
       },
       "lesson_ref": "L16",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "pnpm-workspaces",
+        "turborepo",
+        "typescript-strict-mode"
+      ]
     }
   ]
 }

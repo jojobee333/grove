@@ -1,0 +1,2610 @@
+{
+  "version": "3.0",
+  "slug": "options-automation",
+  "bundled": "2026-05-20T20:02:28.694Z",
+  "course": {
+    "topic": "Options Automation",
+    "slug": "options-automation",
+    "strata_source": "research/options-automation/",
+    "generated": "2026-05-27",
+    "learner": {
+      "goal": "build automated trading system",
+      "background": "beginner",
+      "session_time_min": 20
+    },
+    "summary": "A 12-lesson course that bridges options knowledge and systematic execution — from understanding why automation matters through to building a complete, deployable automated options strategy in Python. Designed for beginners who have completed options-fundamentals.",
+    "total_lessons": 12,
+    "total_estimated_hours": 4.7,
+    "learning_plan": {
+      "milestone_lessons": [
+        "L03",
+        "L06",
+        "L09",
+        "L12"
+      ],
+      "suggested_schedule": "3 lessons per week for 4 weeks",
+      "paths": [
+        "default-path",
+        "fast-track"
+      ]
+    },
+    "modules": [
+      {
+        "id": "M01",
+        "title": "The Automation Foundation",
+        "strata_theme": "Theme 1: Why systematic execution outperforms discretionary; Theme 2: Broker APIs and data feeds",
+        "description": "What automated trading is, why it matters for options, how broker APIs work, and how to fetch and parse real option chain data",
+        "objectives": [
+          "Explain the key advantages of systematic over discretionary options trading",
+          "Describe how a broker API handles market data requests and order placement",
+          "Fetch and parse a live option chain using Python"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L01",
+            "title": "Why Automate — The Case for Systematic Options Trading",
+            "strata_claim": "CA01",
+            "type": "core",
+            "estimated_minutes": 18,
+            "description": "Manual options trading is vulnerable to emotional overrides, inconsistent rule application, and missed timing. Automation enforces rules with perfect consistency, enables backtesting, and removes discretionary drift.",
+            "prerequisites": [],
+            "teaches_concepts": [
+              "systematic-trading",
+              "automation-advantages",
+              "discretionary-vs-systematic"
+            ],
+            "reinforces_concepts": [],
+            "mastery_threshold": 0.75,
+            "difficulty": 1,
+            "unlock_rule": "always",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L02",
+            "title": "Broker API Fundamentals — Market Data and Order Infrastructure",
+            "strata_claim": "CA02",
+            "type": "core",
+            "estimated_minutes": 22,
+            "description": "Every automated options system depends on a broker API for two things: reading market data (option chains, quotes, positions) and placing orders. Understanding the request/response cycle and authentication is the prerequisite for everything else.",
+            "prerequisites": [
+              "L01"
+            ],
+            "teaches_concepts": [
+              "broker-api",
+              "market-data-feed",
+              "rest-api",
+              "authentication",
+              "rate-limits"
+            ],
+            "reinforces_concepts": [
+              "systematic-trading"
+            ],
+            "mastery_threshold": 0.75,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L03",
+            "title": "Fetching and Parsing an Option Chain",
+            "strata_claim": "CA03",
+            "type": "applied",
+            "estimated_minutes": 25,
+            "description": "An option chain is a structured dataset of every contract for a given underlying. Fetching, filtering, and navigating a chain programmatically is the foundation of every signal-generation and order-entry workflow.",
+            "prerequisites": [
+              "L02"
+            ],
+            "teaches_concepts": [
+              "option-chain-structure",
+              "chain-filtering",
+              "strike-selection",
+              "expiry-selection"
+            ],
+            "reinforces_concepts": [
+              "broker-api",
+              "moneyness",
+              "delta"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M02",
+        "title": "Signal Generation and Order Execution",
+        "strata_theme": "Theme 3: Entry signals; Theme 4: Order types and multi-leg execution",
+        "description": "How to identify trade opportunities programmatically, what order types are available for options, and how to execute single and multi-leg orders reliably",
+        "objectives": [
+          "Build a simple IV-based entry signal in Python",
+          "Distinguish between market, limit, and complex (combo) order types",
+          "Submit a multi-leg spread order via API and handle common rejection errors"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L04",
+            "title": "Identifying Opportunities — Signal Generation Basics",
+            "strata_claim": "CA04",
+            "type": "core",
+            "estimated_minutes": 22,
+            "description": "A signal is a condition that triggers a trade entry. For options, the most useful signals combine IV rank (is premium expensive or cheap?) with a directional or neutral market view. This lesson builds a minimal IV-rank signal generator.",
+            "prerequisites": [
+              "L03"
+            ],
+            "teaches_concepts": [
+              "signal-generation",
+              "iv-rank-signal",
+              "entry-conditions",
+              "screening"
+            ],
+            "reinforces_concepts": [
+              "implied-volatility",
+              "option-chain-structure"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L05",
+            "title": "Order Types for Options — Market, Limit, and Complex Orders",
+            "strata_claim": "CA05",
+            "type": "core",
+            "estimated_minutes": 20,
+            "description": "Options have wide bid-ask spreads. Market orders are almost always a mistake. Limit orders at or near the midpoint are the standard. Complex orders (combo orders) submit both legs of a spread simultaneously to avoid leg risk.",
+            "prerequisites": [
+              "L04"
+            ],
+            "teaches_concepts": [
+              "market-order",
+              "limit-order",
+              "combo-order",
+              "midpoint-pricing",
+              "leg-risk"
+            ],
+            "reinforces_concepts": [
+              "bid-ask-spread",
+              "option-chain-structure"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L06",
+            "title": "Executing Multi-Leg Orders — Spreads and Combinations",
+            "strata_claim": "CA06",
+            "type": "applied",
+            "estimated_minutes": 25,
+            "description": "Iron condors, vertical spreads, and straddles require 2–4 legs to execute. Automated systems must assemble the full combo order, handle partial fills, and retry with adjusted limit prices. This lesson walks through a complete iron condor order submission.",
+            "prerequisites": [
+              "L05"
+            ],
+            "teaches_concepts": [
+              "multi-leg-order",
+              "combo-order-assembly",
+              "partial-fills",
+              "retry-logic"
+            ],
+            "reinforces_concepts": [
+              "iron-condor",
+              "vertical-spreads",
+              "leg-risk"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 3,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M03",
+        "title": "Position Management and Risk",
+        "strata_theme": "Theme 5: Real-time position tracking; Theme 6: Greeks-based risk monitoring; Theme 7: Sizing and limits",
+        "description": "How to monitor open positions in real-time, track portfolio Greeks, manage delta exposure, and enforce risk limits that prevent catastrophic losses",
+        "objectives": [
+          "Build a position tracker that updates P&L and Greeks in real-time",
+          "Calculate and monitor portfolio delta, theta, and vega exposure",
+          "Implement position sizing rules and hard stop conditions"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L07",
+            "title": "Position Tracking — Monitoring Open Positions",
+            "strata_claim": "CA07",
+            "type": "applied",
+            "estimated_minutes": 22,
+            "description": "An automated system must continuously know what it owns, at what cost, and what it's currently worth. This lesson builds a position register that polls the broker API and maintains a local state of all open option positions.",
+            "prerequisites": [
+              "L06"
+            ],
+            "teaches_concepts": [
+              "position-register",
+              "pnl-tracking",
+              "mark-to-market",
+              "position-polling"
+            ],
+            "reinforces_concepts": [
+              "broker-api",
+              "multi-leg-order"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L08",
+            "title": "Risk Management — Sizing, Limits, and Stop Conditions",
+            "strata_claim": "CA08",
+            "type": "core",
+            "estimated_minutes": 22,
+            "description": "Position sizing determines how much capital is allocated per trade. Hard stop conditions define when the system must close a position regardless of other signals. These two rules prevent the single-trade loss that wipes out months of gains.",
+            "prerequisites": [
+              "L07"
+            ],
+            "teaches_concepts": [
+              "position-sizing",
+              "max-loss-rule",
+              "stop-conditions",
+              "portfolio-limits",
+              "kelly-criterion"
+            ],
+            "reinforces_concepts": [
+              "pnl-tracking",
+              "defined-risk"
+            ],
+            "mastery_threshold": 0.85,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L09",
+            "title": "Delta Management — Monitoring and Adjusting Portfolio Greeks",
+            "strata_claim": "CA09",
+            "type": "applied",
+            "estimated_minutes": 25,
+            "description": "A multi-position options portfolio accumulates directional exposure (delta) across all legs. Monitoring aggregate portfolio delta and vega allows the system to flag when exposure drifts beyond defined limits and trigger adjustments.",
+            "prerequisites": [
+              "L08"
+            ],
+            "teaches_concepts": [
+              "portfolio-delta",
+              "portfolio-vega",
+              "greek-aggregation",
+              "delta-neutrality",
+              "greek-limits"
+            ],
+            "reinforces_concepts": [
+              "delta",
+              "gamma",
+              "vega",
+              "theta",
+              "position-register"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 3,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M04",
+        "title": "Automation in Practice",
+        "strata_theme": "Theme 8: Rolling positions programmatically; Theme 9: Backtesting; Theme 10: Complete system integration",
+        "description": "How to automate rolling decisions, backtest a complete strategy against historical data, and wire all components into a production-ready automated options system",
+        "objectives": [
+          "Implement automated rolling logic with credit checks and thesis validation",
+          "Run a backtest of a defined options strategy against historical option chain data",
+          "Integrate all prior components into a complete, runnable automated options strategy"
+        ],
+        "has_assessment": true,
+        "lessons": [
+          {
+            "id": "L10",
+            "title": "Rolling and Adjusting Positions Programmatically",
+            "strata_claim": "CA10",
+            "type": "applied",
+            "estimated_minutes": 22,
+            "description": "Rolling is the most common position adjustment in income strategies. This lesson implements automated roll logic that checks DTE, delta, and net credit before executing — the same criteria covered manually in options-strategies L06.",
+            "prerequisites": [
+              "L09"
+            ],
+            "teaches_concepts": [
+              "automated-rolling",
+              "roll-credit-check",
+              "roll-triggers",
+              "roll-execution"
+            ],
+            "reinforces_concepts": [
+              "rolling",
+              "covered-call",
+              "cash-secured-put",
+              "position-register"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 3,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L11",
+            "title": "Backtesting an Options Strategy",
+            "strata_claim": "CA11",
+            "type": "applied",
+            "estimated_minutes": 28,
+            "description": "Backtesting applies a strategy's entry and exit rules to historical option chain data and measures the hypothetical P&L. This lesson builds a minimal backtest loop for a short iron condor strategy using historical data.",
+            "prerequisites": [
+              "L10"
+            ],
+            "teaches_concepts": [
+              "backtesting",
+              "historical-option-data",
+              "backtest-loop",
+              "slippage",
+              "forward-bias"
+            ],
+            "reinforces_concepts": [
+              "iron-condor",
+              "entry-conditions",
+              "stop-conditions"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 3,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L12",
+            "title": "Putting It Together — A Complete Automated Options Strategy",
+            "strata_claim": "CA12",
+            "type": "applied",
+            "estimated_minutes": 30,
+            "description": "The capstone lesson wires together every prior component: signal generation, order execution, position tracking, risk management, rolling logic, and a monitoring loop. The result is a minimal but complete automated options trading system.",
+            "prerequisites": [
+              "L11"
+            ],
+            "teaches_concepts": [
+              "system-integration",
+              "main-loop",
+              "monitoring",
+              "paper-trading",
+              "deployment-checklist"
+            ],
+            "reinforces_concepts": [
+              "all-prior-automation-concepts"
+            ],
+            "mastery_threshold": 0.85,
+            "difficulty": 4,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14,
+              30
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "learner": {
+    "goal": "build automated trading system",
+    "background": "beginner",
+    "session_time_min": 20
+  },
+  "lessons": {
+    "L01": "# Why Automate — The Case for Systematic Options Trading\r\n\r\n**Module**: M01 · The Automation Foundation  \r\n**Type**: core  \r\n**Estimated time**: 18 minutes  \r\n**Claims**: CA01\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine two pilots flying the same route every day. The first pilot is experienced and talented — but some mornings they're tired, some days anxious about turbulence. Their landings are inconsistent. The second pilot uses the autopilot for the routine legs and reserves their judgment for genuine edge cases. Their landings are consistently smooth.\r\n\r\nAutomated options trading is the autopilot for your strategy. You still design the rules (the flight plan). But execution is handled consistently, without emotional override, without hesitation, and without the variance that comes from being human.\r\n\r\n---\r\n\r\n## The core problem with manual options trading\r\n\r\nManual options trading exposes you to four systematic failure modes:\r\n\r\n1. **Emotional override** — you set a stop loss at $300 per contract, but when it triggers you tell yourself \"it'll come back\" and hold. The automated system executes the stop every time, without exception.\r\n\r\n2. **Inconsistent rule application** — your entry rule says \"only sell puts when IV rank > 40.\" On a slow day you convince yourself \"35 is close enough.\" Over hundreds of trades, these small exceptions compound into significant performance drag.\r\n\r\n3. **Missed timing** — options profits are time-sensitive. A covered call you intended to roll at 7 DTE might not get rolled because you were busy. Automation executes the roll at exactly the right time.\r\n\r\n4. **Cognitive fatigue** — managing 10 open positions while monitoring signals for 3 new opportunities while tracking Greeks requires splitting attention. Automated systems handle monitoring in the background without fatigue.\r\n\r\n## What automation actually gives you\r\n\r\n**Consistency**: Every rule applies the same way on trade 500 as on trade 1.\r\n\r\n**Backtestability**: Once rules are encoded as code, you can test them against historical data before risking real money. Manual traders can't backtest their \"judgment.\"\r\n\r\n**Scale**: A human can actively manage 5–10 options positions before the cognitive load becomes overwhelming. An automated system can monitor 50–100 positions simultaneously with the same attention.\r\n\r\n**Transparency**: Your results are attributable to specific, auditable rules. If the system loses money, you can find which rule caused it and improve it. With manual trading, \"I made a bad call\" is the entire post-mortem.\r\n\r\n## What automation does NOT give you\r\n\r\n- **An edge** — automation amplifies your existing strategy. If the strategy is bad, automation makes you lose consistently instead of inconsistently.\r\n- **Guaranteed profits** — automated options strategies can and do lose money in adverse market conditions.\r\n- **Elimination of all risk** — position sizing, stop losses, and risk limits must be explicitly encoded. Automation without risk management is just faster loss-taking.\r\n\r\n## The minimum viable automated options system\r\n\r\nAt its core, an automated options system has four components:\r\n\r\n```\r\n1. Signal generator   — scans for trade opportunities (entry conditions)\r\n2. Order executor     — submits orders to the broker when signals trigger\r\n3. Position monitor   — tracks open positions, P&L, and Greeks\r\n4. Exit manager       — closes positions when profit target or stop loss is hit\r\n```\r\n\r\nThe rest of this course builds each of these components from scratch.\r\n\r\n## Prerequisites\r\n\r\n> **Important**: Before building an automated system, you need a solid understanding of options mechanics, strategies, and risk. This course assumes you have completed **options-fundamentals** (12 lessons on contracts, pricing, and Greeks) and ideally **options-strategies** (12 lessons on covered calls, spreads, condors, and straddles). If you haven't, start there.\r\n> \r\n> Automation amplifies whatever strategy you encode. Automating a flawed strategy produces reliable losses.\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Trying to automate before understanding the strategy manually**  \r\n\"I'll figure out the rules as I code them\" is a recipe for a buggy, undefinable system. You must be able to describe every rule clearly in plain English before writing a single line of code. If you can't explain your entry and exit conditions to a friend, you can't code them.\r\n\r\n**Mistake 2 — Equating \"automated\" with \"passive income\"**  \r\nAutomated systems require ongoing monitoring, maintenance, and calibration. APIs change. Brokers update their response formats. Markets enter regimes your strategy wasn't designed for. Expect to spend 1–3 hours per week maintaining and reviewing an automated system even after it's deployed.\r\n\r\n**Mistake 3 — Starting with a complex multi-strategy system**  \r\nThe most common beginner mistake is trying to build an automated system that trades covered calls, iron condors, straddles, and earnings plays simultaneously from day one. Start with one strategy, get it fully working and backtested, then expand. Complexity is the enemy of correctness.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- Manual options trading has four systematic failure modes: emotional override, inconsistent rules, missed timing, cognitive fatigue\r\n- Automation provides consistency, backtestability, scale, and transparency — not guaranteed profits\r\n- Every automated system has four core components: signal generator, order executor, position monitor, exit manager\r\n- Automation amplifies strategy — bad strategy + automation = consistent losses\r\n- Prerequisite: complete options-fundamentals before this course\r\n\r\n---\r\n\r\n*[Next lesson: Broker API Fundamentals →](./L02-broker-api-fundamentals.md)*\r\n",
+    "L02": "# Broker API Fundamentals — Market Data and Order Infrastructure\r\n\r\n**Module**: M01 · The Automation Foundation  \r\n**Type**: core  \r\n**Estimated time**: 22 minutes  \r\n**Claims**: CA02\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine a trading floor from old movies — a room full of people shouting buy and sell orders, physically handing slips of paper. You, as an automated trader, need to participate in that market without being physically present.\r\n\r\nA broker API is your remote connection to that floor. Instead of shouting, you send structured HTTP requests. Instead of a slip of paper, you send JSON. The broker's system translates your digital request into the same real-world market activity as if you were there in person.\r\n\r\nThe API has two \"desks\": the **data desk** (give me quotes, option chains, my current positions) and the **order desk** (place this trade, cancel that order).\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nAn API (Application Programming Interface) is a standardised way for two programs to communicate. Broker APIs expose two main capabilities:\r\n\r\n1. **Market data**: option chain quotes, underlying prices, Greeks, bid/ask spreads, IV\r\n2. **Order management**: place orders, cancel orders, check order status, view positions\r\n\r\nEvery automated options system is essentially a loop that:\r\n1. Reads market data from the API\r\n2. Evaluates whether entry or exit conditions are met\r\n3. Sends order instructions to the API\r\n4. Reads the updated position state\r\n\r\n## Authentication\r\n\r\nBefore your code can access any API, the broker must know you are who you say you are. Most modern brokers use one of two authentication methods:\r\n\r\n**API Key + Secret** (simpler, common for paper trading):\r\n```python\r\nimport requests\r\n\r\nheaders = {\r\n    \"Authorization\": \"Bearer YOUR_API_KEY\",\r\n    \"Content-Type\": \"application/json\"\r\n}\r\n\r\nresponse = requests.get(\r\n    \"https://api.example-broker.com/v1/quotes\",\r\n    headers=headers,\r\n    params={\"symbol\": \"AAPL\"}\r\n)\r\n```\r\n\r\n**OAuth 2.0** (more secure, common for live trading):\r\n- You exchange a refresh token for a short-lived access token\r\n- Access tokens expire (typically 30 minutes to 24 hours)\r\n- Your system must handle token refresh automatically\r\n\r\n> **Security note**: Never hardcode API keys in your code. Store them in environment variables or a secrets manager. A leaked API key gives someone full control of your brokerage account.\r\n\r\n```python\r\nimport os\r\n\r\nAPI_KEY = os.environ[\"BROKER_API_KEY\"]    # correct\r\nAPI_KEY = \"sk-abc123...\"                   # NEVER do this\r\n```\r\n\r\n## The request/response cycle\r\n\r\nEvery API interaction follows the same pattern:\r\n\r\n```\r\nYour code → HTTP Request → Broker API server\r\nYour code ← HTTP Response ← Broker API server\r\n```\r\n\r\nA response includes:\r\n- **Status code**: 200 (success), 400 (your request was malformed), 401 (authentication failed), 429 (rate limit exceeded), 500 (broker server error)\r\n- **Body**: JSON data containing the requested information or confirmation\r\n\r\n```python\r\nresponse = requests.get(\"https://api.broker.com/v1/options/chain\", \r\n                        headers=headers,\r\n                        params={\"symbol\": \"SPY\", \"expiration\": \"2026-06-20\"})\r\n\r\nif response.status_code == 200:\r\n    chain_data = response.json()\r\n    print(f\"Fetched {len(chain_data['options'])} contracts\")\r\nelif response.status_code == 429:\r\n    print(\"Rate limit hit — wait before retrying\")\r\nelse:\r\n    print(f\"Error: {response.status_code} — {response.text}\")\r\n```\r\n\r\n## Rate limits\r\n\r\nBroker APIs limit how many requests you can make per minute to prevent overload. Common limits are 60–120 requests per minute for market data, and 10–20 for order operations.\r\n\r\nYour automated system must respect these limits. Exceeding them results in temporary bans (your requests are rejected for a period). Always add a small delay between requests and implement exponential backoff for retries:\r\n\r\n```python\r\nimport time\r\n\r\ndef fetch_with_retry(url, headers, params, max_retries=3):\r\n    for attempt in range(max_retries):\r\n        response = requests.get(url, headers=headers, params=params)\r\n        if response.status_code == 200:\r\n            return response.json()\r\n        elif response.status_code == 429:\r\n            wait_seconds = 2 ** attempt  # 1, 2, 4 seconds\r\n            time.sleep(wait_seconds)\r\n        else:\r\n            raise Exception(f\"API error: {response.status_code}\")\r\n    raise Exception(\"Max retries exceeded\")\r\n```\r\n\r\n## Paper trading vs. live trading\r\n\r\nAll serious brokers offer a **paper trading** (simulated) environment alongside the live environment. Paper trading uses real market data but fake money — orders are simulated, not executed.\r\n\r\n**Always develop and test your automated system in paper trading before going live.** A bug in your order logic in paper trading costs you nothing. The same bug in live trading could blow up a position in seconds.\r\n\r\nMost broker APIs use the same endpoints for paper and live — just different base URLs and different credentials.\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Storing API credentials in source code**  \r\nHardcoding API keys is a critical security vulnerability. If your code is ever pushed to a public GitHub repository, your credentials are compromised immediately. Use environment variables (`os.environ`) or a `.env` file that is listed in `.gitignore`.\r\n\r\n**Mistake 2 — Not handling API errors**  \r\nBeginners write code that assumes the API always returns 200. In production, API calls fail: the market is closed, the broker is experiencing issues, your request was malformed. Every API call in your automated system needs error handling — what should happen when a request fails?\r\n\r\n**Mistake 3 — Starting with live trading before validating in paper trading**  \r\nEven if your strategy logic is correct, your API integration code will have bugs. Maybe you're sending order quantities of 10 instead of 1. Maybe your limit price calculation is off by a factor of 100. Paper trading lets you find these bugs safely. Expect to spend 2–4 weeks in paper trading before going live.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- Broker APIs expose two capabilities: market data and order management\r\n- Authentication: use API keys or OAuth 2.0; never hardcode credentials — use environment variables\r\n- Every API interaction is a request/response cycle; handle non-200 status codes explicitly\r\n- Rate limits are real — implement delays and exponential backoff for retries\r\n- Always build and test in paper trading before deploying with live capital\r\n\r\n---\r\n\r\n*[← Previous lesson: Why Automate](./L01-why-automate.md)*  \r\n*[Next lesson: Fetching and Parsing an Option Chain →](./L03-fetching-option-chain.md)*\r\n",
+    "L03": "# Fetching and Parsing an Option Chain\r\n\r\n**Module**: M01 · The Automation Foundation  \r\n**Type**: applied  \r\n**Estimated time**: 25 minutes  \r\n**Claims**: CA03\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nAn option chain is like a restaurant menu — but instead of food items, each row is a contract (a specific strike, expiry, call or put combination). The menu has sections: calls on one side, puts on the other, grouped by expiry. Each item lists its price (bid/ask), some nutritional info (delta, IV, open interest), and whether it's available.\r\n\r\nYour job as an automated system is to open that menu, filter to the items you're interested in, and read the prices. This lesson is about fetching that menu and navigating it efficiently.\r\n\r\n---\r\n\r\n## The structure of an option chain\r\n\r\nAn option chain is a data structure containing all tradeable option contracts for a given underlying, typically organised by:\r\n\r\n- **Expiration date** (e.g., 2026-06-20, 2026-07-18)\r\n- **Strike price** (e.g., $440, $445, $450, ..., $470)\r\n- **Type** (call or put)\r\n\r\nFor each contract, you get:\r\n- `bid`, `ask`, `last` — current market prices\r\n- `volume`, `open_interest` — liquidity indicators\r\n- `delta`, `gamma`, `theta`, `vega` — the Greeks\r\n- `implied_volatility` — the market's IV for this specific contract\r\n\r\n## Fetching a chain via API\r\n\r\n```python\r\nimport requests\r\nimport os\r\n\r\ndef fetch_option_chain(symbol: str, expiration: str) -> dict:\r\n    \"\"\"\r\n    Fetch the option chain for a given symbol and expiration date.\r\n    \r\n    Args:\r\n        symbol: The underlying ticker (e.g., \"SPY\")\r\n        expiration: Expiration date in YYYY-MM-DD format (e.g., \"2026-06-20\")\r\n    \r\n    Returns:\r\n        Dictionary with 'calls' and 'puts' lists, each containing contract data\r\n    \"\"\"\r\n    headers = {\"Authorization\": f\"Bearer {os.environ['BROKER_API_KEY']}\"}\r\n    \r\n    response = requests.get(\r\n        \"https://api.example-broker.com/v1/options/chain\",\r\n        headers=headers,\r\n        params={\"symbol\": symbol, \"expiration\": expiration}\r\n    )\r\n    \r\n    if response.status_code != 200:\r\n        raise Exception(f\"Chain fetch failed: {response.status_code} — {response.text}\")\r\n    \r\n    return response.json()\r\n```\r\n\r\n## Parsing and filtering the chain\r\n\r\nA raw chain response may contain hundreds of contracts across many strikes. Most of those are irrelevant to any given strategy. Filtering is essential:\r\n\r\n```python\r\ndef find_target_strike(chain: dict, side: str, target_delta: float) -> dict:\r\n    \"\"\"\r\n    Find the option contract closest to a target delta.\r\n    \r\n    Args:\r\n        chain: Full option chain dict with 'calls' and 'puts'\r\n        side: \"calls\" or \"puts\"\r\n        target_delta: Desired delta (e.g., 0.30 for a 30-delta call)\r\n    \r\n    Returns:\r\n        The contract dict closest to the target delta\r\n    \"\"\"\r\n    contracts = chain[side]\r\n    \r\n    # Filter to contracts with meaningful liquidity\r\n    liquid = [c for c in contracts if c[\"open_interest\"] > 100 and c[\"bid\"] > 0.05]\r\n    \r\n    if not liquid:\r\n        raise Exception(f\"No liquid contracts found for {side}\")\r\n    \r\n    # Find the contract whose delta is closest to our target\r\n    best = min(liquid, key=lambda c: abs(abs(c[\"delta\"]) - target_delta))\r\n    return best\r\n```\r\n\r\n## Working example — finding iron condor strikes\r\n\r\nIron condor target: sell 16-delta put and 16-delta call on SPY.\r\n\r\n```python\r\n# Fetch the chain\r\nchain = fetch_option_chain(\"SPY\", \"2026-06-20\")\r\n\r\n# Find our target strikes\r\nshort_put = find_target_strike(chain, \"puts\", target_delta=0.16)\r\nshort_call = find_target_strike(chain, \"calls\", target_delta=0.16)\r\n\r\n# Calculate the available credit\r\nput_credit = (short_put[\"bid\"] + short_put[\"ask\"]) / 2   # use midpoint\r\ncall_credit = (short_call[\"bid\"] + short_call[\"ask\"]) / 2\r\n\r\nprint(f\"Short put: ${short_put['strike']} put — credit: ${put_credit:.2f}, delta: {short_put['delta']:.3f}\")\r\nprint(f\"Short call: ${short_call['strike']} call — credit: ${call_credit:.2f}, delta: {short_call['delta']:.3f}\")\r\nprint(f\"Total credit available: ${(put_credit + call_credit):.2f} per share\")\r\n```\r\n\r\nSample output:\r\n```\r\nShort put: $440.0 put — credit: $1.15, delta: -0.162\r\nShort call: $462.0 call — credit: $1.08, delta: 0.158\r\nTotal credit available: $2.23 per share\r\n```\r\n\r\n## Selecting an expiration programmatically\r\n\r\nYou don't just want *any* expiry — you want one with the right number of days to expiration (DTE). Most income strategies target 30–45 DTE at entry.\r\n\r\n```python\r\nfrom datetime import datetime, date\r\n\r\ndef find_target_expiry(available_expirations: list[str], target_dte: int, tolerance: int = 7) -> str:\r\n    \"\"\"\r\n    Find the expiration closest to target DTE.\r\n    \r\n    Args:\r\n        available_expirations: List of \"YYYY-MM-DD\" strings from the chain\r\n        target_dte: Desired days to expiration (e.g., 30)\r\n        tolerance: Accept expiries within ±tolerance days (default 7)\r\n    \r\n    Returns:\r\n        Best matching expiration date string\r\n    \"\"\"\r\n    today = date.today()\r\n    best = None\r\n    best_diff = float(\"inf\")\r\n    \r\n    for exp_str in available_expirations:\r\n        exp_date = datetime.strptime(exp_str, \"%Y-%m-%d\").date()\r\n        dte = (exp_date - today).days\r\n        diff = abs(dte - target_dte)\r\n        \r\n        if diff < best_diff and diff <= tolerance:\r\n            best_diff = diff\r\n            best = exp_str\r\n    \r\n    if best is None:\r\n        raise Exception(f\"No expiration found near {target_dte} DTE (±{tolerance} days)\")\r\n    \r\n    return best\r\n```\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Parsing the chain into a list and iterating to find strikes**  \r\nFetching a full chain and iterating through all 200+ contracts every time you need a specific strike is slow and wasteful. Build a filtered, indexed version of the chain (e.g., a dict keyed by strike) once after fetching, then look up strikes directly.\r\n\r\n**Mistake 2 — Ignoring liquidity filters before selecting strikes**  \r\nIf you select the strike closest to 16 delta without filtering for liquidity first, you might get a contract with zero open interest and a $0.50 wide bid-ask spread. Always filter for minimum open interest (>100) and minimum bid before selecting a strike.\r\n\r\n**Mistake 3 — Using the last traded price instead of the midpoint**  \r\nThe `last` price for an option can be hours or days old if the contract hasn't traded recently. Always use the midpoint of the current bid/ask (`(bid + ask) / 2`) for P&L calculations, signal logic, and limit price estimation.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- An option chain is a list of all contracts for a given underlying, organised by expiry, strike, and type\r\n- Fetch chains via API; always check status code and handle errors\r\n- Use delta as the strike selector — find the contract whose delta is closest to your target\r\n- Filter for liquidity before selecting: minimum open interest > 100, minimum bid > $0.05\r\n- Use midpoint (`(bid + ask) / 2`) not `last` for current price estimates\r\n\r\n---\r\n\r\n*[← Previous lesson: Broker API Fundamentals](./L02-broker-api-fundamentals.md)*  \r\n*[Next lesson: Signal Generation Basics →](./L04-signal-generation.md)*\r\n",
+    "L04": "# Identifying Opportunities — Signal Generation Basics\r\n\r\n**Module**: M02 · Signal Generation and Order Execution  \r\n**Type**: core  \r\n**Estimated time**: 22 minutes  \r\n**Claims**: CA04\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine you're a fisherman who only fishes when the conditions are right: the tide is in, the water temperature is within range, and the wind is calm. You don't cast your line every day — you cast it when your checklist is green.\r\n\r\nA signal generator is your checklist. It scans the market every morning (or more frequently) and checks: \"Are the conditions right to enter a trade?\" If yes, it triggers the order executor. If no, it waits and checks again tomorrow.\r\n\r\nGood signals are specific, measurable, and automatable. \"It feels like a good time to sell a condor\" is not a signal. \"IV rank > 40 AND SPY is within 2% of its 20-day moving average AND no earnings within 14 days\" is a signal.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nA signal is a set of conditions that, when all true simultaneously, indicate an opportunity to enter a trade. For options, the most useful signals combine:\r\n\r\n1. **IV rank** — is premium expensive or cheap relative to recent history?\r\n2. **Directional outlook** — is the underlying trending, ranging, or in a neutral zone?\r\n3. **Event avoidance** — is there an earnings release, dividend, or major event that would invalidate the strategy?\r\n\r\n## IV rank: the most important options signal\r\n\r\n**IV rank** (IVR) measures where the current IV sits relative to its 52-week range:\r\n\r\n$$\\text{IVR} = \\frac{\\text{Current IV} - \\text{52-week Low IV}}{\\text{52-week High IV} - \\text{52-week Low IV}} \\times 100$$\r\n\r\nAn IVR of 0 means IV is at its yearly low. An IVR of 100 means IV is at its yearly high.\r\n\r\n```python\r\ndef calculate_iv_rank(current_iv: float, iv_52w_low: float, iv_52w_high: float) -> float:\r\n    \"\"\"\r\n    Calculate IV rank as a percentage (0-100).\r\n    Higher = more expensive options (better for selling premium)\r\n    \"\"\"\r\n    if iv_52w_high == iv_52w_low:\r\n        return 50.0  # Avoid division by zero; assume neutral\r\n    \r\n    iv_rank = ((current_iv - iv_52w_low) / (iv_52w_high - iv_52w_low)) * 100\r\n    return round(iv_rank, 1)\r\n\r\n# Example\r\ncurrent_iv = 0.22    # 22% IV\r\niv_52w_low = 0.12    # 12% was the yearly low\r\niv_52w_high = 0.40   # 40% was the yearly high\r\n\r\nivr = calculate_iv_rank(current_iv, iv_52w_low, iv_52w_high)\r\nprint(f\"IV Rank: {ivr}%\")  # IV Rank: 35.7%\r\n```\r\n\r\nAn IVR of 35.7% means IV is in the lower-middle of its yearly range — conditions are moderate for selling premium (not ideal, but acceptable for some strategies).\r\n\r\n## Building a complete entry signal\r\n\r\n```python\r\nfrom datetime import date, timedelta\r\n\r\ndef check_entry_signal(\r\n    symbol: str,\r\n    current_iv: float,\r\n    iv_52w_low: float,\r\n    iv_52w_high: float,\r\n    price_vs_20d_ma_pct: float,   # % distance from 20-day moving average\r\n    next_earnings_days: int,       # days until next earnings\r\n    min_iv_rank: float = 40.0,\r\n    max_price_deviation_pct: float = 3.0,\r\n    min_earnings_buffer_days: int = 14\r\n) -> dict:\r\n    \"\"\"\r\n    Check whether entry conditions for an iron condor are met.\r\n    \r\n    Returns:\r\n        dict with 'signal' (True/False), 'reason' (why), and 'iv_rank'\r\n    \"\"\"\r\n    iv_rank = calculate_iv_rank(current_iv, iv_52w_low, iv_52w_high)\r\n    \r\n    # Condition 1: IV rank must be above minimum\r\n    if iv_rank < min_iv_rank:\r\n        return {\r\n            \"signal\": False,\r\n            \"reason\": f\"IV rank too low: {iv_rank:.1f}% < {min_iv_rank}% required\",\r\n            \"iv_rank\": iv_rank\r\n        }\r\n    \r\n    # Condition 2: Price must be near its moving average (range-bound)\r\n    if abs(price_vs_20d_ma_pct) > max_price_deviation_pct:\r\n        return {\r\n            \"signal\": False,\r\n            \"reason\": f\"Price deviation too high: {price_vs_20d_ma_pct:.1f}% vs max {max_price_deviation_pct}%\",\r\n            \"iv_rank\": iv_rank\r\n        }\r\n    \r\n    # Condition 3: No earnings within buffer period\r\n    if next_earnings_days < min_earnings_buffer_days:\r\n        return {\r\n            \"signal\": False,\r\n            \"reason\": f\"Earnings too close: {next_earnings_days} days (need {min_earnings_buffer_days}+)\",\r\n            \"iv_rank\": iv_rank\r\n        }\r\n    \r\n    # All conditions met\r\n    return {\r\n        \"signal\": True,\r\n        \"reason\": f\"All conditions met — IV rank {iv_rank:.1f}%, price near MA, no earnings for {next_earnings_days} days\",\r\n        \"iv_rank\": iv_rank\r\n    }\r\n```\r\n\r\n## Worked example\r\n\r\n```python\r\nresult = check_entry_signal(\r\n    symbol=\"SPY\",\r\n    current_iv=0.25,\r\n    iv_52w_low=0.12,\r\n    iv_52w_high=0.42,\r\n    price_vs_20d_ma_pct=0.8,    # SPY is 0.8% above its 20-day MA\r\n    next_earnings_days=45        # No meaningful earnings for 45 days (index ETF)\r\n)\r\n\r\nprint(result)\r\n# {'signal': True, 'reason': 'All conditions met — IV rank 43.3%, price near MA, no earnings for 45 days', 'iv_rank': 43.3}\r\n```\r\n\r\nThe signal is green: IV rank is 43.3% (above the 40% minimum), price is barely moving (0.8% from MA), no earnings catalyst. The iron condor entry proceeds.\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Using a single condition as an entry signal**  \r\n\"IV rank > 40 → trade\" ignores everything else. A stock with IV rank at 80% might have earnings in three days — exactly the wrong time for a neutral strategy. Always combine IV with at minimum an event calendar check.\r\n\r\n**Mistake 2 — Setting signal thresholds too tight**  \r\nIf you set IV rank threshold at 60%, you may only get 5–8 valid signals per year for a given underlying. That's not enough sample size to evaluate the strategy. Set thresholds that produce at least 15–20 signals per year per underlying.\r\n\r\n**Mistake 3 — Not logging why each signal fired or didn't fire**  \r\nA signal that fires silently is invisible. If the strategy underperforms, you need to know whether the issue was the signal (too many false positives) or the execution. Always log the signal reason — especially rejections — to a file or database for later review.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- A signal is a set of conditions that, when all true, trigger a trade entry\r\n- IV rank is the most important options signal: IVR = (current IV − 52w low) / (52w high − 52w low) × 100\r\n- Combine IV rank + directional check + earnings avoidance for a complete entry signal\r\n- Set signal thresholds that produce enough signals to be statistically meaningful (15–20+ per year)\r\n- Log all signal decisions (including rejections) for later analysis\r\n\r\n---\r\n\r\n*[← Previous lesson: Fetching an Option Chain](./L03-fetching-option-chain.md)*  \r\n*[Next lesson: Order Types for Options →](./L05-order-types.md)*\r\n",
+    "L05": "# Order Types for Options — Market, Limit, and Complex Orders\r\n\r\n**Module**: M02 · Signal Generation and Order Execution  \r\n**Type**: core  \r\n**Estimated time**: 20 minutes  \r\n**Claims**: CA05\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine buying a rare painting at auction. You could shout \"I'll pay whatever it takes!\" (market order) — you'll definitely get the painting, but the final price might be shocking. Or you could say \"I'll pay up to $5,000\" (limit order) — you might not get it if the bidding goes higher, but you'll never overpay.\r\n\r\nFor options with wide bid-ask spreads, using a market order is like the first option — guaranteed fill, but often at a terrible price. Limit orders at the midpoint give you control. The risk is that your order might not fill if the market moves away from your limit — but for options, that's almost always the better trade-off.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nFor stock traders, the difference between market and limit orders is usually small — stocks often have $0.01 spreads. For options, the bid-ask spread can be $0.10–$0.50 wide or more. On 10 contracts, a $0.30 wide spread means $300 in immediate slippage if you use a market order.\r\n\r\n**Rule**: Never use market orders for options. Always use limit orders.\r\n\r\n## The three order types you need\r\n\r\n### Market order\r\n\r\n- **What it does**: Fill immediately at whatever price the market offers\r\n- **For options**: Almost always a mistake. You'll fill at the ask (when buying) or bid (when selling), giving up the full spread as immediate loss\r\n- **When to use**: Only in true emergencies when you need an immediate fill at any cost (e.g., closing a position during a fast market that's moving against you rapidly)\r\n\r\n### Limit order\r\n\r\n- **What it does**: Fill only at your specified price or better\r\n- **For options**: The standard. Set your limit price at the midpoint (`(bid + ask) / 2`)\r\n- **Practical issue**: The midpoint may not fill immediately. A common approach: start at the midpoint, then \"work\" the order by adjusting toward the unfavorable side every 30–60 seconds until filled\r\n\r\n```python\r\ndef calculate_limit_price(bid: float, ask: float, aggression: float = 0.0) -> float:\r\n    \"\"\"\r\n    Calculate a limit price for an options order.\r\n    \r\n    Args:\r\n        bid: Current bid price\r\n        ask: Current ask price\r\n        aggression: 0.0 = midpoint (least aggressive)\r\n                    1.0 = full spread (most aggressive, guarantees fill)\r\n                    Use 0.1-0.3 to slightly favor fill probability\r\n    \r\n    Returns:\r\n        Limit price rounded to nearest $0.01\r\n    \"\"\"\r\n    midpoint = (bid + ask) / 2\r\n    spread = ask - bid\r\n    limit = midpoint + (aggression * spread / 2)\r\n    return round(limit, 2)\r\n\r\n# Example: SPY call with bid $1.20, ask $1.40\r\nlimit = calculate_limit_price(bid=1.20, ask=1.40, aggression=0.0)\r\nprint(f\"Limit price: ${limit}\")  # Limit price: $1.30 (midpoint)\r\n```\r\n\r\n### Complex (combo) order\r\n\r\n- **What it does**: Submits multiple legs as a single order — the broker only fills if all legs can be filled simultaneously\r\n- **Why it matters**: For spreads and condors, you don't want one leg to fill and the other to fail. That's called **leg risk** — you end up with a partial position that has different (often worse) risk than the strategy you intended\r\n- **The net debit/credit**: You specify the total net price for the entire spread, not prices for individual legs\r\n\r\n```python\r\n# Iron condor as a complex order (pseudocode)\r\ncombo_order = {\r\n    \"order_type\": \"combo\",\r\n    \"legs\": [\r\n        {\"symbol\": \"SPY_240620P440\", \"action\": \"SELL\", \"quantity\": 1},  # short put\r\n        {\"symbol\": \"SPY_240620P435\", \"action\": \"BUY\",  \"quantity\": 1},  # long put\r\n        {\"symbol\": \"SPY_240620C462\", \"action\": \"SELL\", \"quantity\": 1},  # short call\r\n        {\"symbol\": \"SPY_240620C467\", \"action\": \"BUY\",  \"quantity\": 1},  # long call\r\n    ],\r\n    \"net_credit\": 2.20,       # we want at least $2.20 credit for all 4 legs together\r\n    \"limit_type\": \"net_credit\",\r\n    \"time_in_force\": \"DAY\"    # cancel if not filled by end of day\r\n}\r\n```\r\n\r\n## Placing a limit order via API\r\n\r\n```python\r\ndef place_limit_order(symbol: str, action: str, quantity: int, \r\n                       limit_price: float, headers: dict) -> dict:\r\n    \"\"\"\r\n    Place a single-leg limit order.\r\n    \r\n    Args:\r\n        symbol: Option contract symbol (e.g., \"SPY_240620C462\")\r\n        action: \"BUY\" or \"SELL\"\r\n        quantity: Number of contracts\r\n        limit_price: Limit price per share (will be multiplied by 100 internally by broker)\r\n        headers: Auth headers\r\n    \r\n    Returns:\r\n        Order confirmation dict with order_id\r\n    \"\"\"\r\n    import requests\r\n    \r\n    order_payload = {\r\n        \"symbol\": symbol,\r\n        \"action\": action,\r\n        \"quantity\": quantity,\r\n        \"order_type\": \"LIMIT\",\r\n        \"limit_price\": limit_price,\r\n        \"time_in_force\": \"DAY\"\r\n    }\r\n    \r\n    response = requests.post(\r\n        \"https://api.example-broker.com/v1/orders\",\r\n        headers=headers,\r\n        json=order_payload\r\n    )\r\n    \r\n    if response.status_code not in (200, 201):\r\n        raise Exception(f\"Order failed: {response.status_code} — {response.text}\")\r\n    \r\n    confirmation = response.json()\r\n    print(f\"Order placed: {confirmation['order_id']} — status: {confirmation['status']}\")\r\n    return confirmation\r\n```\r\n\r\n## Time in force\r\n\r\nEvery order must specify how long it remains active if not immediately filled:\r\n\r\n- **DAY**: Cancel at end of the trading day if not filled (most common for options)\r\n- **GTC** (Good Till Cancelled): Remains active until filled or manually cancelled\r\n- **IOC** (Immediate or Cancel): Fill immediately or cancel entirely\r\n\r\nFor automated systems, **DAY** is almost always correct. GTC orders can become stale — market conditions change and you might forget an order is sitting open.\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Using market orders because \"I want to make sure I get filled\"**  \r\nThe guarantee of a market order fill comes with a real cost: you fill at the worst available price. On a $0.40 wide spread over 5 contracts, that's $200 in immediate slippage. Use limit orders at the midpoint and work the price toward the ask if needed.\r\n\r\n**Mistake 2 — Placing separate single-leg orders instead of combo orders for spreads**  \r\nIf you submit the short put and then the short call as two separate orders, there's a window where only one leg is filled. That's called legging in — and it leaves you with naked exposure while waiting for the second leg. Always use combo orders for multi-leg strategies.\r\n\r\n**Mistake 3 — Not checking order status after placing**  \r\nPlacing an order doesn't mean it fills. Your system must check the order status (pending, filled, partially filled, rejected) and handle each case. An order that was silently rejected leaves your system thinking it has a position that doesn't actually exist.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- Never use market orders for options — the wide bid-ask spread makes slippage significant\r\n- Limit orders at the midpoint are the standard; work toward the ask if not filling\r\n- Complex (combo) orders submit all legs simultaneously, preventing leg risk\r\n- Always specify time in force — DAY is correct for most automated options strategies\r\n- Check order status after placing; handle filled, pending, and rejected states explicitly\r\n\r\n---\r\n\r\n*[← Previous lesson: Signal Generation](./L04-signal-generation.md)*  \r\n*[Next lesson: Executing Multi-Leg Orders →](./L06-executing-multi-leg-orders.md)*\r\n",
+    "L06": "# Executing Multi-Leg Orders — Spreads and Combinations\r\n\r\n**Module**: M02 · Signal Generation and Order Execution  \r\n**Type**: applied  \r\n**Estimated time**: 25 minutes  \r\n**Claims**: CA06\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine you're buying a car and a warranty together as a package deal. You want both — or neither. You don't want to accidentally buy the car but miss the warranty because that desk was busy. The dealer offers a combined package price: $35,000 for the car and warranty together.\r\n\r\nA multi-leg order works the same way. You're buying/selling a package (iron condor = four contracts). You specify the net price for the whole package. The broker fills all four legs together — or none of them. You never end up with half an iron condor by accident.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nA multi-leg order (also called a combo order or spread order) submits all legs of a multi-contract strategy simultaneously as a single instruction to the broker. The key property: **all legs fill together or none fill**.\r\n\r\nThis eliminates leg risk — the scenario where one leg fills and the other(s) don't, leaving you with an unintended naked or partially-hedged position.\r\n\r\n## Assembling a complete iron condor order\r\n\r\nStep 1: Fetch the chain and select strikes (L03)  \r\nStep 2: Calculate the net credit you want  \r\nStep 3: Assemble the combo order and submit  \r\nStep 4: Monitor and handle the fill\r\n\r\n```python\r\nimport requests\r\nimport os\r\nimport time\r\n\r\ndef build_iron_condor_order(\r\n    short_put_symbol: str,\r\n    long_put_symbol: str,\r\n    short_call_symbol: str,\r\n    long_call_symbol: str,\r\n    quantity: int,\r\n    net_credit: float\r\n) -> dict:\r\n    \"\"\"\r\n    Assemble an iron condor as a combo order dict.\r\n    \r\n    All prices represent per-share amounts (multiply by 100 for contract value).\r\n    net_credit: minimum credit per share to accept (e.g., 2.20 = $220 per condor)\r\n    \"\"\"\r\n    return {\r\n        \"order_type\": \"COMBO\",\r\n        \"time_in_force\": \"DAY\",\r\n        \"legs\": [\r\n            {\r\n                \"symbol\": short_put_symbol,\r\n                \"action\": \"SELL_TO_OPEN\",\r\n                \"quantity\": quantity\r\n            },\r\n            {\r\n                \"symbol\": long_put_symbol,\r\n                \"action\": \"BUY_TO_OPEN\",\r\n                \"quantity\": quantity\r\n            },\r\n            {\r\n                \"symbol\": short_call_symbol,\r\n                \"action\": \"SELL_TO_OPEN\",\r\n                \"quantity\": quantity\r\n            },\r\n            {\r\n                \"symbol\": long_call_symbol,\r\n                \"action\": \"BUY_TO_OPEN\",\r\n                \"quantity\": quantity\r\n            }\r\n        ],\r\n        \"net_price\": net_credit,\r\n        \"net_price_type\": \"NET_CREDIT\"\r\n    }\r\n\r\n\r\ndef submit_order(order: dict, headers: dict) -> str:\r\n    \"\"\"\r\n    Submit an order to the broker API. Returns order_id.\r\n    Raises on failure.\r\n    \"\"\"\r\n    response = requests.post(\r\n        \"https://api.example-broker.com/v1/orders\",\r\n        headers=headers,\r\n        json=order\r\n    )\r\n    \r\n    if response.status_code not in (200, 201):\r\n        raise Exception(f\"Order submission failed: {response.status_code} — {response.text}\")\r\n    \r\n    data = response.json()\r\n    return data[\"order_id\"]\r\n```\r\n\r\n## Monitoring fill status and handling partial fills\r\n\r\nAfter submitting, you must poll the order status. Options combo orders typically fill within seconds if the limit price is reasonable — but not always.\r\n\r\n```python\r\ndef wait_for_fill(order_id: str, headers: dict, \r\n                   max_wait_seconds: int = 120,\r\n                   poll_interval: int = 10) -> dict:\r\n    \"\"\"\r\n    Poll order status until filled, cancelled, or timeout.\r\n    \r\n    Returns:\r\n        Final order status dict\r\n    Raises:\r\n        Exception if order is rejected or times out\r\n    \"\"\"\r\n    elapsed = 0\r\n    \r\n    while elapsed < max_wait_seconds:\r\n        response = requests.get(\r\n            f\"https://api.example-broker.com/v1/orders/{order_id}\",\r\n            headers=headers\r\n        )\r\n        status = response.json()\r\n        \r\n        if status[\"fill_status\"] == \"FILLED\":\r\n            filled_credit = status[\"avg_fill_price\"]\r\n            print(f\"Order {order_id} filled at ${filled_credit:.2f} net credit\")\r\n            return status\r\n        \r\n        elif status[\"fill_status\"] == \"REJECTED\":\r\n            raise Exception(f\"Order {order_id} rejected: {status.get('rejection_reason')}\")\r\n        \r\n        elif status[\"fill_status\"] in (\"PENDING\", \"WORKING\"):\r\n            print(f\"Order {order_id} still pending ({elapsed}s elapsed)...\")\r\n            time.sleep(poll_interval)\r\n            elapsed += poll_interval\r\n        \r\n        else:\r\n            raise Exception(f\"Unexpected fill status: {status['fill_status']}\")\r\n    \r\n    # Timeout — cancel the order\r\n    print(f\"Order {order_id} timed out after {max_wait_seconds}s — cancelling\")\r\n    cancel_order(order_id, headers)\r\n    raise Exception(f\"Order {order_id} did not fill within {max_wait_seconds}s\")\r\n\r\n\r\ndef cancel_order(order_id: str, headers: dict) -> None:\r\n    \"\"\"Cancel a pending order.\"\"\"\r\n    requests.delete(\r\n        f\"https://api.example-broker.com/v1/orders/{order_id}\",\r\n        headers=headers\r\n    )\r\n```\r\n\r\n## Working the limit price\r\n\r\nIf the order doesn't fill at the midpoint, the standard approach is to \"work\" the price — gradually adjusting toward the unfavorable side every 30–60 seconds:\r\n\r\n```python\r\ndef submit_with_price_improvement(order: dict, headers: dict,\r\n                                    original_credit: float,\r\n                                    min_credit: float,\r\n                                    step: float = 0.05) -> dict:\r\n    \"\"\"\r\n    Try to fill at the midpoint, then work down to min_credit if needed.\r\n    \r\n    Args:\r\n        original_credit: Starting limit price (midpoint)\r\n        min_credit: Minimum acceptable credit (stop working below this)\r\n        step: Amount to reduce credit per attempt (e.g., $0.05)\r\n    \"\"\"\r\n    current_credit = original_credit\r\n    \r\n    while current_credit >= min_credit:\r\n        order[\"net_price\"] = round(current_credit, 2)\r\n        order_id = submit_order(order, headers)\r\n        \r\n        try:\r\n            return wait_for_fill(order_id, headers, max_wait_seconds=60)\r\n        except Exception as e:\r\n            if \"timed out\" in str(e):\r\n                # Reduce credit and try again\r\n                current_credit -= step\r\n                print(f\"Not filled. Trying at ${current_credit:.2f}...\")\r\n            else:\r\n                raise\r\n    \r\n    raise Exception(f\"Could not fill at or above minimum credit ${min_credit:.2f}\")\r\n```\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Sending legs as separate individual orders**  \r\n\"I'll place the short put first, wait for it to fill, then place the short call.\" This is legging in. Between your first and second fill, the market can move significantly. You're exposed to directional risk with only half your hedge in place. Always use combo orders for multi-leg strategies.\r\n\r\n**Mistake 2 — Not cancelling unfilled orders before the market closes**  \r\nIf you submitted a DAY order and it didn't fill, DAY orders expire at close. But if you submitted a GTC order and it didn't fill, it remains open the next day when market conditions may have completely changed. Always reconcile open orders at end of day in your system.\r\n\r\n**Mistake 3 — Assuming a submitted order is a filled position**  \r\nYour signal fired, your order was submitted, your system records a new position. But the order status is \"PENDING\" — it hasn't filled yet. If the market moves away before it fills and the order is cancelled, your system incorrectly believes it holds a position it doesn't. Always confirm fill status before updating the position register.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- Multi-leg (combo) orders fill all legs together or none — this prevents leg risk\r\n- Build orders with explicit leg definitions: symbol, action (BUY_TO_OPEN / SELL_TO_OPEN), quantity\r\n- Specify net credit/debit for the entire combo, not individual leg prices\r\n- Poll order status after submission; handle filled, pending, rejected, and timeout states\r\n- Work the limit price from the midpoint toward the unfavorable side if not filling immediately\r\n\r\n---\r\n\r\n*[← Previous lesson: Order Types](./L05-order-types.md)*  \r\n*[Next lesson: Position Tracking →](./L07-position-tracking.md)*\r\n",
+    "L07": "# Position Tracking — Monitoring Open Positions\r\n\r\n**Module**: M03 · Position Management and Risk  \r\n**Type**: applied  \r\n**Estimated time**: 22 minutes  \r\n**Claims**: CA07\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine you own several rental properties. You need to know, at any moment: which properties are rented, at what monthly rate, and what the current market value is compared to what you paid. You check in every month (or more often if you're active).\r\n\r\nA position register is that property ledger for your automated options system. For each open position, it tracks what you own, what you paid (entry credit or debit), what it's worth right now (mark-to-market), and what the key risk metrics (delta, theta, DTE) currently are.\r\n\r\nWithout this register, your system is flying blind — it can't make exit decisions, check risk limits, or verify that positions match what you think you hold.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nA position register is a data structure that tracks every open position with:\r\n- **Identity**: what contract(s), position size, entry date\r\n- **Entry data**: entry credit/debit, entry Greeks\r\n- **Current data**: current mark-to-market value, current Greeks, DTE\r\n- **P&L**: unrealized gain/loss vs. entry\r\n\r\nThe register is updated by polling the broker API at regular intervals (every 1–5 minutes during market hours).\r\n\r\n## The position data structure\r\n\r\n```python\r\nfrom dataclasses import dataclass, field\r\nfrom datetime import date\r\nfrom typing import List, Optional\r\n\r\n@dataclass\r\nclass OptionLeg:\r\n    symbol: str                 # e.g., \"SPY_240620P440\"\r\n    action: str                 # \"LONG\" or \"SHORT\"\r\n    quantity: int               # number of contracts\r\n    entry_price: float          # per-share price at entry\r\n    current_price: float        # current mark-to-market per share\r\n    delta: float                # current delta\r\n    theta: float                # current theta (daily decay)\r\n    vega: float                 # current vega\r\n\r\n\r\n@dataclass \r\nclass Position:\r\n    strategy_name: str          # e.g., \"iron_condor\"\r\n    underlying: str             # e.g., \"SPY\"\r\n    entry_date: date\r\n    expiration: date\r\n    legs: List[OptionLeg]\r\n    entry_net_credit: float     # total credit received at entry (per share)\r\n    position_id: str            # unique identifier\r\n    \r\n    @property\r\n    def current_net_value(self) -> float:\r\n        \"\"\"Current market value of the position (positive = we owe money to close).\"\"\"\r\n        total = 0.0\r\n        for leg in self.legs:\r\n            multiplier = -1 if leg.action == \"SHORT\" else 1\r\n            total += multiplier * leg.current_price\r\n        return total\r\n    \r\n    @property\r\n    def unrealized_pnl(self) -> float:\r\n        \"\"\"Unrealized P&L per share. Positive = gain.\"\"\"\r\n        return self.entry_net_credit - self.current_net_value\r\n    \r\n    @property\r\n    def unrealized_pnl_dollars(self) -> float:\r\n        \"\"\"Unrealized P&L in dollars (assumes 100-share contracts).\"\"\"\r\n        return self.unrealized_pnl * 100 * self.legs[0].quantity\r\n    \r\n    @property\r\n    def days_to_expiry(self) -> int:\r\n        return (self.expiration - date.today()).days\r\n    \r\n    @property\r\n    def portfolio_delta(self) -> float:\r\n        \"\"\"Net delta exposure of this position.\"\"\"\r\n        total_delta = 0.0\r\n        for leg in self.legs:\r\n            multiplier = -1 if leg.action == \"SHORT\" else 1\r\n            total_delta += multiplier * leg.delta * leg.quantity * 100\r\n        return total_delta\r\n    \r\n    @property\r\n    def portfolio_theta(self) -> float:\r\n        \"\"\"Net daily theta for this position (positive = collecting decay).\"\"\"\r\n        total_theta = 0.0\r\n        for leg in self.legs:\r\n            multiplier = -1 if leg.action == \"SHORT\" else 1\r\n            total_theta += multiplier * leg.theta * leg.quantity * 100\r\n        return total_theta\r\n```\r\n\r\n## Updating the register from the broker API\r\n\r\n```python\r\nimport requests\r\n\r\ndef refresh_position(position: Position, headers: dict) -> Position:\r\n    \"\"\"\r\n    Update a position's current prices and Greeks from the broker API.\r\n    Returns the updated position.\r\n    \"\"\"\r\n    for leg in position.legs:\r\n        response = requests.get(\r\n            f\"https://api.example-broker.com/v1/quotes/{leg.symbol}\",\r\n            headers=headers\r\n        )\r\n        \r\n        if response.status_code != 200:\r\n            print(f\"Warning: Could not refresh {leg.symbol} — skipping\")\r\n            continue\r\n        \r\n        quote = response.json()\r\n        \r\n        # Use midpoint for current price\r\n        leg.current_price = (quote[\"bid\"] + quote[\"ask\"]) / 2\r\n        leg.delta = quote[\"delta\"]\r\n        leg.theta = quote[\"theta\"]\r\n        leg.vega = quote[\"vega\"]\r\n    \r\n    return position\r\n\r\n\r\ndef refresh_all_positions(register: dict, headers: dict) -> dict:\r\n    \"\"\"\r\n    Refresh all positions in the register. register is a dict keyed by position_id.\r\n    \"\"\"\r\n    for position_id, position in register.items():\r\n        try:\r\n            register[position_id] = refresh_position(position, headers)\r\n        except Exception as e:\r\n            print(f\"Error refreshing position {position_id}: {e}\")\r\n    \r\n    return register\r\n```\r\n\r\n## Worked example — printing a position summary\r\n\r\n```python\r\ndef print_position_summary(position: Position) -> None:\r\n    print(f\"\\n{'='*50}\")\r\n    print(f\"Strategy: {position.strategy_name} on {position.underlying}\")\r\n    print(f\"Expiry: {position.expiration} ({position.days_to_expiry} DTE)\")\r\n    print(f\"Entry credit: ${position.entry_net_credit:.2f}/share\")\r\n    print(f\"Current value: ${position.current_net_value:.2f}/share\")\r\n    print(f\"Unrealized P&L: ${position.unrealized_pnl_dollars:+.2f}\")\r\n    print(f\"Portfolio delta: {position.portfolio_delta:+.1f}\")\r\n    print(f\"Daily theta: ${position.portfolio_theta:+.2f}\")\r\n    \r\n    # Check management thresholds\r\n    pnl_pct = position.unrealized_pnl / position.entry_net_credit * 100\r\n    print(f\"P&L as % of max profit: {pnl_pct:.1f}%\")\r\n    \r\n    if pnl_pct >= 50:\r\n        print(\"⚡ ACTION: At 50% profit target — consider closing\")\r\n    if position.days_to_expiry <= 7:\r\n        print(\"⚡ ACTION: Under 7 DTE — close to avoid gamma risk\")\r\n```\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Treating broker account positions as the ground truth**  \r\nThe broker's account positions page is the ultimate source of truth — but polling it too frequently hits rate limits, and it can have slight delays. Keep a local position register that's updated regularly, but reconcile it against the broker account at start of day and end of day to catch any discrepancies.\r\n\r\n**Mistake 2 — Using the last traded price for P&L calculations**  \r\nOptions don't trade constantly. The `last` price might be from 30 minutes ago when the underlying was $5 away. Always use the midpoint of the current bid and ask for mark-to-market calculations.\r\n\r\n**Mistake 3 — Not tracking entry data alongside current data**  \r\nIf you only store the current price, you can't calculate P&L. Store both entry credit/debit and current mark-to-market from the moment you open the position. Update only the current side; never overwrite the entry data.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- A position register tracks every open position: identity, entry data, current mark-to-market, Greeks\r\n- `unrealized_pnl = entry_credit − current_net_value` for short premium strategies\r\n- Update the register by polling current bid/ask midpoints for each leg\r\n- Track `days_to_expiry`, `portfolio_delta`, and `portfolio_theta` as computed properties\r\n- Reconcile the local register against the broker account daily to catch discrepancies\r\n\r\n---\r\n\r\n*[← Previous lesson: Executing Multi-Leg Orders](./L06-executing-multi-leg-orders.md)*  \r\n*[Next lesson: Risk Management →](./L08-risk-management.md)*\r\n",
+    "L08": "# Risk Management — Sizing, Limits, and Stop Conditions\r\n\r\n**Module**: M03 · Position Management and Risk  \r\n**Type**: core  \r\n**Estimated time**: 22 minutes  \r\n**Claims**: CA08\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine you're running a poker tournament. You start with 1,000 chips. If you bet everything on one hand and lose, you're out. Smart players never go all-in unless the math is overwhelmingly in their favour — they bet a small, defined fraction of their stack on each hand to survive long enough to let their edge play out.\r\n\r\nRisk management in automated options trading is the same discipline: define how much of your total capital goes into any single trade, set hard rules for cutting losers, and ensure no single bad outcome can wipe out months of gains.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nRisk management is not optional — it is the difference between a system that survives and one that blows up. There are three risk layers every automated system needs:\r\n\r\n1. **Position sizing** — how much capital to allocate per trade\r\n2. **Per-position stop loss** — when to close a losing trade\r\n3. **Portfolio-level limits** — maximum aggregate exposure\r\n\r\n## Position sizing\r\n\r\nThe most common method for options is **percent of capital per max loss**:\r\n\r\n```python\r\ndef calculate_position_size(\r\n    account_value: float,\r\n    max_loss_per_contract: float,\r\n    risk_per_trade_pct: float = 2.0\r\n) -> int:\r\n    \"\"\"\r\n    Calculate how many contracts to trade based on risk per trade.\r\n    \r\n    Args:\r\n        account_value: Total account value in dollars\r\n        max_loss_per_contract: Maximum possible loss per contract in dollars\r\n                               For a spread: (spread_width - credit) × 100\r\n        risk_per_trade_pct: Percentage of account to risk per trade (e.g., 2.0 = 2%)\r\n    \r\n    Returns:\r\n        Number of contracts (minimum 1, or 0 if trade is too large)\r\n    \"\"\"\r\n    if max_loss_per_contract <= 0:\r\n        raise ValueError(\"max_loss_per_contract must be positive\")\r\n    \r\n    dollar_risk_allowed = account_value * (risk_per_trade_pct / 100)\r\n    contracts = int(dollar_risk_allowed / max_loss_per_contract)\r\n    \r\n    return max(0, contracts)  # Return 0 if even 1 contract exceeds risk budget\r\n\r\n\r\n# Worked example\r\naccount_value = 50_000          # $50,000 account\r\nspread_width = 5.00             # $5-wide iron condor\r\ncredit_received = 2.20          # $2.20 credit collected\r\nmax_loss_per_contract = (spread_width - credit_received) * 100  # = $280\r\n\r\ncontracts = calculate_position_size(\r\n    account_value=account_value,\r\n    max_loss_per_contract=max_loss_per_contract,\r\n    risk_per_trade_pct=2.0      # risk 2% of $50k = $1,000\r\n)\r\n\r\nprint(f\"Max loss per contract: ${max_loss_per_contract:.2f}\")\r\nprint(f\"Risk budget per trade: ${account_value * 0.02:.2f}\")\r\nprint(f\"Contracts to trade: {contracts}\")\r\n# Max loss per contract: $280.00\r\n# Risk budget per trade: $1000.00\r\n# Contracts to trade: 3\r\n```\r\n\r\n## Per-position stop loss\r\n\r\nEvery position needs a rule that forces closure when the loss exceeds a predefined limit:\r\n\r\n```python\r\ndef check_stop_loss(position: \"Position\", stop_loss_multiplier: float = 2.0) -> bool:\r\n    \"\"\"\r\n    Returns True if the position should be closed due to stop loss.\r\n    \r\n    Standard rule: close when loss equals 2× the original credit received.\r\n    E.g., collected $2.20 credit → close if position value rises to $4.40\r\n    (you'd lose $2.20 more than you collected = 2× the premium)\r\n    \"\"\"\r\n    entry_credit = position.entry_net_credit\r\n    current_value = position.current_net_value\r\n    \r\n    # For short premium: current_value rising means we owe more to close\r\n    loss_threshold = entry_credit * stop_loss_multiplier\r\n    \r\n    if current_value >= loss_threshold:\r\n        print(f\"Stop loss triggered: current value ${current_value:.2f} >= threshold ${loss_threshold:.2f}\")\r\n        return True\r\n    \r\n    return False\r\n```\r\n\r\n## Portfolio-level limits\r\n\r\nIndividual stops protect single positions. Portfolio limits prevent over-concentration:\r\n\r\n```python\r\ndef check_portfolio_limits(\r\n    register: dict,\r\n    new_position_max_loss: float,\r\n    account_value: float,\r\n    max_portfolio_risk_pct: float = 15.0,   # max 15% total exposure\r\n    max_concurrent_positions: int = 5\r\n) -> dict:\r\n    \"\"\"\r\n    Check whether adding a new position would violate portfolio limits.\r\n    \r\n    Returns dict with 'approved' (bool) and 'reason' (str)\r\n    \"\"\"\r\n    # Check position count\r\n    if len(register) >= max_concurrent_positions:\r\n        return {\r\n            \"approved\": False,\r\n            \"reason\": f\"At maximum concurrent positions ({max_concurrent_positions})\"\r\n        }\r\n    \r\n    # Check total portfolio max loss\r\n    total_max_loss = sum(\r\n        (p.spread_width - p.entry_net_credit) * 100 * p.legs[0].quantity\r\n        for p in register.values()\r\n    )\r\n    total_max_loss += new_position_max_loss\r\n    \r\n    portfolio_risk_pct = (total_max_loss / account_value) * 100\r\n    \r\n    if portfolio_risk_pct > max_portfolio_risk_pct:\r\n        return {\r\n            \"approved\": False,\r\n            \"reason\": f\"Would bring portfolio risk to {portfolio_risk_pct:.1f}% (max {max_portfolio_risk_pct}%)\"\r\n        }\r\n    \r\n    return {\r\n        \"approved\": True,\r\n        \"reason\": f\"Approved — portfolio risk would be {portfolio_risk_pct:.1f}%\"\r\n    }\r\n```\r\n\r\n## Hard stop conditions\r\n\r\nBeyond individual position stops, some system-level conditions should halt all trading immediately:\r\n\r\n```python\r\ndef check_hard_stops(\r\n    account_value: float,\r\n    starting_account_value: float,\r\n    max_daily_loss_pct: float = 3.0,     # halt trading if account drops 3% in a day\r\n    max_drawdown_pct: float = 10.0       # halt trading if account is down 10% from start\r\n) -> dict:\r\n    \"\"\"\r\n    Check system-level hard stop conditions.\r\n    These override all normal trading logic — if triggered, the system halts.\r\n    \"\"\"\r\n    daily_loss_pct = (starting_account_value - account_value) / starting_account_value * 100\r\n    \r\n    if daily_loss_pct >= max_daily_loss_pct:\r\n        return {\r\n            \"halt\": True,\r\n            \"reason\": f\"Daily loss limit hit: {daily_loss_pct:.1f}% (max {max_daily_loss_pct}%)\"\r\n        }\r\n    \r\n    total_drawdown_pct = (starting_account_value - account_value) / starting_account_value * 100\r\n    \r\n    if total_drawdown_pct >= max_drawdown_pct:\r\n        return {\r\n            \"halt\": True,\r\n            \"reason\": f\"Maximum drawdown hit: {total_drawdown_pct:.1f}% (max {max_drawdown_pct}%)\"\r\n        }\r\n    \r\n    return {\"halt\": False, \"reason\": \"All clear\"}\r\n```\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Sizing positions by \"how much I want to make\" rather than \"how much I can lose\"**  \r\n\"I want to make $500 this week, so I'll trade 10 condors.\" This ignores the max loss. 10 condors at $280 max loss each = $2,800 of risk for $2,200 of potential gain. Define how much you can lose first, then calculate how many contracts that allows.\r\n\r\n**Mistake 2 — Not having a stop loss because \"it's defined risk anyway\"**  \r\nYes, buying a spread has defined risk. But \"defined risk\" means you know the maximum — it doesn't mean you should hold to that maximum. A 2× stop (close when you've lost 2× the credit) prevents you from holding a condor with a breached side all the way to expiration and realising the maximum loss every time.\r\n\r\n**Mistake 3 — Ignoring portfolio-level concentration**  \r\nHaving 10 iron condors on 10 different stocks feels diversified. But if those stocks all fall together in a market crash, all 10 put sides get hit simultaneously. Diversify across uncorrelated underlyings and watch aggregate delta exposure to ensure you're genuinely neutral, not accidentally directionally biased.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- Position sizing: `risk_per_trade_pct × account_value ÷ max_loss_per_contract = number of contracts`\r\n- Per-position stop: close when current value ≥ entry credit × stop_loss_multiplier (typically 2×)\r\n- Portfolio limits: cap total concurrent positions (5–8 for beginners) and total portfolio max loss (10–15%)\r\n- Hard stop conditions: halt all trading if daily loss or total drawdown exceeds defined thresholds\r\n- Always size for the loss, never for the desired gain\r\n\r\n---\r\n\r\n*[← Previous lesson: Position Tracking](./L07-position-tracking.md)*  \r\n*[Next lesson: Delta Management →](./L09-delta-management.md)*\r\n",
+    "L09": "# Delta Management — Monitoring and Adjusting Portfolio Greeks\r\n\r\n**Module**: M03 · Position Management and Risk  \r\n**Type**: applied  \r\n**Estimated time**: 25 minutes  \r\n**Claims**: CA09\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nImagine you're steering a ship across the ocean. Wind and currents push you off course constantly. You don't steer once and then walk away — you make continuous small adjustments to stay on heading. A GPS shows your current position and drift, so you know when to correct.\r\n\r\nPortfolio delta monitoring is that GPS for your options book. Delta measures your directional exposure — how much you gain or lose for each dollar move in the underlying. If your portfolio delta drifts too far in one direction, you're no longer executing the neutral strategy you intended. The monitoring system flags the drift; you (or the system) makes the adjustment.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nEach options position has a delta. The **portfolio delta** is the sum of all individual position deltas. For a neutral income strategy (covered calls, iron condors), you want the portfolio delta to stay near zero — meaning you don't have significant directional exposure that could be damaged by a large market move in one direction.\r\n\r\n**Portfolio delta ≠ zero** tells you:\r\n- **Positive delta**: you gain when the market rises, lose when it falls\r\n- **Negative delta**: you gain when the market falls, lose when it rises\r\n\r\nNeither is inherently wrong — but if you're running a neutral strategy and discover you're heavily long delta, your system is not behaving as designed.\r\n\r\n## Calculating aggregate portfolio Greeks\r\n\r\n```python\r\ndef calculate_portfolio_greeks(register: dict) -> dict:\r\n    \"\"\"\r\n    Sum delta, theta, and vega across all open positions.\r\n    \r\n    Returns:\r\n        dict with 'delta', 'theta', 'vega' totals for the portfolio\r\n    \"\"\"\r\n    total_delta = 0.0\r\n    total_theta = 0.0\r\n    total_vega = 0.0\r\n    \r\n    for position in register.values():\r\n        for leg in position.legs:\r\n            # Short legs have inverted sign\r\n            sign = -1 if leg.action == \"SHORT\" else 1\r\n            multiplier = sign * leg.quantity * 100  # 100 shares per contract\r\n            \r\n            total_delta += multiplier * leg.delta\r\n            total_theta += multiplier * leg.theta\r\n            total_vega += multiplier * leg.vega\r\n    \r\n    return {\r\n        \"delta\": round(total_delta, 2),\r\n        \"theta\": round(total_theta, 2),\r\n        \"vega\": round(total_vega, 2)\r\n    }\r\n\r\n\r\n# Example output\r\ngreeks = calculate_portfolio_greeks(register)\r\nprint(f\"Portfolio delta: {greeks['delta']:+.1f}\")  # Portfolio delta: +18.4\r\nprint(f\"Daily theta:     ${greeks['theta']:+.2f}\") # Daily theta: +$45.20\r\nprint(f\"Vega:            {greeks['vega']:+.2f}\")   # Vega: -320.50\r\n```\r\n\r\nIn this example, the portfolio is slightly long delta (+18.4) — meaning for every $1 SPY rises, the portfolio gains approximately $18.40. For a truly neutral iron condor strategy, this might be acceptable. If it reached +100 or -100, that would signal a significant drift requiring attention.\r\n\r\n## Setting delta limits and triggering alerts\r\n\r\n```python\r\ndef check_delta_limits(\r\n    portfolio_greeks: dict,\r\n    delta_limit_abs: float = 50.0,     # alert if |portfolio delta| > 50\r\n    delta_warning_abs: float = 30.0    # warning if |portfolio delta| > 30\r\n) -> dict:\r\n    \"\"\"\r\n    Check whether portfolio delta is within acceptable bounds.\r\n    \r\n    Returns:\r\n        dict with 'status' ('ok', 'warning', 'alert') and 'message'\r\n    \"\"\"\r\n    abs_delta = abs(portfolio_greeks[\"delta\"])\r\n    \r\n    if abs_delta > delta_limit_abs:\r\n        return {\r\n            \"status\": \"alert\",\r\n            \"message\": f\"Portfolio delta {portfolio_greeks['delta']:+.1f} exceeds limit ±{delta_limit_abs}\"\r\n        }\r\n    elif abs_delta > delta_warning_abs:\r\n        return {\r\n            \"status\": \"warning\",\r\n            \"message\": f\"Portfolio delta {portfolio_greeks['delta']:+.1f} approaching limit (warning at ±{delta_warning_abs})\"\r\n        }\r\n    else:\r\n        return {\r\n            \"status\": \"ok\",\r\n            \"message\": f\"Portfolio delta {portfolio_greeks['delta']:+.1f} within acceptable range\"\r\n        }\r\n```\r\n\r\n## Why theta and vega matter too\r\n\r\n**Theta** (daily decay collection) is your income rate. For a short-premium portfolio, theta should be positive — you're collecting time decay. If theta turns negative, you're a net buyer of time value, which means you need the market to move significantly to profit.\r\n\r\n```python\r\ndef summarise_portfolio_health(portfolio_greeks: dict, account_value: float) -> str:\r\n    \"\"\"Generate a plain-English portfolio health summary.\"\"\"\r\n    \r\n    annualised_theta = portfolio_greeks[\"theta\"] * 252  # trading days per year\r\n    theta_on_capital = (annualised_theta / account_value) * 100\r\n    \r\n    lines = [\r\n        f\"Portfolio delta: {portfolio_greeks['delta']:+.1f} (directional exposure)\",\r\n        f\"Daily theta: ${portfolio_greeks['theta']:+.2f} ({theta_on_capital:.1f}% annualised yield on capital)\",\r\n        f\"Vega: {portfolio_greeks['vega']:+.1f} (IV exposure — negative = hurt by IV expansion)\"\r\n    ]\r\n    \r\n    return \"\\n\".join(lines)\r\n```\r\n\r\nSample output:\r\n```\r\nPortfolio delta: +18.4 (directional exposure)\r\nDaily theta: +$45.20 (8.3% annualised yield on capital)\r\nVega: -320.5 (IV exposure — negative = hurt by IV expansion)\r\n```\r\n\r\n## When to act on delta drift\r\n\r\nFor a neutral income portfolio, a practical management rule:\r\n\r\n| Portfolio delta | Action |\r\n|----------------|--------|\r\n| ±0 to ±25 | No action — within normal range |\r\n| ±25 to ±50 | Monitor closely — consider adjusting the most delta-heavy position |\r\n| > ±50 | Active adjustment required — roll the most breached position or reduce exposure |\r\n\r\nThe threshold depends on account size and strategy. A $100k account running iron condors might tolerate ±75 delta; a $25k account might trigger at ±25.\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Thinking each condor is perfectly delta-neutral**  \r\nAn iron condor at entry might have near-zero delta. But as the underlying moves, the short side that's now closer to the money gains delta rapidly (due to gamma). A condor that was neutral at entry can have significant directional exposure 2 weeks later. Monitoring delta continuously is what catches this drift.\r\n\r\n**Mistake 2 — Ignoring vega exposure**  \r\nIf your portfolio is short vega (negative vega), an IV spike hurts you even if the underlying hasn't moved. A sudden VIX spike from 15 to 25 can turn a profitable iron condor book into a large unrealized loss overnight. Set vega limits alongside delta limits.\r\n\r\n**Mistake 3 — Acting on every small delta fluctuation**  \r\nPortfolio delta will move slightly every day as the market ticks up and down. Rebalancing every time delta moves by ±5 generates unnecessary transaction costs. Set a meaningful threshold (e.g., ±50 or ±10% of account notional) below which you don't act.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- Portfolio delta = sum of all leg deltas × quantity × ±sign × 100; positive = net long, negative = net short\r\n- Daily theta should be positive for short-premium strategies; negative theta means you're net long time value\r\n- Vega should be monitored — negative vega means an IV spike hurts the portfolio even without price movement\r\n- Set delta limits with a warning zone and an action zone; typical range for neutral income: ±25/±50\r\n- Don't act on small fluctuations — only rebalance when delta drift is meaningful relative to account size\r\n\r\n---\r\n\r\n*[← Previous lesson: Risk Management](./L08-risk-management.md)*  \r\n*[Next lesson: Rolling Positions Programmatically →](./L10-automated-rolling.md)*\r\n",
+    "L10": "# Rolling Positions Programmatically — Automating the Roll Decision\r\n\r\n**Module**: M04 · Automation in Practice  \r\n**Type**: applied  \r\n**Estimated time**: 25 minutes  \r\n**Claims**: CA10\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nThink of an automatic subscription renewal. Your streaming service checks each month: is this subscription still active? Does it meet the renewal criteria (credit card valid, customer still subscribed)? If yes, it renews. If not, it cancels and notifies you.\r\n\r\nAutomating a position roll is the same logic. The system checks each position every day: does this position meet the roll criteria? (DTE ≤ 7, delta < 0.70, sufficient credit available in the next cycle.) If yes, execute the roll: close the current position and open a new one with the same strategy parameters. If the minimum credit isn't available, don't roll — just close.\r\n\r\nThis lesson implements that logic. For the manual rolling strategy rationale, review [strategies L06 — Rolling](../../options-strategies/lessons/L06-rolling.md).\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nRolling a position means simultaneously:\r\n1. Closing the existing position (buy to close all legs)\r\n2. Opening a new position with the same strategy in the next expiration cycle\r\n\r\nThe critical rule: **only roll for a net credit**. Rolling for a net debit extends a losing trade and accumulates losses. If you can't collect a meaningful credit to roll, accept the close and move on.\r\n\r\n## Determining whether to roll\r\n\r\n```python\r\nfrom datetime import date\r\n\r\ndef should_roll(position: \"Position\", min_roll_credit: float = 0.50) -> dict:\r\n    \"\"\"\r\n    Determine whether a position meets the criteria to roll.\r\n    \r\n    Roll when:\r\n    - DTE is at or below the roll threshold (typically 7 days)\r\n    - The position has not yet hit the profit target (if it has, just close)\r\n    - A minimum credit is available for the roll\r\n    \r\n    Args:\r\n        position: Current open position\r\n        min_roll_credit: Minimum net credit required to justify rolling ($0.50 default)\r\n    \r\n    Returns:\r\n        dict with 'should_roll' (bool) and 'reason' (str)\r\n    \"\"\"\r\n    # Not yet in roll window\r\n    if position.days_to_expiry > 7:\r\n        return {\r\n            \"should_roll\": False,\r\n            \"reason\": f\"{position.days_to_expiry} DTE — not in roll window yet\"\r\n        }\r\n    \r\n    # At profit target — just close, don't roll\r\n    pnl_pct = (position.unrealized_pnl / position.entry_net_credit) * 100\r\n    if pnl_pct >= 50:\r\n        return {\r\n            \"should_roll\": False,\r\n            \"reason\": f\"At {pnl_pct:.0f}% profit — close for profit, don't roll\"\r\n        }\r\n    \r\n    # Check if a roll credit is available (needs live quote — see next section)\r\n    return {\r\n        \"should_roll\": True,\r\n        \"reason\": f\"In roll window ({position.days_to_expiry} DTE), not yet at target\"\r\n    }\r\n```\r\n\r\n## Checking available roll credit\r\n\r\nBefore executing the roll, fetch the potential credit for the next expiry at the same strike width and delta target:\r\n\r\n```python\r\ndef estimate_roll_credit(\r\n    underlying: str,\r\n    strategy_params: dict,\r\n    current_position: \"Position\",\r\n    target_dte: int = 45,\r\n    headers: dict = None\r\n) -> float:\r\n    \"\"\"\r\n    Fetch the estimated credit for rolling to the next cycle.\r\n    \r\n    Returns the net credit available (positive = credit, negative = debit)\r\n    \"\"\"\r\n    from L03_fetching_option_chain import fetch_option_chain, find_target_expiry, find_target_strike\r\n    \r\n    chain = fetch_option_chain(underlying, headers)\r\n    expiry = find_target_expiry(chain, target_dte=target_dte)\r\n    \r\n    if expiry is None:\r\n        return 0.0  # No suitable expiry available\r\n    \r\n    # Find the same delta targets as the original strategy\r\n    short_put = find_target_strike(chain, expiry, \"put\", \r\n                                    target_delta=strategy_params[\"short_put_delta\"])\r\n    short_call = find_target_strike(chain, expiry, \"call\",\r\n                                     target_delta=strategy_params[\"short_call_delta\"])\r\n    \r\n    if short_put is None or short_call is None:\r\n        return 0.0\r\n    \r\n    # Rough credit estimate: short midpoints minus long spread cost\r\n    put_credit = short_put[\"mid\"]\r\n    call_credit = short_call[\"mid\"]\r\n    long_put_debit = put_credit * 0.3   # Long leg ~30% of short for a 5-wide spread\r\n    long_call_debit = call_credit * 0.3\r\n    \r\n    net_credit = (put_credit + call_credit) - (long_put_debit + long_call_debit)\r\n    return round(net_credit, 2)\r\n```\r\n\r\n## Executing the roll\r\n\r\n```python\r\ndef execute_roll(\r\n    position: \"Position\",\r\n    new_order: dict,\r\n    headers: dict,\r\n    register: dict\r\n) -> dict:\r\n    \"\"\"\r\n    Execute a roll: close the existing position, open the new one.\r\n    \r\n    Returns:\r\n        Updated position register after the roll\r\n    \"\"\"\r\n    print(f\"Rolling {position.strategy_name} on {position.underlying}...\")\r\n    \r\n    # Step 1: Build the close order (all legs reversed)\r\n    close_legs = []\r\n    for leg in position.legs:\r\n        close_action = \"BUY_TO_CLOSE\" if leg.action == \"SHORT\" else \"SELL_TO_CLOSE\"\r\n        close_legs.append({\r\n            \"symbol\": leg.symbol,\r\n            \"action\": close_action,\r\n            \"quantity\": leg.quantity\r\n        })\r\n    \r\n    close_order = {\r\n        \"order_type\": \"COMBO\",\r\n        \"time_in_force\": \"DAY\",\r\n        \"legs\": close_legs,\r\n        \"net_price_type\": \"NET_DEBIT\"  # paying to close a short-premium position\r\n    }\r\n    \r\n    # Step 2: Submit the close\r\n    close_order_id = submit_order(close_order, headers)\r\n    close_result = wait_for_fill(close_order_id, headers, max_wait_seconds=120)\r\n    print(f\"Closed at net debit ${close_result['avg_fill_price']:.2f}\")\r\n    \r\n    # Step 3: Remove old position from register\r\n    del register[position.position_id]\r\n    \r\n    # Step 4: Submit the new position order\r\n    new_order_id = submit_order(new_order, headers)\r\n    new_result = wait_for_fill(new_order_id, headers, max_wait_seconds=120)\r\n    print(f\"Opened new position at net credit ${new_result['avg_fill_price']:.2f}\")\r\n    \r\n    # Step 5: Register the new position (new Position object would be created here)\r\n    print(f\"Roll complete for {position.underlying}\")\r\n    return register\r\n```\r\n\r\n## The daily roll check loop\r\n\r\n```python\r\ndef run_daily_roll_check(register: dict, strategy_params: dict, headers: dict) -> None:\r\n    \"\"\"\r\n    Check all positions for roll eligibility and execute if criteria are met.\r\n    This runs once per trading day, typically at market open.\r\n    \"\"\"\r\n    for position_id, position in list(register.items()):\r\n        roll_check = should_roll(position)\r\n        \r\n        if not roll_check[\"should_roll\"]:\r\n            print(f\"{position.underlying}: {roll_check['reason']}\")\r\n            continue\r\n        \r\n        # Check available credit for the roll\r\n        available_credit = estimate_roll_credit(\r\n            underlying=position.underlying,\r\n            strategy_params=strategy_params,\r\n            current_position=position,\r\n            headers=headers\r\n        )\r\n        \r\n        min_credit = strategy_params.get(\"min_roll_credit\", 0.50)\r\n        \r\n        if available_credit < min_credit:\r\n            print(f\"{position.underlying}: Roll credit ${available_credit:.2f} < minimum ${min_credit:.2f} — closing instead\")\r\n            # Close-only logic would go here\r\n            continue\r\n        \r\n        print(f\"{position.underlying}: Rolling — available credit ${available_credit:.2f}\")\r\n        # Build and execute the new position order...\r\n        # (new_order construction is the same as the original entry logic)\r\n```\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Rolling for a net debit to \"salvage\" a losing trade**  \r\n\"The position is under water, but if I roll 60 days out I can collect more credit and eventually recover.\" This is averaging down on a broken thesis. Every debit roll increases your total capital at risk. If the original thesis is wrong, closing for a defined loss is almost always better than rolling for a debit.\r\n\r\n**Mistake 2 — Automating rolls without a minimum credit threshold**  \r\nIf you automatically roll any position in the roll window, you'll sometimes roll for $0.05 or even a small debit just because code says \"roll at ≤ 7 DTE.\" The minimum credit check ensures each roll generates meaningful compensation for the additional time and risk of another 45-day cycle.\r\n\r\n**Mistake 3 — Not logging every roll with full details**  \r\nA roll is two orders (close + open). Each should be logged: the original entry, the closing fill price, the opening fill price, the net credit/debit for the roll, and the reason it was triggered. Without this log you cannot audit system behaviour or calculate your true P&L across rolling cycles.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- Roll criteria: ≤ 7 DTE and not yet at profit target and roll credit ≥ minimum\r\n- Always check that a meaningful credit is available before executing a roll\r\n- The roll is two orders: close (buy to close all legs) + open (new position, same strategy, next cycle)\r\n- Never roll for a net debit — accept the loss and close if a credit roll isn't available\r\n- Log every roll with both the close and open fill details for auditing\r\n\r\n---\r\n\r\n*[← Previous lesson: Delta Management](./L09-delta-management.md)*  \r\n*[Next lesson: Backtesting →](./L11-backtesting.md)*\r\n",
+    "L11": "# Backtesting — Testing Your Strategy on Historical Data\r\n\r\n**Module**: M04 · Automation in Practice  \r\n**Type**: core  \r\n**Estimated time**: 28 minutes  \r\n**Claims**: CA11\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nBefore a pilot flies a real aircraft, they spend hundreds of hours in a flight simulator. The simulator uses real physics, real instrument behaviour, and real weather scenarios — but none of the crashes matter. The pilot builds intuition, tests their responses to emergencies, and identifies gaps in their technique before the stakes are real.\r\n\r\nBacktesting is your flight simulator. You replay your strategy's logic over historical data to see how it would have performed. The crashes don't cost real money. And — critically — you use the simulation results to refine your rules before you go live.\r\n\r\nThe catch: a bad simulator teaches bad habits. A backtest with forward bias (accidentally using future data), overfitting (tuning rules to match history perfectly), or unrealistic fill assumptions will give you false confidence. Learning to build an honest backtest is as important as learning to build the strategy.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nA backtest loops through historical dates, applies your signal logic, simulates orders, tracks positions, and records P&L. The output tells you: win rate, average profit per trade, maximum drawdown, and how the strategy behaved in different market regimes.\r\n\r\n**The three rules of honest backtesting:**\r\n1. **No forward bias**: On date D, only use data available on date D. Never look at tomorrow's price.\r\n2. **Realistic fills**: Use bid/ask midpoints; add a slippage assumption (2–5 cents per leg).\r\n3. **Don't overfit**: Test on a holdout period you never optimised against.\r\n\r\n## The backtest data structure\r\n\r\n```python\r\nfrom dataclasses import dataclass, field\r\nfrom datetime import date\r\nfrom typing import List, Optional\r\n\r\n@dataclass\r\nclass HistoricalOptionData:\r\n    date: date\r\n    underlying: str\r\n    underlying_price: float\r\n    expiration: date\r\n    strike: float\r\n    option_type: str            # \"put\" or \"call\"\r\n    bid: float\r\n    ask: float\r\n    iv: float                   # implied volatility\r\n    delta: float\r\n    theta: float\r\n\r\n@dataclass\r\nclass BacktestTrade:\r\n    entry_date: date\r\n    expiration: date\r\n    underlying: str\r\n    entry_credit: float         # net credit collected at entry (per share)\r\n    close_date: Optional[date]\r\n    close_debit: Optional[float]  # net debit to close (per share); None if held to expiry\r\n    close_reason: str           # \"profit_target\", \"stop_loss\", \"expiry\", \"roll\"\r\n    \r\n    @property\r\n    def pnl_per_share(self) -> float:\r\n        if self.close_debit is not None:\r\n            return self.entry_credit - self.close_debit\r\n        # Held to expiry — assume expired worthless (max profit) or max loss\r\n        return self.entry_credit\r\n```\r\n\r\n## The backtest loop\r\n\r\n```python\r\ndef run_backtest(\r\n    historical_data: List[HistoricalOptionData],\r\n    start_date: date,\r\n    end_date: date,\r\n    strategy_params: dict\r\n) -> dict:\r\n    \"\"\"\r\n    Run a backtest over historical option data.\r\n    \r\n    strategy_params: {\r\n        \"short_put_delta\": 0.16,\r\n        \"short_call_delta\": 0.16,\r\n        \"spread_width\": 5.0,\r\n        \"target_dte\": 45,\r\n        \"profit_target_pct\": 50,\r\n        \"stop_loss_multiplier\": 2.0\r\n    }\r\n    \r\n    Returns backtest summary statistics.\r\n    \"\"\"\r\n    completed_trades = []\r\n    open_positions = {}     # date → BacktestTrade\r\n    \r\n    trading_dates = [d for d in get_trading_dates(start_date, end_date)]\r\n    \r\n    for current_date in trading_dates:\r\n        # Step 1: Update and manage open positions (exits before entries)\r\n        for pos_id in list(open_positions.keys()):\r\n            pos = open_positions[pos_id]\r\n            \r\n            current_value = get_position_value(pos, current_date, historical_data)\r\n            \r\n            # Check profit target (50% of entry credit)\r\n            if current_value is not None:\r\n                pnl_pct = (1 - current_value / pos.entry_credit) * 100\r\n                \r\n                if pnl_pct >= strategy_params[\"profit_target_pct\"]:\r\n                    pos.close_date = current_date\r\n                    pos.close_debit = current_value + 0.05  # 5-cent slippage\r\n                    pos.close_reason = \"profit_target\"\r\n                    completed_trades.append(pos)\r\n                    del open_positions[pos_id]\r\n                    continue\r\n                \r\n                # Check stop loss\r\n                if current_value >= pos.entry_credit * strategy_params[\"stop_loss_multiplier\"]:\r\n                    pos.close_date = current_date\r\n                    pos.close_debit = current_value + 0.05\r\n                    pos.close_reason = \"stop_loss\"\r\n                    completed_trades.append(pos)\r\n                    del open_positions[pos_id]\r\n                    continue\r\n            \r\n            # Check expiry\r\n            if pos.expiration <= current_date:\r\n                pos.close_date = current_date\r\n                final_value = get_position_value(pos, current_date, historical_data) or 0.0\r\n                pos.close_debit = final_value\r\n                pos.close_reason = \"expiry\"\r\n                completed_trades.append(pos)\r\n                del open_positions[pos_id]\r\n        \r\n        # Step 2: Check entry signal for new position\r\n        if len(open_positions) == 0:     # simple: only one position at a time\r\n            iv_rank = calculate_iv_rank_historical(current_date, historical_data)\r\n            \r\n            if iv_rank >= strategy_params.get(\"min_iv_rank\", 30):\r\n                trade = build_simulated_trade(\r\n                    current_date, historical_data, strategy_params\r\n                )\r\n                if trade is not None:\r\n                    open_positions[current_date.isoformat()] = trade\r\n    \r\n    return calculate_backtest_statistics(completed_trades)\r\n```\r\n\r\n## Interpreting results\r\n\r\n```python\r\ndef calculate_backtest_statistics(trades: List[BacktestTrade]) -> dict:\r\n    \"\"\"Compute summary statistics from completed trades.\"\"\"\r\n    if not trades:\r\n        return {\"error\": \"No completed trades\"}\r\n    \r\n    pnls = [t.pnl_per_share * 100 for t in trades]  # per contract P&L\r\n    winners = [p for p in pnls if p > 0]\r\n    losers = [p for p in pnls if p <= 0]\r\n    \r\n    win_rate = len(winners) / len(pnls) * 100\r\n    avg_win = sum(winners) / len(winners) if winners else 0\r\n    avg_loss = sum(losers) / len(losers) if losers else 0\r\n    total_pnl = sum(pnls)\r\n    \r\n    # Max drawdown calculation\r\n    cumulative = []\r\n    running = 0\r\n    for p in pnls:\r\n        running += p\r\n        cumulative.append(running)\r\n    \r\n    peak = cumulative[0]\r\n    max_drawdown = 0\r\n    for val in cumulative:\r\n        if val > peak:\r\n            peak = val\r\n        drawdown = peak - val\r\n        if drawdown > max_drawdown:\r\n            max_drawdown = drawdown\r\n    \r\n    return {\r\n        \"total_trades\": len(trades),\r\n        \"win_rate_pct\": round(win_rate, 1),\r\n        \"avg_win_dollars\": round(avg_win, 2),\r\n        \"avg_loss_dollars\": round(avg_loss, 2),\r\n        \"profit_factor\": abs(sum(winners) / sum(losers)) if losers else float('inf'),\r\n        \"total_pnl_dollars\": round(total_pnl, 2),\r\n        \"max_drawdown_dollars\": round(max_drawdown, 2),\r\n        \"expectancy_per_trade\": round(total_pnl / len(pnls), 2)\r\n    }\r\n```\r\n\r\nSample output:\r\n```\r\n{\r\n  \"total_trades\": 48,\r\n  \"win_rate_pct\": 72.9,\r\n  \"avg_win_dollars\": 180.50,\r\n  \"avg_loss_dollars\": -412.00,\r\n  \"profit_factor\": 1.48,\r\n  \"total_pnl_dollars\": 3240.00,\r\n  \"max_drawdown_dollars\": 840.00,\r\n  \"expectancy_per_trade\": 67.50\r\n}\r\n```\r\n\r\nA 72.9% win rate with a profit factor of 1.48 means: for every $1 lost, $1.48 is gained on average. Positive expectancy ($67.50 per trade) suggests the strategy was profitable in this historical period.\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Overfitting: tuning parameters until historical performance looks perfect**  \r\n\"I found that using an IV rank of 42 and a 32-delta short strike gives a 91% win rate in my data.\" If you tried 50 different parameter combinations and kept the best one, your result is likely overfitted — it fits the historical data but will underperform live. Always hold out a test period (e.g., the last year) that you never optimised against, and validate the best parameters there.\r\n\r\n**Mistake 2 — Ignoring bid/ask spread in simulated fills**  \r\nBacktesting at the midpoint with no slippage is unrealistic. Multi-leg strategies have 4-leg bid/ask spreads to cross. Add at least 5 cents per leg ($0.20 per condor) as slippage to get realistic fill assumptions.\r\n\r\n**Mistake 3 — Treating backtest results as a forecast**  \r\n\"My backtest made $3,240 over 3 years — so I'll make $1,080/year going forward.\" Backtests show how a strategy would have behaved in a specific historical period. They cannot predict future volatility regimes, liquidity conditions, or black swan events. Use backtests to validate logic and identify failure modes — not to forecast returns.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- A backtest replays signal, entry, management, and exit logic over historical option data\r\n- Forward bias: only use data available on date D when simulating day D — never peek ahead\r\n- Add realistic slippage (5 cents/leg); use bid/ask midpoints, not last-traded prices\r\n- Key metrics: win rate, average win/loss, profit factor, max drawdown, expectancy per trade\r\n- Always validate final parameters on a holdout test period you never optimised against\r\n\r\n---\r\n\r\n*[← Previous lesson: Rolling Positions Programmatically](./L10-automated-rolling.md)*  \r\n*[Next lesson: The Complete Automated System →](./L12-complete-system.md)*\r\n",
+    "L12": "# The Complete Automated System — Putting It All Together\r\n\r\n**Module**: M04 · Automation in Practice  \r\n**Type**: synthesis  \r\n**Estimated time**: 30 minutes  \r\n**Claims**: CA12\r\n\r\n---\r\n\r\n## Think of it this way\r\n\r\nThink of a well-maintained factory production line. Each station does one job: raw materials in, finished components out, assembled product checked, packed, and shipped. If any station breaks, a light turns red, the line halts, and a human investigates. No station tries to do another's job, and no product ships without passing quality control.\r\n\r\nYour automated trading system is the same. Each component you've built (signal generation, order execution, position tracking, risk management, rolling) is a station on the line. The main event loop connects them in sequence. Monitoring lights tell you when a station is failing. And there's always a manual kill switch.\r\n\r\nThis final lesson assembles all components into a working system and covers the discipline needed to deploy it safely.\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nA complete automated options system has five layers running in a coordinated loop:\r\n\r\n1. **Signal check** — is it time to open a new position? (L04)\r\n2. **Entry execution** — assemble and submit the order (L03, L05, L06)\r\n3. **Position management** — track open positions, check exits (L07)\r\n4. **Risk enforcement** — verify all positions pass risk limits (L08, L09)\r\n5. **Roll management** — identify and execute qualifying rolls (L10)\r\n\r\nEach layer is independent. Each can be tested and debugged in isolation. The main loop calls them in sequence on each trading day.\r\n\r\n## The main event loop\r\n\r\n```python\r\nimport time\r\nfrom datetime import date\r\n\r\ndef run_trading_system(\r\n    strategy_params: dict,\r\n    account_value: float,\r\n    headers: dict,\r\n    mode: str = \"paper\"     # \"paper\" or \"live\"\r\n) -> None:\r\n    \"\"\"\r\n    Main event loop for the automated options system.\r\n    \r\n    Runs once per trading day. In production, scheduled via cron at 9:35 AM EST\r\n    (5 minutes after market open to let opening prints settle).\r\n    \r\n    Args:\r\n        strategy_params: Strategy configuration (delta targets, DTE, limits, etc.)\r\n        account_value: Current account value (refreshed from broker at start)\r\n        headers: Authenticated API headers (refreshed via refresh_auth())\r\n        mode: \"paper\" for paper trading, \"live\" for real money\r\n    \"\"\"\r\n    today = date.today()\r\n    print(f\"\\n{'='*60}\")\r\n    print(f\"Running trading system — {today} — Mode: {mode.upper()}\")\r\n    print(f\"{'='*60}\")\r\n    \r\n    # Step 0: Safety checks before doing anything\r\n    starting_value = load_starting_value()   # saved at start of each week\r\n    hard_stop = check_hard_stops(account_value, starting_value)\r\n    \r\n    if hard_stop[\"halt\"]:\r\n        print(f\"HALT: {hard_stop['reason']}\")\r\n        send_alert(f\"Trading system halted: {hard_stop['reason']}\")\r\n        return\r\n    \r\n    # Step 1: Refresh position register with current market prices\r\n    register = load_position_register()\r\n    register = refresh_all_positions(register, headers)\r\n    \r\n    # Step 2: Portfolio-level Greek check\r\n    portfolio_greeks = calculate_portfolio_greeks(register)\r\n    delta_check = check_delta_limits(portfolio_greeks)\r\n    \r\n    print(f\"Portfolio delta: {portfolio_greeks['delta']:+.1f} | \"\r\n          f\"Daily theta: ${portfolio_greeks['theta']:+.2f} | \"\r\n          f\"Status: {delta_check['status'].upper()}\")\r\n    \r\n    if delta_check[\"status\"] == \"alert\":\r\n        send_alert(f\"Delta alert: {delta_check['message']}\")\r\n    \r\n    # Step 3: Check open positions for exits and rolls\r\n    for position_id, position in list(register.items()):\r\n        \r\n        # Exit at profit target (50% of max profit)\r\n        pnl_pct = position.unrealized_pnl / position.entry_net_credit * 100\r\n        if pnl_pct >= 50:\r\n            print(f\"Closing {position.underlying} at {pnl_pct:.0f}% profit\")\r\n            execute_close(position, headers)\r\n            del register[position_id]\r\n            continue\r\n        \r\n        # Exit at stop loss\r\n        if check_stop_loss(position):\r\n            print(f\"Stop loss: closing {position.underlying}\")\r\n            execute_close(position, headers)\r\n            del register[position_id]\r\n            continue\r\n        \r\n        # Check for roll\r\n        roll_check = should_roll(position)\r\n        if roll_check[\"should_roll\"]:\r\n            available_credit = estimate_roll_credit(\r\n                position.underlying, strategy_params, position, headers=headers\r\n            )\r\n            if available_credit >= strategy_params[\"min_roll_credit\"]:\r\n                print(f\"Rolling {position.underlying} — credit ${available_credit:.2f}\")\r\n                execute_roll(position, build_new_order(position, strategy_params, headers), \r\n                             headers, register)\r\n            else:\r\n                print(f\"No roll credit for {position.underlying} — closing\")\r\n                execute_close(position, headers)\r\n                del register[position_id]\r\n    \r\n    # Step 4: Check entry signal for new positions\r\n    portfolio_check = check_portfolio_limits(\r\n        register, \r\n        new_position_max_loss=estimate_max_loss(strategy_params),\r\n        account_value=account_value\r\n    )\r\n    \r\n    if portfolio_check[\"approved\"]:\r\n        signal = check_entry_signal(strategy_params[\"underlying\"], strategy_params, headers)\r\n        \r\n        if signal[\"fire\"]:\r\n            print(f\"Entry signal: {signal['reason']}\")\r\n            new_position = enter_position(\r\n                strategy_params, account_value, headers, mode=mode\r\n            )\r\n            if new_position:\r\n                register[new_position.position_id] = new_position\r\n        else:\r\n            print(f\"No entry: {signal['reason']}\")\r\n    else:\r\n        print(f\"No new entry: {portfolio_check['reason']}\")\r\n    \r\n    # Step 5: Save state and report\r\n    save_position_register(register)\r\n    print_daily_summary(register, portfolio_greeks)\r\n    print(f\"\\nSystem run complete — {len(register)} open positions\\n\")\r\n```\r\n\r\n## Paper trading deployment checklist\r\n\r\nBefore switching from paper to live, complete every item:\r\n\r\n```\r\nPAPER TRADING CHECKLIST\r\n───────────────────────────────────────────────────────────\r\n[ ] Signal logic tested: signal fires at the right IV rank thresholds\r\n[ ] Order submission tested: combo orders submit and fill correctly  \r\n[ ] Position tracking verified: register matches broker account positions\r\n[ ] Stop loss tested: positions close when loss threshold is hit\r\n[ ] Roll logic tested: rolls execute when DTE ≤ 7 and credit is available\r\n[ ] Portfolio limits enforced: system refuses entry when at max positions\r\n[ ] Delta limits tested: alert fires when delta exceeds threshold\r\n[ ] Hard stops tested: system halts when daily/drawdown limits hit\r\n[ ] Logging verified: every order, fill, and decision is logged\r\n[ ] Manual kill switch tested: can halt the system manually in < 60 seconds\r\n[ ] Alert notifications verified: alerts arrive when expected\r\n[ ] 30+ days of paper trading completed with positive expectancy\r\n───────────────────────────────────────────────────────────\r\nAll items must be checked before switching to mode=\"live\"\r\n```\r\n\r\n## Monitoring and alerting\r\n\r\nA system that runs silently and fails is more dangerous than a system that doesn't run:\r\n\r\n```python\r\ndef send_alert(message: str, level: str = \"warning\") -> None:\r\n    \"\"\"\r\n    Send an alert to your monitoring channel.\r\n    level: \"info\", \"warning\", \"critical\"\r\n    \r\n    Implementation: email, Slack, SMS — pick one and make it reliable.\r\n    \"\"\"\r\n    # Example: send to a webhook\r\n    import requests as req\r\n    req.post(\r\n        os.environ[\"ALERT_WEBHOOK_URL\"],\r\n        json={\"text\": f\"[{level.upper()}] {message}\"}\r\n    )\r\n    print(f\"Alert sent: {message}\")\r\n\r\n\r\n# Events that must always trigger an alert:\r\nALERT_EVENTS = [\r\n    \"Hard stop triggered (daily/drawdown limit)\",\r\n    \"Order rejected by broker\",\r\n    \"Position fill not confirmed within 2 minutes\",\r\n    \"API authentication failure\",\r\n    \"Position register mismatch with broker account\",\r\n    \"Delta alert threshold breached\",\r\n    \"Exception in main loop (unhandled error)\"\r\n]\r\n```\r\n\r\n## Common failure modes in production\r\n\r\n| Failure Mode | Symptom | Prevention |\r\n|---|---|---|\r\n| API auth expiry | All orders rejected with 401 | Refresh token before each run; alert on auth failure |\r\n| Rate limit hit | Requests return 429 | Add exponential backoff; reduce polling frequency |\r\n| Partial fill left open | Position has 2 of 4 legs | Always verify all legs filled; cancel and retry if not |\r\n| Stale position data | P&L calculations wrong | Refresh positions at start of every loop |\r\n| System crash mid-roll | Close executed but no new open | Check for orphaned close orders at startup; log roll steps atomically |\r\n\r\n## Common beginner mistakes\r\n\r\n**Mistake 1 — Going live before 30+ days of paper trading**  \r\nPaper trading feels boring once you understand the strategy. \"It's working on paper, I'm confident.\" But paper trading reveals edge cases: API errors, unexpected order rejections, quote data gaps, earnings dates that sneak through the buffer. Run paper long enough to encounter at least one edge case in each failure mode category.\r\n\r\n**Mistake 2 — Running without monitoring — the \"silent failure\" trap**  \r\nThe system runs on a cloud server. An API key expires. All orders are silently rejected. The system logs \"Order rejected\" but no human sees it. Positions roll into expiry unmanaged. Set up alerts for every failure condition and test them before going live. If you can't be alerted, you can't be safely absent.\r\n\r\n**Mistake 3 — Not having a manual kill switch**  \r\nAutomation is powerful until the market does something you didn't model. A flash crash, a circuit breaker halt, a volatility event that breaks your assumptions — in any of these cases, you need to halt all automated activity within seconds. Implement a kill switch (a flag file, an environment variable, a simple REST endpoint) that stops the main loop. Test it. Know exactly how to trigger it at 2am on your phone.\r\n\r\n---\r\n\r\n## Key points\r\n\r\n- The main loop runs in five stages: safety checks → position refresh → exits/rolls → entry signal → save state\r\n- Never skip the hard stop check at the top of every loop — it can prevent catastrophic losses\r\n- Paper trade for 30+ days minimum; verify every edge case before switching to live mode\r\n- Every significant system event (fill, rejection, alert, halt) must be logged and monitored\r\n- Build and test your manual kill switch before going live — you will need it eventually\r\n\r\n---\r\n\r\n*[← Previous lesson: Backtesting](./L11-backtesting.md)*  \r\n*[↑ Back to course: Options Automation](../course.json)*\r\n"
+  },
+  "cards": [
+    {
+      "id": "CARD-A001",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What are the three core advantages of automated options trading over discretionary trading?",
+      "back": "1. Consistency: rules execute identically every time — no emotional overrides. 2. Scalability: a system can monitor multiple underlyings and manage more positions than any individual. 3. Backtestability: systematic rules can be applied to historical data to validate the strategy before live deployment.",
+      "type": "claim",
+      "tags": [
+        "automation",
+        "systematic-trading"
+      ],
+      "concepts": [
+        "systematic-trading",
+        "automation-advantages",
+        "discretionary-vs-systematic"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A002",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What is 'discretionary drift' and why does automation eliminate it?",
+      "back": "Discretionary drift is the gradual modification of a strategy's rules based on recent results or emotion — holding a losing position too long, skipping a trade, or moving a stop. Automation eliminates it by executing the pre-coded rules without exception, preserving the strategy's edge.",
+      "type": "definition",
+      "tags": [
+        "discretionary-drift",
+        "systematic-trading"
+      ],
+      "concepts": [
+        "systematic-trading",
+        "automation-advantages",
+        "discretionary-vs-systematic"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A003",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What are the two primary functions a broker API provides for an automated options system?",
+      "back": "1. Market data: real-time or delayed quotes, option chains, position data. 2. Order management: place, modify, and cancel orders programmatically. Both typically require OAuth2 or API key authentication and respect rate limits.",
+      "type": "definition",
+      "tags": [
+        "broker-api",
+        "market-data"
+      ],
+      "concepts": [
+        "broker-api",
+        "market-data-feed",
+        "rest-api",
+        "authentication",
+        "rate-limits"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A004",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "Why do broker APIs enforce rate limits and what does your automated system need to do about them?",
+      "back": "Rate limits prevent server overload and protect against runaway bots. Your system must implement request throttling (pause between requests), exponential backoff on 429 responses, and queue management so burst activity doesn't exceed limits.",
+      "type": "application",
+      "tags": [
+        "rate-limits",
+        "broker-api"
+      ],
+      "concepts": [
+        "broker-api",
+        "market-data-feed",
+        "rest-api",
+        "authentication",
+        "rate-limits"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A005",
+      "module": "M01",
+      "lesson": "L03",
+      "front": "What are the four key fields you extract from an option chain when selecting strikes for an automated strategy?",
+      "back": "1. Strike price. 2. Expiration date. 3. Delta (for strike selection, e.g. 0.16–0.30 for OTM options). 4. Bid/ask spread and mid-price (for limit order entry). Optionally: IV rank, OI, and volume for liquidity filtering.",
+      "type": "application",
+      "tags": [
+        "option-chain",
+        "strike-selection"
+      ],
+      "concepts": [
+        "option-chain-structure",
+        "chain-filtering",
+        "strike-selection",
+        "expiry-selection"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A006",
+      "module": "M01",
+      "lesson": "L03",
+      "front": "How do you programmatically select the nearest expiration between 21 and 45 days from today in an option chain?",
+      "back": "Filter chain expirations to `21 <= dte <= 45`, then sort by DTE ascending and take the first result. DTE = (expiration_date − today).days. Always prefer the expiration with the most liquidity (highest OI) within that window.",
+      "type": "application",
+      "tags": [
+        "expiry-selection",
+        "dte",
+        "option-chain"
+      ],
+      "concepts": [
+        "option-chain-structure",
+        "chain-filtering",
+        "strike-selection",
+        "expiry-selection"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A007",
+      "module": "M02",
+      "lesson": "L04",
+      "front": "What is IV rank and how is it used as an entry signal?",
+      "back": "IV rank = (current IV − 52-week low IV) / (52-week high IV − 52-week low IV) × 100. A value above 50 means IV is elevated relative to its recent history — premium is expensive. Automated income strategies typically enter when IV rank > 30–50 (sell premium when IV is high).",
+      "type": "definition",
+      "tags": [
+        "iv-rank",
+        "entry-signal"
+      ],
+      "concepts": [
+        "signal-generation",
+        "iv-rank-signal",
+        "entry-conditions",
+        "screening"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A008",
+      "module": "M02",
+      "lesson": "L04",
+      "front": "What is the minimal structure of a Python signal generator for options?",
+      "back": "`check_entry(ticker)` → fetch IV rank and chain → apply entry conditions (iv_rank threshold, dte window, delta target) → return True/False. The signal generator should be stateless and callable on a schedule. It does NOT place orders — that is a separate module.",
+      "type": "application",
+      "tags": [
+        "signal-generation",
+        "python"
+      ],
+      "concepts": [
+        "signal-generation",
+        "iv-rank-signal",
+        "entry-conditions",
+        "screening"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A009",
+      "module": "M02",
+      "lesson": "L05",
+      "front": "Why should you never use market orders for options in an automated system?",
+      "back": "Options have wide bid-ask spreads. A market order fills at the ask (buying) or bid (selling), costing you the full spread. For a spread with a $0.40 bid-ask, a market order costs $40 per contract extra vs. a mid-price limit order. In an automated system that trades frequently, this slippage destroys the edge.",
+      "type": "claim",
+      "tags": [
+        "limit-order",
+        "slippage",
+        "order-types"
+      ],
+      "concepts": [
+        "market-order",
+        "limit-order",
+        "combo-order",
+        "midpoint-pricing",
+        "leg-risk"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A010",
+      "module": "M02",
+      "lesson": "L05",
+      "front": "What is a combo (complex) order and why does it eliminate leg risk?",
+      "back": "A combo order submits all legs of a spread simultaneously as a single order, ensuring either all legs fill or none do. This eliminates leg risk — the risk of one leg filling while the other does not, leaving you with an unintended naked position.",
+      "type": "definition",
+      "tags": [
+        "combo-order",
+        "leg-risk"
+      ],
+      "concepts": [
+        "market-order",
+        "limit-order",
+        "combo-order",
+        "midpoint-pricing",
+        "leg-risk"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A011",
+      "module": "M02",
+      "lesson": "L06",
+      "front": "What is the standard retry loop for an option order that hasn't filled?",
+      "back": "Submit at midpoint limit → wait N seconds → if unfilled, move limit by $0.01–0.05 toward the ask (buying) or bid (selling) → repeat up to 3–5 times → cancel if still unfilled and log a missed trade. Never hold an open option order indefinitely.",
+      "type": "application",
+      "tags": [
+        "retry-logic",
+        "partial-fills",
+        "order-execution"
+      ],
+      "concepts": [
+        "multi-leg-order",
+        "combo-order-assembly",
+        "partial-fills",
+        "retry-logic"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A012",
+      "module": "M02",
+      "lesson": "L06",
+      "front": "What information must you store in a position register after an order fills?",
+      "back": "Position ID, underlying, legs (strike, expiry, type, quantity, side), fill price per leg, net debit/credit, entry date, DTE at entry, current mark-to-market value, unrealized P&L, and current Greeks (delta, theta, vega).",
+      "type": "application",
+      "tags": [
+        "position-register",
+        "order-execution"
+      ],
+      "concepts": [
+        "multi-leg-order",
+        "combo-order-assembly",
+        "partial-fills",
+        "retry-logic"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A013",
+      "module": "M03",
+      "lesson": "L07",
+      "front": "What is mark-to-market (MTM) for an option position and how is it calculated?",
+      "back": "MTM is the current value of a position at today's market prices. For a short iron condor: MTM = current mid-price of all four legs × 100. Unrealized P&L = credit received − current MTM. Updated each polling cycle using live quotes.",
+      "type": "definition",
+      "tags": [
+        "mark-to-market",
+        "pnl-tracking"
+      ],
+      "concepts": [
+        "position-register",
+        "pnl-tracking",
+        "mark-to-market",
+        "position-polling"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A014",
+      "module": "M03",
+      "lesson": "L07",
+      "front": "What is the recommended polling interval for a position tracker and why does it matter?",
+      "back": "1–5 minutes during market hours. Too frequent (sub-second) exhausts API rate limits; too infrequent (15+ minutes) misses risk events. Many retail brokers impose 1–5 req/minute for quote data, so cache quotes and batch requests.",
+      "type": "application",
+      "tags": [
+        "position-polling",
+        "rate-limits"
+      ],
+      "concepts": [
+        "position-register",
+        "pnl-tracking",
+        "mark-to-market",
+        "position-polling"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A015",
+      "module": "M03",
+      "lesson": "L08",
+      "front": "What is the Kelly Criterion used for in options position sizing?",
+      "back": "Kelly Criterion calculates optimal fraction of capital to risk per trade: f = (p × b − q) / b, where p = win probability, q = 1−p, b = win/loss ratio. In practice, use fractional Kelly (25–50%) because full Kelly is too volatile. Caps maximum loss per trade.",
+      "type": "definition",
+      "tags": [
+        "kelly-criterion",
+        "position-sizing"
+      ],
+      "concepts": [
+        "position-sizing",
+        "max-loss-rule",
+        "stop-conditions",
+        "portfolio-limits",
+        "kelly-criterion"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A016",
+      "module": "M03",
+      "lesson": "L08",
+      "front": "What is a 'hard stop condition' in automated options risk management?",
+      "back": "A hard stop is an unconditional close trigger that executes regardless of other signals. Examples: (1) position P&L reaches −200% of credit (max loss rule), (2) underlying gaps past a spread wing at open, (3) portfolio loss exceeds daily drawdown limit. Hard stops override all other logic.",
+      "type": "definition",
+      "tags": [
+        "stop-conditions",
+        "risk-management"
+      ],
+      "concepts": [
+        "position-sizing",
+        "max-loss-rule",
+        "stop-conditions",
+        "portfolio-limits",
+        "kelly-criterion"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A017",
+      "module": "M03",
+      "lesson": "L09",
+      "front": "What is portfolio delta and why does an automated system monitor it?",
+      "back": "Portfolio delta is the sum of delta × position size across all open options positions. It measures the net directional exposure of the entire portfolio to a $1 move in the aggregate market. Monitoring it prevents excessive one-sided exposure that turns a neutral strategy into a directional bet.",
+      "type": "definition",
+      "tags": [
+        "portfolio-delta",
+        "greek-aggregation"
+      ],
+      "concepts": [
+        "portfolio-delta",
+        "portfolio-vega",
+        "greek-aggregation",
+        "delta-neutrality",
+        "greek-limits"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A018",
+      "module": "M03",
+      "lesson": "L09",
+      "front": "When should an automated system trigger a delta-neutralizing adjustment?",
+      "back": "When portfolio delta exceeds a configured threshold (e.g. ±0.30 per $10K of notional). The system then adds a hedge — typically a small long or short stock or futures position — to bring delta back within limits. Some systems close the most delta-offending position instead.",
+      "type": "application",
+      "tags": [
+        "delta-neutrality",
+        "greek-limits"
+      ],
+      "concepts": [
+        "portfolio-delta",
+        "portfolio-vega",
+        "greek-aggregation",
+        "delta-neutrality",
+        "greek-limits"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A019",
+      "module": "M04",
+      "lesson": "L10",
+      "front": "What three conditions should trigger an automated roll of a covered call?",
+      "back": "1. DTE <= 10 (theta decay flattens; roll to extend collection). 2. Delta of the short call has risen above 0.50 (position is approaching assignment risk). 3. Net credit is available (rolling generates a positive credit, confirming the thesis still holds).",
+      "type": "application",
+      "tags": [
+        "automated-rolling",
+        "roll-triggers"
+      ],
+      "concepts": [
+        "automated-rolling",
+        "roll-credit-check",
+        "roll-triggers",
+        "roll-execution"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A020",
+      "module": "M04",
+      "lesson": "L10",
+      "front": "What is the 'credit check' before executing an automated roll and why is it required?",
+      "back": "Before submitting the roll order, the system calculates the net credit: (premium of new option − premium of old option). If the net credit is negative (you'd pay a debit to roll), the system should NOT roll — it would extend a position at a cost. This prevents compounding losses.",
+      "type": "application",
+      "tags": [
+        "roll-credit-check",
+        "automated-rolling"
+      ],
+      "concepts": [
+        "automated-rolling",
+        "roll-credit-check",
+        "roll-triggers",
+        "roll-execution"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A021",
+      "module": "M04",
+      "lesson": "L11",
+      "front": "What is the difference between look-ahead bias and forward bias in backtesting?",
+      "back": "Look-ahead bias: using data not available at decision time (e.g. tomorrow's close to decide today's entry). Forward bias: broader category — any leakage of future information into the backtest. Both cause artificially inflated performance. Prevention: ensure all signals use only data timestamped before the decision moment.",
+      "type": "definition",
+      "tags": [
+        "backtesting",
+        "forward-bias"
+      ],
+      "concepts": [
+        "backtesting",
+        "historical-option-data",
+        "backtest-loop",
+        "slippage",
+        "forward-bias"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A022",
+      "module": "M04",
+      "lesson": "L11",
+      "front": "What is slippage in options backtesting and how do you model it?",
+      "back": "Slippage is the difference between the theoretical fill price (mid-price) and the actual fill price. Model conservatively: assume fills at 25–50% of the bid-ask spread away from mid. For a $0.40 wide spread, assume fills at mid ± $0.10–0.20 per leg.",
+      "type": "definition",
+      "tags": [
+        "slippage",
+        "backtesting"
+      ],
+      "concepts": [
+        "backtesting",
+        "historical-option-data",
+        "backtest-loop",
+        "slippage",
+        "forward-bias"
+      ],
+      "cognitive_level": "recall",
+      "weight": 0.5,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A023",
+      "module": "M04",
+      "lesson": "L12",
+      "front": "What are the five core modules of a complete automated options strategy?",
+      "back": "1. Signal generator (when to enter). 2. Order executor (how to enter). 3. Position tracker (what you own and its current value). 4. Risk manager (sizing, stops, Greek limits). 5. Monitoring loop (coordinates modules, runs on schedule, logs all activity).",
+      "type": "synthesis",
+      "tags": [
+        "system-integration",
+        "architecture"
+      ],
+      "concepts": [
+        "system-integration",
+        "main-loop",
+        "monitoring",
+        "paper-trading",
+        "deployment-checklist"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-A024",
+      "module": "M04",
+      "lesson": "L12",
+      "front": "Why should you always run a new automated options system in paper trading mode first?",
+      "back": "Paper trading exposes: (1) API integration bugs, (2) order assembly errors, (3) edge cases in risk logic, (4) unexpected latency or rate-limit hits — all without real capital at risk. Run for at least 20–30 trades before going live. A backtest validates the strategy logic; paper trading validates the system.",
+      "type": "application",
+      "tags": [
+        "paper-trading",
+        "deployment"
+      ],
+      "concepts": [
+        "system-integration",
+        "main-loop",
+        "monitoring",
+        "paper-trading",
+        "deployment-checklist"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "reviewable": true
+    }
+  ],
+  "quizzes": {
+    "M01": {
+      "course": "options-automation",
+      "module": "M01",
+      "title": "The Automation Foundation",
+      "type": "quiz",
+      "questions": [
+        {
+          "id": "Q-A-M01-01",
+          "type": "mcq",
+          "question": "Which of the following best describes 'discretionary drift' in manual options trading?",
+          "options": [
+            "The natural widening of bid-ask spreads in low-volume markets",
+            "Gradual deviation from a strategy's rules due to emotion or recent results",
+            "The increase in option premium as expiration approaches",
+            "The difference between theoretical and actual fill prices"
+          ],
+          "answer": "Gradual deviation from a strategy's rules due to emotion or recent results",
+          "explanation": "Discretionary drift describes how traders gradually bend their own rules — holding losing positions too long, skipping valid entries, or moving stop levels. Automation eliminates this by executing coded rules without exception.",
+          "difficulty": "comprehension",
+          "lesson_ref": "L01",
+          "concepts": [
+            "systematic-trading",
+            "automation-advantages",
+            "discretionary-vs-systematic"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L01"
+          ]
+        },
+        {
+          "id": "Q-A-M01-02",
+          "type": "mcq",
+          "question": "A broker API returns HTTP 429 when your system makes a market data request. What should your system do?",
+          "options": [
+            "Retry immediately with the same request",
+            "Wait with exponential backoff and retry",
+            "Switch to a different broker API",
+            "Place the order using a market order instead"
+          ],
+          "answer": "Wait with exponential backoff and retry",
+          "explanation": "HTTP 429 = Too Many Requests (rate limit exceeded). The correct pattern is exponential backoff: wait, then retry with increasing delays (e.g. 1s, 2s, 4s). Retrying immediately will cause more 429s and may result in temporary IP bans.",
+          "difficulty": "application",
+          "lesson_ref": "L02",
+          "concepts": [
+            "broker-api",
+            "market-data-feed",
+            "rest-api",
+            "authentication",
+            "rate-limits"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L02"
+          ]
+        },
+        {
+          "id": "Q-A-M01-03",
+          "type": "mcq",
+          "question": "You are building an automated iron condor system. Which delta targets are appropriate for the two short strikes?",
+          "options": [
+            "0.50 delta (ATM) on both sides",
+            "0.01 delta (deep OTM) on both sides",
+            "0.15–0.20 delta on each short strike",
+            "Any delta — just pick the highest premium"
+          ],
+          "answer": "0.15–0.20 delta on each short strike",
+          "explanation": "A 0.15–0.20 delta corresponds to approximately 15–20% probability of expiring ITM, providing a wide profit zone. ATM options would create too narrow a profit zone; deep OTM options collect negligible premium. Delta targeting is the standard programmatic strike selection method.",
+          "difficulty": "application",
+          "lesson_ref": "L03",
+          "concepts": [
+            "option-chain-structure",
+            "chain-filtering",
+            "strike-selection",
+            "expiry-selection"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L03"
+          ]
+        },
+        {
+          "id": "Q-A-M01-04",
+          "type": "mcq",
+          "question": "When programmatically selecting an expiration for an automated options strategy, what is the preferred DTE window?",
+          "options": [
+            "0–7 DTE (weeklies only)",
+            "21–45 DTE",
+            "90–120 DTE",
+            "The furthest available expiration"
+          ],
+          "answer": "21–45 DTE",
+          "explanation": "The 21–45 DTE window balances theta decay rate (fast enough to collect premium efficiently) with time buffer (enough DTE to manage positions before expiration). Options under 21 DTE have gamma risk that's hard to manage; over 45 DTE collects premium too slowly.",
+          "difficulty": "comprehension",
+          "lesson_ref": "L03",
+          "concepts": [
+            "option-chain-structure",
+            "chain-filtering",
+            "strike-selection",
+            "expiry-selection"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L03"
+          ]
+        },
+        {
+          "id": "Q-A-M01-05",
+          "type": "short_answer",
+          "question": "Describe the minimal set of steps a Python function `fetch_and_filter_chain(ticker, target_dte_min, target_dte_max, delta_target)` should perform to return a filtered option chain ready for strike selection.",
+          "answer_key": "1. Authenticate and call the broker API chain endpoint for the ticker. 2. Filter expirations to those within [target_dte_min, target_dte_max] days. 3. Select the expiration with the most OI (most liquid) within the window. 4. For each option in that expiration, keep only contracts where abs(delta) is within a range around delta_target (e.g. ±0.05). 5. Return the filtered list sorted by delta (descending for calls, ascending absolute value for puts).",
+          "difficulty": "synthesis",
+          "lesson_ref": "L03",
+          "concepts": [
+            "option-chain-structure",
+            "chain-filtering",
+            "strike-selection",
+            "expiry-selection"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L03"
+          ]
+        }
+      ]
+    },
+    "M02": {
+      "course": "options-automation",
+      "module": "M02",
+      "title": "Signal Generation and Order Execution",
+      "type": "quiz",
+      "questions": [
+        {
+          "id": "Q-A-M02-01",
+          "type": "mcq",
+          "question": "IV rank is 72 for SPY. What does this indicate about the current premium environment?",
+          "options": [
+            "IV is at the lowest point of the past year — options are cheap",
+            "IV is in the 72nd percentile of its 52-week range — options are expensive relative to history",
+            "The stock has moved 72% over the past year",
+            "72% of options expire worthless"
+          ],
+          "answer": "IV is in the 72nd percentile of its 52-week range — options are expensive relative to history",
+          "explanation": "IV rank = (current IV − 52w low) / (52w high − 52w low) × 100. A value of 72 means IV is currently in the top 28% of its year-long range. High IV rank = good environment for selling premium (collecting more credit than usual).",
+          "difficulty": "comprehension",
+          "lesson_ref": "L04",
+          "concepts": [
+            "signal-generation",
+            "iv-rank-signal",
+            "entry-conditions",
+            "screening"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L04"
+          ]
+        },
+        {
+          "id": "Q-A-M02-02",
+          "type": "mcq",
+          "question": "Your automated system places an iron condor as four separate limit orders (one per leg). The two put legs fill but the two call legs do not. What problem does this create?",
+          "options": [
+            "No problem — partial fills are standard and the puts will expire worthless",
+            "Leg risk: you now hold an open bull put spread without the complementary bear call spread",
+            "The order will automatically complete when the call legs fill the next day",
+            "The broker will cancel the unfilled legs automatically"
+          ],
+          "answer": "Leg risk: you now hold an open bull put spread without the complementary bear call spread",
+          "explanation": "Submitting each leg separately creates leg risk — a partially filled iron condor is just a bull put spread with unintended naked call exposure. The solution is a combo/complex order that submits all four legs atomically.",
+          "difficulty": "application",
+          "lesson_ref": "L06",
+          "concepts": [
+            "multi-leg-order",
+            "combo-order-assembly",
+            "partial-fills",
+            "retry-logic"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L06"
+          ]
+        },
+        {
+          "id": "Q-A-M02-03",
+          "type": "mcq",
+          "question": "Your iron condor limit order at the mid-price has not filled after 30 seconds. What is the correct next action?",
+          "options": [
+            "Cancel and re-submit as a market order to guarantee a fill",
+            "Wait indefinitely — the order will eventually fill",
+            "Adjust the limit price slightly toward the market (e.g. by $0.02) and resubmit",
+            "Cancel the order and skip the trade for the day"
+          ],
+          "answer": "Adjust the limit price slightly toward the market (e.g. by $0.02) and resubmit",
+          "explanation": "The standard approach is a price-improvement retry loop: move the limit price incrementally toward the natural price (for buyers: toward the ask; for sellers: toward the bid), up to a maximum of 3–5 attempts. Never use market orders for options.",
+          "difficulty": "application",
+          "lesson_ref": "L05",
+          "concepts": [
+            "market-order",
+            "limit-order",
+            "combo-order",
+            "midpoint-pricing",
+            "leg-risk"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L05"
+          ]
+        },
+        {
+          "id": "Q-A-M02-04",
+          "type": "mcq",
+          "question": "When should an automated signal generator fire an entry signal for a short iron condor?",
+          "options": [
+            "Any time during market hours regardless of IV",
+            "Only when IV is below its 52-week average",
+            "When IV rank is above a threshold, DTE is in the target window, and the underlying has no upcoming binary events",
+            "Immediately after any large intraday price move"
+          ],
+          "answer": "When IV rank is above a threshold, DTE is in the target window, and the underlying has no upcoming binary events",
+          "explanation": "Short premium strategies need all three conditions: elevated IV (ensures you collect enough premium), appropriate DTE (targets the theta decay sweet spot), and no upcoming catalysts (earnings, FOMC) that could cause the large move that would breach your wings.",
+          "difficulty": "comprehension",
+          "lesson_ref": "L04",
+          "concepts": [
+            "signal-generation",
+            "iv-rank-signal",
+            "entry-conditions",
+            "screening"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L04"
+          ]
+        },
+        {
+          "id": "Q-A-M02-05",
+          "type": "short_answer",
+          "question": "Write the pseudocode (not Python syntax, just logic) for a complete `execute_iron_condor(ticker, chain)` function that: selects strikes, assembles the combo order, submits it, and handles an unfilled state.",
+          "answer_key": "select put_short = strike with delta closest to -0.16 in chain; select put_long = strike 5 points below put_short; select call_short = strike with delta closest to +0.16 in chain; select call_long = strike 5 points above call_short; net_credit = mid_price(call_short) + mid_price(put_short) - mid_price(call_long) - mid_price(put_long); submit combo order with limit = net_credit; for attempt in 1..5: wait 15 seconds; if filled: record position and return; adjust limit by -0.02 (accepting slightly less credit); resubmit; if still not filled after 5 attempts: cancel and log('missed trade', ticker). Never submit legs separately.",
+          "difficulty": "synthesis",
+          "lesson_ref": "L06",
+          "concepts": [
+            "multi-leg-order",
+            "combo-order-assembly",
+            "partial-fills",
+            "retry-logic"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L06"
+          ]
+        }
+      ]
+    },
+    "M03": {
+      "course": "options-automation",
+      "module": "M03",
+      "title": "Position Management and Risk",
+      "type": "quiz",
+      "questions": [
+        {
+          "id": "Q-A-M03-01",
+          "type": "mcq",
+          "question": "Your automated position tracker records a short iron condor entered for $2.50 credit. The current MTM value of all four legs combined is $1.25. What is the unrealized P&L?",
+          "options": [
+            "−$1.25 (loss)",
+            "+$1.25 (profit)",
+            "+$2.50 (profit)",
+            "−$2.50 (loss)"
+          ],
+          "answer": "+$1.25 (profit)",
+          "explanation": "Unrealized P&L for a short position = credit received − current MTM cost to close = $2.50 − $1.25 = +$1.25. The position has decayed 50% in value, which is a standard profit target trigger for iron condors.",
+          "difficulty": "application",
+          "lesson_ref": "L07",
+          "concepts": [
+            "position-register",
+            "pnl-tracking",
+            "mark-to-market",
+            "position-polling"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        },
+        {
+          "id": "Q-A-M03-02",
+          "type": "mcq",
+          "question": "Which of the following is a 'hard stop' condition that should override ALL other logic in an automated risk manager?",
+          "options": [
+            "The underlying has moved 1% against the short strike",
+            "The position has lost 200% of the credit received (max loss reached)",
+            "DTE has dropped to 21 days",
+            "IV rank has fallen below 30"
+          ],
+          "answer": "The position has lost 200% of the credit received (max loss reached)",
+          "explanation": "A hard stop is an unconditional close trigger. Losing 200% of credit (the typical max loss rule) means the spread has moved significantly against you and further holding risks more. DTE of 21 and IV changes are management considerations, not unconditional stops.",
+          "difficulty": "comprehension",
+          "lesson_ref": "L08",
+          "concepts": [
+            "position-sizing",
+            "max-loss-rule",
+            "stop-conditions",
+            "portfolio-limits",
+            "kelly-criterion"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L08"
+          ]
+        },
+        {
+          "id": "Q-A-M03-03",
+          "type": "mcq",
+          "question": "Your portfolio has 5 open iron condors. You calculate portfolio delta = +0.45 per $10K notional, exceeding your +0.30 limit. What is the appropriate automated response?",
+          "options": [
+            "Close all positions immediately",
+            "Do nothing — delta will naturally return to zero at expiration",
+            "Add a delta-reducing hedge (e.g. small long put position) or close the most delta-offending position",
+            "Open more iron condors on different underlyings to average out the delta"
+          ],
+          "answer": "Add a delta-reducing hedge (e.g. small long put position) or close the most delta-offending position",
+          "explanation": "When portfolio delta exceeds the configured limit, the system should reduce directional exposure. The least disruptive approach is a small hedge (e.g. buying a cheap put). Alternatively, close the position contributing the most delta. Opening more positions adds more risk, not less.",
+          "difficulty": "application",
+          "lesson_ref": "L09",
+          "concepts": [
+            "portfolio-delta",
+            "portfolio-vega",
+            "greek-aggregation",
+            "delta-neutrality",
+            "greek-limits"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q-A-M03-04",
+          "type": "mcq",
+          "question": "You are sizing a new iron condor position. Your portfolio is $50K, maximum per-trade risk is 2%, and the max loss per contract is $350. How many contracts should your system open?",
+          "options": [
+            "1 contract",
+            "2 contracts",
+            "7 contracts",
+            "14 contracts"
+          ],
+          "answer": "2 contracts",
+          "explanation": "Max capital at risk per trade = 2% × $50K = $1,000. Max loss per contract = $350. Max contracts = floor($1,000 / $350) = 2.86 → round down to 2. Never round up — that would exceed the risk limit.",
+          "difficulty": "application",
+          "lesson_ref": "L08",
+          "concepts": [
+            "position-sizing",
+            "max-loss-rule",
+            "stop-conditions",
+            "portfolio-limits",
+            "kelly-criterion"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L08"
+          ]
+        },
+        {
+          "id": "Q-A-M03-05",
+          "type": "short_answer",
+          "question": "Describe the data structure of a position register entry for a short iron condor. Include at minimum: the fields needed for P&L tracking, Greeks monitoring, and the exit condition check.",
+          "answer_key": "Minimum fields: position_id, underlying, entry_date, expiration_date, dte_at_entry, legs: [{side: 'short'|'long', type: 'call'|'put', strike, fill_price}], net_credit_received, current_mtm, unrealized_pnl, portfolio_delta_contribution, portfolio_theta_contribution, status: 'open'|'closed', close_trigger (profit_target|stop_loss|dte_exit|manual). The exit condition check needs: (unrealized_pnl >= net_credit_received * 0.50) → profit target; (unrealized_pnl <= -net_credit_received * 2.00) → stop loss; (current_dte <= 7) → DTE exit.",
+          "difficulty": "synthesis",
+          "lesson_ref": "L07",
+          "concepts": [
+            "position-register",
+            "pnl-tracking",
+            "mark-to-market",
+            "position-polling"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        }
+      ]
+    },
+    "M04": {
+      "course": "options-automation",
+      "module": "M04",
+      "title": "Automation in Practice",
+      "type": "quiz",
+      "questions": [
+        {
+          "id": "Q-A-M04-01",
+          "type": "mcq",
+          "question": "Your automated system checks a short covered call for rolling eligibility. The check returns: DTE=8, delta=0.35, net_roll_credit=−$0.15. What should the system do?",
+          "options": [
+            "Roll immediately — DTE is below 10 and delta is high",
+            "Do NOT roll — the net roll credit is negative (a debit would be paid to roll)",
+            "Roll only the delta condition triggers",
+            "Close the position entirely and open a new covered call"
+          ],
+          "answer": "Do NOT roll — the net roll credit is negative (a debit would be paid to roll)",
+          "explanation": "All three roll conditions must be met: DTE <= 10 ✓, delta >= 0.30 ✓, BUT net credit must be positive. A negative credit means you pay to extend the position — this compounds the loss. The system should NOT roll; it should either hold or close.",
+          "difficulty": "application",
+          "lesson_ref": "L10",
+          "concepts": [
+            "automated-rolling",
+            "roll-credit-check",
+            "roll-triggers",
+            "roll-execution"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L10"
+          ]
+        },
+        {
+          "id": "Q-A-M04-02",
+          "type": "mcq",
+          "question": "In a backtest of a short iron condor strategy, you notice the backtest P&L is extremely high — far better than the live results later. What is the most likely cause?",
+          "options": [
+            "The strategy is genuinely better in theory than in practice",
+            "The backtest used mid-price fills instead of modeling bid-ask slippage",
+            "The backtest period was too short",
+            "Iron condors are only profitable in backtests"
+          ],
+          "answer": "The backtest used mid-price fills instead of modeling bid-ask slippage",
+          "explanation": "The most common backtest inflation is assuming mid-price fills. In live trading, you fill closer to the bid (selling) or ask (buying). For a spread with a $0.30 wide market, mid-price is $0.15 away from the real fill. Across many trades this materially overstates profitability.",
+          "difficulty": "comprehension",
+          "lesson_ref": "L11",
+          "concepts": [
+            "backtesting",
+            "historical-option-data",
+            "backtest-loop",
+            "slippage",
+            "forward-bias"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L11"
+          ]
+        },
+        {
+          "id": "Q-A-M04-03",
+          "type": "mcq",
+          "question": "What is the purpose of running an automated options system in paper trading mode before live deployment?",
+          "options": [
+            "Paper trading generates the same profits as live trading with no risk",
+            "Paper trading validates the system's code and API integration without risking real capital",
+            "Paper trading is required by brokers for all automated strategies",
+            "Paper trading generates a backtest report automatically"
+          ],
+          "answer": "Paper trading validates the system's code and API integration without risking real capital",
+          "explanation": "Backtesting validates the strategy logic on historical data. Paper trading validates the system: order assembly, API calls, error handling, position tracker, risk manager — all running in real-time. Bugs that don't show up in backtesting appear in paper trading before they cost real money.",
+          "difficulty": "comprehension",
+          "lesson_ref": "L12",
+          "concepts": [
+            "system-integration",
+            "main-loop",
+            "monitoring",
+            "paper-trading",
+            "deployment-checklist"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L12"
+          ]
+        },
+        {
+          "id": "Q-A-M04-04",
+          "type": "mcq",
+          "question": "An automated iron condor backtest shows a max drawdown of 35% during a volatile period. What does this tell you about deploying the live system?",
+          "options": [
+            "Nothing — backtests are unreliable and should be ignored",
+            "The system will have exactly 35% drawdown in live trading",
+            "You need to set your real risk limits and position sizing to survive a drawdown exceeding 35%",
+            "The strategy is too risky to deploy and should be abandoned"
+          ],
+          "answer": "You need to set your real risk limits and position sizing to survive a drawdown exceeding 35%",
+          "explanation": "Historical drawdown is a lower bound, not a ceiling. Live conditions may produce worse drawdowns than the backtest period. Size positions such that a drawdown exceeding the historical maximum (e.g. 50%+) does not wipe the account or force premature strategy abandonment.",
+          "difficulty": "application",
+          "lesson_ref": "L11",
+          "concepts": [
+            "backtesting",
+            "historical-option-data",
+            "backtest-loop",
+            "slippage",
+            "forward-bias"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L11"
+          ]
+        },
+        {
+          "id": "Q-A-M04-05",
+          "type": "short_answer",
+          "question": "Describe the main_loop() of a complete automated options system. List the steps executed in each iteration, the conditions that trigger each module, and any safeguards against runaway execution.",
+          "answer_key": "Steps per iteration: (1) Check market hours — skip if market closed. (2) Poll position tracker — fetch current quotes, update MTM and Greeks for all open positions. (3) Run risk manager — check exit conditions (profit target, stop loss, DTE exit, Greek limits) and close positions if triggered. (4) Run signal generator — check entry conditions for each watch-list ticker. (5) Run order executor for any new signals — verify no duplicate positions exist first. (6) Log all decisions and state. (7) Sleep for polling_interval (e.g. 5 minutes). Safeguards: max_trades_per_day counter, max_open_positions limit, circuit-breaker that halts new entries if daily drawdown exceeds threshold, all errors caught and logged rather than crashing the loop.",
+          "difficulty": "synthesis",
+          "lesson_ref": "L12",
+          "concepts": [
+            "system-integration",
+            "main-loop",
+            "monitoring",
+            "paper-trading",
+            "deployment-checklist"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L12"
+          ]
+        }
+      ]
+    }
+  },
+  "modchecks": {
+    "M01": {
+      "module": "M01",
+      "title": "The Automation Foundation — Quick Check",
+      "questions": [
+        {
+          "id": "MC01-1",
+          "q": "What is the main advantage of automated options trading over discretionary trading?",
+          "a": "Automation executes trading rules with perfect consistency — no emotional overrides, no missed signals, no rule changes mid-trade. It also enables backtesting by defining the strategy as explicit, checkable code."
+        },
+        {
+          "id": "MC01-2",
+          "q": "What are the two primary services a broker API provides to an automated options system?",
+          "a": "Market data (option chains, real-time quotes, position information) and order management (place, modify, cancel orders programmatically). Both require authentication and respect rate limits."
+        },
+        {
+          "id": "MC01-3",
+          "q": "How do you programmatically select the correct expiration for an automated iron condor?",
+          "a": "Filter available expirations to those with DTE between 21 and 45 days, then select the one with the highest open interest (most liquid). This targets the theta decay sweet spot while giving time to manage the position."
+        },
+        {
+          "id": "MC01-4",
+          "q": "What delta value is typically used to select the short strikes of an automated iron condor, and why?",
+          "a": "0.15–0.20 delta. This places each short strike at approximately 15–20% probability of expiring ITM, creating a wide enough profit zone for range-bound underlyings while still collecting meaningful premium."
+        }
+      ]
+    },
+    "M02": {
+      "module": "M02",
+      "title": "Signal Generation and Order Execution — Quick Check",
+      "questions": [
+        {
+          "id": "MC02-1",
+          "q": "What three conditions should an entry signal check before triggering a short iron condor?",
+          "a": "1. IV rank above a threshold (e.g. >30–50) — ensures premium is elevated. 2. DTE in the target window (21–45 days). 3. No upcoming binary events (earnings, FOMC) that could cause a large directional move that breaches the wings."
+        },
+        {
+          "id": "MC02-2",
+          "q": "What is leg risk and how does a combo order prevent it?",
+          "a": "Leg risk is the danger that one leg of a multi-leg order fills while the other does not, leaving an unintended naked or partial position. A combo order submits all legs atomically — either all legs fill or none do, eliminating the partial-fill risk."
+        },
+        {
+          "id": "MC02-3",
+          "q": "Describe the retry loop for an unfilled options limit order.",
+          "a": "Submit at mid-price, wait 15–30 seconds. If unfilled, adjust the limit price slightly toward the market (e.g. $0.02 per attempt), resubmit, and repeat up to 3–5 times. If still unfilled after max attempts, cancel and log a missed trade. Never use market orders."
+        }
+      ]
+    },
+    "M03": {
+      "module": "M03",
+      "title": "Position Management and Risk — Quick Check",
+      "questions": [
+        {
+          "id": "MC03-1",
+          "q": "How is unrealized P&L calculated for a short option position in the position tracker?",
+          "a": "Unrealized P&L = credit received at entry − current mark-to-market cost to close. A short iron condor entered for $2.50 that now costs $1.25 to close has +$1.25 unrealized profit (50% of max credit — the standard profit target)."
+        },
+        {
+          "id": "MC03-2",
+          "q": "What is a hard stop condition and how does it differ from a normal exit rule?",
+          "a": "A hard stop is an unconditional close trigger that fires regardless of other signals — typically when the position loss reaches 200% of the credit received. Normal exit rules have conditions; hard stops are absolute and override everything."
+        },
+        {
+          "id": "MC03-3",
+          "q": "Your $50K portfolio has a 2% max per-trade risk rule. An iron condor has a max loss of $380 per contract. How many contracts can you open?",
+          "a": "Max risk per trade = 2% × $50K = $1,000. Max contracts = floor($1,000 / $380) = 2.63 → 2 contracts. Always round down to avoid exceeding the risk limit."
+        },
+        {
+          "id": "MC03-4",
+          "q": "What does monitoring portfolio delta tell an automated system?",
+          "a": "Portfolio delta is the aggregate directional exposure across all open positions. A high positive portfolio delta means the system is inadvertently net long the market; high negative means net short. Monitoring it prevents a 'neutral' strategy from accumulating significant one-sided directional risk."
+        }
+      ]
+    },
+    "M04": {
+      "module": "M04",
+      "title": "Automation in Practice — Quick Check",
+      "questions": [
+        {
+          "id": "MC04-1",
+          "q": "What three conditions must ALL be true before an automated system rolls a covered call?",
+          "a": "1. DTE is at or below the roll threshold (e.g. ≤10 days). 2. The short call delta has risen above the threshold (e.g. ≥0.50). 3. The roll generates a net credit (rolling would produce positive cash flow). If any condition fails — especially the credit check — do not roll."
+        },
+        {
+          "id": "MC04-2",
+          "q": "What is the most common reason a backtest overstates options strategy profitability?",
+          "a": "Assuming mid-price fills without modeling bid-ask slippage. In live trading, actual fills are worse than mid-price. For options with wide spreads, this slippage can reduce apparent profitability by 20–40% over many trades."
+        },
+        {
+          "id": "MC04-3",
+          "q": "Why is paper trading an essential step before live deployment, even after a successful backtest?",
+          "a": "Backtesting validates strategy logic on historical data. Paper trading validates the live system: API connectivity, order assembly, error handling, real-time position tracking, and risk manager logic — all running against live market data without real capital at risk."
+        },
+        {
+          "id": "MC04-4",
+          "q": "What is the purpose of a circuit-breaker in the automated system's main loop?",
+          "a": "A circuit-breaker halts new position entries when a portfolio-level condition is breached — typically daily drawdown exceeding a threshold (e.g. −5%). It prevents the system from compounding losses by continuing to open new trades during an adverse market event."
+        }
+      ]
+    }
+  },
+  "codeChallenges": {},
+  "practicalApplications": {},
+  "concepts": {
+    "slug": "options-automation",
+    "concepts": [
+      {
+        "id": "systematic-trading",
+        "title": "Systematic vs. Discretionary Trading",
+        "depends_on": [],
+        "introduced_in": [
+          "L01"
+        ],
+        "reinforced_in": [
+          "L02"
+        ],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "automation-advantages",
+        "title": "Advantages of Automation",
+        "depends_on": [
+          "systematic-trading"
+        ],
+        "introduced_in": [
+          "L01"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "discretionary-vs-systematic",
+        "title": "Discretionary Drift",
+        "depends_on": [
+          "systematic-trading"
+        ],
+        "introduced_in": [
+          "L01"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "broker-api",
+        "title": "Broker API (Market Data + Order Management)",
+        "depends_on": [],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [
+          "L07"
+        ],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "market-data-feed",
+        "title": "Market Data Feed",
+        "depends_on": [
+          "broker-api"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [
+          "L03"
+        ],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "rest-api",
+        "title": "REST API Request/Response Cycle",
+        "depends_on": [],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "authentication",
+        "title": "API Authentication (OAuth2 / API Keys)",
+        "depends_on": [
+          "rest-api"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "rate-limits",
+        "title": "API Rate Limits and Backoff",
+        "depends_on": [
+          "rest-api"
+        ],
+        "introduced_in": [
+          "L02"
+        ],
+        "reinforced_in": [
+          "L07"
+        ],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "option-chain-structure",
+        "title": "Option Chain Structure",
+        "depends_on": [
+          "broker-api",
+          "market-data-feed"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L04",
+          "L05"
+        ],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "chain-filtering",
+        "title": "Programmatic Chain Filtering",
+        "depends_on": [
+          "option-chain-structure"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "strike-selection",
+        "title": "Delta-Based Strike Selection",
+        "depends_on": [
+          "option-chain-structure"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [
+          "L04"
+        ],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "expiry-selection",
+        "title": "DTE-Based Expiry Selection",
+        "depends_on": [
+          "option-chain-structure"
+        ],
+        "introduced_in": [
+          "L03"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "signal-generation",
+        "title": "Entry Signal Generation",
+        "depends_on": [
+          "option-chain-structure"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [
+          "L12"
+        ],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "iv-rank-signal",
+        "title": "IV Rank Signal",
+        "depends_on": [
+          "signal-generation"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "entry-conditions",
+        "title": "Entry Conditions (IV + DTE + No Catalyst)",
+        "depends_on": [
+          "signal-generation",
+          "iv-rank-signal"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "screening",
+        "title": "Multi-Ticker Screening",
+        "depends_on": [
+          "signal-generation"
+        ],
+        "introduced_in": [
+          "L04"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "market-order",
+        "title": "Market Orders for Options (Why to Avoid)",
+        "depends_on": [],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "limit-order",
+        "title": "Limit Orders at Mid-Price",
+        "depends_on": [
+          "market-order"
+        ],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "combo-order",
+        "title": "Combo (Complex) Order",
+        "depends_on": [
+          "limit-order"
+        ],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [
+          "L06"
+        ],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "midpoint-pricing",
+        "title": "Mid-Price Limit Order Entry",
+        "depends_on": [
+          "limit-order"
+        ],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "leg-risk",
+        "title": "Leg Risk in Multi-Leg Orders",
+        "depends_on": [
+          "combo-order"
+        ],
+        "introduced_in": [
+          "L05"
+        ],
+        "reinforced_in": [
+          "L06"
+        ],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "multi-leg-order",
+        "title": "Multi-Leg Order Assembly",
+        "depends_on": [
+          "combo-order",
+          "leg-risk"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "combo-order-assembly",
+        "title": "Combo Order Assembly for Spreads",
+        "depends_on": [
+          "multi-leg-order"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "partial-fills",
+        "title": "Partial Fill Handling",
+        "depends_on": [
+          "multi-leg-order"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "retry-logic",
+        "title": "Order Retry Logic (Price Improvement)",
+        "depends_on": [
+          "partial-fills"
+        ],
+        "introduced_in": [
+          "L06"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "position-register",
+        "title": "Position Register Data Structure",
+        "depends_on": [
+          "multi-leg-order"
+        ],
+        "introduced_in": [
+          "L07"
+        ],
+        "reinforced_in": [
+          "L09",
+          "L10"
+        ],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "pnl-tracking",
+        "title": "Real-Time P&L Tracking (MTM)",
+        "depends_on": [
+          "position-register"
+        ],
+        "introduced_in": [
+          "L07"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "mark-to-market",
+        "title": "Mark-to-Market Valuation",
+        "depends_on": [
+          "pnl-tracking"
+        ],
+        "introduced_in": [
+          "L07"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "position-polling",
+        "title": "Position Polling Interval and Rate Limits",
+        "depends_on": [
+          "position-register",
+          "rate-limits"
+        ],
+        "introduced_in": [
+          "L07"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "position-sizing",
+        "title": "Position Sizing (% Risk Rule)",
+        "depends_on": [],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "max-loss-rule",
+        "title": "Max Loss Rule per Position",
+        "depends_on": [
+          "position-sizing"
+        ],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "stop-conditions",
+        "title": "Hard Stop Conditions",
+        "depends_on": [
+          "max-loss-rule"
+        ],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [
+          "L12"
+        ],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "portfolio-limits",
+        "title": "Portfolio-Level Risk Limits",
+        "depends_on": [
+          "position-sizing"
+        ],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [
+          "L09"
+        ],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "kelly-criterion",
+        "title": "Kelly Criterion for Sizing",
+        "depends_on": [
+          "position-sizing"
+        ],
+        "introduced_in": [
+          "L08"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "portfolio-delta",
+        "title": "Portfolio Delta Monitoring",
+        "depends_on": [
+          "position-register"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "portfolio-vega",
+        "title": "Portfolio Vega Monitoring",
+        "depends_on": [
+          "position-register"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "greek-aggregation",
+        "title": "Aggregating Greeks Across Positions",
+        "depends_on": [
+          "portfolio-delta",
+          "portfolio-vega"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "delta-neutrality",
+        "title": "Delta Neutrality Management",
+        "depends_on": [
+          "portfolio-delta",
+          "greek-aggregation"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "greek-limits",
+        "title": "Greek Exposure Limits",
+        "depends_on": [
+          "greek-aggregation"
+        ],
+        "introduced_in": [
+          "L09"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "automated-rolling",
+        "title": "Automated Roll Logic",
+        "depends_on": [
+          "position-register",
+          "retry-logic"
+        ],
+        "introduced_in": [
+          "L10"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "roll-credit-check",
+        "title": "Roll Credit Check (Must Be Positive)",
+        "depends_on": [
+          "automated-rolling"
+        ],
+        "introduced_in": [
+          "L10"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "roll-triggers",
+        "title": "Roll Trigger Conditions (DTE + Delta + Credit)",
+        "depends_on": [
+          "automated-rolling"
+        ],
+        "introduced_in": [
+          "L10"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "roll-execution",
+        "title": "Roll Order Execution",
+        "depends_on": [
+          "roll-triggers",
+          "combo-order-assembly"
+        ],
+        "introduced_in": [
+          "L10"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "backtesting",
+        "title": "Options Strategy Backtesting",
+        "depends_on": [
+          "signal-generation",
+          "stop-conditions"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "historical-option-data",
+        "title": "Historical Option Chain Data",
+        "depends_on": [
+          "backtesting"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "backtest-loop",
+        "title": "Backtest Loop Structure",
+        "depends_on": [
+          "backtesting"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "slippage",
+        "title": "Slippage Modeling in Backtests",
+        "depends_on": [
+          "backtesting"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "forward-bias",
+        "title": "Forward Bias / Look-Ahead Bias",
+        "depends_on": [
+          "backtesting"
+        ],
+        "introduced_in": [
+          "L11"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "system-integration",
+        "title": "System Integration (All Modules Wired Together)",
+        "depends_on": [
+          "signal-generation",
+          "multi-leg-order",
+          "position-register",
+          "stop-conditions",
+          "automated-rolling"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "main-loop",
+        "title": "Main Monitoring Loop",
+        "depends_on": [
+          "system-integration"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "monitoring",
+        "title": "Live System Monitoring and Logging",
+        "depends_on": [
+          "main-loop"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "paper-trading",
+        "title": "Paper Trading Validation",
+        "depends_on": [
+          "system-integration"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "deployment-checklist",
+        "title": "Live Deployment Checklist",
+        "depends_on": [
+          "paper-trading",
+          "backtesting"
+        ],
+        "introduced_in": [
+          "L12"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M04"
+        ]
+      },
+      {
+        "id": "moneyness",
+        "title": "Moneyness (ITM / ATM / OTM)",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L03"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "delta",
+        "title": "Delta",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L03",
+          "L09"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "implied-volatility",
+        "title": "Implied Volatility",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L04"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "bid-ask-spread",
+        "title": "Bid-Ask Spread",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L05"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "iron-condor",
+        "title": "Iron Condor",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L06",
+          "L11"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "vertical-spreads",
+        "title": "Vertical Spreads",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L06"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "defined-risk",
+        "title": "Defined Risk",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L08"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "gamma",
+        "title": "Gamma",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L09"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "vega",
+        "title": "Vega",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L09"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "theta",
+        "title": "Theta",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L09"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "rolling",
+        "title": "Rolling Options Positions",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L10"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "covered-call",
+        "title": "Covered Call",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L10"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "cash-secured-put",
+        "title": "Cash-Secured Put",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L10"
+        ],
+        "assessment_sources": []
+      },
+      {
+        "id": "all-prior-automation-concepts",
+        "title": "All Prior Automation Concepts (Capstone Reference)",
+        "depends_on": [],
+        "introduced_in": [],
+        "reinforced_in": [
+          "L12"
+        ],
+        "assessment_sources": []
+      }
+    ]
+  },
+  "adaptiveRules": {
+    "slug": "options-automation",
+    "unlock_threshold": 0.8,
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14
+    ],
+    "mastery_defaults": {
+      "initial_ease": 2.5,
+      "min_ease": 1.3,
+      "ease_bonus_on_correct": 0.1,
+      "ease_penalty_on_incorrect": 0.2
+    },
+    "weak_concept_threshold": 0.6,
+    "strong_concept_threshold": 0.9,
+    "module_unlock_rule": "all_prerequisites_mastered",
+    "min_quiz_score_to_advance": 0.75
+  },
+  "learningPaths": {
+    "slug": "options-automation",
+    "paths": [
+      {
+        "id": "default-path",
+        "title": "Complete Automation Course",
+        "description": "All 12 lessons in sequence — full system from foundation to live deployment.",
+        "lesson_sequence": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      {
+        "id": "fast-track",
+        "title": "Fast-Track Core Path",
+        "description": "The essential 8 lessons covering the critical path: foundation, API, chain selection, signals, order execution, position tracking, risk management, and the capstone system.",
+        "lesson_sequence": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L06",
+          "L07",
+          "L08",
+          "L12"
+        ]
+      }
+    ]
+  },
+  "glossary": []
+}

@@ -20,7 +20,13 @@
       "explanation": "The core distinction is domain/persistence separation. Active Record objects know how to save themselves — persistence leaks into the domain. Data Mapper keeps them separate — the domain model has no save() method. A, C, D describe performance or vendor concerns unrelated to the mismatch addressed.",
       "lesson_ref": "L13",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "data-mapper",
+        "object-relational-mismatch",
+        "boundary-mismatch",
+        "service-layer"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "Data Mapper earns its layer when domain complexity is high enough that mixing persistence into domain objects corrupts the model. For simple CRUD with no meaningful domain behavior, Active Record is cheaper and sufficient. A, B, D apply irrelevant proxies (table count, DB type, team size).",
       "lesson_ref": "L13",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "data-mapper",
+        "object-relational-mismatch",
+        "boundary-mismatch",
+        "service-layer"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,13 @@
       "explanation": "Repository's key characteristic is the collection metaphor — callers think in domain terms (find_active_subscribers()). DAO is thinner and closer to the database structure. A, C, D describe implementation details unrelated to the abstraction level distinction.",
       "lesson_ref": "L14",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "repository",
+        "query-abstraction",
+        "data-mapper",
+        "persistence-boundary"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +86,13 @@
       "explanation": "If every repository method simply delegates to an ORM call (repo.get(id) → Model.objects.get(id=id)) with no domain abstraction added, the Repository layer has no abstraction value. The ORM already provides the collection interface. A, C, D are not relevant decision factors.",
       "lesson_ref": "L14",
       "claim_ref": "C5",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "repository",
+        "query-abstraction",
+        "data-mapper",
+        "persistence-boundary"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +108,14 @@
       "explanation": "UoW's core value is atomic multi-object commit — tracking all dirty objects and writing them in one transaction. Explicit saves require the service to know and call save on each object, risking partial writes. A is a possible side effect, not the core value. B is partially true but incomplete. D describes database features, not UoW.",
       "lesson_ref": "L15",
       "claim_ref": "C4",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "unit-of-work",
+        "transaction-scope",
+        "repository",
+        "data-mapper",
+        "workflow-coordination"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +131,14 @@
       "explanation": "They address different pressures in collaboration: Repository = where to get/find domain objects (query abstraction). UoW = how all changes commit atomically (transaction coordination). A incorrectly implies they handle reads and writes for the same table separately. C and D suggest mutual exclusivity that is wrong.",
       "lesson_ref": "L15",
       "claim_ref": "C6",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "unit-of-work",
+        "transaction-scope",
+        "repository",
+        "data-mapper",
+        "workflow-coordination"
+      ]
     },
     {
       "id": "Q07",
@@ -116,7 +154,14 @@
       "explanation": "UoW wraps all changes in one atomic transaction. A partial write (3 of 5 objects saved) leaves data inconsistent — UoW prevents this by ensuring all-or-nothing commit semantics. A, C, D describe error handling or optimization strategies, not UoW's transactional guarantee.",
       "lesson_ref": "L15",
       "claim_ref": "C4",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "unit-of-work",
+        "transaction-scope",
+        "repository",
+        "data-mapper",
+        "workflow-coordination"
+      ]
     },
     {
       "id": "Q08",
@@ -134,7 +179,13 @@
       },
       "lesson_ref": "L13",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "data-mapper",
+        "object-relational-mismatch",
+        "boundary-mismatch",
+        "service-layer"
+      ]
     },
     {
       "id": "Q09",
@@ -152,7 +203,13 @@
       },
       "lesson_ref": "L14",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "repository",
+        "query-abstraction",
+        "data-mapper",
+        "persistence-boundary"
+      ]
     },
     {
       "id": "Q10",
@@ -165,7 +222,17 @@
         "C": "Names all three without pressure mapping or composition description"
       },
       "lesson_ref": "L13-L15",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "data-mapper",
+        "object-relational-mismatch",
+        "boundary-mismatch",
+        "service-layer",
+        "unit-of-work",
+        "transaction-scope",
+        "repository",
+        "workflow-coordination"
+      ]
     }
   ]
 }

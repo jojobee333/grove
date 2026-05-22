@@ -16,7 +16,26 @@
         "D. Open interest doesn't affect buying, only selling"
       ],
       "answer": "B",
-      "explanation": "Zero open interest means no existing contracts are open. Even if you can buy at the ask, there may be no buyers when you want to sell. This is an illiquidity trap."
+      "explanation": "Zero open interest means no existing contracts are open. Even if you can buy at the ask, there may be no buyers when you want to sell. This is an illiquidity trap.",
+      "concepts": [
+        "option-chain",
+        "bid-ask-spread",
+        "chain-columns",
+        "delta",
+        "implied-volatility",
+        "moneyness",
+        "open-interest",
+        "liquidity-check",
+        "bid-ask-cost",
+        "sell-to-close",
+        "early-exercise",
+        "occ-assignment",
+        "american-style",
+        "european-style",
+        "time-value",
+        "intrinsic-value",
+        "buyer-seller-asymmetry"
+      ]
     },
     {
       "id": "Q-M04-02",
@@ -30,16 +49,59 @@
         "D. Hold through expiration and let the OCC auto-exercise"
       ],
       "answer": "C",
-      "explanation": "Sell to close at the market price ($2.00–$2.10) to capture all remaining value. The option has $0.05 of time value above intrinsic — exercising would lose this. Holding to auto-exercise also works but removes control."
+      "explanation": "Sell to close at the market price ($2.00–$2.10) to capture all remaining value. The option has $0.05 of time value above intrinsic — exercising would lose this. Holding to auto-exercise also works but removes control.",
+      "concepts": [
+        "option-chain",
+        "bid-ask-spread",
+        "chain-columns",
+        "delta",
+        "implied-volatility",
+        "moneyness",
+        "open-interest",
+        "liquidity-check",
+        "bid-ask-cost",
+        "sell-to-close",
+        "early-exercise",
+        "occ-assignment",
+        "american-style",
+        "european-style",
+        "time-value",
+        "intrinsic-value",
+        "buyer-seller-asymmetry"
+      ]
     },
     {
       "id": "Q-M04-03",
       "type": "mcq",
       "cognitive_level": "recall",
       "q": "The OCC automatically exercises an option that expires with what minimum intrinsic value?",
-      "options": ["A. $0.00", "B. $0.01", "C. $1.00", "D. $5.00"],
+      "options": [
+        "A. $0.00",
+        "B. $0.01",
+        "C. $1.00",
+        "D. $5.00"
+      ],
       "answer": "B",
-      "explanation": "The OCC automatically exercises any option expiring with $0.01 or more of intrinsic value unless the holder instructs otherwise."
+      "explanation": "The OCC automatically exercises any option expiring with $0.01 or more of intrinsic value unless the holder instructs otherwise.",
+      "concepts": [
+        "option-chain",
+        "bid-ask-spread",
+        "chain-columns",
+        "delta",
+        "implied-volatility",
+        "moneyness",
+        "open-interest",
+        "liquidity-check",
+        "bid-ask-cost",
+        "sell-to-close",
+        "early-exercise",
+        "occ-assignment",
+        "american-style",
+        "european-style",
+        "time-value",
+        "intrinsic-value",
+        "buyer-seller-asymmetry"
+      ]
     },
     {
       "id": "Q-M04-04",
@@ -53,14 +115,69 @@
         "D. Only on the expiration date itself"
       ],
       "answer": "B",
-      "explanation": "Assignment is most likely when the option holder has strong incentive to exercise: deep ITM (immediate profit from exercise), near expiration (option about to expire anyway), or before ex-dividend (to capture the dividend)."
+      "explanation": "Assignment is most likely when the option holder has strong incentive to exercise: deep ITM (immediate profit from exercise), near expiration (option about to expire anyway), or before ex-dividend (to capture the dividend).",
+      "concepts": [
+        "option-chain",
+        "bid-ask-spread",
+        "chain-columns",
+        "delta",
+        "implied-volatility",
+        "moneyness",
+        "open-interest",
+        "liquidity-check",
+        "bid-ask-cost",
+        "sell-to-close",
+        "early-exercise",
+        "occ-assignment",
+        "american-style",
+        "european-style",
+        "time-value",
+        "intrinsic-value",
+        "buyer-seller-asymmetry"
+      ]
     },
     {
       "id": "Q-M04-05",
       "type": "short_answer",
       "cognitive_level": "application",
       "q": "You are writing an automated options trading system. List three assignment-related behaviors your system must handle.",
-      "answer_key": "1. On system startup each day, check all short option positions for overnight assignment. The OCC processes assignments overnight; positions at open may differ from positions at yesterday's close. 2. Build logic to detect when positions have been involuntarily converted to stock positions and log those events with timestamps. 3. Near expiration (e.g., 1-2 days before), close or roll short positions automatically unless the strategy specifically calls for expiration/assignment. Allowing a short option to expire ITM without closing first will trigger auto-exercise and result in an unintended stock position."
+      "answer_key": "1. On system startup each day, check all short option positions for overnight assignment. The OCC processes assignments overnight; positions at open may differ from positions at yesterday's close. 2. Build logic to detect when positions have been involuntarily converted to stock positions and log those events with timestamps. 3. Near expiration (e.g., 1-2 days before), close or roll short positions automatically unless the strategy specifically calls for expiration/assignment. Allowing a short option to expire ITM without closing first will trigger auto-exercise and result in an unintended stock position.",
+      "concepts": [
+        "option-chain",
+        "bid-ask-spread",
+        "chain-columns",
+        "delta",
+        "implied-volatility",
+        "moneyness",
+        "open-interest",
+        "liquidity-check",
+        "bid-ask-cost",
+        "sell-to-close",
+        "early-exercise",
+        "occ-assignment",
+        "american-style",
+        "european-style",
+        "time-value",
+        "intrinsic-value",
+        "buyer-seller-asymmetry"
+      ]
+    },
+    {
+      "id": "Q-M04-SR-06",
+      "type": "short_answer",
+      "cognitive_level": "synthesis",
+      "q": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
+      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
+      "concepts": [
+        "options-contract",
+        "buyer-seller-asymmetry",
+        "contract-size",
+        "call-option",
+        "put-option",
+        "long-call",
+        "short-call",
+        "long-put"
+      ]
     }
   ]
 }

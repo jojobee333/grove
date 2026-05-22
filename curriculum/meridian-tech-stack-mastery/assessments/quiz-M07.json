@@ -20,7 +20,13 @@
       "explanation": "Ingestion: chunk text, embed each chunk, store chunk content + vector in pgvector. Retrieval: embed the user's query, find nearest chunks via cosine distance. Augmentation: inject retrieved chunks into the system prompt as context. Generation: send the augmented prompt to the LLM and stream the response back. Each stage is distinct and sequentially dependent.",
       "lesson_ref": "L12",
       "claim_ref": "C12",
-      "difficulty": "recall"
+      "difficulty": "recall",
+      "concepts": [
+        "rag-pipeline",
+        "anthropic-sdk",
+        "pgvector",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +42,13 @@
       "explanation": "The system prompt persists across every turn in the conversation. Injecting context there means all subsequent responses can reference it without repeating the retrieval snippets. If context is injected into the user message instead, it repeats in the conversation history on every turn, inflating token usage and cluttering the displayed conversation. The system prompt is the correct single location for injected workspace memory.",
       "lesson_ref": "L12",
       "claim_ref": "C12",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "rag-pipeline",
+        "anthropic-sdk",
+        "pgvector",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +64,13 @@
       "explanation": "This is a dual-scope security requirement. workspace_id provides tenant isolation (no cross-tenant leakage). user_id provides individual privacy within a tenant. Personal AI memory — notes, context, preferences ingested for a specific user — should not be accessible to other members of the same workspace. Both filters are always required for any memory retrieval query.",
       "lesson_ref": "L12",
       "claim_ref": "C12",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "rag-pipeline",
+        "anthropic-sdk",
+        "pgvector",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +86,12 @@
       "explanation": "The Anthropic streaming event discriminated union: events have a top-level type field. During text generation, the event is content_block_delta. The delta object has its own type field — text_delta for text, input_json_delta for tool input streaming. The actual text chunk is at event.delta.text. This two-level type discrimination ('content_block_delta' then 'text_delta') is important to get right when forwarding chunks to SSE clients.",
       "lesson_ref": "L13",
       "claim_ref": "C11",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "anthropic-sdk",
+        "control-vs-abstraction",
+        "rag-pipeline"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +107,12 @@
       "explanation": "Provider portability is the Vercel AI SDK's core value proposition. Switching from `anthropic.messages.create()` to `openai.chat.completions.create()` requires rewriting every AI call site because the interfaces differ. The Vercel AI SDK wraps both behind a common interface. This matters if you need multi-provider support. For Meridian (single provider, single-provider commitment), the abstraction adds indirection at every call site without providing the benefit it's designed for.",
       "lesson_ref": "L13",
       "claim_ref": "C11",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "anthropic-sdk",
+        "control-vs-abstraction",
+        "rag-pipeline"
+      ]
     },
     {
       "id": "Q06",
@@ -100,7 +128,13 @@
       "explanation": "This is the fundamental architectural distinction. Fine-tuning is a static snapshot of knowledge baked into weights — it goes stale the moment a user adds a new document. RAG is dynamic — it retrieves content that exists right now, at the moment the user asks a question. For a workspace with continuously evolving content (notes, pages, memories), fine-tuning would require constant re-training at prohibitive cost and would still lag behind live content.",
       "lesson_ref": "L12",
       "claim_ref": "C12",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "rag-pipeline",
+        "anthropic-sdk",
+        "pgvector",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q07",
@@ -120,7 +154,13 @@
       },
       "lesson_ref": "L12",
       "claim_ref": "C12",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "rag-pipeline",
+        "anthropic-sdk",
+        "pgvector",
+        "schema-as-type"
+      ]
     },
     {
       "id": "Q08",
@@ -139,7 +179,12 @@
       },
       "lesson_ref": "L13",
       "claim_ref": "C11",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "anthropic-sdk",
+        "control-vs-abstraction",
+        "rag-pipeline"
+      ]
     },
     {
       "id": "Q09",
@@ -152,7 +197,12 @@
         "C": "Acknowledges the migration risk without proposal for mitigation"
       },
       "lesson_ref": "L13",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "anthropic-sdk",
+        "control-vs-abstraction",
+        "rag-pipeline"
+      ]
     }
   ]
 }

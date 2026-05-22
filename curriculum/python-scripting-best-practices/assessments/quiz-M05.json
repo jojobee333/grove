@@ -20,7 +20,11 @@
       "explanation": "pickle deserialization executes Python code embedded in the payload via the __reduce__ protocol. An attacker who controls the payload can execute arbitrary system commands. The pickle documentation explicitly warns: 'Never unpickle data that could have come from an untrusted source.' This is not theoretical — pickle RCE exploits are well-documented.",
       "lesson_ref": "L09",
       "claim_ref": "C9",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "serialization",
+        "secrets-management"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +40,11 @@
       "explanation": "The trust-level rule is the key: pickle is safe for internal caching between trusted processes on the same machine. The risk is when pickle data crosses a trust boundary (network transmission, user-supplied files). A local ML model cache written and read by the same process is within the safe envelope — the recommendation is to document this explicitly with a comment.",
       "lesson_ref": "L09",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "serialization",
+        "secrets-management"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +60,11 @@
       "explanation": "Suppress security warnings on the specific line only, with an explanatory comment: `pickle.load(f)  # noqa: S301 — internal cache, written by this process only`. Disabling project-wide (B) would suppress the check on future unsafe uses. `# type: ignore` (A) suppresses mypy, not ruff. D doesn't suppress anything.",
       "lesson_ref": "L09",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "serialization",
+        "secrets-management"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +80,11 @@
       "explanation": "JSON is the correct choice: the data originates from untrusted users (pickle is excluded on security grounds), the data is going to an external API (JSON is the universal HTTP API data format), and json.dumps()/json.loads() are in the standard library. TOML and INI are for configuration, not data exchange.",
       "lesson_ref": "L09",
       "claim_ref": "C9",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "serialization",
+        "secrets-management"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +100,11 @@
       "explanation": "JSON is a pure data format. The json module only parses data structures (strings, numbers, lists, dicts, booleans, null) — it cannot execute code in any Python version. The worst-case outcome from malicious JSON is a parsing exception or unexpected data values, both of which can be handled defensively.",
       "lesson_ref": "L09",
       "claim_ref": "C9",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "serialization",
+        "secrets-management"
+      ]
     },
     {
       "id": "Q06",
@@ -102,7 +122,11 @@
       },
       "lesson_ref": "L09",
       "claim_ref": "C9",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "serialization",
+        "secrets-management"
+      ]
     },
     {
       "id": "Q07",
@@ -120,7 +144,11 @@
       },
       "lesson_ref": "L09",
       "claim_ref": "C9",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "serialization",
+        "secrets-management"
+      ]
     }
   ]
 }

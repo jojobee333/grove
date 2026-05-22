@@ -20,7 +20,10 @@
       "explanation": "The protocol feature mental model requires identifying the trust assumption first. A and D ask about implementation details that don't reveal the attack surface. C is irrelevant to the trust model. B is the one question from L01 that exposes whether an attacker can satisfy the trust assumption dishonestly.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "security-mindset"
+      ]
     },
     {
       "id": "Q02",
@@ -36,7 +39,12 @@
       "explanation": "TCP allocates a connection table entry for every SYN received, waiting for the final ACK. Spoofed source IPs prevent the ACK from arriving. The half-open connection entries accumulate until the table is full, refusing legitimate connections. A, B, and D may be incidentally affected but are not the primary exhausted resource.",
       "lesson_ref": "L02",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q03",
@@ -52,7 +60,12 @@
       "explanation": "ARP's broadcast-reply-is-authoritative design is the mechanism — not a vulnerability in the traditional sense. B precisely describes the trust assumption. A is true but not the mechanism. C is vague and incorrect framing. D is partially true (switches can be configured for DAI) but misses the protocol-level trust assumption.",
       "lesson_ref": "L02",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q04",
@@ -68,7 +81,12 @@
       "explanation": "HTTP requires the server to trust the Host header to route virtual host requests. An application that builds URLs from this value will construct 'https://evil.com/reset?token=...' and email it to the victim. The attacker receives the token when the victim clicks. A and C are incorrect — HTTP spec requires the server use the provided Host. D describes a control that is not a default behaviour.",
       "lesson_ref": "L02",
       "claim_ref": "C3",
-      "difficulty": "application"
+      "difficulty": "application",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q05",
@@ -84,7 +102,10 @@
       "explanation": "Static RSA key exchange encrypts the session key using the server's long-term public key. Anyone with the private key can decrypt all sessions using that key — past, present, future. B correctly identifies both the trust assumption (key stays secret forever) and the attack (retroactive decryption). A describes a different TLS attack. C and D are incorrect applications of the model.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "security-mindset"
+      ]
     },
     {
       "id": "Q06",
@@ -102,7 +123,10 @@
       },
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "security-mindset"
+      ]
     },
     {
       "id": "Q07",
@@ -120,7 +144,12 @@
       },
       "lesson_ref": "L02",
       "claim_ref": "C3",
-      "difficulty": "comprehension"
+      "difficulty": "comprehension",
+      "concepts": [
+        "protocol-attack-surface",
+        "trust-assumption-model",
+        "security-mindset"
+      ]
     },
     {
       "id": "Q08",
@@ -133,7 +162,12 @@
         "C": "Generic response about security trade-offs without grounding in specific protocol feature analysis."
       },
       "lesson_ref": "L01-L02",
-      "difficulty": "analysis"
+      "difficulty": "analysis",
+      "concepts": [
+        "security-mindset",
+        "protocol-attack-surface",
+        "trust-assumption-model"
+      ]
     }
   ]
 }
