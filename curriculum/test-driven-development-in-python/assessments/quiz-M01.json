@@ -2,114 +2,201 @@
   "id": "quiz-M01",
   "type": "module",
   "module": "M01",
-  "title": "Assessment: Drive Design with Red-Green-Refactor",
-  "generated": "2026-04-15",
+  "title": "Drive Design with Red-Green-Refactor — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "Which description best matches canonical TDD in this course?",
-      "options": {
-        "A": "Write all tests for the feature, then implement the system in one pass",
-        "B": "Write one failing behavior check, make it pass with a small change, then refactor as needed",
-        "C": "Implement the design first, then add enough tests to reach coverage goals",
-        "D": "Focus on mocks first so refactoring is rarely necessary"
-      },
-      "correct": "B",
-      "explanation": "The course defines canonical TDD as a small-step behavior-design loop rather than as batch test writing or post-hoc verification.",
+      "difficulty": "recall",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "recall",
-      "concepts": [
-        "red-green-refactor",
-        "test-list",
-        "behavior-first-design"
-      ]
+      "question": "What are the three phases of the canonical TDD cycle?",
+      "options": {
+        "A": "Plan, code, test",
+        "B": "Red (write failing test), Green (minimum code to pass), Refactor (improve structure while keeping tests green)",
+        "C": "Write, run, deploy",
+        "D": "Test, debug, fix"
+      },
+      "correct": "B",
+      "explanation": "The three phases: Red (write a failing test), Green (write minimum code to pass), Refactor (improve structure while keeping tests green). These are separate modes of work that should not be mixed. (Traced to C1 and L01)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "What is the strongest sign that the next TDD step is too large?",
-      "options": {
-        "A": "The test requires several future abstractions to be imagined before it can be written",
-        "B": "The function name is still short",
-        "C": "The code under test has not imported pytest yet",
-        "D": "The last test passed on the first run"
-      },
-      "correct": "A",
-      "explanation": "When the next test forces you to invent multiple future abstractions, the step is probably too large to give good design feedback.",
+      "difficulty": "recall",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "comprehension",
-      "concepts": [
-        "red-green-refactor",
-        "test-list",
-        "behavior-first-design"
-      ]
+      "question": "What is a test list in TDD?",
+      "options": {
+        "A": "A list of all tests that failed",
+        "B": "A brief enumeration of behaviors to drive through TDD cycles, written before any code",
+        "C": "A list of test files in the project",
+        "D": "A list of bugs to fix"
+      },
+      "correct": "B",
+      "explanation": "A test list is a brief enumeration of intended behaviors to drive through TDD cycles, written before any code. It guides the incremental workflow by naming behaviors, not implementation assumptions. (Traced to C1 and L01)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "After a test goes green, when should you refactor immediately?",
-      "options": {
-        "A": "Always, because every green step requires visible restructuring",
-        "B": "Only when the code now makes the next likely behavior harder to express or extend cleanly",
-        "C": "Never, because refactoring breaks TDD flow",
-        "D": "Only at the end of the whole feature"
-      },
-      "correct": "B",
-      "explanation": "The course resolves the refactoring tension by asking whether the latest change increases design pressure for the next step.",
+      "difficulty": "recall",
       "lesson_ref": "L02",
       "claim_ref": "C1",
-      "difficulty": "application",
-      "concepts": [
-        "micro-cycle-judgment",
-        "red-green-refactor",
-        "test-list"
-      ]
+      "question": "According to Fowler, what is the most common way teams get TDD wrong?",
+      "options": {
+        "A": "Writing too many tests",
+        "B": "Neglecting refactoring after green steps",
+        "C": "Writing tests too late",
+        "D": "Using the wrong testing framework"
+      },
+      "correct": "B",
+      "explanation": "Fowler identifies neglecting refactoring as one of the most common ways teams get TDD wrong. Skipping refactoring accumulates friction that compounds in future cycles. Refactoring is a separate mode of work after green. (Traced to C1 and L02)"
     },
     {
       "id": "Q04",
-      "type": "short_answer",
-      "question": "Explain why the course treats TDD as a design discipline rather than just a testing habit.",
-      "answer_key": {
-        "required_points": [
-          "Tests expose the next needed behavior before implementation grows",
-          "The loop shapes interface and structure incrementally",
-          "Refactoring keeps the design easy to extend instead of merely checking finished code"
-        ],
-        "full_credit": "Explains how behavior-first tests and refactoring guide design rather than only verify code after the fact",
-        "partial_credit": "Mentions test-first or refactoring but not how they shape design"
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "application",
-      "concepts": [
-        "red-green-refactor",
-        "test-list",
-        "behavior-first-design"
-      ]
+      "question": "Why does writing the test first improve interface design?",
+      "options": {
+        "A": "It makes code faster",
+        "B": "It forces you to think from the caller's perspective (interface) before the implementer's perspective, making interface decisions before implementation decisions",
+        "C": "It reduces the number of tests needed",
+        "D": "It eliminates bugs"
+      },
+      "correct": "B",
+      "explanation": "Writing the test first forces you to think from the caller's perspective before the implementer's perspective. You decide function name, argument type, and return value before knowing how it will work internally. This keeps interface clarity upfront when changing is still cheap. (Traced to C1 and L01)"
     },
     {
       "id": "Q05",
-      "type": "essay",
-      "prompt": "A teammate writes most of a feature, then backfills tests and calls the workflow TDD. Use Module 1 to explain what they are missing and how you would restructure the work into smaller red-green-refactor cycles.",
-      "guidance": "Strong answers explain behavior-first sequencing, small-step control, and refactoring triggered by design pressure rather than ritual.",
-      "rubric": {
-        "A": "Clearly distinguishes backfilled testing from TDD and proposes a credible small-step redesign workflow",
-        "B": "Identifies some TDD concepts but leaves the redesign plan vague",
-        "C": "Mostly restates that tests should come first without explaining the design implications"
-      },
-      "lesson_ref": "L01-L02",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
       "claim_ref": "C1",
+      "question": "What is the difference between TDD and test-aware development where tests are written after implementation?",
+      "options": {
+        "A": "No difference — both produce tests",
+        "B": "TDD uses tests to steer design by asking 'what is the next observable behavior?'; test-after asks 'how should I build this, then verify?'",
+        "C": "TDD is faster",
+        "D": "Test-after is better"
+      },
+      "correct": "B",
+      "explanation": "TDD-oriented developers ask: what is the next observable behavior? Test-aware developers ask: how should I build this, and how will I verify afterward? The second makes it easier to overbuild early or defer interface decisions until design is sticky. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What should you do if a test passes immediately without requiring new code?",
+      "options": {
+        "A": "Delete the test — it is useless",
+        "B": "Keep the test — Beck explicitly notes a test that passes without new code is still productive; you confirmed the behavior",
+        "C": "Manufacture an artificial failure",
+        "D": "Skip to the next test"
+      },
+      "correct": "B",
+      "explanation": "A test that passes immediately is still a productive step — you confirmed the behavior and moved forward. Beck explicitly notes this is valid. Do not manufacture artificial failures. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "question": "What are the three checks to apply after every green step before moving to the next test?",
+      "options": {
+        "A": "Speed, memory, security",
+        "B": "Readability, duplication/awkwardness, pressure from next likely behavior",
+        "C": "Coverage, complexity, coupling",
+        "D": "Syntax, semantics, style"
+      },
+      "correct": "B",
+      "explanation": "After green: (1) Readability — can you explain without accidental details? (2) Duplication/awkwardness — repeated logic or awkward shapes? (3) Pressure from next behavior — will the next test be painful to add? Only do cleanup that protects the next meaningful change. (Traced to C1 and L02)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "question": "When should you defer refactoring after a green step?",
+      "options": {
+        "A": "Always — refactoring is optional",
+        "B": "When the code is readable, has no duplication, and the next test can be added cleanly given current structure",
+        "C": "Never — always refactor immediately",
+        "D": "Only on Fridays"
+      },
+      "correct": "B",
+      "explanation": "Defer refactoring when: code is readable, no duplication/awkwardness, and next test can be added cleanly. Not every micro-cycle requires major restructuring. Only do cleanup that protects the next meaningful change. (Traced to C1 and L02)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "You write a test for a function that does not exist yet. The test fails with NameError. What TDD phase are you in?",
+      "options": {
+        "A": "Green",
+        "B": "Red — the test is failing for the right reason",
+        "C": "Refactor",
+        "D": "Bug fixing"
+      },
+      "correct": "B",
+      "explanation": "NameError means the function does not exist — the test is failing for the right reason. This is the Red phase. Now write the minimum code to make it pass (Green), then improve structure (Refactor). (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "question": "You have two passing tests with simple branching. The next test will add a third branch. At this point, the readability check fires — three if branches with numeric thresholds are hard to read. What should you do?",
+      "options": {
+        "A": "Add the third test immediately without cleanup",
+        "B": "Refactor now to a clearer structure (e.g., data-driven branches) while tests are green, then add the third test",
+        "C": "Delete one test",
+        "D": "Ignore readability"
+      },
+      "correct": "B",
+      "explanation": "Readability check fires — three if branches make policy hard to read. Refactor now to a clearer structure (e.g., data table) while tests are green, then add the third test. This protects the next meaningful change. (Traced to C1 and L02)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "A developer builds implementation-heavy code first, then writes tests that merely confirm what already exists. Is this TDD?",
+      "options": {
+        "A": "Yes — tests exist",
+        "B": "No — TDD writes tests first to steer design by specifying behavior before implementation",
+        "C": "Yes — order does not matter",
+        "D": "No — but it is equally effective"
+      },
+      "correct": "B",
+      "explanation": "Writing tests after implementation merely confirms existing code, not TDD. TDD writes tests first to steer design by specifying observable behavior before implementation. This forces interface decisions before implementation decisions. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "red-green-refactor",
-        "test-list",
-        "behavior-first-design",
-        "micro-cycle-judgment"
-      ]
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "question": "A team practices TDD but accumulates increasingly brittle tests over months. Code reviews reveal they consistently skip the refactor step after green. What is the root cause and consequence?",
+      "options": {
+        "A": "They wrote too many tests",
+        "B": "Neglecting refactoring after green accumulates friction; the suite becomes harder to extend and tests become brittle",
+        "C": "They should have used a different framework",
+        "D": "TDD does not work for their domain"
+      },
+      "correct": "B",
+      "explanation": "Neglecting refactoring after green accumulates friction that compounds in future cycles. The suite slowly becomes harder to extend and tests become brittle. Refactoring is essential to TDD's value over time — not every cycle needs major redesign, but cleanup that protects the next change is not optional. (Traced to C1 and L02)"
     }
   ]
 }

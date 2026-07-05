@@ -2,256 +2,201 @@
   "id": "quiz-M05",
   "type": "module",
   "module": "M05",
-  "title": "Assessment: Collections",
-  "generated": "2026-04-19",
+  "title": "Collections — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "What does `vec.get(5)` return when the Vec has only 3 elements?",
-      "options": {
-        "A": "0 (the default value)",
-        "B": "A panic — index out of bounds",
-        "C": "None",
-        "D": "A compile error"
-      },
-      "correct": "C",
-      "explanation": ".get(i) returns Option<&T> — None if the index is out of bounds. Direct indexing with vec[5] would panic at runtime. .get() is the safe choice when the index may be out of range.",
+      "difficulty": "recall",
       "lesson_ref": "L13",
       "claim_ref": "C1",
-      "difficulty": "comprehension",
-      "concepts": [
-        "vec",
-        "vec-macro",
-        "vec-push",
-        "vec-get",
-        "vec-index",
-        "vec-slice",
-        "vec-iter",
-        "option",
-        "borrow",
-        "ownership-rules"
-      ]
+      "question": "What is Vec<T> in Rust?",
+      "options": {
+        "A": "A fixed-size array",
+        "B": "A growable, heap-allocated sequence that owns its contents and handles resizing automatically — Rust's dynamic array",
+        "C": "A hash map",
+        "D": "A string type"
+      },
+      "correct": "B",
+      "explanation": "Vec<T>: growable, heap-allocated sequence that owns its contents. Handles resizing automatically. Rust's go-to dynamic array, integrates with iterator system. Like ArrayList (Java) or list (Python). (Traced to C1 and L13)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "What does this code do?\n\n```rust\nlet mut scores: HashMap<String, u32> = HashMap::new();\nscores.entry(String::from(\"Alice\")).or_insert(0);\n```",
+      "difficulty": "recall",
+      "lesson_ref": "L13",
+      "claim_ref": "C1",
+      "question": "What does `.get(index)` return on a Vec?",
       "options": {
-        "A": "Replaces Alice's score with 0",
-        "B": "Inserts 0 for Alice only if Alice is not already in the map; returns a mutable reference to the value",
-        "C": "Returns None if Alice is missing; returns Some(&value) if present",
-        "D": "Inserts Alice unconditionally and panics if Alice already exists"
+        "A": "The element",
+        "B": "Option<&T> — safe access: Some(&element) if in bounds, None if out of bounds (no panic)",
+        "C": "Always panics",
+        "D": "A copy"
       },
       "correct": "B",
-      "explanation": "The entry API checks if the key exists. .or_insert(v) inserts v only when the key is absent and returns a &mut to the value in either case. This is the idiomatic Rust pattern for initialise-or-update.",
-      "lesson_ref": "L14",
-      "claim_ref": "C1",
-      "difficulty": "application",
-      "concepts": [
-        "hashmap",
-        "hashmap-insert",
-        "hashmap-get",
-        "entry-api",
-        "hashmap-iter",
-        "option",
-        "ownership-rules"
-      ]
+      "explanation": "`.get(index)` returns `Option<&T>`: safe access. `Some(&element)` if in bounds, `None` if out of bounds — no panic. Prefer over `v[index]` when index might be invalid. Example: `v.get(5)` → `None` if vec has 3 elements. (Traced to C1 and L13)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "Why does Rust disallow `my_string[0]` for a String?",
-      "options": {
-        "A": "Strings are immutable in Rust",
-        "B": "String is stored on the heap, so indexing requires an unsafe block",
-        "C": "String is UTF-8 encoded; byte 0 may be the middle of a multi-byte character",
-        "D": "There is no 0-based indexing in Rust; all collections use 1-based indexing"
-      },
-      "correct": "C",
-      "explanation": "Rust refuses to let you index a String by integer because the result would be ambiguous — is it a byte, a char, or a grapheme cluster? UTF-8 characters can span 1–4 bytes. Use .chars().nth(0) or .bytes().nth(0) depending on what you need.",
-      "lesson_ref": "L15",
+      "difficulty": "recall",
+      "lesson_ref": "L14",
       "claim_ref": "C1",
-      "difficulty": "comprehension",
-      "concepts": [
-        "string-push-str",
-        "string-format",
-        "string-chars",
-        "string-split",
-        "string-trim",
-        "utf8",
-        "string",
-        "str-slice"
-      ]
+      "question": "What is the time complexity of HashMap lookup?",
+      "options": {
+        "A": "O(n)",
+        "B": "O(1) average — constant-time lookup via hashing",
+        "C": "O(log n)",
+        "D": "O(n²)"
+      },
+      "correct": "B",
+      "explanation": "HashMap lookup: O(1) average time complexity via hashing. Same as dict (Python), Map (Java). Keys must implement Hash and Eq traits. Constant-time access for key-value pairs. (Traced to C1 and L14)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "What is the difference between `.iter()` and `.into_iter()` on a Vec<T>?",
+      "difficulty": "recall",
+      "lesson_ref": "L15",
+      "claim_ref": "C1",
+      "question": "Why is `format!()` preferred over `+` for complex string concatenation?",
       "options": {
-        "A": ".iter() is faster; .into_iter() is safer",
-        "B": ".iter() yields &T (borrows the Vec); .into_iter() consumes the Vec and yields T",
-        "C": ".iter() yields T; .into_iter() yields &T",
-        "D": "They are identical — both borrow the Vec"
+        "A": "No reason",
+        "B": "`format!()` doesn't move any of the arguments — all are borrowed; `+` moves the left operand and gets unwieldy with 3+ strings",
+        "C": "format! is slower",
+        "D": "format! is invalid"
       },
       "correct": "B",
-      "explanation": ".iter() borrows the Vec and yields shared references (&T) — the Vec is still usable afterward. .into_iter() moves the Vec and yields owned values (T) — the Vec is consumed and no longer accessible.",
-      "lesson_ref": "L13",
-      "claim_ref": "C1",
-      "difficulty": "comprehension",
-      "concepts": [
-        "vec",
-        "vec-macro",
-        "vec-push",
-        "vec-get",
-        "vec-index",
-        "vec-slice",
-        "vec-iter",
-        "option",
-        "borrow",
-        "ownership-rules"
-      ]
+      "explanation": "`format!()` preferred for complex concatenation: doesn't move any arguments (all borrowed), clean syntax. `+` moves left operand, unwieldy with 3+ strings. Example: `format!(\"{s1}-{s2}-{s3}\")` vs. `s1 + \"-\" + &s2 + \"-\" + &s3` (s1 moved). (Traced to C1 and L15)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "When you insert a String key into a HashMap, what happens to the key?",
-      "options": {
-        "A": "The HashMap stores a clone; the original is still valid",
-        "B": "The HashMap stores a reference; you must keep the original alive",
-        "C": "The key is moved into the HashMap; the original binding is no longer valid",
-        "D": "Keys are always copied regardless of type"
-      },
-      "correct": "C",
-      "explanation": "HashMap takes ownership of keys and values that do not implement Copy. After inserting a String key, the original variable is moved and cannot be used unless you first clone it.",
-      "lesson_ref": "L14",
-      "claim_ref": "C1",
       "difficulty": "comprehension",
-      "concepts": [
-        "hashmap",
-        "hashmap-insert",
-        "hashmap-get",
-        "entry-api",
-        "hashmap-iter",
-        "option",
-        "ownership-rules"
-      ]
+      "lesson_ref": "L13",
+      "claim_ref": "C1",
+      "question": "What does `.retain(|&x| x % 2 == 0)` do on a Vec<i32>?",
+      "options": {
+        "A": "Nothing",
+        "B": "Keeps only elements matching the predicate (in-place filter) — removes odd numbers, keeps even numbers",
+        "C": "Sorts the vector",
+        "D": "Returns a new Vec"
+      },
+      "correct": "B",
+      "explanation": "`.retain(predicate)` is in-place filter: keeps only elements matching predicate, removes others. Example: `v.retain(|&x| x % 2 == 0)` removes odd numbers, keeps even numbers. Mutates the original Vec. (Traced to C1 and L13)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "Which method correctly counts the number of Unicode characters (not bytes) in a Rust String?",
-      "options": {
-        "A": "my_string.len()",
-        "B": "my_string.count()",
-        "C": "my_string.chars().count()",
-        "D": "my_string.bytes().count()"
-      },
-      "correct": "C",
-      "explanation": ".len() returns the number of bytes, which may be larger than the character count for non-ASCII UTF-8 strings. .chars() produces an iterator over Unicode scalar values; .count() on that gives the character count.",
-      "lesson_ref": "L15",
+      "difficulty": "comprehension",
+      "lesson_ref": "L14",
       "claim_ref": "C1",
-      "difficulty": "recall",
-      "concepts": [
-        "string-push-str",
-        "string-format",
-        "string-chars",
-        "string-split",
-        "string-trim",
-        "utf8",
-        "string",
-        "str-slice"
-      ]
+      "question": "What is the entry API pattern for word counting?",
+      "options": {
+        "A": "Always overwrite",
+        "B": "`map.entry(word).or_insert(0)` returns mutable reference to value — inserts 0 if absent, then increment: `*count += 1`",
+        "C": "Manual checking",
+        "D": "No pattern"
+      },
+      "correct": "B",
+      "explanation": "Entry API word counting: `let count = map.entry(word).or_insert(0); *count += 1;`. `.entry()` returns mutable reference to value, inserts 0 if key absent. Idiomatic pattern for frequency counting. (Traced to C1 and L14)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Describe the HashMap entry API pattern for counting word occurrences. Write the core loop (3–5 lines) using `.entry().or_insert(0)` and explain each step.",
-      "answer_key": {
-        "required_points": [
-          "Calls .entry(word) to get an Entry for the key",
-          "Calls .or_insert(0) to initialise to 0 if missing, returning &mut u32",
-          "Dereferences the &mut and increments with += 1"
-        ],
-        "acceptable_variations": "Variable names and exact string splitting method may vary.",
-        "full_credit": "```rust\nfor word in text.split_whitespace() {\n    let count = map.entry(word).or_insert(0);\n    *count += 1;\n}\n```\nWith explanation of each step.",
-        "partial_credit": "Correct logic but forgets to dereference the &mut (missing *count)."
-      },
-      "lesson_ref": "L14",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L15",
       "claim_ref": "C1",
-      "difficulty": "application",
-      "concepts": [
-        "hashmap",
-        "hashmap-insert",
-        "hashmap-get",
-        "entry-api",
-        "hashmap-iter",
-        "option",
-        "ownership-rules"
-      ]
+      "question": "What happens if you slice a String in the middle of a multi-byte UTF-8 character?",
+      "options": {
+        "A": "Returns partial char",
+        "B": "Panics at runtime — &s[0..2] would panic if slicing 😀 (4 bytes) in the middle; slicing must align with UTF-8 boundaries",
+        "C": "Succeeds always",
+        "D": "Compile error"
+      },
+      "correct": "B",
+      "explanation": "Slicing a String in the middle of a multi-byte UTF-8 char panics at runtime. Example: `\"😀\".as_bytes()[0..2]` panics — emoji is 4 bytes. Slicing must align with UTF-8 character boundaries. Use `.chars()` for safe iteration. (Traced to C1 and L15)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "When would you choose a Vec over a HashMap, and vice versa? Give one concrete use case for each.",
-      "answer_key": {
-        "required_points": [
-          "Vec: ordered, indexed by position, O(1) push/index — use for sequences (e.g., task queue, sorted list)",
-          "HashMap: key-value lookup, O(1) average get/insert — use for associative data (e.g., user sessions by ID, word counts)"
-        ],
-        "acceptable_variations": "Any valid and distinct use cases accepted.",
-        "full_credit": "Clear distinction with concrete use case per collection type.",
-        "partial_credit": "Identifies Vec or HashMap correctly but only one."
-      },
-      "lesson_ref": "L13",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L15",
       "claim_ref": "C1",
-      "difficulty": "analysis",
-      "concepts": [
-        "vec",
-        "vec-macro",
-        "vec-push",
-        "vec-get",
-        "vec-index",
-        "vec-slice",
-        "vec-iter",
-        "option",
-        "borrow",
-        "ownership-rules"
-      ]
+      "question": "What is the difference between `.chars()` and `.bytes()` on a String?",
+      "options": {
+        "A": "No difference",
+        "B": "`.chars()` iterates over Unicode characters (char type); `.bytes()` iterates over raw UTF-8 bytes (u8) — chars are Unicode-aware",
+        "C": "Both are the same",
+        "D": ".chars() is faster"
+      },
+      "correct": "B",
+      "explanation": "`.chars()` iterates over Unicode characters (char type, Unicode scalar value). `.bytes()` iterates over raw UTF-8 bytes (u8). Example: `\"hello\"` → chars: h,e,l,l,o; bytes: 104,101,108,108,111. chars() is Unicode-aware. (Traced to C1 and L15)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "You are building a text analytics tool that reads a document and reports: total word count, unique word count, and the top-5 most frequent words. Describe the data structures you would use (Vec, HashMap, or both), why you chose them, and sketch the core algorithm — including how the HashMap entry API handles repeated words.",
-      "guidance": "Strong response: (1) uses a HashMap<String, u32> for frequency counting; (2) explains why Vec<(String, u32)> is useful after counting (for sorting); (3) walks through the entry pattern for counting; (4) derives unique word count from HashMap's key count.",
-      "rubric": {
-        "A": "Correctly uses both HashMap and Vec, explains the entry API for counting, derives unique count from map keys, and sketches sort for top-5.",
-        "B": "Correct collection choices and entry API, but doesn't explain how to get top-5 or unique count.",
-        "C": "Identifies HashMap for counting but doesn't demonstrate entry API knowledge."
-      },
-      "lesson_ref": "L13-L15",
+      "type": "mcq",
       "difficulty": "application",
-      "concepts": [
-        "vec",
-        "vec-macro",
-        "vec-push",
-        "vec-get",
-        "vec-index",
-        "vec-slice",
-        "vec-iter",
-        "option",
-        "borrow",
-        "ownership-rules",
-        "string-push-str",
-        "string-format",
-        "string-chars",
-        "string-split",
-        "string-trim",
-        "utf8",
-        "string",
-        "str-slice"
-      ]
+      "lesson_ref": "L13",
+      "claim_ref": "C1",
+      "question": "Code: `let v = vec![1, 2, 3]; let x = v.pop();` — what is x?",
+      "options": {
+        "A": "3",
+        "B": "`Some(3)` — pop returns Option<T>, Some if vec non-empty, None if empty",
+        "C": "None",
+        "D": "Compile error"
+      },
+      "correct": "B",
+      "explanation": "`.pop()` returns `Option<T>`: `Some(last_element)` if vec non-empty, `None` if empty. Example: `vec![1,2,3].pop()` → `Some(3)`. Safe removal of last element. (Traced to C1 and L13)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L14",
+      "claim_ref": "C1",
+      "question": "What does `map.entry(\"key\").or_insert(50)` do if \"key\" is absent?",
+      "options": {
+        "A": "Returns None",
+        "B": "Inserts key with value 50, returns mutable reference to 50 — if key exists, returns reference to existing value",
+        "C": "Panics",
+        "D": "Does nothing"
+      },
+      "correct": "B",
+      "explanation": "`.entry(key).or_insert(default)`: if key absent, inserts key with default value and returns mutable reference to it; if key exists, returns mutable reference to existing value. Idiomatic insert-or-update pattern. (Traced to C1 and L14)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L15",
+      "claim_ref": "C1",
+      "question": "Code: `let s1 = String::from(\"hello\"); let s2 = String::from(\" world\"); let s3 = s1 + &s2;` — is s1 still valid?",
+      "options": {
+        "A": "Yes",
+        "B": "No — `+` moves the left operand (s1); s1 is no longer valid, s3 owns the combined string, s2 is borrowed (still valid)",
+        "C": "Runtime error",
+        "D": "Both are moved"
+      },
+      "correct": "B",
+      "explanation": "`+` moves the left operand: `s1 + &s2` moves s1, borrows s2. s1 is no longer valid after concatenation, s3 owns the result, s2 remains valid. Use `format!()` to avoid moving. (Traced to C1 and L15)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L13",
+      "claim_ref": "C6",
+      "question": "Why does Rust encourage using iterators (`.iter()`, `.map()`, `.filter()`) over manual loops for Vec operations?",
+      "options": {
+        "A": "No reason",
+        "B": "Iterators are composable, chainable, zero-cost abstractions — enable functional style, avoid index errors, compiler can optimize aggressively",
+        "C": "Slower than loops",
+        "D": "Only for readability"
+      },
+      "correct": "B",
+      "explanation": "Rust iterators: composable, chainable, zero-cost abstractions (compile to same machine code as hand-written loops). Enable functional style, avoid index-out-of-bounds errors, compiler can optimize aggressively. More expressive than manual loops. (Traced to C6 and L13)"
     }
   ]
 }

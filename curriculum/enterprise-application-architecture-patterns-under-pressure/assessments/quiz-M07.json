@@ -1,0 +1,365 @@
+{
+  "id": "quiz-M07",
+  "type": "module",
+  "module": "M07",
+  "title": "Assessment: Modeling Business Complexity",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What is a Transaction Script?",
+      "options": {
+        "A": "A script that manages database transactions",
+        "B": "A procedural function that executes an entire business operation from start to finish",
+        "C": "A batch process that runs transactions asynchronously",
+        "D": "A design pattern for distributed transactions"
+      },
+      "correct": "B",
+      "explanation": "Transaction Script is a procedural approach: one function handles an entire use case (e.g., processOrder()). It reads data, applies rules, writes data. No domain objects. Simple and direct for simple logic.",
+      "lesson_ref": "L19",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "transaction-script",
+        "domain-modeling-strategy"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What is a Domain Model?",
+      "options": {
+        "A": "A database schema diagram",
+        "B": "An object-oriented representation of business concepts with behavior, not just data",
+        "C": "A UML diagram",
+        "D": "A REST API specification"
+      },
+      "correct": "B",
+      "explanation": "Domain Model uses objects that represent business concepts (Order, Customer) with methods that implement business rules. Objects have behavior, not just getters/setters. Richer than Transaction Script.",
+      "lesson_ref": "L20",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "domain-model",
+        "domain-modeling-strategy"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "What is the Anemic Domain Model anti-pattern?",
+      "options": {
+        "A": "Domain objects with too many methods",
+        "B": "Domain objects that are just data containers with no behavior — all logic lives in services",
+        "C": "Domain models with poor performance",
+        "D": "Domain models that don't match the database schema"
+      },
+      "correct": "B",
+      "explanation": "Anemic Domain Model: objects have only getters/setters, no business logic. All rules live in service layer functions. This defeats the purpose of object-oriented domain modeling.",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "difficulty": "recall",
+      "concepts": [
+        "anemic-domain-model",
+        "domain-model-misuse"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "When is Transaction Script appropriate?",
+      "options": {
+        "A": "Never — Domain Model is always better",
+        "B": "When business logic is simple and procedural with minimal complexity or duplication",
+        "C": "When building enterprise applications",
+        "D": "When using object-oriented languages"
+      },
+      "correct": "B",
+      "explanation": "Transaction Script shines when logic is straightforward CRUD or simple workflows. No complex rules, no duplication. Adding Domain Model in this context is over-engineering.",
+      "lesson_ref": "L19",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "transaction-script",
+        "domain-modeling-strategy",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "When does Domain Model earn its complexity over Transaction Script?",
+      "options": {
+        "A": "Always — objects are always better",
+        "B": "When business rules are complex, interconnected, and would duplicate across multiple scripts",
+        "C": "When the database has many tables",
+        "D": "When using modern frameworks"
+      },
+      "correct": "B",
+      "explanation": "Domain Model earns its keep when business logic is complex and reusable. If the same rule appears in multiple transaction scripts, encapsulating it in a domain object reduces duplication.",
+      "lesson_ref": "L20",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "domain-model",
+        "domain-modeling-strategy",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "How can you tell if you have an Anemic Domain Model?",
+      "options": {
+        "A": "Domain objects have too many dependencies",
+        "B": "Domain objects are mostly getters/setters with all business logic in service layer functions",
+        "C": "Domain objects are too large",
+        "D": "Domain objects don't persist to a database"
+      },
+      "correct": "B",
+      "explanation": "The diagnostic sign: domain objects are data bags, service methods contain all rules. If Order has no applyDiscount() method and OrderService has 200 lines of discount logic, you have an anemic model.",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "anemic-domain-model",
+        "domain-model-misuse"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "A simple CRUD app with 5 database tables has no complex validation. What modeling strategy fits?",
+      "options": {
+        "A": "Rich Domain Model with repositories",
+        "B": "Transaction Script — procedural functions for each operation",
+        "C": "Anemic Domain Model",
+        "D": "Event Sourcing"
+      },
+      "correct": "B",
+      "explanation": "Simple CRUD with no complexity doesn't need a domain model. Transaction Scripts (e.g., createUser(), deletePost()) are direct and appropriate. Don't over-engineer.",
+      "lesson_ref": "L19",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "transaction-script",
+        "domain-modeling-strategy",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "A pricing engine has 15 business rules that interact (discounts, taxes, promotions). What modeling strategy fits?",
+      "options": {
+        "A": "Transaction Script — keep it procedural",
+        "B": "Domain Model — encapsulate rules in objects to manage complexity and reuse",
+        "C": "Anemic Domain Model",
+        "D": "Direct SQL queries"
+      },
+      "correct": "B",
+      "explanation": "Complex, interconnected rules justify Domain Model. Objects like PricingRule, DiscountPolicy can encapsulate logic and compose. Transaction Script would lead to giant procedural tangles.",
+      "lesson_ref": "L20",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "domain-model",
+        "domain-modeling-strategy",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "What is the root cause of Anemic Domain Model?",
+      "options": {
+        "A": "Using ORM frameworks",
+        "B": "Adopting Domain Model's structure (objects) without moving logic into them — treating objects as data bags",
+        "C": "Poor database design",
+        "D": "Lack of unit tests"
+      },
+      "correct": "B",
+      "explanation": "Anemic Domain Model happens when you create domain objects but leave all logic in service functions. You get the indirection of objects without the benefit of encapsulation. This usually comes from misunderstanding Domain Model.",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "anemic-domain-model",
+        "domain-model-misuse",
+        "pattern-misapplication"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "An `OrderService.applyDiscount()` method has 100 lines of discount logic. An `Order` class has only getters. What should change?",
+      "options": {
+        "A": "Nothing — this is correct separation of concerns",
+        "B": "Move discount logic into Order.applyDiscount() — business rules belong in domain objects",
+        "C": "Split OrderService into multiple smaller services",
+        "D": "Move logic to the database as stored procedures"
+      },
+      "correct": "B",
+      "explanation": "Discount logic is a business rule about Orders — it belongs in the Order domain object. Service layer should orchestrate, not implement rules. This is fixing an anemic model.",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "anemic-domain-model",
+        "domain-model",
+        "service-layer"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "What is the main tradeoff of Domain Model vs Transaction Script?",
+      "options": {
+        "A": "Domain Model is always faster",
+        "B": "Domain Model adds indirection and learning curve in exchange for handling complex, reusable logic",
+        "C": "Transaction Script is deprecated",
+        "D": "There is no tradeoff — Domain Model is always superior"
+      },
+      "correct": "B",
+      "explanation": "Domain Model costs: more classes, more abstraction, steeper learning curve. Benefit: managing complexity, reducing duplication, making rules explicit. Transaction Script is simpler but doesn't scale to complex logic.",
+      "lesson_ref": "L20",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "domain-model",
+        "transaction-script",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "Why is Anemic Domain Model considered worse than Transaction Script?",
+      "options": {
+        "A": "It's slower at runtime",
+        "B": "It has Domain Model's indirection cost without its benefit — you pay for objects but don't use encapsulation",
+        "C": "It violates normalization",
+        "D": "It can't be tested"
+      },
+      "correct": "B",
+      "explanation": "Anemic Domain Model is the worst of both worlds: you have the complexity of objects without the benefit of encapsulated behavior. Transaction Script is simpler; rich Domain Model is more powerful. Anemic is in the awkward middle.",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "anemic-domain-model",
+        "transaction-script",
+        "domain-model",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "A reporting system queries aggregated data and displays tables. No complex rules. What modeling strategy?",
+      "options": {
+        "A": "Rich Domain Model",
+        "B": "Transaction Script or direct queries — no domain logic justifies modeling",
+        "C": "Anemic Domain Model",
+        "D": "CQRS with Event Sourcing"
+      },
+      "correct": "B",
+      "explanation": "Read-only reporting with no business logic doesn't need domain modeling. Transaction Scripts or even direct queries are appropriate. Don't model complexity that doesn't exist.",
+      "lesson_ref": "L19",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "transaction-script",
+        "domain-modeling-strategy",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "How do you fix an Anemic Domain Model?",
+      "options": {
+        "A": "Add more service layer methods",
+        "B": "Move business logic from service layer into domain object methods",
+        "C": "Add more getters and setters",
+        "D": "Convert to Transaction Script completely"
+      },
+      "correct": "B",
+      "explanation": "To fix anemia, migrate logic from service functions to domain objects. OrderService.applyDiscount() → Order.applyDiscount(). Service layer orchestrates; domain objects implement rules.",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "anemic-domain-model",
+        "domain-model",
+        "service-layer"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "What is the pressure-first guidance on choosing Transaction Script vs Domain Model?",
+      "options": {
+        "A": "Always start with Domain Model",
+        "B": "Start with Transaction Script; migrate to Domain Model when business complexity and duplication justify it",
+        "C": "Always start with Anemic Domain Model and refactor later",
+        "D": "Choose based on team preference, not pressure"
+      },
+      "correct": "B",
+      "explanation": "Pressure-first: start simple (Transaction Script). When rules get complex or duplicate across scripts, refactor to Domain Model. Don't pay for abstraction before the pressure exists.",
+      "lesson_ref": "L19",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "transaction-script",
+        "domain-model",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "A codebase has `User` objects with 20 getters/setters and `UserService` with 500 lines of validation logic. What's wrong?",
+      "options": {
+        "A": "Nothing — this is proper layering",
+        "B": "Anemic Domain Model — validation logic belongs in User domain object, not service",
+        "C": "Too many User properties",
+        "D": "Service layer should be smaller"
+      },
+      "correct": "B",
+      "explanation": "Validation is business logic about Users — it belongs in the User object. User.validate() should exist, not UserService.validate(user). This is the classic anemic model diagnostic.",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "anemic-domain-model",
+        "domain-model",
+        "service-layer"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "Which modeling strategy is most appropriate for a billing system with complex tax rules, discount policies, and proration logic?",
+      "options": {
+        "A": "Transaction Script — procedural clarity",
+        "B": "Domain Model — encapsulate complex, reusable rules in objects",
+        "C": "Anemic Domain Model",
+        "D": "Direct SQL with stored procedures"
+      },
+      "correct": "B",
+      "explanation": "Complex, interconnected business rules (tax, discounts, proration) justify Domain Model. Objects like TaxPolicy, DiscountRule, BillingPeriod can compose and reuse logic. Transaction Scripts would become unmanageable.",
+      "lesson_ref": "L20",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "domain-model",
+        "domain-modeling-strategy",
+        "pressure-diagnosis"
+      ]
+    }
+  ]
+}

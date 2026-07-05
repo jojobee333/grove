@@ -2,212 +2,201 @@
   "id": "quiz-M03",
   "type": "module",
   "module": "M03",
-  "title": "Assessment: Composition and Pattern Pressure",
-  "generated": "2026-05-20",
+  "title": "Composition and Pattern Pressure — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "What is the default extension approach supported by CL-05?",
-      "options": {
-        "A": "Inheritance-first",
-        "B": "Composition-first",
-        "C": "Pattern-first",
-        "D": "Framework-first"
-      },
-      "correct": "B",
-      "explanation": "Composition is the default for capability extension.",
+      "difficulty": "recall",
       "lesson_ref": "L05",
       "claim_ref": "CL-05",
-      "difficulty": "application",
-      "concepts": [
-        "composition-default",
-        "substitutable-identity",
-        "lsp-boundary",
-        "behavioral-contracts"
-      ]
+      "question": "What is the design checkpoint for choosing composition vs inheritance?",
+      "options": {
+        "A": "Always use inheritance",
+        "B": "If motivation is 'can do' (capability), composition likely fits better; reserve inheritance for true substitutable identity where LSP holds",
+        "C": "Always use composition",
+        "D": "Use inheritance for code reuse"
+      },
+      "correct": "B",
+      "explanation": "Design checkpoint: If your motivation is 'can do' (capability extension), composition likely fits better than inheritance. Reserve inheritance for true substitutable identity where LSP holds ('is-a' relationship with behavioral contract). (Traced to CL-05 and L05)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "Inheritance is most justified when:",
-      "options": {
-        "A": "You want to avoid passing dependencies",
-        "B": "You need true substitutable type identity",
-        "C": "You want fewer files",
-        "D": "You want easier configuration"
-      },
-      "correct": "B",
-      "explanation": "The research limits inheritance to substitutability-safe hierarchies.",
+      "difficulty": "recall",
       "lesson_ref": "L05",
       "claim_ref": "CL-05",
-      "difficulty": "analysis",
-      "concepts": [
-        "composition-default",
-        "substitutable-identity",
-        "lsp-boundary",
-        "behavioral-contracts"
-      ]
+      "question": "What does 'composition first, inheritance by exception' mean?",
+      "options": {
+        "A": "Never use inheritance",
+        "B": "Use composition as the default for capability extension; use inheritance only when you have true substitutable identity",
+        "C": "Inheritance is better",
+        "D": "Composition is slower"
+      },
+      "correct": "B",
+      "explanation": "Composition first: use composition as the default for capability extension. Inheritance by exception: reserve inheritance for true substitutable identity where LSP holds. Overused inheritance increases rigidity and change coupling. (Traced to CL-05 and L05)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "Which statement best captures CL-08?",
-      "options": {
-        "A": "Patterns should be baseline architecture",
-        "B": "Patterns are targeted responses to recurring pressures",
-        "C": "Patterns are mostly obsolete",
-        "D": "Patterns replace design principles"
-      },
-      "correct": "B",
-      "explanation": "Pattern value comes from fit to pressure, not default usage.",
+      "difficulty": "recall",
       "lesson_ref": "L06",
       "claim_ref": "CL-08",
-      "difficulty": "application",
-      "concepts": [
-        "pattern-pressure-fit",
-        "pattern-overuse-cost",
-        "no-use-conditions",
-        "composition-default",
-        "change-economics"
-      ]
+      "question": "How should GoF patterns be treated?",
+      "options": {
+        "A": "As mandatory defaults",
+        "B": "As pressure-response vocabulary — conditional responses to recurring structural pressure with explicit no-use cases",
+        "C": "As always optimal",
+        "D": "As deprecated"
+      },
+      "correct": "B",
+      "explanation": "Treat GoF patterns (Strategy, Decorator, Observer) as pressure-response vocabulary — conditional responses to recurring structural pressure with explicit no-use cases. Patterns are targeted responses, not defaults. (Traced to CL-08 and L06)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "A common cost of pattern overuse (CL-09) is:",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "CL-05",
+      "question": "What problem does overused inheritance create?",
       "options": {
-        "A": "Lower readability and harder runtime tracing",
-        "B": "Smaller binaries",
-        "C": "Automatic maintainability",
-        "D": "Fewer dependencies"
+        "A": "None",
+        "B": "Overused inheritance increases rigidity and change coupling — changes to base class ripple through all subclasses; capability extension gets tangled with type hierarchy",
+        "C": "Too much speed",
+        "D": "Better design"
       },
-      "correct": "A",
-      "explanation": "CL-09 emphasizes indirection and tracing complexity costs.",
-      "lesson_ref": "L06",
-      "claim_ref": "CL-09",
-      "difficulty": "application",
-      "concepts": [
-        "pattern-pressure-fit",
-        "pattern-overuse-cost",
-        "no-use-conditions",
-        "composition-default",
-        "change-economics"
-      ]
+      "correct": "B",
+      "explanation": "Overused inheritance increases rigidity and change coupling. Changes to base class ripple through all subclasses. Capability extension gets tangled with type hierarchy. Use composition for 'can do' relationships to avoid this coupling. (Traced to CL-05 and L05)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "Before introducing a pattern, what should be explicit?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "CL-05",
+      "question": "When IS inheritance the right choice?",
       "options": {
-        "A": "Preferred textbook UML",
-        "B": "Recurring structural pressure and expected benefit",
-        "C": "Tooling compatibility only",
-        "D": "Inheritance depth"
+        "A": "Never",
+        "B": "Inheritance is right when you have true substitutable identity — subtypes can be used anywhere the base type is expected, honoring behavioral contract (LSP)",
+        "C": "Always",
+        "D": "Only for code reuse"
       },
       "correct": "B",
-      "explanation": "Pressure declaration is the core gate in this module.",
-      "lesson_ref": "L06",
-      "claim_ref": "CL-08",
-      "difficulty": "application",
-      "concepts": [
-        "pattern-pressure-fit",
-        "pattern-overuse-cost",
-        "no-use-conditions",
-        "composition-default",
-        "change-economics"
-      ]
+      "explanation": "Inheritance is right when you have true substitutable identity: subtypes can be used anywhere the base type is expected, honoring the behavioral contract (LSP). Example: Rectangle/Square where both honor Shape contract. Not for code reuse alone. (Traced to CL-05 and L05)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "Which scenario best supports composition over inheritance?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L06",
+      "claim_ref": "CL-08",
+      "question": "What is pattern overuse cost?",
       "options": {
-        "A": "Stable is-a hierarchy with strict substitution",
-        "B": "Rapidly changing capabilities that combine independently",
-        "C": "Need for language-level nominal conformance",
-        "D": "Single algorithm with no variation"
+        "A": "No cost",
+        "B": "Pattern overuse adds ceremony and indirection without addressing real pressure — makes code harder to change, not easier",
+        "C": "Always worth it",
+        "D": "Free abstraction"
       },
       "correct": "B",
-      "explanation": "Composable capability changes are the classic composition case.",
-      "lesson_ref": "L05",
-      "claim_ref": "CL-05",
-      "difficulty": "analysis",
-      "concepts": [
-        "composition-default",
-        "substitutable-identity",
-        "lsp-boundary",
-        "behavioral-contracts"
-      ]
+      "explanation": "Pattern overuse cost: adds ceremony and indirection without addressing real pressure. Makes code harder to change, not easier. Apply patterns only when recurring structural pressure is present, not as defaults. (Traced to CL-08 and L06)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Give one example where a pattern should be deferred due to no-use conditions.",
-      "answer_key": {
-        "required_points": [
-          "Names pattern and context",
-          "States absent pressure or low variation",
-          "Explains why deferral reduces complexity"
-        ],
-        "full_credit": "Specific no-use case with pressure-based rationale",
-        "partial_credit": "Generic statement without pressure logic"
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L06",
-      "claim_ref": "CL-08",
-      "difficulty": "application",
-      "concepts": [
-        "pattern-pressure-fit",
-        "pattern-overuse-cost",
-        "no-use-conditions",
-        "composition-default",
-        "change-economics"
-      ]
+      "claim_ref": "CL-09",
+      "question": "What are explicit no-use cases for patterns?",
+      "options": {
+        "A": "Patterns always apply",
+        "B": "Explicit no-use cases: conditions where pattern should NOT be used (e.g., Strategy when behavior never varies; Decorator when single linear transformation; Observer when direct call sufficient)",
+        "C": "No-use cases don't exist",
+        "D": "Patterns are deprecated"
+      },
+      "correct": "B",
+      "explanation": "Explicit no-use cases: conditions where pattern should NOT be used. Examples: Strategy when behavior never varies, Decorator when single linear transformation, Observer when direct call is sufficient. Knowing when NOT to use patterns prevents overuse. (Traced to CL-09 and L06)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "Explain how LSP boundary thinking protects composition-first design from misuse.",
-      "answer_key": {
-        "required_points": [
-          "Defines substitutability boundary",
-          "Shows inheritance reserved for identity-safe cases",
-          "Connects remaining cases to composition"
-        ],
-        "full_credit": "Clear boundary logic tied to extension choice",
-        "partial_credit": "Mentions LSP or composition without connection"
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L06",
+      "claim_ref": "CL-08",
+      "question": "What is pattern-pressure fit?",
+      "options": {
+        "A": "Always use patterns",
+        "B": "Pattern-pressure fit: match pattern to recurring structural pressure it addresses; use Strategy when algorithm varies, Decorator when layering concerns, Observer when many subscribers",
+        "C": "Never use patterns",
+        "D": "Patterns are automatic"
       },
-      "lesson_ref": "L05",
-      "claim_ref": "CL-05",
-      "difficulty": "analysis",
-      "concepts": [
-        "composition-default",
-        "substitutable-identity",
-        "lsp-boundary",
-        "behavioral-contracts"
-      ]
+      "correct": "B",
+      "explanation": "Pattern-pressure fit: match pattern to the recurring structural pressure it addresses. Strategy when algorithm varies at runtime, Decorator when layering concerns, Observer when many subscribers need updates. No pressure → no pattern. (Traced to CL-08 and L06)"
     },
     {
-      "type": "essay",
-      "prompt": "A senior engineer wants to enforce GoF patterns as defaults in all new services. Draft a policy response using pressure-fit and no-use conditions.",
-      "guidance": "Top answers include recurring-pressure gates, explicit no-use conditions, and composition/inheritance boundary criteria.",
-      "rubric": {
-        "A": "Clear pressure-first governance with defensible exceptions and measurement hooks",
-        "B": "Reasonable policy but weak no-use criteria",
-        "C": "Pattern catalog advocacy without pressure analysis"
-      },
-      "lesson_ref": "L06",
-      "claim_ref": "CL-08, CL-09",
-      "difficulty": "analysis",
       "id": "Q09",
-      "concepts": [
-        "pattern-pressure-fit",
-        "pattern-overuse-cost",
-        "no-use-conditions",
-        "composition-default",
-        "change-economics"
-      ]
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "CL-05",
+      "question": "Class Bird has fly(). Penguin extends Bird but can't fly. What's the problem and solution?",
+      "options": {
+        "A": "No problem",
+        "B": "LSP violation — Penguin can't substitute for Bird (breaks behavioral contract); Solution: composition — FlyingCapability separate from Bird identity, or split into FlyingBird/FlightlessBird",
+        "C": "Penguin should fly",
+        "D": "Bird is wrong"
+      },
+      "correct": "B",
+      "explanation": "LSP violation: Penguin can't substitute for Bird (breaks fly() behavioral contract). Inheritance used for code reuse, not substitutability. Solution: composition — FlyingCapability separate from Bird identity. Or split hierarchy: FlyingBird/FlightlessBird. (Traced to CL-05 and L05)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "CL-05",
+      "question": "You need Logger with different formatters (JSON, XML, plaintext). Composition or inheritance?",
+      "options": {
+        "A": "Inheritance from BaseLogger",
+        "B": "Composition — Logger has-a Formatter (capability); formatters are strategies that vary independently; easier to add new formatters without touching Logger hierarchy",
+        "C": "Neither",
+        "D": "Global variables"
+      },
+      "correct": "B",
+      "explanation": "Composition: Logger has-a Formatter (capability, 'can do'). Formatters are strategies that vary independently. Easier to add new formatters without touching Logger hierarchy. No LSP substitutability needed — just capability extension. (Traced to CL-05 and L05)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L06",
+      "claim_ref": "CL-08",
+      "question": "System has one payment processor that never changes. Should you use Strategy pattern?",
+      "options": {
+        "A": "Yes — always use patterns",
+        "B": "No — Strategy addresses varying algorithms; with one processor that never changes, Strategy adds ceremony without pressure; direct call is sufficient",
+        "C": "Use Observer instead",
+        "D": "Use Decorator"
+      },
+      "correct": "B",
+      "explanation": "No: Strategy pattern addresses varying algorithms at runtime. With one processor that never changes, Strategy adds ceremony without addressing real pressure. Direct call is sufficient. Pattern-pressure fit: no variation pressure → no Strategy. (Traced to CL-08 and L06)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L06",
+      "claim_ref": "CL-09",
+      "question": "Team applies Decorator, Strategy, Observer to every module as 'best practice'. Codebase is now hard to change. What went wrong?",
+      "options": {
+        "A": "Patterns are bad",
+        "B": "Pattern overuse without pressure-fit — patterns applied as defaults, not conditional responses to real pressure; ceremony and indirection added without solving real problems",
+        "C": "Need more patterns",
+        "D": "Team is wrong"
+      },
+      "correct": "B",
+      "explanation": "Pattern overuse without pressure-fit: patterns applied as defaults, not conditional responses to real structural pressure. Ceremony and indirection added without solving real problems. Makes code harder to change, not easier. Solution: apply patterns only when recurring pressure is present. (Traced to CL-09 and L06)"
     }
   ]
 }

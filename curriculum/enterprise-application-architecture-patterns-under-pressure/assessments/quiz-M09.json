@@ -1,0 +1,369 @@
+{
+  "id": "quiz-M09",
+  "type": "module",
+  "module": "M09",
+  "title": "Assessment: Composition Studios",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What does 'coherent composition' mean in pattern application?",
+      "options": {
+        "A": "Using as many patterns as possible",
+        "B": "Assigning each pattern to a distinct pressure so they solve complementary problems without overlap",
+        "C": "Using patterns from the same book",
+        "D": "Always using patterns together in fixed combinations"
+      },
+      "correct": "B",
+      "explanation": "Coherent composition means each pattern addresses a specific pressure. Repository handles queries, Data Mapper handles translation, Unit of Work handles transactions. No duplication of responsibility.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "coherent-composition",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What is a 'composition studio' in the context of learning patterns?",
+      "options": {
+        "A": "A physical space for coding",
+        "B": "A guided exercise where you diagnose pressures and compose patterns to solve them",
+        "C": "A design tool for creating UML diagrams",
+        "D": "A code review process"
+      },
+      "correct": "B",
+      "explanation": "Composition studios are hands-on exercises: start with naive code, identify pressures, apply patterns one at a time, and see how they compose. Learning by refactoring, not memorizing definitions.",
+      "lesson_ref": "L25",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "composition-studio",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "What is the recommended starting point for a composition studio exercise?",
+      "options": {
+        "A": "Start with all patterns in place",
+        "B": "Start with naive, procedural code and refactor as pressures emerge",
+        "C": "Start with an empty file",
+        "D": "Start with a UML diagram"
+      },
+      "correct": "B",
+      "explanation": "Composition studios start with working but naive code (e.g., procedural CRUD). As you identify pressures (duplication, boundary mismatch, testability), you refactor toward patterns. This mirrors real evolution.",
+      "lesson_ref": "L25",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "composition-studio",
+        "naive-to-coherent",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "In an enterprise app composition, which patterns typically work together for persistence?",
+      "options": {
+        "A": "Observer, Command, State",
+        "B": "Repository, Data Mapper, Unit of Work",
+        "C": "Singleton, Factory, Builder",
+        "D": "Strategy, Template Method, Visitor"
+      },
+      "correct": "B",
+      "explanation": "Persistence layer composition: Repository (query interface), Data Mapper (object-relational translation), Unit of Work (transaction coordination). Each handles a distinct persistence pressure.",
+      "lesson_ref": "L25",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "coherent-composition",
+        "persistence-abstraction",
+        "repository",
+        "data-mapper",
+        "unit-of-work"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "What pattern composition is common in a text editor for managing edits?",
+      "options": {
+        "A": "Command (undo/redo) + Observer (UI update) + State (document lifecycle)",
+        "B": "Repository + Data Mapper + Service Layer",
+        "C": "Singleton + Factory + Abstract Factory",
+        "D": "Strategy + Template Method + Adapter"
+      },
+      "correct": "A",
+      "explanation": "Editor composition: Command for undo/redo history, Observer for notifying UI of changes, State for document lifecycle (unsaved/saved/readonly). Behavioral patterns coordinating editing behavior.",
+      "lesson_ref": "L26",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "coherent-composition",
+        "command-pattern",
+        "observer-pattern",
+        "state-pattern"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "A naive CRUD app has SQL scattered in 15 UI controllers. What is the first pressure to address?",
+      "options": {
+        "A": "Add Observer pattern",
+        "B": "Persistence duplication — centralize queries in a Repository",
+        "C": "Add State pattern for UI transitions",
+        "D": "Add Command pattern for undo"
+      },
+      "correct": "B",
+      "explanation": "Duplicated persistence logic is the first pressure. Repository centralizes queries. After that, you might add Data Mapper (if object/relational mismatch exists) or Service Layer (if orchestration duplicates).",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "composition-studio",
+        "pressure-diagnosis",
+        "repository",
+        "naive-to-coherent"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "After adding Repository, you notice transaction coordination is scattered. What pattern addresses this next?",
+      "options": {
+        "A": "Data Mapper",
+        "B": "Unit of Work — coordinate multi-object commits",
+        "C": "Service Layer",
+        "D": "Observer"
+      },
+      "correct": "B",
+      "explanation": "Transaction coordination is the next pressure. Unit of Work tracks changes and commits them together. Repository provides queries; Unit of Work manages transactions. Distinct pressures, complementary patterns.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "coherent-composition",
+        "unit-of-work",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "What is the danger of 'pattern-first' thinking in composition?",
+      "options": {
+        "A": "Using too few patterns",
+        "B": "Choosing patterns before diagnosing pressures, leading to unnecessary abstraction",
+        "C": "Performance overhead",
+        "D": "Violating coding standards"
+      },
+      "correct": "B",
+      "explanation": "Pattern-first ('let's add Repository and Service Layer') skips pressure diagnosis. You might add patterns that solve problems you don't have. Pressure-first composes patterns in response to real needs.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pressure-diagnosis",
+        "premature-abstraction",
+        "coherent-composition"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "In a composition studio, you have Repository and Data Mapper but orchestration logic duplicates across 5 API endpoints. What pattern do you add?",
+      "options": {
+        "A": "Unit of Work",
+        "B": "Service Layer — centralize use case orchestration",
+        "C": "Observer",
+        "D": "State"
+      },
+      "correct": "B",
+      "explanation": "Orchestration duplication is the signal for Service Layer. Repository handles queries, Data Mapper handles translation, Service Layer handles workflow coordination. Each pattern addresses a distinct pressure.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "coherent-composition",
+        "service-layer",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "Why is 'naive to coherent' progression pedagogically valuable?",
+      "options": {
+        "A": "It's faster to write",
+        "B": "It teaches pressure diagnosis by showing what hurts before introducing the pattern that fixes it",
+        "C": "It produces smaller codebases",
+        "D": "It avoids using patterns"
+      },
+      "correct": "B",
+      "explanation": "Starting naive lets you feel the pain (duplication, coupling, complexity). Then when you apply a pattern, you understand what it solves. Pressure-first pedagogy builds intuition, not just pattern catalogs.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "naive-to-coherent",
+        "pressure-diagnosis",
+        "composition-studio"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "A text editor composition uses Command for undo, but state management is handled with scattered if-statements. What pattern would address the state complexity?",
+      "options": {
+        "A": "Add more Command objects",
+        "B": "State pattern — replace state conditionals with polymorphic state objects",
+        "C": "Observer pattern",
+        "D": "Strategy pattern"
+      },
+      "correct": "B",
+      "explanation": "State pattern eliminates state-based conditionals. If the editor has Draft/Editing/ReadOnly states with different behavior, State pattern makes each a polymorphic object. Command and State solve different pressures in the same system.",
+      "lesson_ref": "L26",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "coherent-composition",
+        "state-pattern",
+        "command-pattern",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "What is the key difference between 'pattern catalog' learning and 'composition studio' learning?",
+      "options": {
+        "A": "Catalogs are more comprehensive",
+        "B": "Studios teach pattern selection and composition through hands-on refactoring; catalogs teach definitions",
+        "C": "Studios are faster",
+        "D": "Catalogs are more modern"
+      },
+      "correct": "B",
+      "explanation": "Catalogs teach 'what is Strategy?' Studios teach 'when do I need Strategy, and how does it work with Observer and State?' Composition studios build judgment, not just knowledge.",
+      "lesson_ref": "L25",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "composition-studio",
+        "pressure-diagnosis",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "In an enterprise stack composition (Service Layer, Repository, Data Mapper, Unit of Work), which pattern sits at the boundary between application and domain?",
+      "options": {
+        "A": "Data Mapper",
+        "B": "Service Layer — it orchestrates use cases and coordinates domain + persistence",
+        "C": "Repository",
+        "D": "Unit of Work"
+      },
+      "correct": "B",
+      "explanation": "Service Layer is the application boundary. It orchestrates domain objects and persistence (via Repository). Repository sits between domain and database; Service Layer sits between UI/API and domain.",
+      "lesson_ref": "L25",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "coherent-composition",
+        "service-layer",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "A developer argues: 'We should add all four persistence patterns (Repository, Data Mapper, Unit of Work, Identity Map) from the start.' What is the composition studio objection?",
+      "options": {
+        "A": "Those patterns don't work together",
+        "B": "Add patterns only as their corresponding pressures appear — start simple and compose incrementally",
+        "C": "Always add all patterns",
+        "D": "Four is too many patterns"
+      },
+      "correct": "B",
+      "explanation": "Composition studios teach incremental refactoring. Start with direct queries. Add Repository when duplication appears. Add Data Mapper when object/relational mismatch hurts. Add Unit of Work when transaction coordination scatters. Grow into complexity.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "naive-to-coherent",
+        "pressure-diagnosis",
+        "coherent-composition"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "What does 'assign different patterns to different pressures' mean?",
+      "options": {
+        "A": "Use many patterns in parallel",
+        "B": "Each pattern should solve a distinct problem so they complement rather than overlap",
+        "C": "Patterns should never interact",
+        "D": "Use only one pattern per application"
+      },
+      "correct": "B",
+      "explanation": "Coherent composition means each pattern has a job. Repository → queries. Data Mapper → translation. Unit of Work → transactions. They work together without stepping on each other. This is the core of composition skill.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "coherent-composition",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "A composition studio starts with a 200-line procedural script. What is the first step?",
+      "options": {
+        "A": "Rewrite everything with patterns immediately",
+        "B": "Identify the most painful pressure (duplication, coupling, testability) and refactor to address it",
+        "C": "Delete the script and start over",
+        "D": "Add as many patterns as possible"
+      },
+      "correct": "B",
+      "explanation": "Composition studios teach triage: what hurts most? Fix that first with the minimal pattern. Then identify the next pressure. Incremental, pressure-driven refactoring, not big-bang redesign.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "naive-to-coherent",
+        "pressure-diagnosis",
+        "composition-studio"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "How do you know when composition is 'coherent'?",
+      "options": {
+        "A": "When you have used at least 5 patterns",
+        "B": "When each pattern addresses a distinct pressure with minimal overlap or duplication of responsibility",
+        "C": "When the code is object-oriented",
+        "D": "When all patterns come from the same category (structural, behavioral, creational)"
+      },
+      "correct": "B",
+      "explanation": "Coherent composition = each pattern has a clear, distinct job. No two patterns solve the same problem. No pattern is unused. The whole system has clear responsibilities without gaps or overlaps.",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "coherent-composition",
+        "force-based-selection",
+        "pressure-diagnosis"
+      ]
+    }
+  ]
+}

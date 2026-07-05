@@ -2,207 +2,201 @@
   "id": "quiz-M04",
   "type": "module",
   "module": "M04",
-  "title": "Assessment: Language-Shaped Design Costs",
-  "generated": "2026-05-20",
+  "title": "Language-Shaped Design Costs — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "Which language constraint is explicitly highlighted for Java?",
+      "difficulty": "recall",
+      "lesson_ref": "L07",
+      "claim_ref": "CL-06",
+      "question": "What is nominal typing?",
       "options": {
-        "A": "Default structural typing",
-        "B": "Explicit nominal declarations with single-inheritance constraints",
-        "C": "No interfaces",
-        "D": "No event model"
+        "A": "Type safety is optional",
+        "B": "Nominal typing: types must be explicitly declared by name; compatibility requires declared relationship (e.g., Java interfaces, explicit 'implements')",
+        "C": "Structural compatibility",
+        "D": "No types"
       },
       "correct": "B",
-      "explanation": "Java constraints are central to CL-12.",
-      "lesson_ref": "L07",
-      "claim_ref": "CL-12",
-      "difficulty": "application",
-      "concepts": [
-        "nominal-vs-structural",
-        "boilerplate-pressure",
-        "type-model-tradeoff",
-        "pattern-pressure-fit"
-      ]
+      "explanation": "Nominal typing: types must be explicitly declared by name. Compatibility requires declared relationship (Java: explicit 'implements' keyword for interface). Enforces hierarchy shape through explicit declarations. (Traced to CL-06 and L07)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "TypeScript's default compatibility model is:",
-      "options": {
-        "A": "Nominal",
-        "B": "Structural",
-        "C": "Runtime-only",
-        "D": "Inheritance-only"
-      },
-      "correct": "B",
-      "explanation": "The course sources identify structural compatibility as default in TypeScript.",
+      "difficulty": "recall",
       "lesson_ref": "L07",
       "claim_ref": "CL-06",
-      "difficulty": "application",
-      "concepts": [
-        "nominal-vs-structural",
-        "boilerplate-pressure",
-        "type-model-tradeoff",
-        "pattern-pressure-fit"
-      ]
+      "question": "What is structural typing?",
+      "options": {
+        "A": "Requires explicit declarations",
+        "B": "Structural typing: compatibility based on structure (shape, methods) rather than name; if object has required methods, it satisfies interface (TypeScript default, Python protocols)",
+        "C": "No type checking",
+        "D": "Only for Java"
+      },
+      "correct": "B",
+      "explanation": "Structural typing: compatibility based on structure (shape, methods) rather than explicit name declarations. If object has the required methods, it satisfies the interface. TypeScript defaults to structural, Python supports via protocols. (Traced to CL-06 and L07)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "Pattern shape collapse means:",
-      "options": {
-        "A": "Patterns are invalid outside Java",
-        "B": "Pattern intent persists while implementation form changes by language",
-        "C": "Patterns should be removed from modern code",
-        "D": "Only Observer changes across languages"
-      },
-      "correct": "B",
-      "explanation": "CL-07 distinguishes intent portability from shape portability.",
+      "difficulty": "recall",
       "lesson_ref": "L08",
       "claim_ref": "CL-07",
-      "difficulty": "analysis",
-      "concepts": [
-        "pattern-intent-vs-shape",
-        "language-idiomatic-patterning",
-        "nominal-vs-structural",
-        "composition-default"
-      ]
+      "question": "What is pattern shape collapse?",
+      "options": {
+        "A": "Patterns break",
+        "B": "Pattern shape collapse: hierarchy-heavy textbook patterns collapse into functions and lightweight composition in structural/dynamic languages",
+        "C": "Patterns expand",
+        "D": "Patterns stay the same"
+      },
+      "correct": "B",
+      "explanation": "Pattern shape collapse: hierarchy-heavy textbook patterns (designed for nominal typing) collapse into functions and lightweight composition in structural/dynamic languages. Same intent, different implementation shape. Language-idiomatic patterning. (Traced to CL-07 and L08)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "What is a key risk of directly copying textbook UML across ecosystems?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "CL-06",
+      "question": "What is the practical impact of nominal typing on design?",
       "options": {
-        "A": "Lower cognitive load",
-        "B": "Mismatched ceremony and unnecessary indirection",
-        "C": "Automatic performance loss",
-        "D": "Inability to test"
+        "A": "No impact",
+        "B": "Nominal typing forces extra scaffolding (explicit interface declarations, 'implements' keywords, hierarchy setup) even when conceptual design intent is identical to structural approach",
+        "C": "Makes code faster",
+        "D": "Eliminates bugs"
       },
       "correct": "B",
-      "explanation": "Language-specific cost differences make shape-copying risky.",
-      "lesson_ref": "L08",
-      "claim_ref": "CL-07",
-      "difficulty": "application",
-      "concepts": [
-        "pattern-intent-vs-shape",
-        "language-idiomatic-patterning",
-        "nominal-vs-structural",
-        "composition-default"
-      ]
+      "explanation": "Nominal typing's practical impact: forces extra scaffolding (explicit interface declarations, 'implements' keywords, hierarchy setup) even when conceptual design intent is identical to structural approach. Language constraints determine boilerplate pressure. (Traced to CL-06 and L07)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "Which policy best reflects M04?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "CL-12",
+      "question": "How does type model influence design ergonomics?",
       "options": {
-        "A": "Port class diagrams unchanged",
-        "B": "Port design intent and re-encode idiomatically",
-        "C": "Avoid patterns in dynamic languages",
-        "D": "Use inheritance to preserve parity"
+        "A": "It doesn't",
+        "B": "Type model determines ceremony cost: nominal requires explicit declarations (more boilerplate); structural allows duck-typing (less ceremony); same design intent costs different amounts across languages",
+        "C": "Type model is irrelevant",
+        "D": "All languages are the same"
       },
       "correct": "B",
-      "explanation": "Intent-first, shape-adaptive transfer is the module's core rule.",
-      "lesson_ref": "L08",
-      "claim_ref": "CL-07",
-      "difficulty": "application",
-      "concepts": [
-        "pattern-intent-vs-shape",
-        "language-idiomatic-patterning",
-        "nominal-vs-structural",
-        "composition-default"
-      ]
+      "explanation": "Type model determines ceremony cost. Nominal typing (Java) requires explicit declarations → more boilerplate. Structural typing (TypeScript/Python) allows duck-typing → less ceremony. Same design intent costs different amounts across languages. (Traced to CL-12 and L07)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "Which combination best matches CL-06 and CL-12?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "CL-07",
+      "question": "What is pattern intent vs pattern shape?",
       "options": {
-        "A": "Java structural by default; TypeScript nominal",
-        "B": "Java nominal with explicit declarations; TypeScript/Python can reduce hierarchy overhead",
-        "C": "All languages have equivalent pattern ceremony",
-        "D": "Type models do not affect design cost"
+        "A": "They are the same",
+        "B": "Pattern intent: the design problem being solved; Pattern shape: the implementation form (hierarchy, functions, composition); same intent can have different shapes across languages",
+        "C": "Intent is irrelevant",
+        "D": "Shape is irrelevant"
       },
       "correct": "B",
-      "explanation": "This is the direct cross-language synthesis claim.",
-      "lesson_ref": "L07",
-      "claim_ref": "CL-06, CL-12",
-      "difficulty": "analysis",
-      "concepts": [
-        "nominal-vs-structural",
-        "boilerplate-pressure",
-        "type-model-tradeoff",
-        "pattern-pressure-fit"
-      ]
+      "explanation": "Pattern intent: the design problem being solved (e.g., Strategy = varying algorithms). Pattern shape: the implementation form (Java: interface + concrete classes; Python: function parameter). Same intent, different shapes. Translate intent, not shape. (Traced to CL-07 and L08)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Compare one pattern implementation in Java vs JavaScript/TypeScript/Python using intent vs shape language.",
-      "answer_key": {
-        "required_points": [
-          "Names one shared intent",
-          "Describes Java shape and non-Java reduced form",
-          "Explains why shape divergence is expected"
-        ],
-        "full_credit": "Specific comparison with clear intent-shape separation",
-        "partial_credit": "Mentions differences without intent framing"
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L08",
       "claim_ref": "CL-07",
-      "difficulty": "analysis",
-      "concepts": [
-        "pattern-intent-vs-shape",
-        "language-idiomatic-patterning",
-        "nominal-vs-structural",
-        "composition-default"
-      ]
+      "question": "What is language-idiomatic patterning?",
+      "options": {
+        "A": "Copy Java patterns everywhere",
+        "B": "Language-idiomatic patterning: express pattern intent using the natural forms of the language (functions, composition, protocols) rather than cargo-culting textbook shape",
+        "C": "Avoid patterns",
+        "D": "Use only one language"
+      },
+      "correct": "B",
+      "explanation": "Language-idiomatic patterning: express pattern intent using the natural forms of the language (functions, composition, protocols) rather than cargo-culting textbook hierarchical shape. Translate intent into idiomatic implementation. (Traced to CL-07 and L08)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "How does type model choice affect maintainability tradeoffs?",
-      "answer_key": {
-        "required_points": [
-          "Type model influences ceremony and conformance mechanics",
-          "Tradeoff includes clarity, overhead, and adaptation speed",
-          "Context determines preferred balance"
-        ],
-        "full_credit": "Balanced tradeoff explanation grounded in module claims",
-        "partial_credit": "Single-sided argument"
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "CL-07",
+      "question": "Why do hierarchy-heavy patterns collapse in Python/TypeScript?",
+      "options": {
+        "A": "They don't",
+        "B": "Hierarchy-heavy patterns (Java textbook form) collapse because structural/duck typing removes need for explicit interface declarations — functions and composition become lighter alternatives to hierarchy",
+        "C": "Python is broken",
+        "D": "TypeScript is wrong"
       },
-      "lesson_ref": "L07",
-      "claim_ref": "CL-06",
-      "difficulty": "application",
-      "concepts": [
-        "nominal-vs-structural",
-        "boilerplate-pressure",
-        "type-model-tradeoff",
-        "pattern-pressure-fit"
-      ]
+      "correct": "B",
+      "explanation": "Hierarchy-heavy patterns collapse in Python/TypeScript because structural/duck typing removes need for explicit interface declarations. Functions and lightweight composition become cleaner alternatives to class hierarchies. Same intent, lighter shape. (Traced to CL-07 and L08)"
     },
     {
-      "type": "essay",
-      "prompt": "You are teaching a mixed Java, TypeScript, and Python team. Explain how to preserve pattern intent while adapting implementation shape by language.",
-      "guidance": "Strong essays separate intent from syntax, include one cross-language example, and define portability boundaries.",
-      "rubric": {
-        "A": "Precise intent-vs-shape model with concrete language adaptations",
-        "B": "Good cross-language advice with limited boundary detail",
-        "C": "Language-general advice without portability framework"
-      },
-      "lesson_ref": "L08",
-      "claim_ref": "CL-07, CL-12",
-      "difficulty": "analysis",
       "id": "Q09",
-      "concepts": [
-        "pattern-intent-vs-shape",
-        "language-idiomatic-patterning",
-        "nominal-vs-structural",
-        "composition-default"
-      ]
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "claim_ref": "CL-06",
+      "question": "Java requires explicit ILogger interface and 'implements ILogger'. TypeScript equivalent?",
+      "options": {
+        "A": "Identical declaration",
+        "B": "TypeScript: structural compatibility — object with matching log(message: string) method satisfies interface automatically, no 'implements' keyword needed",
+        "C": "TypeScript has no interfaces",
+        "D": "Java is better"
+      },
+      "correct": "B",
+      "explanation": "Java: nominal (explicit 'implements ILogger' required). TypeScript: structural (object with matching log(message: string) method satisfies interface automatically, no 'implements' needed). Same design intent, less ceremony. (Traced to CL-06 and L07)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L08",
+      "claim_ref": "CL-07",
+      "question": "Strategy pattern in Java: interface + 3 concrete classes. Python idiomatic equivalent?",
+      "options": {
+        "A": "Copy Java shape exactly",
+        "B": "Python: pass functions directly as strategy — def process(data, strategy_fn); no interface/classes needed; same intent (varying algorithm), lighter shape (first-class functions)",
+        "C": "Python can't do Strategy",
+        "D": "Need inheritance"
+      },
+      "correct": "B",
+      "explanation": "Java: Strategy = interface + concrete classes (nominal typing requires explicit hierarchy). Python idiomatic: pass functions directly as strategy (def process(data, strategy_fn)). Same intent (varying algorithm), lighter shape (first-class functions, no hierarchy). (Traced to CL-07 and L08)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L08",
+      "claim_ref": "CL-07",
+      "question": "Textbook Decorator pattern: abstract Component, ConcreteComponent, multiple Decorator subclasses. TypeScript lightweight alternative?",
+      "options": {
+        "A": "Copy textbook shape",
+        "B": "TypeScript: higher-order functions or function composition — wrapEnhanced(wrapLogging(baseHandler)); same intent (layering concerns), lighter shape (function composition, no hierarchy)",
+        "C": "TypeScript can't do Decorator",
+        "D": "Must use classes"
+      },
+      "correct": "B",
+      "explanation": "Textbook Decorator: abstract Component + Decorator hierarchy (Java nominal typing). TypeScript idiomatic: higher-order functions or composition (wrapEnhanced(wrapLogging(baseHandler))). Same intent (layering concerns), lighter shape (functions, no hierarchy). (Traced to CL-07 and L08)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L08",
+      "claim_ref": "CL-07",
+      "question": "Team ports Java codebase to Python, copying every interface and class hierarchy exactly. Codebase feels heavy. What's wrong?",
+      "options": {
+        "A": "Python is bad",
+        "B": "Cargo-culting textbook shape instead of translating intent — nominal typing patterns (explicit hierarchies) ported to structural/dynamic language that supports lighter forms (functions, composition, protocols)",
+        "C": "Need more classes",
+        "D": "Java is better"
+      },
+      "correct": "B",
+      "explanation": "Cargo-culting problem: porting nominal typing patterns (explicit hierarchies) to structural/dynamic language (Python) without translating to idiomatic forms. Python supports lighter alternatives (functions, composition, protocols). Translate intent, not shape. Pattern shape collapse expected. (Traced to CL-07 and L08)"
     }
   ]
 }

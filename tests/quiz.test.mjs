@@ -117,3 +117,44 @@ test('empty questions array: score=null, passed=true', () => {
   assert.equal(result.score, null);
   assert.equal(result.passed, true);
 });
+
+// ── MCQ-only validation ────────────────────────────────────────────────────────
+
+test('validateQuizSchema rejects quiz with short_answer questions', async () => {
+  const { validateQuizSchema } = await import('../app/modules/quiz.js');
+  const quiz = {
+    id: 'quiz-test',
+    questions: [{ id: 'Q1', type: 'short_answer', question: 'Explain...', answer_key: 'Answer' }]
+  };
+  assert.throws(
+    () => validateQuizSchema(quiz),
+    { message: /only MCQ questions are supported/i }
+  );
+});
+
+test('validateQuizSchema rejects quiz with essay questions', async () => {
+  const { validateQuizSchema } = await import('../app/modules/quiz.js');
+  const quiz = {
+    id: 'quiz-test',
+    questions: [{ id: 'Q1', type: 'essay', question: 'Discuss...', rubric: 'Rubric' }]
+  };
+  assert.throws(
+    () => validateQuizSchema(quiz),
+    { message: /only MCQ questions are supported/i }
+  );
+});
+
+test('validateQuizSchema accepts quiz with only MCQ questions', async () => {
+  const { validateQuizSchema } = await import('../app/modules/quiz.js');
+  const quiz = {
+    id: 'quiz-test',
+    questions: [mcq('Q1', 'a'), mcq('Q2', 'b')]
+  };
+  assert.doesNotThrow(() => validateQuizSchema(quiz));
+});
+
+test('validateQuizSchema accepts empty questions array', async () => {
+  const { validateQuizSchema } = await import('../app/modules/quiz.js');
+  const quiz = { id: 'quiz-test', questions: [] };
+  assert.doesNotThrow(() => validateQuizSchema(quiz));
+});

@@ -22,7 +22,14 @@ export function masteryFromQuiz(currentMastery, questions, answers) {
     const chosen = answers[q.id];
     if (chosen === undefined) continue;
 
-    const correct = chosen === q.correct;
+    // Normalize correct answer: convert numeric index to letter key if needed
+    let correctAnswer = q.correct;
+    if (typeof correctAnswer === 'number') {
+      const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      correctAnswer = keys[correctAnswer];
+    }
+
+    const correct = chosen === correctAnswer;
     const weight  = q.weight ?? 0.75;
     const delta   = correct ? weight * 0.15 : -(weight * 0.10);
 

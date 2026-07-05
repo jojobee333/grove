@@ -2,162 +2,183 @@
   "module": "M03",
   "slug": "options-fundamentals",
   "title": "The Greeks — Module Quiz",
-  "generated": "2026-05-12",
+  "generated": "2026-06-17",
   "questions": [
     {
       "id": "Q-M03-01",
       "type": "mcq",
-      "cognitive_level": "application",
-      "q": "A call option has delta 0.60. The underlying stock increases by $3. Approximately how much does the call's price change?",
+      "difficulty": "recall",
+      "lesson_ref": "L08",
+      "claim_ref": "CLAIM-F04",
+      "q": "What is the approximate delta of an at-the-money (ATM) call option?",
       "options": [
-        "A. +$0.60",
-        "B. +$1.80",
-        "C. +$3.00",
-        "D. −$1.80"
+        "A. 0.00",
+        "B. 0.25",
+        "C. 0.50",
+        "D. 1.00"
       ],
-      "answer": "B",
-      "explanation": "Price change ≈ delta × underlying move = 0.60 × $3.00 = $1.80.",
-      "concepts": [
-        "delta",
-        "delta-as-probability",
-        "delta-neutral",
-        "moneyness",
-        "itm",
-        "atm",
-        "otm",
-        "gamma",
-        "vega",
-        "rho",
-        "theta",
-        "theta-decay",
-        "implied-volatility"
-      ]
+      "answer": "C",
+      "explanation": "ATM call options have a delta of approximately 0.50, meaning they move about $0.50 for every $1 move in the underlying. This is the midpoint between deep OTM (delta ≈ 0) and deep ITM (delta ≈ 1.0). (Traced to CLAIM-F04 and L08: 'ATM call: delta ≈ 0.50')"
     },
     {
       "id": "Q-M03-02",
       "type": "mcq",
-      "cognitive_level": "recall",
-      "q": "Gamma is highest for which type of option?",
+      "difficulty": "recall",
+      "lesson_ref": "L08",
+      "claim_ref": "CLAIM-F04",
+      "q": "What range do call option deltas fall within?",
       "options": [
-        "A. Deep in-the-money options with long time to expiration",
-        "B. Deep out-of-the-money options",
-        "C. At-the-money options near expiration",
-        "D. At-the-money options with long time to expiration"
+        "A. −1.0 to 0",
+        "B. 0 to +1.0",
+        "C. −0.50 to +0.50",
+        "D. 0 to +100"
       ],
-      "answer": "C",
-      "explanation": "Gamma is highest for ATM options near expiration because small moves in the underlying can rapidly push the option ITM or OTM, causing large delta changes.",
-      "concepts": [
-        "delta",
-        "delta-as-probability",
-        "delta-neutral",
-        "moneyness",
-        "itm",
-        "atm",
-        "otm",
-        "gamma",
-        "vega",
-        "rho",
-        "theta",
-        "theta-decay",
-        "implied-volatility"
-      ]
+      "answer": "B",
+      "explanation": "Call option deltas range from 0 (deep OTM, option moves very little) to +1.0 (deep ITM, option moves almost like owning stock). Put option deltas range from −1.0 to 0. (Traced to CLAIM-F04 and L08: 'Call options: delta ranges from 0 to +1.0')"
     },
     {
       "id": "Q-M03-03",
       "type": "mcq",
-      "cognitive_level": "application",
-      "q": "You sold a put option (short put). What is the sign of your theta?",
+      "difficulty": "recall",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-F04",
+      "q": "Gamma measures the rate of change of which other Greek?",
       "options": [
-        "A. Positive — you collect time decay daily",
-        "B. Negative — you pay time decay daily",
-        "C. Zero — sellers are not affected by theta",
-        "D. It depends on the underlying's price"
+        "A. Theta",
+        "B. Vega",
+        "C. Delta",
+        "D. Rho"
       ],
-      "answer": "A",
-      "explanation": "Short option sellers have positive theta — they benefit from time decay. Every day that passes without a large move is a day the option they sold becomes worth less, benefiting the seller.",
-      "concepts": [
-        "delta",
-        "delta-as-probability",
-        "delta-neutral",
-        "moneyness",
-        "itm",
-        "atm",
-        "otm",
-        "gamma",
-        "vega",
-        "rho",
-        "theta",
-        "theta-decay",
-        "implied-volatility"
-      ]
+      "answer": "C",
+      "explanation": "Gamma measures how much delta changes for a $1 move in the underlying. If delta is your current speed, gamma is your acceleration—how fast that speed is changing. High gamma means delta is changing rapidly. (Traced to L09: 'Gamma measures how much delta changes for a $1 move in the underlying')"
     },
     {
       "id": "Q-M03-04",
       "type": "mcq",
-      "cognitive_level": "recall",
-      "q": "Vega measures sensitivity to changes in which option input?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "CLAIM-F04",
+      "q": "You hold 1 contract of a call with delta 0.40. The underlying rises by $2. Approximately how much does your position gain?",
       "options": [
-        "A. Underlying stock price",
-        "B. Time to expiration",
-        "C. Implied volatility",
-        "D. Interest rates"
+        "A. $40",
+        "B. $80",
+        "C. $200",
+        "D. $400"
       ],
-      "answer": "C",
-      "explanation": "Vega measures the change in option price per 1% change in implied volatility. Long options have positive vega; short options have negative vega.",
-      "concepts": [
-        "delta",
-        "delta-as-probability",
-        "delta-neutral",
-        "moneyness",
-        "itm",
-        "atm",
-        "otm",
-        "gamma",
-        "vega",
-        "rho",
-        "theta",
-        "theta-decay",
-        "implied-volatility"
-      ]
+      "answer": "B",
+      "explanation": "Delta 0.40 means the option gains $0.40 per $1 underlying move. For a $2 rise: 0.40 × $2 = $0.80 per share. Since 1 contract = 100 shares: $0.80 × 100 = $80 total gain. (Traced to CLAIM-F04 and L08 worked example)"
     },
     {
       "id": "Q-M03-05",
-      "type": "short_answer",
-      "cognitive_level": "application",
-      "q": "You are building an automated covered call system. Which two Greeks should your monitoring logic track most closely, and why?",
-      "answer_key": "Delta and theta. Delta tells you how close the underlying is to your short strike — a rising delta indicates the option is going ITM and may be at risk of assignment. Theta tells you how much value is decaying per day — this is your income mechanism. Monitoring delta gives early warning of positions needing adjustment or rolling; monitoring theta confirms your income thesis is working. Vega matters too (IV changes affect premiums), but for a simple automated covered call system, delta and theta are the core monitoring signals.",
-      "concepts": [
-        "delta",
-        "delta-as-probability",
-        "delta-neutral",
-        "moneyness",
-        "itm",
-        "atm",
-        "otm",
-        "gamma",
-        "vega",
-        "rho",
-        "theta",
-        "theta-decay",
-        "implied-volatility"
-      ]
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "CLAIM-F04",
+      "q": "A trader references the '16-delta' strike for a short put. What does this signify?",
+      "options": [
+        "A. The option is worth exactly $16.00",
+        "B. The strike is approximately 1 standard deviation out-of-the-money, with ~84% probability of expiring worthless",
+        "C. The option has 16 days to expiration",
+        "D. The underlying must move $16 for the option to be in-the-money"
+      ],
+      "answer": "B",
+      "explanation": "A 0.16 delta strike represents approximately 1 standard deviation OTM. Since delta approximates the probability of expiring ITM, a 0.16 delta means ~16% chance ITM, or ~84% chance worthless—favorable for income sellers. This is why '16-delta' is a standard income strategy target. (Traced to L08: 'the 16-delta short strike...represents approximately a 1-standard-deviation OTM strike')"
     },
     {
-      "id": "Q-M03-SR-06",
-      "type": "short_answer",
-      "cognitive_level": "synthesis",
-      "q": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "options-contract",
-        "buyer-seller-asymmetry",
-        "contract-size",
-        "call-option",
-        "put-option",
-        "long-call",
-        "short-call",
-        "long-put"
-      ]
+      "id": "Q-M03-06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-F04",
+      "q": "When is gamma risk HIGHEST for a short option position?",
+      "options": [
+        "A. When the option is deep out-of-the-money with 60 days to expiration",
+        "B. When the option is at-the-money with less than 14 days to expiration",
+        "C. When implied volatility is low",
+        "D. Immediately after entering the position"
+      ],
+      "answer": "B",
+      "explanation": "Gamma is highest for ATM options near expiration. For short positions, high gamma is dangerous: small underlying moves cause large, rapid delta changes that compound losses. This is why income traders close at 21 DTE—to exit before peak gamma risk in the final 2 weeks. (Traced to L09: 'Gamma is highest for ATM options near expiration...this is the critical risk for income sellers')"
+    },
+    {
+      "id": "Q-M03-07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-F04",
+      "q": "What is vega?",
+      "options": [
+        "A. Sensitivity to changes in the underlying price",
+        "B. Sensitivity to changes in time to expiration",
+        "C. Sensitivity to changes in implied volatility",
+        "D. Sensitivity to changes in interest rates"
+      ],
+      "answer": "C",
+      "explanation": "Vega measures how much an option's price changes for a 1-percentage-point change in implied volatility. Long options have positive vega (benefit from IV increases); short options have negative vega (benefit from IV decreases). (Traced to L09: 'Vega measures how much an option's price changes for a 1-percentage-point change in implied volatility')"
+    },
+    {
+      "id": "Q-M03-08",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L08",
+      "claim_ref": "CLAIM-F04",
+      "q": "A trader wants to construct a delta-neutral iron condor. Which portfolio delta should they target at entry?",
+      "options": [
+        "A. +1.00 (strongly bullish)",
+        "B. +0.50 (moderately bullish)",
+        "C. ~0.00 (neutral)",
+        "D. −0.50 (moderately bearish)"
+      ],
+      "answer": "C",
+      "explanation": "Delta-neutral strategies like iron condors aim for portfolio delta near zero at entry. This means the position doesn't have a strong directional bias—it profits from time decay and IV contraction, not from the underlying moving up or down. (Traced to L08: 'Income strategies...aim for near-zero delta at entry')"
+    },
+    {
+      "id": "Q-M03-09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-F04",
+      "q": "An income trader sold an iron condor 30 days ago. It is now 10 days to expiration (DTE). The position is still profitable but theta income is accelerating. What should the trader consider?",
+      "options": [
+        "A. Hold until expiration to capture maximum theta",
+        "B. Close the position now to avoid peak gamma risk in the final days",
+        "C. Add more contracts to increase theta income",
+        "D. Convert to a directional position"
+      ],
+      "answer": "B",
+      "explanation": "The standard rule is to close short premium positions at ~21 DTE to avoid the period where gamma risk peaks. At 10 DTE, gamma is very high—small underlying moves can cause rapid, large losses despite high theta income. The lesson states: 'Close at 21 DTE to avoid peak gamma risk.' (Traced to L09: 'close at 21 DTE to avoid peak gamma/theta period')"
+    },
+    {
+      "id": "Q-M03-10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-F04",
+      "q": "You are long a call with positive vega. Implied volatility suddenly spikes due to an unexpected market event. What happens to your option's value?",
+      "options": [
+        "A. It increases (vega works in your favor)",
+        "B. It decreases (vega works against you)",
+        "C. It is unaffected (vega only applies to short positions)",
+        "D. It depends on gamma"
+      ],
+      "answer": "A",
+      "explanation": "Long options have positive vega, meaning they benefit when IV rises. A spike in IV increases the time value of your option, so your position gains value even if the underlying hasn't moved. This is the opposite of the volatility crush effect for buyers. (Traced to L09: 'Long options: positive vega—you benefit when IV rises')"
+    },
+    {
+      "id": "Q-M03-11",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L08,L09",
+      "claim_ref": "CLAIM-F04",
+      "q": "An automated iron condor monitoring system shows: portfolio delta = +0.05, portfolio gamma = −0.40, portfolio theta = +$35/day, portfolio vega = −$150. The underlying has been stable. Which Greek represents the GREATEST immediate risk if the underlying makes a sharp 3% move?",
+      "options": [
+        "A. Delta, because directional exposure will cause losses",
+        "B. Gamma, because negative gamma will accelerate delta changes and compound losses",
+        "C. Theta, because time decay will stop working in your favor",
+        "D. Vega, because volatility will spike"
+      ],
+      "answer": "B",
+      "explanation": "The portfolio has −0.40 gamma (high negative gamma for an iron condor). If the underlying makes a sharp 3% move, negative gamma means delta will change rapidly in the wrong direction, accelerating losses far beyond the initial delta exposure of +0.05. Theta and vega matter, but gamma is what turns a small move into a large loss for short premium positions. This requires analyzing the interplay of all Greeks—an analysis-level task. (Traced to L09: 'Negative gamma is dangerous near expiration: small moves cause large delta changes and rapid losses')"
     }
   ]
 }

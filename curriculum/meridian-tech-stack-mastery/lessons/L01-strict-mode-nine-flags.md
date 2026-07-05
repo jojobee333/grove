@@ -9,9 +9,9 @@
 
 ## The core idea
 
-`"strict": true` in your `tsconfig.json` is not one setting — it is nine compiler flags activated simultaneously. Each flag closes a different hole in the type system. When you enable strict mode, you're not adding strictness on top of TypeScript; you're enabling the type system that TypeScript's documentation assumes you're using.
+`"strict": true` in your `tsconfig.json` (TypeScript's configuration file) is not one setting — it is nine compiler flags activated simultaneously. Each flag closes a different hole in the type system. When you enable strict mode, you're not adding strictness on top of TypeScript; you're enabling the type system that TypeScript's documentation assumes you're using.
 
-For the Meridian stack specifically, strict mode is a hard technical requirement. Several libraries — Zod, Zustand, Drizzle — produce silently incorrect types without it. They won't throw errors. They'll just give you types that don't match runtime behaviour. This is worse than a compile error.
+For the Meridian stack specifically, strict mode is a hard technical requirement. Several libraries — **Zod** (runtime type validation), **Zustand** (state management), **Drizzle** (ORM) — produce silently incorrect types without it. They won't throw errors. They'll just give you types that don't match runtime behaviour. This is worse than a compile error.
 
 ## Why it matters
 
@@ -41,7 +41,7 @@ Here are the nine flags `strict: true` activates, with the ones that matter most
 
 The two flags that matter most for Meridian are `noImplicitAny` and `strictNullChecks`. Without `noImplicitAny`, TypeScript allows values of type `any` to propagate silently — Zod's `z.infer<>` will return `any` instead of the derived type. Without `strictNullChecks`, `null` and `undefined` are assignable to every type, which means the Anthropic SDK's optional response fields don't produce errors when you access them unsafely.
 
-One additional flag that Meridian's `tsconfig.json` sets separately: `"isolatedModules": true`. This is required by Vite's esbuild transpiler, which processes files individually without type information. It ensures every TypeScript file can be transpiled in isolation — meaning no `const enum` declarations and all type imports use `import type`. [S001](../../vault/research/meridian-tech-stack-mastery/01-sources/web/S001-typescript-strict-mode.md)
+One additional flag that Meridian's `tsconfig.json` sets separately: `"isolatedModules": true`. This is required by Vite's **esbuild** transpiler (a fast JavaScript/TypeScript bundler), which processes files individually without type information. It ensures every TypeScript file can be transpiled in isolation — meaning no `const enum` declarations and all type imports use `import type`. [S001](../../vault/research/meridian-tech-stack-mastery/01-sources/web/S001-typescript-strict-mode.md)
 
 ## Key points
 

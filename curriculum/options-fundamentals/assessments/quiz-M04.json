@@ -2,79 +2,47 @@
   "module": "M04",
   "slug": "options-fundamentals",
   "title": "The Option Chain and Position Management — Module Quiz",
-  "generated": "2026-05-12",
+  "generated": "2026-06-17",
   "questions": [
     {
       "id": "Q-M04-01",
       "type": "mcq",
-      "cognitive_level": "recall",
-      "q": "You are about to buy a call option. The chain shows open interest of 0 for your chosen strike. What should you do?",
+      "difficulty": "recall",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-F04",
+      "q": "What does the 'mark' or 'mid' price represent in an option chain?",
       "options": [
-        "A. Proceed — low open interest means less competition",
-        "B. Avoid this option — zero OI means extreme illiquidity and difficulty closing the position",
-        "C. Wait for OI to increase then enter",
-        "D. Open interest doesn't affect buying, only selling"
+        "A. The last price the option traded at",
+        "B. The midpoint between the bid and ask prices",
+        "C. The broker's fee for executing the trade",
+        "D. The option's intrinsic value"
       ],
       "answer": "B",
-      "explanation": "Zero open interest means no existing contracts are open. Even if you can buy at the ask, there may be no buyers when you want to sell. This is an illiquidity trap.",
-      "concepts": [
-        "option-chain",
-        "bid-ask-spread",
-        "chain-columns",
-        "delta",
-        "implied-volatility",
-        "moneyness",
-        "open-interest",
-        "liquidity-check",
-        "bid-ask-cost",
-        "sell-to-close",
-        "early-exercise",
-        "occ-assignment",
-        "american-style",
-        "european-style",
-        "time-value",
-        "intrinsic-value",
-        "buyer-seller-asymmetry"
-      ]
+      "explanation": "The mark/mid price is the midpoint of the bid-ask spread and represents a fair value estimate. It's the target price for limit orders when entering or exiting options positions. (Traced to L10 table: 'Mark / Mid: Midpoint of bid-ask spread; Fair value estimate; target for limit orders')"
     },
     {
       "id": "Q-M04-02",
       "type": "mcq",
-      "cognitive_level": "application",
-      "q": "You own a call option that expires tomorrow and is $2.00 in-the-money. The option is quoted at $2.05 (bid $2.00, ask $2.10). What should you do?",
+      "difficulty": "recall",
+      "lesson_ref": "L11",
+      "claim_ref": "CLAIM-F04",
+      "q": "Open interest (OI) represents which of the following?",
       "options": [
-        "A. Exercise the option to receive the $2.00 intrinsic value",
-        "B. Sell to close at the bid price of $2.00",
-        "C. Sell to close at or near the bid/midpoint to capture both intrinsic and time value",
-        "D. Hold through expiration and let the OCC auto-exercise"
+        "A. The number of contracts traded today",
+        "B. The total number of outstanding contracts that have been opened but not yet closed",
+        "C. The number of market makers willing to provide quotes",
+        "D. The underlying stock's total daily trading volume"
       ],
-      "answer": "C",
-      "explanation": "Sell to close at the market price ($2.00–$2.10) to capture all remaining value. The option has $0.05 of time value above intrinsic — exercising would lose this. Holding to auto-exercise also works but removes control.",
-      "concepts": [
-        "option-chain",
-        "bid-ask-spread",
-        "chain-columns",
-        "delta",
-        "implied-volatility",
-        "moneyness",
-        "open-interest",
-        "liquidity-check",
-        "bid-ask-cost",
-        "sell-to-close",
-        "early-exercise",
-        "occ-assignment",
-        "american-style",
-        "european-style",
-        "time-value",
-        "intrinsic-value",
-        "buyer-seller-asymmetry"
-      ]
+      "answer": "B",
+      "explanation": "Open interest is the cumulative count of contracts opened but not yet closed or exercised. Unlike volume (which resets daily), OI accumulates over time and serves as a key liquidity indicator. High OI = more participants = tighter spreads. (Traced to L11: 'Open interest is the total number of outstanding contracts that have been opened but not yet closed or exercised')"
     },
     {
       "id": "Q-M04-03",
       "type": "mcq",
-      "cognitive_level": "recall",
-      "q": "The OCC automatically exercises an option that expires with what minimum intrinsic value?",
+      "difficulty": "recall",
+      "lesson_ref": "L12",
+      "claim_ref": "CLAIM-F07",
+      "q": "The OCC automatically exercises American-style options that expire with what minimum intrinsic value?",
       "options": [
         "A. $0.00",
         "B. $0.01",
@@ -82,102 +50,151 @@
         "D. $5.00"
       ],
       "answer": "B",
-      "explanation": "The OCC automatically exercises any option expiring with $0.01 or more of intrinsic value unless the holder instructs otherwise.",
-      "concepts": [
-        "option-chain",
-        "bid-ask-spread",
-        "chain-columns",
-        "delta",
-        "implied-volatility",
-        "moneyness",
-        "open-interest",
-        "liquidity-check",
-        "bid-ask-cost",
-        "sell-to-close",
-        "early-exercise",
-        "occ-assignment",
-        "american-style",
-        "european-style",
-        "time-value",
-        "intrinsic-value",
-        "buyer-seller-asymmetry"
-      ]
+      "explanation": "The OCC automatically exercises any option expiring with $0.01 or more of intrinsic value unless the holder instructs otherwise. This is why you must close positions before expiration if you don't want to own the underlying. (Traced to CLAIM-F07 and L12: 'The OCC automatically exercises any option with ≥$0.01 intrinsic value at expiration')"
     },
     {
       "id": "Q-M04-04",
       "type": "mcq",
-      "cognitive_level": "understanding",
-      "q": "When does assignment risk most commonly occur for short option holders?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-F04",
+      "q": "Why should you always use limit orders (not market orders) when trading options?",
       "options": [
-        "A. When the option is far out-of-the-money with weeks to expiration",
-        "B. When the option is deep in-the-money, near expiration, or near an ex-dividend date",
-        "C. Randomly, with equal probability at all times",
-        "D. Only on the expiration date itself"
+        "A. Market orders are not permitted for options",
+        "B. Options can have wide bid-ask spreads; market orders fill at unfavorable prices and you instantly lose the spread",
+        "C. Limit orders guarantee immediate execution",
+        "D. Market orders can only be placed during regular trading hours"
       ],
       "answer": "B",
-      "explanation": "Assignment is most likely when the option holder has strong incentive to exercise: deep ITM (immediate profit from exercise), near expiration (option about to expire anyway), or before ex-dividend (to capture the dividend).",
-      "concepts": [
-        "option-chain",
-        "bid-ask-spread",
-        "chain-columns",
-        "delta",
-        "implied-volatility",
-        "moneyness",
-        "open-interest",
-        "liquidity-check",
-        "bid-ask-cost",
-        "sell-to-close",
-        "early-exercise",
-        "occ-assignment",
-        "american-style",
-        "european-style",
-        "time-value",
-        "intrinsic-value",
-        "buyer-seller-asymmetry"
-      ]
+      "explanation": "Options often have wide bid-ask spreads. A market buy order fills at the ask (worst price), and a market sell order fills at the bid—you lose the spread instantly. Always use limit orders at the mid price. (Traced to L10: 'Never use market orders for options...A market order to buy will fill at the ask; a market order to sell fills at the bid—you instantly lose the spread')"
     },
     {
       "id": "Q-M04-05",
-      "type": "short_answer",
-      "cognitive_level": "application",
-      "q": "You are writing an automated options trading system. List three assignment-related behaviors your system must handle.",
-      "answer_key": "1. On system startup each day, check all short option positions for overnight assignment. The OCC processes assignments overnight; positions at open may differ from positions at yesterday's close. 2. Build logic to detect when positions have been involuntarily converted to stock positions and log those events with timestamps. 3. Near expiration (e.g., 1-2 days before), close or roll short positions automatically unless the strategy specifically calls for expiration/assignment. Allowing a short option to expire ITM without closing first will trigger auto-exercise and result in an unintended stock position.",
-      "concepts": [
-        "option-chain",
-        "bid-ask-spread",
-        "chain-columns",
-        "delta",
-        "implied-volatility",
-        "moneyness",
-        "open-interest",
-        "liquidity-check",
-        "bid-ask-cost",
-        "sell-to-close",
-        "early-exercise",
-        "occ-assignment",
-        "american-style",
-        "european-style",
-        "time-value",
-        "intrinsic-value",
-        "buyer-seller-asymmetry"
-      ]
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-F04",
+      "q": "You're selecting strikes for an iron condor on a 35-DTE SPY chain. Which delta should you target for the short strikes?",
+      "options": [
+        "A. 0.50 (at-the-money)",
+        "B. 0.16 (approximately 1 standard deviation OTM)",
+        "C. 0.05 (deep out-of-the-money)",
+        "D. 1.00 (deep in-the-money)"
+      ],
+      "answer": "B",
+      "explanation": "Income strategies target the 0.16 delta strike on each side, representing approximately 1 standard deviation OTM. This gives ~84% probability the option expires worthless, balancing premium collected against probability of success. (Traced to L10: 'Income strategies: look for the 0.16 delta strike on each side')"
     },
     {
-      "id": "Q-M04-SR-06",
-      "type": "short_answer",
-      "cognitive_level": "synthesis",
-      "q": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "options-contract",
-        "buyer-seller-asymmetry",
-        "contract-size",
-        "call-option",
-        "put-option",
-        "long-call",
-        "short-call",
-        "long-put"
-      ]
+      "id": "Q-M04-06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "CLAIM-F04",
+      "q": "A contract shows open interest of 800 and daily volume of 15. What does this indicate?",
+      "options": [
+        "A. The contract is illiquid and should be avoided",
+        "B. The contract has structural liquidity (800 open contracts) but low trading activity today—likely still tradable",
+        "C. Open interest always matters more than volume",
+        "D. The option will expire worthless"
+      ],
+      "answer": "B",
+      "explanation": "Open interest of 800 indicates a reasonable pool of participants (meets the >500 minimum threshold). Low volume today doesn't mean the contract is illiquid—quiet days are normal for high-OI contracts. OI is the more reliable long-term liquidity signal. (Traced to L11: 'Low volume doesn't mean a contract is illiquid—a low-volume session on a high-OI contract is normal on quiet days')"
+    },
+    {
+      "id": "Q-M04-07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
+      "claim_ref": "CLAIM-F02,CLAIM-F07",
+      "q": "You own an AAPL $180 call. AAPL is at $190. The option is trading at $11.50 (intrinsic value = $10.00). What happens if you exercise instead of selling to close?",
+      "options": [
+        "A. You make $11.50 per share profit",
+        "B. You receive 100 shares worth $190 each, paying $180 per share—but forfeit the $1.50 time value remaining",
+        "C. Exercising captures more profit than selling",
+        "D. There is no difference between exercising and selling"
+      ],
+      "answer": "B",
+      "explanation": "Exercising gives you the $10 intrinsic value ($190 stock value − $180 strike = $10 profit per share = $1,000 total). But the option is trading at $11.50—it has $1.50 of time value remaining. Selling captures $11.50 per share ($1,150 total). Exercising forfeits $150. (Traced to CLAIM-F02 (premium = intrinsic + time value) and L12 worked example)"
+    },
+    {
+      "id": "Q-M04-08",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "claim_ref": "CLAIM-F04",
+      "q": "Your automation code fetches an option chain and filters for liquid contracts. Which combination of thresholds should you use as minimums?",
+      "options": [
+        "A. OI >50, Volume >10, Spread <$0.50",
+        "B. OI >500, Volume >50, Spread <$0.10",
+        "C. OI >10,000, Volume >1,000, Spread <$0.01",
+        "D. OI >100, Volume >0, Spread <$1.00"
+      ],
+      "answer": "B",
+      "explanation": "L11 recommends minimum liquidity thresholds: OI >500 (prefer >1,000), volume >50, spread <$0.10. These ensure you can enter and exit at reasonable prices. Option A is too loose; option C is unnecessarily strict (only top-tier underlyings qualify). (Traced to L11 table: 'Minimum for trading: OI >500, Volume >50, Spread <$0.10')"
+    },
+    {
+      "id": "Q-M04-09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L12",
+      "claim_ref": "CLAIM-F07",
+      "q": "You are short a put that is deep ITM the day before expiration. What is your most immediate risk?",
+      "options": [
+        "A. The option will automatically expire worthless",
+        "B. You may be assigned overnight and wake up short 100 shares of stock",
+        "C. Your broker will close the position automatically without your approval",
+        "D. Assignment can only happen on expiration day"
+      ],
+      "answer": "B",
+      "explanation": "American-style options can be exercised at any time, not just at expiration. If your short put is deep ITM near expiration, the holder may exercise it, and the OCC will randomly assign you. You'll be obligated to buy 100 shares at the strike price—possibly without enough capital. (Traced to CLAIM-F07 and L12: 'Assignment can happen any night...You could wake up to find you owe 100 shares of stock')"
+    },
+    {
+      "id": "Q-M04-10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L10,L11",
+      "claim_ref": "CLAIM-F04",
+      "q": "A beginner wants to trade options on a small-cap stock with average daily volume of 100K shares. The option chain shows OI of 80 and bid-ask spreads of $0.60. What should they do?",
+      "options": [
+        "A. Proceed—lower competition means better opportunity",
+        "B. Avoid this underlying entirely; poor stock volume + low OI + wide spreads make the trade uneconomical",
+        "C. Wait for volume to increase then enter",
+        "D. Use market orders to ensure immediate fills"
+      ],
+      "answer": "B",
+      "explanation": "This fails all three liquidity tests: stock volume <500K (too thin), OI <500 (structural illiquidity), spread >$0.10 (high transaction cost). The $0.60 spread alone can consume 30-60% of potential profit. Stick to liquid underlyings like SPY/QQQ as a beginner. (Traced to L11: 'Trading options on small-cap...OI of 50, spreads of $0.80...The bid-ask spread alone can eat 40% of your potential profit')"
+    },
+    {
+      "id": "Q-M04-11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L12",
+      "claim_ref": "CLAIM-F02,CLAIM-F07",
+      "q": "Your automated system holds a long call that expires in 2 hours. It is $0.02 ITM. The system has no logic to close before expiration. What happens?",
+      "options": [
+        "A. The option expires worthless",
+        "B. The OCC auto-exercises; you receive 100 shares of stock (which your system may not handle properly)",
+        "C. The option is automatically closed at market price",
+        "D. Nothing—American options must be manually exercised"
+      ],
+      "answer": "B",
+      "explanation": "The OCC auto-exercises any option ≥$0.01 ITM at expiration. Your system will wake up to 100 shares of stock it didn't plan for. If you lack capital, the broker liquidates. This is why automation must close positions before expiration—assignment is automatic, not optional. (Traced to CLAIM-F07 and L12: 'The OCC automatically exercises any option ≥$0.01 ITM...Always close before expiration if you don't want the stock')"
+    },
+    {
+      "id": "Q-M04-12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L10,L11,L12",
+      "claim_ref": "CLAIM-F02,CLAIM-F04,CLAIM-F07",
+      "q": "An iron condor automation system on SPY is about to submit orders. Which multi-layered check sequence ensures both entry quality AND exit safety?",
+      "options": [
+        "A. Check delta range → submit market orders → monitor for assignment",
+        "B. Check OI/volume/spread → select 0.16 delta strikes → submit limit orders at mid → monitor position daily → close at 21 DTE or if adjustment trigger hits",
+        "C. Select ATM strikes → check IV rank → hold through expiration",
+        "D. Check volume only → submit orders → wait for expiration"
+      ],
+      "answer": "B",
+      "explanation": "This option chains all key concepts: liquidity filters (OI/volume/spread from L11), proper strike selection using delta (L10), safe order entry (limit at mid, L10), and lifecycle management (monitor + close before peak gamma risk, L12). Option A uses market orders (incorrect). Option C picks ATM strikes (high gamma risk) and holds through expiration (assignment risk). Option D ignores OI and holds to expiration. This question requires synthesizing lessons across the entire module—an analysis-level task. (Traced to L10, L11, L12 integrated workflow)"
     }
   ]
 }

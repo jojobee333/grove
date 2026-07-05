@@ -1,0 +1,1808 @@
+{
+  "topic": "Comprehensive Low-Level System Design Patterns",
+  "slug": "comprehensive-low-level-system-design-patterns",
+  "generated": "2026-06-23",
+  "total_cards": 400,
+  "cards": [
+    {
+      "id": "CARD-001",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What are design patterns?",
+      "back": "Recurring solutions to recurring design pressures. They connect problem shapes (pressures like volatility, coupling, runtime variation) to solution shapes (structural responses). Not templates to copy.",
+      "source_ref": "C1",
+      "confidence_required": "low",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-002",
+      "type": "claim",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "When do design patterns become useful?",
+      "back": "When recurring design pressures make naive code too costly to change, coordinate, or extend. Patterns pay rent by solving present pressure, not future possibilities. (Confidence: strong)",
+      "source_ref": "C1",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-003",
+      "type": "application",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "You have three enemy types that never change. Should you use a Factory pattern?",
+      "back": "No. Direct construction is fine. Factory patterns pay rent only when construction coupling or runtime variation creates real pressure. Three static types don't justify the indirection cost.",
+      "source_ref": "L01",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-004",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What are the five recurring design pressures that justify pattern use?",
+      "back": "1. Volatility (things change frequently), 2. Coupling (changes ripple), 3. Runtime variation (behavior determined at runtime), 4. Coordination (time/workflow complexity), 5. Boundary mismatch (semantic incompatibility at interfaces)",
+      "source_ref": "C1",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-005",
+      "type": "application",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "Your level loader reads `{\"enemy_type\": \"goblin\"}` from config and must create the right object. Which pressure does this create?",
+      "back": "Runtime variation pressure. The type to instantiate is determined at runtime from data, not compile time. This is when Factory patterns start paying rent.",
+      "source_ref": "L01",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-006",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L03",
+      "front": "What is the tipping point in design?",
+      "back": "The moment when naive directness (simple, direct code) stops scaling and the pressure justifies paying for indirection (pattern structure). Not a universal threshold—context dependent.",
+      "source_ref": "L03",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-007",
+      "type": "distinction",
+      "module": "M01",
+      "lesson": "L04",
+      "front": "What is the difference between a pattern language and a pattern catalog?",
+      "back": "A pattern catalog is a reference list of isolated templates. A pattern language is a system where patterns compose coherently—each solving a distinct pressure, layered together by responsibility.",
+      "source_ref": "C6",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C6", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-008",
+      "type": "definition",
+      "module": "M02",
+      "lesson": "L05",
+      "front": "What is construction coupling?",
+      "back": "Direct instantiation couples code to concrete types and configuration details. Changes to how objects are created or configured ripple through every instantiation site.",
+      "source_ref": "C2",
+      "confidence_required": "low",
+      "tags": ["module-M02", "claim-C2", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-009",
+      "type": "claim",
+      "module": "M02",
+      "lesson": "L05",
+      "front": "What does the evidence say about creational patterns?",
+      "back": "Creational patterns are justified when construction, lifecycle, and runtime configuration introduce real coupling, but they are among the easiest patterns to over-apply. (Confidence: strong)",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-010",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L06",
+      "front": "When should you use Factory Method?",
+      "back": "When subclasses must decide which concrete class to instantiate. Defers type selection to subclasses, reducing coupling from client code to specific types.",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-011",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L07",
+      "front": "When should you use Abstract Factory?",
+      "back": "When you must create families of compatible objects (e.g., Windows UI widgets vs Mac UI widgets). Ensures objects from the same family work together correctly.",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-012",
+      "type": "distinction",
+      "module": "M02",
+      "lesson": "L07",
+      "front": "What's the difference between Factory Method and Abstract Factory?",
+      "back": "Factory Method defers type selection to subclasses (one product). Abstract Factory creates entire families of related objects that must be compatible (multiple related products).",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-013",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L08",
+      "front": "When should you use Builder?",
+      "back": "When object construction is complex with many optional parameters. Avoids telescoping constructors and makes construction steps explicit and readable.",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-014",
+      "type": "definition",
+      "module": "M02",
+      "lesson": "L08",
+      "front": "What is a telescoping constructor?",
+      "back": "A constructor with many overloads or parameters that grows unwieldy as more configuration options are added. Builder pattern solves this by separating construction steps.",
+      "source_ref": "L08",
+      "confidence_required": "low",
+      "tags": ["module-M02", "claim-C2", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-015",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L09",
+      "front": "When should you use Prototype?",
+      "back": "When creating new instances by cloning existing ones is cheaper than construction. Useful when objects have expensive setup or when you need stateful variants.",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-016",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L10",
+      "front": "When is Singleton appropriate?",
+      "back": "When you need controlled instance management (exactly one instance) for resources like connection pools or configuration. But beware: easily becomes a global access anti-pattern.",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-017",
+      "type": "distinction",
+      "module": "M02",
+      "lesson": "L10",
+      "front": "What's the difference between Singleton and Dependency Injection?",
+      "back": "Singleton enforces one instance globally. Dependency Injection makes dependencies explicit by passing them in, making code more testable and flexible. DI is often preferred over Singleton.",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-018",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L11",
+      "front": "When should you use Plugin architecture?",
+      "back": "When deployment-time variability must not require recompilation. Allows adding functionality via discoverable plugins without changing core code.",
+      "source_ref": "C2",
+      "confidence_required": "high",
+      "tags": ["module-M02", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-019",
+      "type": "definition",
+      "module": "M03",
+      "lesson": "L12",
+      "front": "What is boundary coupling?",
+      "back": "Coupling that occurs at system boundaries or interfaces, especially when those boundaries are unstable or semantically mismatched. Structural patterns isolate this coupling.",
+      "source_ref": "C3",
+      "confidence_required": "low",
+      "tags": ["module-M03", "claim-C3", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-020",
+      "type": "claim",
+      "module": "M03",
+      "lesson": "L12",
+      "front": "What does the evidence say about structural patterns?",
+      "back": "Structural patterns are most valuable at unstable or mismatched boundaries, where they isolate persistence, service, and exceptional-case concerns. Indirection helps only when the boundary is real and semantically important. (Confidence: strong)",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-021",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L13",
+      "front": "When should you use Adapter?",
+      "back": "When you must integrate with an interface you cannot change. Adapter translates between incompatible interfaces, especially useful for legacy integration.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-022",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L14",
+      "front": "When should you use Bridge?",
+      "back": "When both abstractions and implementations vary independently. Separates what something does from how it does it, allowing both to evolve separately.",
+      "source_ref": "C3",
+      "confidence_required": "high",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-023",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L15",
+      "front": "When should you use Facade?",
+      "back": "When a subsystem's interface is too complex or unstable. Facade provides a simplified, stable interface to a complex subsystem.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-024",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L16",
+      "front": "When should you use Decorator?",
+      "back": "When you must add responsibilities to objects dynamically without modifying existing code. Follows the Open-Closed Principle: open for extension, closed for modification.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-025",
+      "type": "definition",
+      "module": "M03",
+      "lesson": "L16",
+      "front": "What is the Open-Closed Principle?",
+      "back": "Software entities should be open for extension but closed for modification. You should be able to add new functionality without changing existing code. Decorator embodies this principle.",
+      "source_ref": "L16",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-026",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L17",
+      "front": "When should you use Composite?",
+      "back": "When clients should treat individual objects and compositions uniformly. Useful for part-whole hierarchies (e.g., file systems, UI widget trees).",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-027",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L18",
+      "front": "What are the three main uses of Proxy?",
+      "back": "1. Lazy loading (defer expensive work), 2. Access control (check permissions), 3. Remote proxy (represent object in another address space).",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-028",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L19",
+      "front": "When should you use Flyweight?",
+      "back": "When many objects share most of their state and memory matters. Separates intrinsic (shared) state from extrinsic (context-specific) state.",
+      "source_ref": "C3",
+      "confidence_required": "high",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-029",
+      "type": "distinction",
+      "module": "M03",
+      "lesson": "L19",
+      "front": "What's the difference between intrinsic and extrinsic state in Flyweight?",
+      "back": "Intrinsic state is shared across all instances (stored once). Extrinsic state varies per instance (passed from outside). Flyweight shares intrinsic state to save memory.",
+      "source_ref": "L19",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-030",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L20",
+      "front": "When is Service Locator appropriate?",
+      "back": "For controlled ambient access to services when dependency injection is too verbose. But beware: it can hide dependencies and make testing harder.",
+      "source_ref": "C3",
+      "confidence_required": "high",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-031",
+      "type": "definition",
+      "module": "M04",
+      "lesson": "L21",
+      "front": "What is coordination pressure?",
+      "back": "Design pressure when time, workflow, and state changes become hard to reason about. Behavioral patterns make coordination, deferred work, and state explicit.",
+      "source_ref": "C4",
+      "confidence_required": "low",
+      "tags": ["module-M04", "claim-C4", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-032",
+      "type": "claim",
+      "module": "M04",
+      "lesson": "L21",
+      "front": "What does the evidence say about behavioral patterns?",
+      "back": "Behavioral patterns help when a design must manage time, coordination, deferred work, or changing state explicitly, but they always trade local directness for greater control. (Confidence: strong)",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-033",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L22",
+      "front": "When should you use Command?",
+      "back": "For undo/redo, delayed execution, logging, and request queuing. Command encapsulates requests as objects, making them storable, reversible, and schedulable.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-034",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L23",
+      "front": "When should you use Observer?",
+      "back": "When multiple objects must stay synchronized with a changing subject. Observer decouples the subject from observers through publish-subscribe notifications.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-035",
+      "type": "definition",
+      "module": "M04",
+      "lesson": "L23",
+      "front": "What is publish-subscribe?",
+      "back": "A messaging pattern where publishers send messages without knowing subscribers, and subscribers receive messages without knowing publishers. Observer implements this.",
+      "source_ref": "L23",
+      "confidence_required": "low",
+      "tags": ["module-M04", "claim-C4", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-036",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L24",
+      "front": "When should you use State?",
+      "back": "When an object's behavior changes based on its internal state. State makes state transitions explicit and avoids sprawling conditionals (state explosion).",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-037",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L25",
+      "front": "When should you use Strategy?",
+      "back": "When you must choose between interchangeable algorithms at runtime. Strategy encapsulates algorithm families and makes them swappable.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-038",
+      "type": "distinction",
+      "module": "M04",
+      "lesson": "L26",
+      "front": "What's the difference between Strategy and Template Method?",
+      "back": "Strategy uses composition (runtime algorithm swapping). Template Method uses inheritance (subclasses override steps). Strategy is more flexible; Template Method enforces algorithm structure.",
+      "source_ref": "L26",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-039",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L26",
+      "front": "When should you use Template Method?",
+      "back": "When an algorithm's structure is fixed but steps vary. Template Method defines the skeleton in a base class; subclasses override specific steps (hook methods).",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-040",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L27",
+      "front": "When should you use Chain of Responsibility?",
+      "back": "When multiple handlers may process a request. Chain passes the request along until a handler accepts it. Useful for event handling, middleware pipelines.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-041",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L28",
+      "front": "When should you use Mediator?",
+      "back": "When many objects communicate in complex ways and you need to centralize control. Mediator prevents many-to-many coupling by routing communication through a hub.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-042",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L29",
+      "front": "When should you use Iterator?",
+      "back": "When you must access collection elements sequentially without exposing internal structure. Iterator provides a uniform interface for traversal.",
+      "source_ref": "C4",
+      "confidence_required": "low",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-043",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L30",
+      "front": "When should you use Memento?",
+      "back": "When you must save and restore object state without exposing internals. Often combined with Command for undo/redo functionality.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-044",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L31",
+      "front": "When should you use Visitor?",
+      "back": "When you must add new operations to an object structure without changing it. Visitor uses double dispatch to separate operations from object structure.",
+      "source_ref": "C4",
+      "confidence_required": "high",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-045",
+      "type": "definition",
+      "module": "M04",
+      "lesson": "L31",
+      "front": "What is double dispatch?",
+      "back": "A technique where the operation executed depends on both the type of the visitor and the type of the element being visited. Visitor pattern uses this to add operations without changing classes.",
+      "source_ref": "L31",
+      "confidence_required": "high",
+      "tags": ["module-M04", "claim-C4", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-046",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L32",
+      "front": "When should you use Interpreter?",
+      "back": "When you must represent and evaluate grammar rules in code. Useful for building domain-specific languages (DSLs) or expression evaluators.",
+      "source_ref": "C4",
+      "confidence_required": "high",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-047",
+      "type": "distinction",
+      "module": "M05",
+      "lesson": "L33",
+      "front": "What's the difference between Transaction Script and Domain Model?",
+      "back": "Transaction Script: procedural logic for each request (simple domains). Domain Model: rich objects with behavior (complex domains). Choose based on domain complexity.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-048",
+      "type": "definition",
+      "module": "M05",
+      "lesson": "L33",
+      "front": "What is an anemic domain model?",
+      "back": "A domain model with data but no behavior—just getters/setters. It preserves domain model ceremony while losing behavioral value. Usually an anti-pattern.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C5", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-049",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L34",
+      "front": "When should you use Service Layer?",
+      "back": "To define application boundaries and coordinate use cases. Service Layer orchestrates domain logic, transaction boundaries, and external service calls.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-050",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L35",
+      "front": "When should you use Repository?",
+      "back": "To centralize query logic and abstract persistence mechanisms. Repository provides a collection-like interface for accessing domain objects.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-051",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L36",
+      "front": "When should you use Data Mapper?",
+      "back": "To keep domain models independent of relational schema. Data Mapper handles the translation between objects and database tables (impedance mismatch).",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-052",
+      "type": "definition",
+      "module": "M05",
+      "lesson": "L36",
+      "front": "What is impedance mismatch?",
+      "back": "The semantic gap between object-oriented domain models and relational database schemas. Data Mapper bridges this gap by handling the translation.",
+      "source_ref": "L36",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-053",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L37",
+      "front": "When should you use Unit of Work?",
+      "back": "To batch database writes and maintain transaction consistency. Unit of Work tracks changes and commits them atomically.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-054",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L38",
+      "front": "When should you use Special Case (Null Object)?",
+      "back": "To remove duplicated null checks and edge-case handling. Special Case provides a default behavior that conforms to the standard interface.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-055",
+      "type": "definition",
+      "module": "M06",
+      "lesson": "L39",
+      "front": "What is indirection cost?",
+      "back": "The readability and complexity penalty of adding abstraction layers. Every pattern trades directness for flexibility—this trade must be justified by present pressure.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-056",
+      "type": "claim",
+      "module": "M06",
+      "lesson": "L39",
+      "front": "What is the most credible criticism of design patterns?",
+      "back": "Patterns are often applied before the pressure is real or in forms that the language no longer requires. Premature pattern application creates abstraction debt. (Confidence: strong)",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-057",
+      "type": "definition",
+      "module": "M06",
+      "lesson": "L40",
+      "front": "What is premature abstraction?",
+      "back": "Applying patterns or indirection before the design pressure justifies it. Creates speculative complexity that makes code harder to read and change without solving a real problem.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-058",
+      "type": "definition",
+      "module": "M06",
+      "lesson": "L40",
+      "front": "What is YAGNI?",
+      "back": "\"You Aren't Gonna Need It\" — don't add functionality or abstraction until it's needed. Related to avoiding premature pattern application and speculative flexibility.",
+      "source_ref": "C5",
+      "confidence_required": "low",
+      "tags": ["module-M06", "claim-C5", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-059",
+      "type": "application",
+      "module": "M06",
+      "lesson": "L40",
+      "front": "You're building a new feature and think you might need multiple implementations later. Should you use Strategy now?",
+      "back": "No, unless the variation is already present. Wait for the pressure to appear, then refactor to Strategy. YAGNI: don't pay for flexibility you don't need yet.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-060",
+      "type": "application",
+      "module": "M06",
+      "lesson": "L41",
+      "front": "Your domain model has data but all logic lives in service methods. What anti-pattern is this?",
+      "back": "Anemic Domain Model. The model preserves ceremony (separate domain objects) while losing behavioral value (all logic elsewhere). Consider Transaction Script or rich Domain Model instead.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-061",
+      "type": "application",
+      "module": "M06",
+      "lesson": "L42",
+      "front": "When does Singleton become a misuse?",
+      "back": "When it's used as global access (ambient convenience) rather than controlled instance management. This hides dependencies and makes testing harder.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-062",
+      "type": "application",
+      "module": "M06",
+      "lesson": "L43",
+      "front": "Modern languages have first-class functions. How does this affect Strategy pattern?",
+      "back": "In languages with lambdas/functions, Strategy can often be a simple function parameter rather than a class hierarchy. The problem (algorithm variation) endures; the form simplifies.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-063",
+      "type": "application",
+      "module": "M06",
+      "lesson": "L44",
+      "front": "What is the pattern justification heuristic?",
+      "back": "Patterns pay rent by solving present pressure, not future possibilities. Ask: \"Is this pressure real now?\" If not, keep it simple.",
+      "source_ref": "C5",
+      "confidence_required": "medium",
+      "tags": ["module-M06", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-064",
+      "type": "definition",
+      "module": "M07",
+      "lesson": "L45",
+      "front": "What is composition coherence?",
+      "back": "Good pattern composition assigns each pattern to a different design pressure. Patterns complement each other by distinct responsibility, not competing for the same concern.",
+      "source_ref": "C6",
+      "confidence_required": "medium",
+      "tags": ["module-M07", "claim-C6", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-065",
+      "type": "claim",
+      "module": "M07",
+      "lesson": "L45",
+      "front": "What does the evidence say about pattern composition?",
+      "back": "Coherent composition comes from assigning different patterns to different pressures in one design, not from maximizing abstraction or pattern count. (Confidence: strong)",
+      "source_ref": "C6",
+      "confidence_required": "medium",
+      "tags": ["module-M07", "claim-C6", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-066",
+      "type": "application",
+      "module": "M07",
+      "lesson": "L46",
+      "front": "What patterns typically compose in an enterprise stack?",
+      "back": "Service Layer (application boundary), Domain Model (business logic), Repository (query abstraction), Data Mapper (object-relational translation), Unit of Work (transaction coordination). Each solves a distinct pressure.",
+      "source_ref": "C6",
+      "confidence_required": "high",
+      "tags": ["module-M07", "claim-C6", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-067",
+      "type": "application",
+      "module": "M07",
+      "lesson": "L47",
+      "front": "What patterns typically compose in workflow systems (editors)?",
+      "back": "Command (undo/redo, request encapsulation), State (behavior changes), Observer (notification). Each handles a different coordination pressure.",
+      "source_ref": "C6",
+      "confidence_required": "high",
+      "tags": ["module-M07", "claim-C6", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-068",
+      "type": "application",
+      "module": "M07",
+      "lesson": "L48",
+      "front": "What patterns typically compose in plugin systems?",
+      "back": "Factory (create plugins), Strategy (swap behavior), Service Locator or Registry (discover plugins). Each handles a distinct extensibility pressure.",
+      "source_ref": "C6",
+      "confidence_required": "high",
+      "tags": ["module-M07", "claim-C6", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-069",
+      "type": "application",
+      "module": "M07",
+      "lesson": "L49",
+      "front": "When does pattern composition become over-engineering?",
+      "back": "When multiple patterns compete instead of complement—solving the same pressure from different angles, or when patterns are added without corresponding pressure.",
+      "source_ref": "C6",
+      "confidence_required": "medium",
+      "tags": ["module-M07", "claim-C6", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-070",
+      "type": "contradiction",
+      "module": "M08",
+      "lesson": "L50",
+      "front": "Why do sources disagree on Dependency Injection vs Service Locator?",
+      "back": "DI advocates value explicit dependencies (testability, clarity). Service Locator advocates value convenience (less wiring ceremony). Choice depends on whether you value dependency visibility or wiring simplicity more.",
+      "source_ref": "contradictions.md",
+      "confidence_required": "high",
+      "tags": ["module-M08", "type-contradiction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-071",
+      "type": "contradiction",
+      "module": "M08",
+      "lesson": "L51",
+      "front": "Are patterns enduring or just language workarounds?",
+      "back": "The underlying problems (design pressures) endure. The implementation forms may become obsolete as languages evolve (e.g., Strategy as lambda vs class). Distinguish problem from form.",
+      "source_ref": "contradictions.md",
+      "confidence_required": "high",
+      "tags": ["module-M08", "type-contradiction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-072",
+      "type": "definition",
+      "module": "M09",
+      "lesson": "L52",
+      "front": "What don't we know about indirection thresholds?",
+      "back": "We have heuristics (\"pay rent with present pressure\") but no universal rule for exactly when abstraction cost is justified. The threshold is context-dependent.",
+      "source_ref": "gaps.md",
+      "confidence_required": "medium",
+      "tags": ["module-M09", "type-gap"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-073",
+      "type": "application",
+      "module": "M10",
+      "lesson": "L54",
+      "front": "What is the pressure-first decision framework?",
+      "back": "1. Identify design pressures present now. 2. Select patterns that relieve those specific pressures. 3. Verify each pattern pays rent. 4. Compose by distinct responsibility. 5. Keep it simple until pressure justifies indirection.",
+      "source_ref": "C1-C6",
+      "confidence_required": "high",
+      "tags": ["module-M10", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-074",
+      "type": "application",
+      "module": "M10",
+      "lesson": "L54",
+      "front": "Before applying any pattern, what question should you ask?",
+      "back": "\"What pressure am I feeling, and does this pattern relieve it more than it costs?\" Patterns must solve present pressure, not hypothetical future need.",
+      "source_ref": "C1",
+      "confidence_required": "medium",
+      "tags": ["module-M10", "claim-C1", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-075",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What is volatility pressure?",
+      "back": "Design pressure from things that change frequently. If a component changes often, naive code becomes expensive to modify. Patterns like Strategy help isolate volatility.",
+      "source_ref": "C1",
+      "confidence_required": "low",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-076",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What is coupling pressure?",
+      "back": "Design pressure when changes ripple across components. High coupling means changing one thing breaks many others. Patterns decouple components to contain changes.",
+      "source_ref": "C1",
+      "confidence_required": "low",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-077",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What is runtime variation pressure?",
+      "back": "Design pressure when behavior must be determined at runtime from data, not compile time. Factories and Strategies become useful here.",
+      "source_ref": "C1",
+      "confidence_required": "low",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-078",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What is boundary mismatch pressure?",
+      "back": "Design pressure from semantic incompatibility at interfaces (e.g., object model vs relational schema). Adapter, Facade, Data Mapper help bridge mismatches.",
+      "source_ref": "C1",
+      "confidence_required": "low",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-079",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L06",
+      "front": "You have a document editor that supports PDF, HTML, and Markdown export. Which creational pattern fits?",
+      "back": "Factory Method. Subclasses (or a factory) determine which exporter to instantiate based on format choice. Defers concrete type selection.",
+      "source_ref": "C2",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-080",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L13",
+      "front": "You must integrate with a legacy payment API with different method names. Which structural pattern fits?",
+      "back": "Adapter. Wrap the legacy API to translate its interface to what your code expects. Makes incompatible interfaces work together.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-081",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L15",
+      "front": "Your app uses a complex third-party library with 50 methods but only needs 5. Which structural pattern fits?",
+      "back": "Facade. Provide a simplified interface that exposes only what your app needs, hiding the library's complexity.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-082",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L16",
+      "front": "You want to add logging to methods without modifying existing classes. Which structural pattern fits?",
+      "back": "Decorator. Wrap objects to add logging behavior dynamically while keeping existing code unchanged (Open-Closed Principle).",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-083",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L17",
+      "front": "You're building a file system where files and folders are both treated as nodes. Which structural pattern fits?",
+      "back": "Composite. Treat individual objects (files) and compositions (folders) uniformly. Part-whole hierarchy with recursive composition.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-084",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L18",
+      "front": "You want to defer loading a large image until it's actually displayed. Which structural pattern fits?",
+      "back": "Proxy (specifically, Virtual Proxy for lazy loading). The proxy stands in for the real image and loads it only when needed.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-085",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L22",
+      "front": "You're building a text editor and need undo/redo. Which behavioral pattern fits?",
+      "back": "Command. Encapsulate each edit as a command object. Store commands in a stack for undo/redo.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-086",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L23",
+      "front": "Multiple UI widgets need to update when model data changes. Which behavioral pattern fits?",
+      "back": "Observer. Model notifies observers (widgets) when state changes. Decouples model from UI components.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-087",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L24",
+      "front": "You have a connection object with states: disconnected, connecting, connected, error. Lots of if/switch logic. Which behavioral pattern fits?",
+      "back": "State. Make each state a class. The connection delegates behavior to the current state object. Eliminates state explosion in conditionals.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-088",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L25",
+      "front": "You have multiple sorting algorithms (quicksort, mergesort, etc.) that users can choose at runtime. Which behavioral pattern fits?",
+      "back": "Strategy. Encapsulate each algorithm as a strategy. The context uses the selected strategy at runtime.",
+      "source_ref": "C4",
+      "confidence_required": "low",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-089",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L27",
+      "front": "You're building a logging system where multiple handlers (console, file, remote) may process a log message. Which behavioral pattern fits?",
+      "back": "Chain of Responsibility. Pass the message along the chain until a handler processes it. Good for middleware pipelines.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-090",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L28",
+      "front": "You have a chat room where users communicate. Direct user-to-user connections would create n-to-n coupling. Which behavioral pattern fits?",
+      "back": "Mediator. Users communicate through the chat room (mediator), which routes messages. Centralizes control and reduces coupling.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-091",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L33",
+      "front": "You're building a simple CRUD app with no complex business rules. Should you use Domain Model or Transaction Script?",
+      "back": "Transaction Script. Simple procedural logic per request. Domain Model is overkill when domain complexity is low.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-092",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L33",
+      "front": "You're building an accounting system with complex business rules. Should you use Domain Model or Transaction Script?",
+      "back": "Domain Model. Rich objects with behavior to encapsulate complex domain logic. Transaction Script becomes unwieldy at high complexity.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-093",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L35",
+      "front": "You want to switch from SQL to NoSQL without changing domain code. Which enterprise pattern helps?",
+      "back": "Repository. Provides a collection-like interface abstracting persistence. Swap implementations without changing query-calling code.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-094",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L37",
+      "front": "You modify 5 domain objects in a transaction. You want to commit all or none. Which enterprise pattern fits?",
+      "back": "Unit of Work. Tracks changes to domain objects and commits them atomically. Coordinates transactional writes.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-095",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L38",
+      "front": "Your code has null checks everywhere for missing customers. How can Special Case help?",
+      "back": "Create a GuestCustomer (Null Object) that implements the Customer interface with default behavior. Eliminates duplicated null checks.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-096",
+      "type": "distinction",
+      "module": "M03",
+      "lesson": "L14",
+      "front": "What's the difference between Adapter and Bridge?",
+      "back": "Adapter fixes incompatible interfaces after the fact (integration). Bridge separates abstraction from implementation before building (design for independent variation).",
+      "source_ref": "C3",
+      "confidence_required": "high",
+      "tags": ["module-M03", "claim-C3", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-097",
+      "type": "distinction",
+      "module": "M03",
+      "lesson": "L16",
+      "front": "What's the difference between Decorator and Proxy?",
+      "back": "Decorator adds behavior (extension). Proxy controls access (lazy loading, permission checks, remote access). Both wrap objects but for different reasons.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C3", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-098",
+      "type": "distinction",
+      "module": "M04",
+      "lesson": "L24",
+      "front": "What's the difference between State and Strategy?",
+      "back": "State: object behavior changes based on internal state (transitions happen inside). Strategy: client chooses algorithm (swap from outside). State manages itself; Strategy is chosen externally.",
+      "source_ref": "C4",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C4", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-099",
+      "type": "distinction",
+      "module": "M05",
+      "lesson": "L35",
+      "front": "What's the difference between Repository and Data Mapper?",
+      "back": "Repository provides collection-like query access (\"get all customers\"). Data Mapper handles object-to-table translation (impedance mismatch). Often used together.",
+      "source_ref": "C3",
+      "confidence_required": "medium",
+      "tags": ["module-M05", "claim-C3", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-100",
+      "type": "definition",
+      "module": "M07",
+      "lesson": "L45",
+      "front": "What is accidental complexity?",
+      "back": "Complexity introduced by the solution itself, not the problem. Over-engineering with patterns creates accidental complexity when the pressure doesn't justify it.",
+      "source_ref": "C6",
+      "confidence_required": "medium",
+      "tags": ["module-M07", "claim-C6", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-06-24",
+        "lapses": 0
+      }
+    }
+  ]
+}

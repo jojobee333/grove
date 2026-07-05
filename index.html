@@ -4,32 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grove</title>
+<link rel="stylesheet" href="/app/styles/themes/dark-plus.css">
+<link rel="stylesheet" href="/app/styles/themes/light-plus.css">
+<link rel="stylesheet" href="/app/styles/themes/solarized-dark.css">
+<link rel="stylesheet" href="/app/styles/themes/monokai.css">
+<link rel="stylesheet" href="/app/styles/themes/forest.css">
+<link rel="stylesheet" href="/app/styles/themes/ocean.css">
+<link rel="stylesheet" href="/app/styles/themes/dark-pastel-forest.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --bg: #fafaf8;
-    --surface: #ffffff;
-    --border: rgba(0,0,0,0.1);
-    --text: #1a1a18;
-    --muted: #6b6b65;
-    --accent: #2d6a4f;
-    --accent-light: #e8f5ee;
-    --accent-text: #1a4032;
-    --radius: 12px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141412;
-      --surface: #1e1e1c;
-      --border: rgba(255,255,255,0.1);
-      --text: #e8e8e2;
-      --muted: #888880;
-      --accent: #52b788;
-      --accent-light: #1a3028;
-      --accent-text: #a7d9bb;
-    }
+  /* Fallback theme variables (overridden by [data-theme] selectors from theme CSS files) */
+  html {
+    --bg: #1e1e1e;
+    --surface: #252526;
+    --border: rgba(255,255,255,0.1);
+    --text: #d4d4d4;
+    --muted: #858585;
+    --accent: #007acc;
+    --accent-light: #094771;
+    --accent-text: #d6efff;
+    --radius: 8px;
   }
 
   body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
@@ -66,7 +61,7 @@
     font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
     white-space: nowrap; flex-shrink: 0;
   }
-  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-green { background: var(--accent-light); color: var(--accent-text); }
   .badge-gray  { background: var(--border); color: var(--muted); }
 
   .course-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
@@ -101,7 +96,16 @@
 <header class="header">
   <span class="brand">Grove</span>
   <span class="tagline">Structured learning from research</span>
-  <div style="margin-left:auto">
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+    <select id="theme-selector" onchange="window.handleThemeChange(this.value)" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;cursor:pointer;font-family:inherit">
+      <option value="dark-plus">Dark+</option>
+      <option value="light-plus">Light+</option>
+      <option value="solarized-dark">Solarized Dark</option>
+      <option value="monokai">Monokai</option>
+      <option value="forest">Forest</option>
+      <option value="ocean">Ocean</option>
+      <option value="dark-pastel-forest">Dark Pastel Forest</option>
+    </select>
     <button class="btn" onclick="document.getElementById('global-bundle-input').click()">Load bundle</button>
     <input type="file" id="global-bundle-input" accept=".json" onchange="loadBundle(event)">
   </div>
@@ -213,5 +217,18 @@ function resetProgress(slug, btn) {
 
 init();
 </script>
+
+<script type="module">
+import { initTheme, setTheme } from './app/modules/theme-manager.js';
+
+// Initialize theme on page load
+initTheme();
+
+// Make theme change handler globally accessible
+window.handleThemeChange = function(themeName) {
+  setTheme(themeName);
+};
+</script>
+
 </body>
 </html>

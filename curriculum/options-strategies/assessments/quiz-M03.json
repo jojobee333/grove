@@ -1,161 +1,202 @@
 {
-  "course": "options-strategies",
+  "id": "quiz-M03",
+  "type": "module",
   "module": "M03",
-  "title": "Spread Strategies — Defined Risk and Defined Reward",
-  "type": "quiz",
+  "title": "Spread Strategies — Module Quiz",
+  "generated": "2026-06-18",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q-S-M03-01",
+      "id": "Q01",
       "type": "mcq",
-      "question": "You buy the $50/$55 bull call spread on XYZ for a net debit of $2.00. What is your maximum profit per contract?",
-      "options": [
-        "$500",
-        "$300",
-        "$200",
-        "$700"
-      ],
-      "answer": "$300",
-      "explanation": "Max profit = (spread width − net debit) × 100 = ($5.00 − $2.00) × 100 = $300. Achieved when XYZ is at or above $55 at expiration.",
-      "difficulty": "application",
+      "difficulty": "recall",
       "lesson_ref": "L07",
-      "concepts": [
-        "vertical-spread",
-        "bull-call-spread-mechanics",
-        "bear-put-spread-mechanics",
-        "net-debit",
-        "call-option",
-        "put-option",
-        "max-loss-max-gain"
-      ]
+      "claim_ref": "CLAIM-S03",
+      "question": "What is the structure of a bull call spread?",
+      "options": {
+        "A": "Buy a call and sell a put at different strikes",
+        "B": "Buy a lower-strike call and sell a higher-strike call (same expiration)",
+        "C": "Sell a lower-strike call and buy a higher-strike call",
+        "D": "Buy two calls at the same strike"
+      },
+      "correct": "B",
+      "explanation": "Bull call spread = buy lower-strike call + sell higher-strike call (same expiration). You pay a net debit (cost of long call - credit from short call). This caps both profit and loss. (Traced to CLAIM-S03 and L07)"
     },
     {
-      "id": "Q-S-M03-02",
+      "id": "Q02",
       "type": "mcq",
-      "question": "You buy the $50/$55 bull call spread for $2.00. What is your breakeven price at expiration?",
-      "options": [
-        "$52.00",
-        "$55.00",
-        "$48.00",
-        "$53.00"
-      ],
-      "answer": "$52.00",
-      "explanation": "Breakeven for a bull call spread = lower strike + net debit = $50 + $2.00 = $52.00. The stock must rise above $52 by expiration to produce any profit.",
-      "difficulty": "application",
+      "difficulty": "recall",
       "lesson_ref": "L07",
-      "concepts": [
-        "vertical-spread",
-        "bull-call-spread-mechanics",
-        "bear-put-spread-mechanics",
-        "net-debit",
-        "call-option",
-        "put-option",
-        "max-loss-max-gain"
-      ]
+      "claim_ref": "CLAIM-S03",
+      "question": "What is the maximum profit formula for a bull call spread?",
+      "options": {
+        "A": "Spread width",
+        "B": "Spread width - net debit paid",
+        "C": "Net debit paid",
+        "D": "Unlimited"
+      },
+      "correct": "B",
+      "explanation": "Max profit = (higher strike - lower strike) - net debit paid = spread width - debit. Example: $100/$110 spread for $3 debit = $10 width - $3 = $7 max profit. Never forget to subtract the debit. (Traced to CLAIM-S03 and L07)"
     },
     {
-      "id": "Q-S-M03-03",
+      "id": "Q03",
       "type": "mcq",
-      "question": "You sell the $45/$50 bull put spread on ABC (currently $55) for a net credit of $1.20. What is your maximum loss per contract?",
-      "options": [
-        "$120",
-        "$380",
-        "$500",
-        "$480"
-      ],
-      "answer": "$380",
-      "explanation": "Max loss = (spread width − credit received) × 100 = ($5.00 − $1.20) × 100 = $380. This occurs if ABC falls to $45 or below at expiration.",
+      "difficulty": "recall",
+      "lesson_ref": "L08",
+      "claim_ref": "CLAIM-S04",
+      "question": "What is a credit spread?",
+      "options": {
+        "A": "A spread where you receive a net credit at entry by selling the closer-to-the-money option",
+        "B": "A spread that always profits",
+        "C": "A spread with no risk",
+        "D": "A spread requiring a margin account only"
+      },
+      "correct": "A",
+      "explanation": "Credit spread: you sell the option closer to the money and buy a farther OTM option as protection. You collect a net credit at entry. Example: sell $50 put, buy $45 put = bull put spread (credit). (Traced to CLAIM-S04 and L08)"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "CLAIM-S03",
+      "question": "Why are vertical spreads more capital-efficient than naked long options?",
+      "options": {
+        "A": "They require less margin",
+        "B": "They cost less to enter (reduced debit) and have lower breakeven, allowing more positions per dollar of capital",
+        "C": "They are commission-free",
+        "D": "They cannot lose money"
+      },
+      "correct": "B",
+      "explanation": "Spreads cost less (short option reduces debit), have lower breakeven, and are less affected by IV changes. A $300 spread vs. $500 naked long = 40% more capital-efficient for same directional exposure. Critical for portfolios running many positions. (Traced to CLAIM-S03 and L07)"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "CLAIM-S04",
+      "question": "What is the profit zone for a bull put spread?",
+      "options": {
+        "A": "Stock below the lower strike",
+        "B": "Stock between the two strikes",
+        "C": "Stock above the higher strike at expiration",
+        "D": "Stock exactly at the sold strike"
+      },
+      "correct": "C",
+      "explanation": "Bull put spread: sell higher put, buy lower put (net credit). Profit if stock stays above the sold put strike. Max profit = credit if stock closes above sold strike. Example: sell $50P, buy $45P → profit if stock > $50. (Traced to CLAIM-S04 and L08)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-S04",
+      "question": "What is the relationship between an iron condor's max profit and max loss?",
+      "options": {
+        "A": "Max profit always exceeds max loss",
+        "B": "Max loss is typically 2-3× max profit (spread width - credit > credit)",
+        "C": "They are always equal",
+        "D": "Max loss is always zero"
+      },
+      "correct": "B",
+      "explanation": "Iron condor collects a credit (max profit), but max loss = spread width - credit. Typically, loss is 2-3× the profit. Example: collect $2.30, max loss $2.70 ($5 width - $2.30). Probability of profit compensates for asymmetric risk. (Traced to CLAIM-S04 and L09)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "CLAIM-S03",
+      "question": "What is vega risk, and how do spreads reduce it?",
+      "options": {
+        "A": "Vega = sensitivity to IV changes; spreads reduce vega because the short leg offsets some of the long leg's IV exposure",
+        "B": "Vega = time decay; spreads have no vega",
+        "C": "Vega = directional risk; spreads eliminate direction",
+        "D": "Vega risk is irrelevant for spreads"
+      },
+      "correct": "A",
+      "explanation": "Vega measures how much option price changes per 1% IV change. Long options have high vega (lose value when IV drops). Spreads have reduced vega because the short leg partially offsets the long leg's IV sensitivity. (Traced to CLAIM-S03 and L07)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-S04",
+      "question": "When are iron condors most appropriate?",
+      "options": {
+        "A": "Low IV, trending markets",
+        "B": "High IV, range-bound markets with clear support/resistance",
+        "C": "Before earnings announcements",
+        "D": "During strong directional trends"
+      },
+      "correct": "B",
+      "explanation": "Iron condors profit from range-bound behavior and time decay. Best conditions: high IV (collect more premium), underlying stays between short strikes, clear support/resistance. Avoid on trending stocks or low-IV environments. (Traced to CLAIM-S04 and L09)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "claim_ref": "CLAIM-S03",
+      "question": "Buy $100C for $5, sell $110C for $2. Net debit = $3. Stock closes at $115 at expiration. What is your profit per share?",
+      "options": {
+        "A": "$3",
+        "B": "$7",
+        "C": "$10",
+        "D": "$12"
+      },
+      "correct": "B",
+      "explanation": "Max profit = spread width - debit = ($110 - $100) - $3 = $7. Even though stock is at $115, the short $110 call caps your profit. Long call worth $15, short call -$5, net intrinsic $10, minus $3 debit = $7. (Traced to CLAIM-S03 and L07 example)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
       "difficulty": "application",
       "lesson_ref": "L08",
-      "concepts": [
-        "bull-put-spread",
-        "bear-call-spread",
-        "net-credit",
-        "credit-spread-mechanics",
-        "vertical-spread",
-        "theta",
-        "implied-volatility"
-      ]
+      "claim_ref": "CLAIM-S04",
+      "question": "Sell $50 put for $3, buy $45 put for $1. Net credit = $2. Stock closes at $42 at expiration. What is your loss per share?",
+      "options": {
+        "A": "$2",
+        "B": "$3",
+        "C": "$5",
+        "D": "$8"
+      },
+      "correct": "B",
+      "explanation": "Max loss = spread width - credit = $5 - $2 = $3. At $42, short put worth -$8, long put worth +$3, net intrinsic -$5, plus $2 credit = -$3 loss per share = $300 per contract. (Traced to CLAIM-S04 and L08)"
     },
     {
-      "id": "Q-S-M03-04",
+      "id": "Q11",
       "type": "mcq",
-      "question": "Why are vertical spreads considered the correct tool for retail traders compared to naked long options?",
-      "options": [
-        "They have higher maximum profit potential",
-        "They require no margin",
-        "They define both maximum gain and maximum loss at entry, reducing capital at risk",
-        "They always expire profitable"
-      ],
-      "answer": "They define both maximum gain and maximum loss at entry, reducing capital at risk",
-      "explanation": "Spreads cap the maximum loss to the net debit (debit spreads) or spread width minus credit (credit spreads). This defined-risk structure prevents catastrophic losses that naked options can produce.",
-      "difficulty": "comprehension",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "CLAIM-S04",
+      "question": "Iron condor: sell $440P/buy $435P (credit $1.20), sell $460C/buy $465C (credit $1.10). Total credit $2.30. What is the upper breakeven?",
+      "options": {
+        "A": "$460",
+        "B": "$462.30",
+        "C": "$465",
+        "D": "$467.30"
+      },
+      "correct": "B",
+      "explanation": "Upper breakeven = upper short strike + total credit = $460 + $2.30 = $462.30. Profit zone is between lower breakeven ($440 - $2.30 = $437.70) and upper breakeven ($462.30). (Traced to CLAIM-S04 and L09)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
       "lesson_ref": "L07",
-      "concepts": [
-        "vertical-spread",
-        "bull-call-spread-mechanics",
-        "bear-put-spread-mechanics",
-        "net-debit",
-        "call-option",
-        "put-option",
-        "max-loss-max-gain"
-      ]
-    },
-    {
-      "id": "Q-S-M03-05",
-      "type": "mcq",
-      "question": "An iron condor on VOO combines which two positions?",
-      "options": [
-        "Long call spread + long put spread",
-        "Short call spread (bear call spread) + short put spread (bull put spread)",
-        "Long straddle + short strangle",
-        "Covered call + cash-secured put"
-      ],
-      "answer": "Short call spread (bear call spread) + short put spread (bull put spread)",
-      "explanation": "An iron condor = bull put spread (below current price) + bear call spread (above current price) on the same underlying and expiration. You collect two net credits; profit zone is the range between the two short strikes.",
-      "difficulty": "comprehension",
-      "lesson_ref": "L09",
-      "concepts": [
-        "iron-condor",
-        "iron-condor-pnl",
-        "profit-zone",
-        "wings",
-        "credit-spread-mechanics",
-        "theta",
-        "implied-volatility"
-      ]
-    },
-    {
-      "id": "Q-S-M03-06",
-      "type": "short_answer",
-      "question": "Construct a $45/$50/$55/$60 iron condor on SPY (currently $52) with a $0.80 credit on the put side and $0.70 credit on the call side. State: (a) total credit collected, (b) max profit, (c) max loss, and (d) the profit zone.",
-      "answer_key": "(a) Total credit = $0.80 + $0.70 = $1.50 per share = $150 per contract. (b) Max profit = total credit = $150 — achieved if SPY stays between $50 and $55 at expiration. (c) Max loss = spread width − total credit = $5.00 − $1.50 = $3.50 per share = $350 per contract (occurs at or below $45 or at or above $60). (d) Profit zone = between the two short strikes: $50 to $55.",
-      "difficulty": "synthesis",
-      "lesson_ref": "L09",
-      "concepts": [
-        "iron-condor",
-        "iron-condor-pnl",
-        "profit-zone",
-        "wings",
-        "credit-spread-mechanics",
-        "theta",
-        "implied-volatility"
-      ]
-    },
-    {
-      "id": "Q-M03-SR-07",
-      "type": "short_answer",
-      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "call-option",
-        "put-option",
-        "implied-volatility",
-        "theta",
-        "short-call",
-        "short-put",
-        "max-loss-max-gain",
-        "vega"
-      ]
+      "claim_ref": "CLAIM-S03",
+      "question": "A trader always uses bull call spreads instead of long calls because 'spreads are safer.' They miss a massive rally where a long call would have made 500% and their spread made 233%. What is the correct lesson?",
+      "options": {
+        "A": "Spreads are always inferior",
+        "B": "Match structure to conviction: spreads for moderate moves, long calls for high-conviction large moves",
+        "C": "Never use spreads",
+        "D": "Spreads eliminate all risk"
+      },
+      "correct": "B",
+      "explanation": "Spreads cap upside for lower cost and defined risk — best for moderate directional plays. If you genuinely believe a stock will make an enormous move, a long call captures unlimited upside (at higher cost). Match structure to conviction level and profit target. (Traced to CLAIM-S03 and L07 mistake 2)"
     }
   ]
 }

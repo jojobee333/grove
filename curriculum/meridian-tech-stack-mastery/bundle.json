@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "slug": "meridian-tech-stack-mastery",
-  "bundled": "2026-05-16T16:26:43.101Z",
+  "bundled": "2026-06-20T04:53:30.887Z",
   "course": {
     "topic": "Meridian Tech Stack Mastery",
     "slug": "meridian-tech-stack-mastery",
@@ -596,7 +596,7 @@
     }
   },
   "lessons": {
-    "L01": "# The Nine Flags: What strict:true Actually Enables\r\n\r\n**Module**: M01 · TypeScript Strict Mode: The Stack's Foundation\r\n**Type**: core\r\n**Estimated time**: 15 minutes\r\n**Claim**: C1 — TypeScript strict mode is a non-negotiable prerequisite for the Meridian stack\r\n\r\n---\r\n\r\n## The core idea\r\n\r\n`\"strict\": true` in your `tsconfig.json` is not one setting — it is nine compiler flags activated simultaneously. Each flag closes a different hole in the type system. When you enable strict mode, you're not adding strictness on top of TypeScript; you're enabling the type system that TypeScript's documentation assumes you're using.\r\n\r\nFor the Meridian stack specifically, strict mode is a hard technical requirement. Several libraries — Zod, Zustand, Drizzle — produce silently incorrect types without it. They won't throw errors. They'll just give you types that don't match runtime behaviour. This is worse than a compile error.\r\n\r\n## Why it matters\r\n\r\nWhen you're building with a stack where a Zod schema derives a TypeScript type, a Drizzle table definition becomes a query result type, and an Anthropic SDK streaming event has a specific shape — the accuracy of those derived types is load-bearing. If the derivation is wrong because strict mode isn't enabled, you get false confidence: the code compiles, but the types lie to you. For an \"apply practically\" goal, understanding exactly what you're turning on — and why — prevents hours of debugging type mismatches in production.\r\n\r\n## A concrete example\r\n\r\nHere are the nine flags `strict: true` activates, with the ones that matter most to the Meridian stack called out:\r\n\r\n```json\r\n{\r\n  \"compilerOptions\": {\r\n    \"strict\": true\r\n    // Equivalent to all of these being true:\r\n    // \"noImplicitAny\": true          ← CRITICAL: no untyped values\r\n    // \"strictNullChecks\": true       ← CRITICAL: null/undefined are distinct types\r\n    // \"strictFunctionTypes\": true    ← prevents unsafe function assignments\r\n    // \"strictBindCallApply\": true    ← checks .bind(), .call(), .apply() args\r\n    // \"strictPropertyInitialization\": true ← class props must be initialised\r\n    // \"noImplicitThis\": true         ← no untyped `this` in functions\r\n    // \"alwaysStrict\": true           ← emits \"use strict\" in JS output\r\n    // \"useUnknownInCatchVariables\": true ← catch (e) → e is unknown, not any\r\n    // \"exactOptionalPropertyTypes\": true ← {a?: string} ≠ {a: string|undefined}\r\n  }\r\n}\r\n```\r\n\r\nThe two flags that matter most for Meridian are `noImplicitAny` and `strictNullChecks`. Without `noImplicitAny`, TypeScript allows values of type `any` to propagate silently — Zod's `z.infer<>` will return `any` instead of the derived type. Without `strictNullChecks`, `null` and `undefined` are assignable to every type, which means the Anthropic SDK's optional response fields don't produce errors when you access them unsafely.\r\n\r\nOne additional flag that Meridian's `tsconfig.json` sets separately: `\"isolatedModules\": true`. This is required by Vite's esbuild transpiler, which processes files individually without type information. It ensures every TypeScript file can be transpiled in isolation — meaning no `const enum` declarations and all type imports use `import type`. [S001](https://www.typescriptlang.org/tsconfig/#strict)\r\n\r\n## Key points\r\n\r\n- `strict: true` activates nine flags at once; you can't get the benefit by enabling them individually only when convenient\r\n- `noImplicitAny` and `strictNullChecks` are the two flags that libraries in the Meridian stack directly depend on\r\n- `isolatedModules: true` is a separate, Vite-specific requirement — not part of `strict`, but equally non-optional\r\n\r\n## Go deeper\r\n\r\n- [S001](https://www.typescriptlang.org/tsconfig/#strict) — Full TypeScript strict sub-flag reference with examples of each\r\n\r\n---\r\n\r\n*[Next lesson: Strict Mode Through Libraries →](./L02-strict-mode-through-libraries.md)*\r\n",
+    "L01": "# The Nine Flags: What strict:true Actually Enables\r\n\r\n**Module**: M01 · TypeScript Strict Mode: The Stack's Foundation\r\n**Type**: core\r\n**Estimated time**: 15 minutes\r\n**Claim**: C1 — TypeScript strict mode is a non-negotiable prerequisite for the Meridian stack\r\n\r\n---\r\n\r\n## The core idea\r\n\r\n`\"strict\": true` in your `tsconfig.json` (TypeScript's configuration file) is not one setting — it is nine compiler flags activated simultaneously. Each flag closes a different hole in the type system. When you enable strict mode, you're not adding strictness on top of TypeScript; you're enabling the type system that TypeScript's documentation assumes you're using.\r\n\r\nFor the Meridian stack specifically, strict mode is a hard technical requirement. Several libraries — **Zod** (runtime type validation), **Zustand** (state management), **Drizzle** (ORM) — produce silently incorrect types without it. They won't throw errors. They'll just give you types that don't match runtime behaviour. This is worse than a compile error.\r\n\r\n## Why it matters\r\n\r\nWhen you're building with a stack where a Zod schema derives a TypeScript type, a Drizzle table definition becomes a query result type, and an Anthropic SDK streaming event has a specific shape — the accuracy of those derived types is load-bearing. If the derivation is wrong because strict mode isn't enabled, you get false confidence: the code compiles, but the types lie to you. For an \"apply practically\" goal, understanding exactly what you're turning on — and why — prevents hours of debugging type mismatches in production.\r\n\r\n## A concrete example\r\n\r\nHere are the nine flags `strict: true` activates, with the ones that matter most to the Meridian stack called out:\r\n\r\n```json\r\n{\r\n  \"compilerOptions\": {\r\n    \"strict\": true\r\n    // Equivalent to all of these being true:\r\n    // \"noImplicitAny\": true          ← CRITICAL: no untyped values\r\n    // \"strictNullChecks\": true       ← CRITICAL: null/undefined are distinct types\r\n    // \"strictFunctionTypes\": true    ← prevents unsafe function assignments\r\n    // \"strictBindCallApply\": true    ← checks .bind(), .call(), .apply() args\r\n    // \"strictPropertyInitialization\": true ← class props must be initialised\r\n    // \"noImplicitThis\": true         ← no untyped `this` in functions\r\n    // \"alwaysStrict\": true           ← emits \"use strict\" in JS output\r\n    // \"useUnknownInCatchVariables\": true ← catch (e) → e is unknown, not any\r\n    // \"exactOptionalPropertyTypes\": true ← {a?: string} ≠ {a: string|undefined}\r\n  }\r\n}\r\n```\r\n\r\nThe two flags that matter most for Meridian are `noImplicitAny` and `strictNullChecks`. Without `noImplicitAny`, TypeScript allows values of type `any` to propagate silently — Zod's `z.infer<>` will return `any` instead of the derived type. Without `strictNullChecks`, `null` and `undefined` are assignable to every type, which means the Anthropic SDK's optional response fields don't produce errors when you access them unsafely.\r\n\r\nOne additional flag that Meridian's `tsconfig.json` sets separately: `\"isolatedModules\": true`. This is required by Vite's **esbuild** transpiler (a fast JavaScript/TypeScript bundler), which processes files individually without type information. It ensures every TypeScript file can be transpiled in isolation — meaning no `const enum` declarations and all type imports use `import type`. [S001](https://www.typescriptlang.org/tsconfig/#strict)\r\n\r\n## Key points\r\n\r\n- `strict: true` activates nine flags at once; you can't get the benefit by enabling them individually only when convenient\r\n- `noImplicitAny` and `strictNullChecks` are the two flags that libraries in the Meridian stack directly depend on\r\n- `isolatedModules: true` is a separate, Vite-specific requirement — not part of `strict`, but equally non-optional\r\n\r\n## Go deeper\r\n\r\n- [S001](https://www.typescriptlang.org/tsconfig/#strict) — Full TypeScript strict sub-flag reference with examples of each\r\n\r\n---\r\n\r\n*[Next lesson: Strict Mode Through Libraries →](./L02-strict-mode-through-libraries.md)*\r\n",
     "L02": "# Strict Mode Through Libraries: Zod, Zustand, and the Anthropic SDK\r\n\r\n**Module**: M01 · TypeScript Strict Mode: The Stack's Foundation\r\n**Type**: applied\r\n**Estimated time**: 15 minutes\r\n**Claim**: C2 — TypeScript strict mode's value is realized through library integration\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nStrict mode doesn't just make your own code safer — it's the precondition for three core Meridian libraries to give you accurate types. Zod's schema-to-type derivation, Zustand's store type inference, and the Anthropic SDK's event types all depend on strict mode being active. Without it, the types compile but lie.\r\n\r\n## Why it matters\r\n\r\nYou're building with a stack where a Zod schema IS a TypeScript type — not a source for generating one, not a runtime validator that happens to have a type, but the authoritative definition. If that derivation is wrong, you get false confidence at every call site that uses `z.infer<typeof schema>`. For production code, silent type drift is more dangerous than a compile error.\r\n\r\n## A concrete example\r\n\r\n**Zod — schema as type**\r\n\r\n```typescript\r\nimport { z } from \"zod\"\r\n\r\nconst CreateWorkspaceSchema = z.object({\r\n  name: z.string().min(1).max(100),\r\n  slug: z.string().regex(/^[a-z0-9-]+$/),\r\n})\r\n\r\n// z.infer<> derives the TypeScript type from the schema at compile time\r\ntype CreateWorkspaceInput = z.infer<typeof CreateWorkspaceSchema>\r\n// Result (with strict: true):\r\n// { name: string; slug: string }\r\n```\r\n\r\nWithout `strict: true`, the `z.infer<>` utility can return `any` for certain schema shapes — specifically when conditional types are involved in Zod's internals. You won't get an error. You'll get `any`, which accepts everything. [S010](https://zod.dev/)\r\n\r\n**Zustand — curried creation for generic inference**\r\n\r\n```typescript\r\nimport { create } from \"zustand\"\r\n\r\ninterface WorkspaceState {\r\n  workspaceId: string | null\r\n  setWorkspaceId: (id: string) => void\r\n}\r\n\r\n// The curried pattern: create<State>()(() => ...) \r\n// Without strict mode, TypeScript can't infer State correctly\r\n// from the callback alone — the extra () forces the generic to resolve\r\nconst useWorkspaceStore = create<WorkspaceState>()((set) => ({\r\n  workspaceId: null,\r\n  setWorkspaceId: (id) => set({ workspaceId: id }),\r\n}))\r\n```\r\n\r\nThe `create<State>()(() => ...)` double-function pattern looks redundant. It exists specifically because TypeScript's generic inference requires strict mode to correctly resolve the state type from both the generic parameter and the callback simultaneously. Without it, `set` becomes `any`. [S009](https://github.com/pmndrs/zustand/blob/main/README.md)\r\n\r\n**Drizzle — table definition as type**\r\n\r\n```typescript\r\nimport { pgTable, uuid, text, vector } from \"drizzle-orm/pg-core\"\r\n\r\nexport const memories = pgTable(\"memories\", {\r\n  id: uuid(\"id\").defaultRandom().primaryKey(),\r\n  workspaceId: uuid(\"workspace_id\").notNull(),\r\n  content: text(\"content\").notNull(),\r\n  embedding: vector(\"embedding\", { dimensions: 1536 }),\r\n})\r\n\r\n// Drizzle infers the select/insert types directly from this definition\r\n// typeof memories.$inferSelect → { id: string; workspaceId: string; content: string; embedding: number[] | null }\r\n// No codegen. No .prisma file. The table IS the type.\r\n```\r\n\r\nDrizzle's structural type inference depends on `noImplicitAny` to resolve column types accurately. Without it, certain column type helpers return `any` instead of the specific column type. [S005](https://orm.drizzle.team/docs/overview)\r\n\r\n## Key points\r\n\r\n- `z.infer<typeof schema>` silently returns `any` for some schema shapes without `strict: true` — no error, just wrong types\r\n- Zustand's `create<State>()()` double-function pattern is a deliberate workaround for TypeScript generic inference, requiring strict mode to work correctly\r\n- Drizzle table definitions derive query result types structurally — `strict: true` is what makes those derived types accurate rather than `any`\r\n\r\n## Go deeper\r\n\r\n- [S010](https://zod.dev/) — Zod docs: `z.infer<>` and strict mode requirements\r\n- [S005](https://orm.drizzle.team/docs/overview) — Drizzle ORM: structural type inference from table definitions\r\n- [S009](https://github.com/pmndrs/zustand/blob/main/README.md) — Zustand: the curried create pattern and why it exists\r\n\r\n---\r\n\r\n*[← Previous: The Nine Flags](./L01-strict-mode-nine-flags.md)* · *[Next: React 18 Concurrent Rendering →](./L03-react18-concurrent-rendering.md)*\r\n",
     "L03": "# React 18 Concurrent Rendering and Why Mutation Breaks It\r\n\r\n**Module**: M02 · Immutability: The Architectural Principle Behind Three Layers\r\n**Type**: core\r\n**Estimated time**: 15 minutes\r\n**Claim**: C4 — React 18's concurrent rendering model mandates immutable state across the entire client stack\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nReact 18's concurrent renderer can interrupt a render mid-flight, discard its partial output, and restart later. This is what makes `startTransition` and Suspense safe. But it only works if state is immutable — if React can hold a reference to a past state snapshot and trust that it will never change underneath it. Mutable state turns concurrent rendering from a feature into a source of corrupting bugs.\r\n\r\n## Why it matters\r\n\r\nEvery state-adjacent tool that integrates with Meridian's client — Zustand, Lexical, and SSE streaming — had to update its internals for React 18 concurrent mode. Zustand v4 changed its entire subscription mechanism. Lexical freezes its EditorState. If you understand *why* they made those changes, their APIs make sense. If you don't, they look like arbitrary design quirks.\r\n\r\n## A concrete example\r\n\r\n**The problem: state tearing**\r\n\r\nImagine a Zustand store backing a rich-text editor with a `documentTitle` field. React 18 starts rendering a component that reads `documentTitle`. Halfway through, React yields to a higher-priority update. While yielded, a mutation changes `documentTitle` in place. React resumes the original render and reads `documentTitle` again — but now gets a different value. The rendered output shows different title text in different parts of the component tree. This is tearing.\r\n\r\n```typescript\r\n// ❌ Mutable store — causes tearing in React 18\r\nconst buggyStore = {\r\n  documentTitle: \"Untitled\",\r\n  setTitle(title: string) {\r\n    this.documentTitle = title // mutates in-place\r\n  }\r\n}\r\n\r\n// ✅ Immutable store — safe under concurrent rendering\r\nconst useDocumentStore = create<{ title: string; setTitle: (t: string) => void }>()\r\n  ((set) => ({\r\n    title: \"Untitled\",\r\n    setTitle: (title) => set({ title }), // produces a new state object\r\n  }))\r\n```\r\n\r\n**`useSyncExternalStore`: React 18's contract with external state**\r\n\r\nZustand v4 replaced its custom subscription mechanism with `useSyncExternalStore`:\r\n\r\n```typescript\r\n// What Zustand does internally (simplified)\r\nimport { useSyncExternalStore } from \"react\"\r\n\r\nfunction useStore<T>(store: Store<T>, selector: (state: T) => unknown) {\r\n  return useSyncExternalStore(\r\n    store.subscribe,    // called when state changes\r\n    store.getSnapshot,  // must return the same reference if state is unchanged\r\n    store.getSnapshot,  // server snapshot (same for SSR)\r\n  )\r\n}\r\n```\r\n\r\n`getSnapshot` must return a stable reference — the same object reference — if the state hasn't changed. This is the immutability contract: React can call `getSnapshot` multiple times during a concurrent render and trust that equal references mean equal values. [S002](https://react.dev/blog/2022/03/29/react-v18), [S009](https://github.com/pmndrs/zustand/blob/main/README.md)\r\n\r\n**StrictMode double-invocation**\r\n\r\nReact 18's StrictMode invokes state initializers and some effects twice in development. This is not a bug — it's a deliberate mechanism to surface code that relies on mutation. If your state initializer has a side effect (mutates something), it will fail in development and work in production, revealing the bug before it ships. [S002](https://react.dev/blog/2022/03/29/react-v18)\r\n\r\n## Key points\r\n\r\n- React 18's concurrent renderer requires immutable state because it can hold multiple state snapshots simultaneously during interrupted renders\r\n- `useSyncExternalStore` is the hook that formalises this contract — Zustand, Lexical, and AI streaming integration all use it\r\n- StrictMode double-invocation in development is a feature that detects mutation-dependent code before it reaches production\r\n\r\n## Go deeper\r\n\r\n- [S002](https://react.dev/blog/2022/03/29/react-v18) — React 18 release notes: concurrent rendering, startTransition, useSyncExternalStore\r\n- [S009](https://github.com/pmndrs/zustand/blob/main/README.md) — Zustand: why v4 switched to useSyncExternalStore\r\n\r\n---\r\n\r\n*[← Previous: Strict Mode Through Libraries](./L02-strict-mode-through-libraries.md)* · *[Next: Immutable Operations in Yjs →](./L04-immutable-ops-yjs-crdts.md)*\r\n",
     "L04": "# Immutable Operations in Yjs: The Math Behind CRDT Convergence\r\n\r\n**Module**: M02 · Immutability: The Architectural Principle Behind Three Layers\r\n**Type**: core\r\n**Estimated time**: 15 minutes\r\n**Claim**: C6 — Yjs's CRDT model requires immutable operations to guarantee convergence\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nA Yjs operation — inserting a character, deleting a range, updating a property — is an immutable value. It describes a transformation to apply, not a new target state. Two peers can receive the same set of operations in any order and, because each operation is immutable and operations follow CRDT commutativity rules, they always arrive at the same final state. This is the mathematical guarantee behind conflict-free collaborative editing.\r\n\r\nThis is the same principle that governs Lexical's `EditorState`: it is frozen after every update. The editor doesn't mutate in place — it accepts a function that produces a new state.\r\n\r\n## Why it matters\r\n\r\nIf you're integrating Lexical with Yjs in Meridian (via `@lexical/yjs`), you're working with two systems that both treat state as immutable snapshots. Understanding *why* both systems made this choice tells you how they connect, what to expect when something goes wrong, and why you can't just grab Lexical state and mutate it directly.\r\n\r\n## A concrete example\r\n\r\n**CRDT commutativity — the key property**\r\n\r\nFor collaborative editing to work without a central authority that orders all changes, every operation must commute: applying operation A then operation B must produce the same result as applying B then A.\r\n\r\n```\r\nPeer 1: insert(\"e\") at position 2\r\nPeer 2: insert(\"!\") at position 5\r\n\r\n// If both peers start from \"Hello\" and both operations arrive:\r\n// Peer 1 applies their own insert, then receives Peer 2's:\r\n// \"Hello\" → \"Helelo\" → \"Helelo!\" (wrong position from B's perspective)\r\n\r\n// Yjs solution: operations carry a Unique ID (lamport clock + peer ID)\r\n// Insertion is always relative to the *identity* of adjacent characters, not their position\r\n// So both convergence orders produce the same result: \"Helelo!\"\r\n```\r\n\r\nThe operation identity approach means each insert operation is an immutable value: `{ id: [clock, clientId], left: <ref to predecessor>, right: <ref to successor>, content: \"e\" }`. You can never mutate this object — if you did, the convergence guarantee would break.\r\n\r\n**Yjs operation model vs direct mutation**\r\n\r\n```typescript\r\nimport * as Y from \"yjs\"\r\n\r\nconst ydoc = new Y.Doc()\r\nconst ytext = ydoc.getText(\"content\")\r\n\r\n// ✅ Correct: encapsulate mutations in a transaction\r\n// Yjs creates immutable operation objects during the transaction\r\nydoc.transact(() => {\r\n  ytext.insert(0, \"Hello\")\r\n  ytext.insert(5, \" World\")\r\n}, \"origin-peer-1\")\r\n\r\n// ❌ Cannot do: ytext.content = \"Hello World\"\r\n// There is no mutable set on Y.Text — only insert/delete/format operations\r\n// Each call produces a new operation object, not a mutation\r\n\r\n// Observing changes — you get a Y.YTextEvent with immutable deltas\r\nytext.observe((event) => {\r\n  // event.delta is an array of immutable operation records\r\n  // [{ insert: \"Hello\" }, { insert: \" World\" }]\r\n  console.log(event.delta) \r\n})\r\n```\r\n\r\n**Lexical's frozen EditorState — the same principle applied to the DOM**\r\n\r\n```typescript\r\nimport { createEditor, $getRoot, $createTextNode, $createParagraphNode } from \"lexical\"\r\n\r\nconst editor = createEditor({ /* config */ })\r\n\r\n// Every state change goes through editor.update()\r\n// The callback receives a frozen snapshot; mutations inside create a new state\r\neditor.update(() => {\r\n  const root = $getRoot()\r\n  const paragraph = $createParagraphNode()\r\n  paragraph.append($createTextNode(\"Hello\"))\r\n  root.append(paragraph)\r\n})\r\n\r\n// editor.getEditorState() returns a frozen EditorState object\r\n// You cannot mutate it outside of editor.update()\r\n// Attempting to do so throws in development\r\nconst state = editor.getEditorState()\r\n// state._nodeMap is frozen — Object.isFrozen(state._nodeMap) === true\r\n```\r\n\r\nBoth Yjs and Lexical model state change as: *here is an immutable description of what changed* — never *here is the new mutable state*. When `@lexical/yjs` connects them, a change in Lexical produces an immutable delta, which becomes an immutable Yjs operation, which propagates to other peers. [S006](https://www.postgresql.org/docs/current/ddl-rowsecurity.html), [S007](https://github.com/pgvector/pgvector)\r\n\r\n## Key points\r\n\r\n- Yjs operations are immutable value objects; their identity (clientId + clock) is what enables CRDT commutativity and convergence without a central server\r\n- Lexical's `EditorState` is frozen after every `editor.update()` call — the same immutable-snapshot model\r\n- `@lexical/yjs` bridges them by mapping frozen EditorState deltas to immutable Yjs operations — mutual immutability is what makes the bridge work\r\n\r\n## Go deeper\r\n\r\n- [S006](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — Yjs documentation: shared types, operations, and the convergence guarantee\r\n- [S007](https://github.com/pgvector/pgvector) — Lexical documentation: EditorState immutability and update lifecycle\r\n\r\n---\r\n\r\n*[← Previous: React 18 Concurrent Rendering](./L03-react18-concurrent-rendering.md)* · *[Next: One Lens for Every Technology Decision →](./L05-control-vs-abstraction-lens.md)*\r\n",
@@ -3445,7 +3445,8 @@
           "difficulty": "application",
           "concepts": [
             "immutability",
-            "concurrent-rendering"
+            "concurrent-rendering",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3468,7 +3469,9 @@
           "module_ref": "M03",
           "difficulty": "comprehension",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3492,7 +3495,10 @@
           "difficulty": "application",
           "concepts": [
             "schema-as-type",
-            "drizzle-zod"
+            "drizzle-zod",
+            "z-infer",
+            "drizzle-types",
+            "control-vs-abstraction"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3516,7 +3522,9 @@
           "difficulty": "comprehension",
           "concepts": [
             "rls",
-            "pgvector"
+            "pgvector",
+            "schema-as-type",
+            "drizzle-zod"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3540,7 +3548,9 @@
           "difficulty": "comprehension",
           "concepts": [
             "use-sync-external-store",
-            "react-18-state"
+            "react-18-state",
+            "immutability",
+            "concurrent-rendering"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3563,7 +3573,9 @@
           "module_ref": "M05",
           "difficulty": "application",
           "concepts": [
-            "vite-spa"
+            "vite-spa",
+            "react-18-state",
+            "use-sync-external-store"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3586,7 +3598,10 @@
           "module_ref": "M06",
           "difficulty": "application",
           "concepts": [
-            "lexical-yjs"
+            "lexical-yjs",
+            "crdt",
+            "yjs",
+            "ot-vs-crdt"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3610,7 +3625,9 @@
           "difficulty": "comprehension",
           "concepts": [
             "rag-pipeline",
-            "anthropic-sdk"
+            "anthropic-sdk",
+            "pgvector",
+            "schema-as-type"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3635,7 +3652,9 @@
           "concepts": [
             "security-layering",
             "jwt-auth",
-            "bcrypt"
+            "bcrypt",
+            "rls",
+            "schema-as-type"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3660,7 +3679,9 @@
           "concepts": [
             "security-layering",
             "jwt-auth",
-            "bcrypt"
+            "bcrypt",
+            "rls",
+            "schema-as-type"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3684,7 +3705,8 @@
           "difficulty": "application",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3871,7 +3893,8 @@
           "concepts": [
             "library-strict-dependency",
             "z-infer",
-            "drizzle-types"
+            "drizzle-types",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3897,7 +3920,8 @@
           "concepts": [
             "library-strict-dependency",
             "z-infer",
-            "drizzle-types"
+            "drizzle-types",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3923,7 +3947,8 @@
           "concepts": [
             "library-strict-dependency",
             "z-infer",
-            "drizzle-types"
+            "drizzle-types",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3952,7 +3977,8 @@
           "concepts": [
             "library-strict-dependency",
             "z-infer",
-            "drizzle-types"
+            "drizzle-types",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3981,7 +4007,10 @@
           "difficulty": "application",
           "concepts": [
             "schema-as-type",
-            "drizzle-zod"
+            "drizzle-zod",
+            "z-infer",
+            "drizzle-types",
+            "control-vs-abstraction"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4001,7 +4030,13 @@
           },
           "lesson_ref": "L01-L02",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "typescript-strict-mode",
+            "strict-sub-flags",
+            "library-strict-dependency",
+            "z-infer",
+            "drizzle-types"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -4035,7 +4070,8 @@
           "difficulty": "recall",
           "concepts": [
             "immutability",
-            "concurrent-rendering"
+            "concurrent-rendering",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4060,7 +4096,8 @@
           "difficulty": "comprehension",
           "concepts": [
             "immutability",
-            "concurrent-rendering"
+            "concurrent-rendering",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4085,7 +4122,8 @@
           "difficulty": "comprehension",
           "concepts": [
             "crdt",
-            "yjs"
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4110,7 +4148,8 @@
           "difficulty": "application",
           "concepts": [
             "immutability",
-            "concurrent-rendering"
+            "concurrent-rendering",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4135,7 +4174,8 @@
           "difficulty": "application",
           "concepts": [
             "crdt",
-            "yjs"
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4160,7 +4200,8 @@
           "difficulty": "analysis",
           "concepts": [
             "crdt",
-            "yjs"
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4188,7 +4229,8 @@
           "difficulty": "comprehension",
           "concepts": [
             "immutability",
-            "concurrent-rendering"
+            "concurrent-rendering",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4215,7 +4257,8 @@
           "difficulty": "application",
           "concepts": [
             "crdt",
-            "yjs"
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4235,7 +4278,13 @@
           },
           "lesson_ref": "L03-L04",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "immutability",
+            "concurrent-rendering",
+            "typescript-strict-mode",
+            "crdt",
+            "yjs"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -4268,7 +4317,9 @@
           "claim_ref": "C5",
           "difficulty": "recall",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4292,7 +4343,9 @@
           "claim_ref": "C7",
           "difficulty": "comprehension",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4316,7 +4369,9 @@
           "claim_ref": "C8",
           "difficulty": "application",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4340,7 +4395,9 @@
           "claim_ref": "C11",
           "difficulty": "application",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4364,7 +4421,9 @@
           "claim_ref": "C7",
           "difficulty": "analysis",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4391,7 +4450,9 @@
           "claim_ref": "C5",
           "difficulty": "comprehension",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4418,7 +4479,9 @@
           "claim_ref": "C8",
           "difficulty": "application",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4439,7 +4502,9 @@
           "lesson_ref": "L05",
           "difficulty": "analysis",
           "concepts": [
-            "control-vs-abstraction"
+            "control-vs-abstraction",
+            "typescript-strict-mode",
+            "library-strict-dependency"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4474,7 +4539,10 @@
           "difficulty": "recall",
           "concepts": [
             "schema-as-type",
-            "drizzle-zod"
+            "drizzle-zod",
+            "z-infer",
+            "drizzle-types",
+            "control-vs-abstraction"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4499,7 +4567,10 @@
           "difficulty": "comprehension",
           "concepts": [
             "schema-as-type",
-            "drizzle-zod"
+            "drizzle-zod",
+            "z-infer",
+            "drizzle-types",
+            "control-vs-abstraction"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4524,7 +4595,9 @@
           "difficulty": "comprehension",
           "concepts": [
             "rls",
-            "pgvector"
+            "pgvector",
+            "schema-as-type",
+            "drizzle-zod"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4549,7 +4622,9 @@
           "difficulty": "application",
           "concepts": [
             "rls",
-            "pgvector"
+            "pgvector",
+            "schema-as-type",
+            "drizzle-zod"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4574,7 +4649,9 @@
           "difficulty": "application",
           "concepts": [
             "rls",
-            "pgvector"
+            "pgvector",
+            "schema-as-type",
+            "drizzle-zod"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4599,7 +4676,9 @@
           "difficulty": "analysis",
           "concepts": [
             "rls",
-            "pgvector"
+            "pgvector",
+            "schema-as-type",
+            "drizzle-zod"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4627,7 +4706,10 @@
           "difficulty": "application",
           "concepts": [
             "schema-as-type",
-            "drizzle-zod"
+            "drizzle-zod",
+            "z-infer",
+            "drizzle-types",
+            "control-vs-abstraction"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4654,7 +4736,9 @@
           "difficulty": "application",
           "concepts": [
             "rls",
-            "pgvector"
+            "pgvector",
+            "schema-as-type",
+            "drizzle-zod"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4674,7 +4758,15 @@
           },
           "lesson_ref": "L06-L07",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "schema-as-type",
+            "drizzle-zod",
+            "z-infer",
+            "drizzle-types",
+            "control-vs-abstraction",
+            "rls",
+            "pgvector"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -4708,7 +4800,9 @@
           "difficulty": "recall",
           "concepts": [
             "use-sync-external-store",
-            "react-18-state"
+            "react-18-state",
+            "immutability",
+            "concurrent-rendering"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4733,7 +4827,9 @@
           "difficulty": "comprehension",
           "concepts": [
             "use-sync-external-store",
-            "react-18-state"
+            "react-18-state",
+            "immutability",
+            "concurrent-rendering"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4757,7 +4853,9 @@
           "claim_ref": "C3",
           "difficulty": "comprehension",
           "concepts": [
-            "vite-spa"
+            "vite-spa",
+            "react-18-state",
+            "use-sync-external-store"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4782,7 +4880,9 @@
           "difficulty": "application",
           "concepts": [
             "use-sync-external-store",
-            "react-18-state"
+            "react-18-state",
+            "immutability",
+            "concurrent-rendering"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4806,7 +4906,9 @@
           "claim_ref": "C3",
           "difficulty": "application",
           "concepts": [
-            "vite-spa"
+            "vite-spa",
+            "react-18-state",
+            "use-sync-external-store"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4830,7 +4932,9 @@
           "claim_ref": "C3",
           "difficulty": "analysis",
           "concepts": [
-            "vite-spa"
+            "vite-spa",
+            "react-18-state",
+            "use-sync-external-store"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4858,7 +4962,9 @@
           "difficulty": "application",
           "concepts": [
             "use-sync-external-store",
-            "react-18-state"
+            "react-18-state",
+            "immutability",
+            "concurrent-rendering"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4885,7 +4991,9 @@
           "claim_ref": "C3",
           "difficulty": "application",
           "concepts": [
-            "vite-spa"
+            "vite-spa",
+            "react-18-state",
+            "use-sync-external-store"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4905,7 +5013,13 @@
           },
           "lesson_ref": "L08-L09",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "use-sync-external-store",
+            "react-18-state",
+            "immutability",
+            "concurrent-rendering",
+            "vite-spa"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -4938,7 +5052,10 @@
           "claim_ref": "C6",
           "difficulty": "recall",
           "concepts": [
-            "ot-vs-crdt"
+            "ot-vs-crdt",
+            "crdt",
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4962,7 +5079,10 @@
           "claim_ref": "C6",
           "difficulty": "comprehension",
           "concepts": [
-            "ot-vs-crdt"
+            "ot-vs-crdt",
+            "crdt",
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4986,7 +5106,10 @@
           "claim_ref": "C5",
           "difficulty": "comprehension",
           "concepts": [
-            "ot-vs-crdt"
+            "ot-vs-crdt",
+            "crdt",
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5010,7 +5133,10 @@
           "claim_ref": "C6",
           "difficulty": "application",
           "concepts": [
-            "lexical-yjs"
+            "lexical-yjs",
+            "crdt",
+            "yjs",
+            "ot-vs-crdt"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5034,7 +5160,10 @@
           "claim_ref": "C5",
           "difficulty": "application",
           "concepts": [
-            "lexical-yjs"
+            "lexical-yjs",
+            "crdt",
+            "yjs",
+            "ot-vs-crdt"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5058,7 +5187,10 @@
           "claim_ref": "C6",
           "difficulty": "analysis",
           "concepts": [
-            "ot-vs-crdt"
+            "ot-vs-crdt",
+            "crdt",
+            "yjs",
+            "immutability"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5085,7 +5217,10 @@
           "claim_ref": "C5",
           "difficulty": "comprehension",
           "concepts": [
-            "lexical-yjs"
+            "lexical-yjs",
+            "crdt",
+            "yjs",
+            "ot-vs-crdt"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5111,7 +5246,13 @@
           "lesson_ref": "L10-L11",
           "claim_ref": "C5",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "ot-vs-crdt",
+            "crdt",
+            "yjs",
+            "immutability",
+            "lexical-yjs"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -5130,7 +5271,13 @@
           },
           "lesson_ref": "L10-L11",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "ot-vs-crdt",
+            "crdt",
+            "yjs",
+            "immutability",
+            "lexical-yjs"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -5164,7 +5311,9 @@
           "difficulty": "recall",
           "concepts": [
             "rag-pipeline",
-            "anthropic-sdk"
+            "anthropic-sdk",
+            "pgvector",
+            "schema-as-type"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -5189,7 +5338,9 @@
           "difficulty": "comprehension",
           "concepts": [
             "rag-pipeline",
-            "anthropic-sdk"
+            "anthropic-sdk",
+            "pgvector",
+            "schema-as-type"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5214,7 +5365,9 @@
           "difficulty": "application",
           "concepts": [
             "rag-pipeline",
-            "anthropic-sdk"
+            "anthropic-sdk",
+            "pgvector",
+            "schema-as-type"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5237,7 +5390,11 @@
           "lesson_ref": "L13",
           "claim_ref": "C11",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "anthropic-sdk",
+            "control-vs-abstraction",
+            "rag-pipeline"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -5259,7 +5416,11 @@
           "lesson_ref": "L13",
           "claim_ref": "C11",
           "difficulty": "comprehension",
-          "concepts": [],
+          "concepts": [
+            "anthropic-sdk",
+            "control-vs-abstraction",
+            "rag-pipeline"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -5283,7 +5444,9 @@
           "difficulty": "analysis",
           "concepts": [
             "rag-pipeline",
-            "anthropic-sdk"
+            "anthropic-sdk",
+            "pgvector",
+            "schema-as-type"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5312,7 +5475,9 @@
           "difficulty": "application",
           "concepts": [
             "rag-pipeline",
-            "anthropic-sdk"
+            "anthropic-sdk",
+            "pgvector",
+            "schema-as-type"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5338,7 +5503,11 @@
           "lesson_ref": "L13",
           "claim_ref": "C11",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "anthropic-sdk",
+            "control-vs-abstraction",
+            "rag-pipeline"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -5357,7 +5526,11 @@
           },
           "lesson_ref": "L13",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "anthropic-sdk",
+            "control-vs-abstraction",
+            "rag-pipeline"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -5392,7 +5565,9 @@
           "concepts": [
             "security-layering",
             "jwt-auth",
-            "bcrypt"
+            "bcrypt",
+            "rls",
+            "schema-as-type"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -5418,7 +5593,9 @@
           "concepts": [
             "security-layering",
             "jwt-auth",
-            "bcrypt"
+            "bcrypt",
+            "rls",
+            "schema-as-type"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5441,7 +5618,11 @@
           "lesson_ref": "L15",
           "claim_ref": "C13",
           "difficulty": "comprehension",
-          "concepts": [],
+          "concepts": [
+            "security-layering",
+            "jwt-auth",
+            "bcrypt"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -5463,7 +5644,11 @@
           "lesson_ref": "L15",
           "claim_ref": "C13",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "security-layering",
+            "jwt-auth",
+            "bcrypt"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -5485,7 +5670,11 @@
           "lesson_ref": "L15",
           "claim_ref": "C14",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "security-layering",
+            "jwt-auth",
+            "bcrypt"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -5507,7 +5696,11 @@
           "lesson_ref": "L15",
           "claim_ref": "C14",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "security-layering",
+            "jwt-auth",
+            "bcrypt"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -5535,7 +5728,9 @@
           "concepts": [
             "security-layering",
             "jwt-auth",
-            "bcrypt"
+            "bcrypt",
+            "rls",
+            "schema-as-type"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5561,7 +5756,11 @@
           "lesson_ref": "L15",
           "claim_ref": "C13",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "security-layering",
+            "jwt-auth",
+            "bcrypt"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -5580,7 +5779,13 @@
           },
           "lesson_ref": "L14-L15",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "security-layering",
+            "jwt-auth",
+            "bcrypt",
+            "rls",
+            "schema-as-type"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -5614,7 +5819,8 @@
           "difficulty": "recall",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -5639,7 +5845,8 @@
           "difficulty": "comprehension",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5664,7 +5871,8 @@
           "difficulty": "comprehension",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5689,7 +5897,8 @@
           "difficulty": "application",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5714,7 +5923,8 @@
           "difficulty": "application",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5742,7 +5952,8 @@
           "difficulty": "application",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5770,7 +5981,8 @@
           "difficulty": "application",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5792,7 +6004,8 @@
           "difficulty": "analysis",
           "concepts": [
             "pnpm-workspaces",
-            "turborepo"
+            "turborepo",
+            "typescript-strict-mode"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,

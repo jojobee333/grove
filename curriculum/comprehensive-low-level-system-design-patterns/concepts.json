@@ -1,0 +1,1294 @@
+{
+  "slug": "comprehensive-low-level-system-design-patterns",
+  "generated": "2026-06-23",
+  "concepts": [
+    {
+      "id": "design-pressure",
+      "title": "Design Pressure",
+      "depends_on": [],
+      "introduced_in": ["L01"],
+      "reinforced_in": ["L02", "L03", "L54", "L57"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "pattern-language",
+      "title": "Pattern Language",
+      "depends_on": [],
+      "introduced_in": ["L01"],
+      "reinforced_in": ["L04", "L47"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "force-response",
+      "title": "Force-Response Model",
+      "depends_on": [],
+      "introduced_in": ["L01"],
+      "reinforced_in": ["L57"],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "volatility-pressure",
+      "title": "Volatility Pressure",
+      "depends_on": ["design-pressure"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L03", "L06", "L14", "L16"],
+      "assessment_sources": ["M01", "M02", "M03"]
+    },
+    {
+      "id": "coupling-pressure",
+      "title": "Coupling Pressure",
+      "depends_on": ["design-pressure"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L05", "L12", "L28"],
+      "assessment_sources": ["M01", "M02", "M03"]
+    },
+    {
+      "id": "runtime-variation",
+      "title": "Runtime Variation",
+      "depends_on": ["design-pressure"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L07", "L11", "L25"],
+      "assessment_sources": ["M01", "M02", "M04"]
+    },
+    {
+      "id": "coordination-pressure",
+      "title": "Coordination Pressure",
+      "depends_on": ["design-pressure"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L21"],
+      "assessment_sources": ["M01", "M04"]
+    },
+    {
+      "id": "boundary-mismatch",
+      "title": "Boundary Mismatch",
+      "depends_on": ["design-pressure"],
+      "introduced_in": ["L02"],
+      "reinforced_in": ["L12", "L36"],
+      "assessment_sources": ["M01", "M03", "M05"]
+    },
+    {
+      "id": "tipping-point",
+      "title": "Tipping Point",
+      "depends_on": ["design-pressure"],
+      "introduced_in": ["L03"],
+      "reinforced_in": ["L40", "L44"],
+      "assessment_sources": ["M01", "M06"]
+    },
+    {
+      "id": "naive-directness",
+      "title": "Naive Directness",
+      "depends_on": ["design-pressure"],
+      "introduced_in": ["L03"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "justified-indirection",
+      "title": "Justified Indirection",
+      "depends_on": ["tipping-point"],
+      "introduced_in": ["L03"],
+      "reinforced_in": ["L39", "L44"],
+      "assessment_sources": ["M01", "M06"]
+    },
+    {
+      "id": "pattern-composition",
+      "title": "Pattern Composition",
+      "depends_on": ["pattern-language"],
+      "introduced_in": ["L04"],
+      "reinforced_in": ["L17", "L32", "L47"],
+      "assessment_sources": ["M01", "M07"]
+    },
+    {
+      "id": "pattern-catalog",
+      "title": "Pattern Catalog",
+      "depends_on": [],
+      "introduced_in": ["L04"],
+      "reinforced_in": [],
+      "assessment_sources": ["M01"]
+    },
+    {
+      "id": "construction-coupling",
+      "title": "Construction Coupling",
+      "depends_on": ["coupling-pressure"],
+      "introduced_in": ["L05"],
+      "reinforced_in": ["L06", "L08", "L09", "L10"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "configuration-pressure",
+      "title": "Configuration Pressure",
+      "depends_on": ["coupling-pressure"],
+      "introduced_in": ["L05"],
+      "reinforced_in": ["L08"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "wiring-complexity",
+      "title": "Wiring Complexity",
+      "depends_on": ["coupling-pressure"],
+      "introduced_in": ["L05"],
+      "reinforced_in": ["L10"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "factory-method",
+      "title": "Factory Method Pattern",
+      "depends_on": ["construction-coupling"],
+      "introduced_in": ["L06"],
+      "reinforced_in": ["L07"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "type-deferral",
+      "title": "Type Deferral",
+      "depends_on": ["construction-coupling"],
+      "introduced_in": ["L06"],
+      "reinforced_in": ["L11"],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "creation-delegation",
+      "title": "Creation Delegation",
+      "depends_on": ["construction-coupling"],
+      "introduced_in": ["L06"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "abstract-factory",
+      "title": "Abstract Factory Pattern",
+      "depends_on": ["factory-method"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "object-family",
+      "title": "Object Family",
+      "depends_on": [],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "platform-variation",
+      "title": "Platform Variation",
+      "depends_on": ["runtime-variation"],
+      "introduced_in": ["L07"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "builder-pattern",
+      "title": "Builder Pattern",
+      "depends_on": ["construction-coupling"],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "construction-steps",
+      "title": "Construction Steps",
+      "depends_on": [],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "telescoping-constructor",
+      "title": "Telescoping Constructor Anti-Pattern",
+      "depends_on": [],
+      "introduced_in": ["L08"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "prototype-pattern",
+      "title": "Prototype Pattern",
+      "depends_on": ["construction-coupling"],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "cloning",
+      "title": "Object Cloning",
+      "depends_on": [],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "stateful-variant",
+      "title": "Stateful Variant",
+      "depends_on": [],
+      "introduced_in": ["L09"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "singleton-pattern",
+      "title": "Singleton Pattern",
+      "depends_on": ["construction-coupling"],
+      "introduced_in": ["L10"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "dependency-injection",
+      "title": "Dependency Injection",
+      "depends_on": ["wiring-complexity"],
+      "introduced_in": ["L10"],
+      "reinforced_in": ["L45"],
+      "assessment_sources": ["M02", "M08"]
+    },
+    {
+      "id": "ambient-access",
+      "title": "Ambient Access",
+      "depends_on": [],
+      "introduced_in": ["L10"],
+      "reinforced_in": ["L20", "L42", "L45"],
+      "assessment_sources": ["M02", "M04", "M06", "M08"]
+    },
+    {
+      "id": "instance-control",
+      "title": "Instance Control",
+      "depends_on": [],
+      "introduced_in": ["L10"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "plugin-pattern",
+      "title": "Plugin Pattern",
+      "depends_on": ["type-deferral"],
+      "introduced_in": ["L11"],
+      "reinforced_in": ["L49"],
+      "assessment_sources": ["M02", "M07"]
+    },
+    {
+      "id": "deployment-variability",
+      "title": "Deployment Variability",
+      "depends_on": [],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "discovery-mechanism",
+      "title": "Discovery Mechanism",
+      "depends_on": [],
+      "introduced_in": ["L11"],
+      "reinforced_in": [],
+      "assessment_sources": ["M02"]
+    },
+    {
+      "id": "boundary-coupling",
+      "title": "Boundary Coupling",
+      "depends_on": ["coupling-pressure", "boundary-mismatch"],
+      "introduced_in": ["L12"],
+      "reinforced_in": ["L13", "L14", "L15", "L18", "L20", "L33", "L34", "L35", "L38"],
+      "assessment_sources": ["M03", "M05"]
+    },
+    {
+      "id": "interface-mismatch",
+      "title": "Interface Mismatch",
+      "depends_on": ["boundary-coupling"],
+      "introduced_in": ["L12"],
+      "reinforced_in": ["L13"],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "selective-decoupling",
+      "title": "Selective Decoupling",
+      "depends_on": ["boundary-coupling"],
+      "introduced_in": ["L12"],
+      "reinforced_in": ["L15", "L35"],
+      "assessment_sources": ["M03", "M05"]
+    },
+    {
+      "id": "adapter-pattern",
+      "title": "Adapter Pattern",
+      "depends_on": ["interface-mismatch"],
+      "introduced_in": ["L13"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "interface-translation",
+      "title": "Interface Translation",
+      "depends_on": [],
+      "introduced_in": ["L13"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "legacy-integration",
+      "title": "Legacy Integration",
+      "depends_on": [],
+      "introduced_in": ["L13"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "bridge-pattern",
+      "title": "Bridge Pattern",
+      "depends_on": ["boundary-coupling"],
+      "introduced_in": ["L14"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "abstraction-implementation-split",
+      "title": "Abstraction-Implementation Split",
+      "depends_on": [],
+      "introduced_in": ["L14"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "independent-variation",
+      "title": "Independent Variation",
+      "depends_on": [],
+      "introduced_in": ["L14"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "facade-pattern",
+      "title": "Facade Pattern",
+      "depends_on": ["boundary-coupling"],
+      "introduced_in": ["L15"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "subsystem-simplification",
+      "title": "Subsystem Simplification",
+      "depends_on": [],
+      "introduced_in": ["L15"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "interface-stability",
+      "title": "Interface Stability",
+      "depends_on": [],
+      "introduced_in": ["L15"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "decorator-pattern",
+      "title": "Decorator Pattern",
+      "depends_on": ["volatility-pressure"],
+      "introduced_in": ["L16"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "dynamic-extension",
+      "title": "Dynamic Extension",
+      "depends_on": [],
+      "introduced_in": ["L16"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "open-closed-principle",
+      "title": "Open-Closed Principle",
+      "depends_on": [],
+      "introduced_in": ["L16"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "composite-pattern",
+      "title": "Composite Pattern",
+      "depends_on": ["pattern-composition"],
+      "introduced_in": ["L17"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "part-whole-hierarchy",
+      "title": "Part-Whole Hierarchy",
+      "depends_on": [],
+      "introduced_in": ["L17"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "recursive-composition",
+      "title": "Recursive Composition",
+      "depends_on": [],
+      "introduced_in": ["L17"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "proxy-pattern",
+      "title": "Proxy Pattern",
+      "depends_on": ["boundary-coupling"],
+      "introduced_in": ["L18"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "lazy-loading",
+      "title": "Lazy Loading",
+      "depends_on": [],
+      "introduced_in": ["L18"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "access-control",
+      "title": "Access Control",
+      "depends_on": [],
+      "introduced_in": ["L18"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "remote-proxy",
+      "title": "Remote Proxy",
+      "depends_on": [],
+      "introduced_in": ["L18"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "flyweight-pattern",
+      "title": "Flyweight Pattern",
+      "depends_on": [],
+      "introduced_in": ["L19"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "intrinsic-extrinsic-state",
+      "title": "Intrinsic vs Extrinsic State",
+      "depends_on": [],
+      "introduced_in": ["L19"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "sharing-optimization",
+      "title": "Sharing Optimization",
+      "depends_on": [],
+      "introduced_in": ["L19"],
+      "reinforced_in": [],
+      "assessment_sources": ["M03"]
+    },
+    {
+      "id": "service-locator",
+      "title": "Service Locator",
+      "depends_on": ["ambient-access"],
+      "introduced_in": ["L20"],
+      "reinforced_in": ["L45", "L49"],
+      "assessment_sources": ["M04", "M08"]
+    },
+    {
+      "id": "ambient-service",
+      "title": "Ambient Service",
+      "depends_on": [],
+      "introduced_in": ["L20"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "dependency-hiding",
+      "title": "Dependency Hiding",
+      "depends_on": [],
+      "introduced_in": ["L20"],
+      "reinforced_in": ["L42"],
+      "assessment_sources": ["M04", "M06"]
+    },
+    {
+      "id": "coordination-complexity",
+      "title": "Coordination Complexity",
+      "depends_on": ["coordination-pressure"],
+      "introduced_in": ["L21"],
+      "reinforced_in": ["L22", "L23", "L24", "L27", "L28", "L34", "L37"],
+      "assessment_sources": ["M04", "M05"]
+    },
+    {
+      "id": "temporal-coupling",
+      "title": "Temporal Coupling",
+      "depends_on": [],
+      "introduced_in": ["L21"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "behavioral-variation",
+      "title": "Behavioral Variation",
+      "depends_on": [],
+      "introduced_in": ["L21"],
+      "reinforced_in": ["L24", "L25", "L26", "L31"],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "command-pattern",
+      "title": "Command Pattern",
+      "depends_on": ["coordination-complexity"],
+      "introduced_in": ["L22"],
+      "reinforced_in": ["L48"],
+      "assessment_sources": ["M04", "M07"]
+    },
+    {
+      "id": "request-encapsulation",
+      "title": "Request Encapsulation",
+      "depends_on": [],
+      "introduced_in": ["L22"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "undo-redo",
+      "title": "Undo/Redo",
+      "depends_on": [],
+      "introduced_in": ["L22"],
+      "reinforced_in": ["L30"],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "deferred-execution",
+      "title": "Deferred Execution",
+      "depends_on": [],
+      "introduced_in": ["L22"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "observer-pattern",
+      "title": "Observer Pattern",
+      "depends_on": ["coordination-complexity"],
+      "introduced_in": ["L23"],
+      "reinforced_in": ["L48"],
+      "assessment_sources": ["M04", "M07"]
+    },
+    {
+      "id": "publish-subscribe",
+      "title": "Publish-Subscribe",
+      "depends_on": [],
+      "introduced_in": ["L23"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "event-notification",
+      "title": "Event Notification",
+      "depends_on": [],
+      "introduced_in": ["L23"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "coupling-via-notification",
+      "title": "Coupling via Notification",
+      "depends_on": [],
+      "introduced_in": ["L23"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "state-pattern",
+      "title": "State Pattern",
+      "depends_on": ["behavioral-variation", "coordination-complexity"],
+      "introduced_in": ["L24"],
+      "reinforced_in": ["L30", "L48"],
+      "assessment_sources": ["M04", "M07"]
+    },
+    {
+      "id": "finite-state-machine",
+      "title": "Finite State Machine",
+      "depends_on": [],
+      "introduced_in": ["L24"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "state-explosion",
+      "title": "State Explosion",
+      "depends_on": [],
+      "introduced_in": ["L24"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "strategy-pattern",
+      "title": "Strategy Pattern",
+      "depends_on": ["behavioral-variation", "runtime-variation"],
+      "introduced_in": ["L25"],
+      "reinforced_in": ["L49"],
+      "assessment_sources": ["M04", "M07"]
+    },
+    {
+      "id": "algorithm-family",
+      "title": "Algorithm Family",
+      "depends_on": [],
+      "introduced_in": ["L25"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "runtime-algorithm-selection",
+      "title": "Runtime Algorithm Selection",
+      "depends_on": [],
+      "introduced_in": ["L25"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "template-method",
+      "title": "Template Method Pattern",
+      "depends_on": ["behavioral-variation"],
+      "introduced_in": ["L26"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "algorithm-skeleton",
+      "title": "Algorithm Skeleton",
+      "depends_on": [],
+      "introduced_in": ["L26"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "hook-methods",
+      "title": "Hook Methods",
+      "depends_on": [],
+      "introduced_in": ["L26"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "chain-of-responsibility",
+      "title": "Chain of Responsibility Pattern",
+      "depends_on": ["coordination-complexity"],
+      "introduced_in": ["L27"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "handler-chain",
+      "title": "Handler Chain",
+      "depends_on": [],
+      "introduced_in": ["L27"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "request-propagation",
+      "title": "Request Propagation",
+      "depends_on": [],
+      "introduced_in": ["L27"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "mediator-pattern",
+      "title": "Mediator Pattern",
+      "depends_on": ["coordination-complexity", "coupling-pressure"],
+      "introduced_in": ["L28"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "centralized-control",
+      "title": "Centralized Control",
+      "depends_on": [],
+      "introduced_in": ["L28"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "many-to-many-coupling",
+      "title": "Many-to-Many Coupling",
+      "depends_on": [],
+      "introduced_in": ["L28"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "iterator-pattern",
+      "title": "Iterator Pattern",
+      "depends_on": [],
+      "introduced_in": ["L29"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "sequential-access",
+      "title": "Sequential Access",
+      "depends_on": [],
+      "introduced_in": ["L29"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "collection-abstraction",
+      "title": "Collection Abstraction",
+      "depends_on": [],
+      "introduced_in": ["L29"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "memento-pattern",
+      "title": "Memento Pattern",
+      "depends_on": ["undo-redo", "state-pattern"],
+      "introduced_in": ["L30"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "state-capture",
+      "title": "State Capture",
+      "depends_on": [],
+      "introduced_in": ["L30"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "encapsulation-preservation",
+      "title": "Encapsulation Preservation",
+      "depends_on": [],
+      "introduced_in": ["L30"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "visitor-pattern",
+      "title": "Visitor Pattern",
+      "depends_on": ["behavioral-variation"],
+      "introduced_in": ["L31"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "double-dispatch",
+      "title": "Double Dispatch",
+      "depends_on": [],
+      "introduced_in": ["L31"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "operation-extensibility",
+      "title": "Operation Extensibility",
+      "depends_on": [],
+      "introduced_in": ["L31"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "interpreter-pattern",
+      "title": "Interpreter Pattern",
+      "depends_on": ["pattern-composition"],
+      "introduced_in": ["L32"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "grammar-representation",
+      "title": "Grammar Representation",
+      "depends_on": [],
+      "introduced_in": ["L32"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "dsl-implementation",
+      "title": "DSL Implementation",
+      "depends_on": [],
+      "introduced_in": ["L32"],
+      "reinforced_in": [],
+      "assessment_sources": ["M04"]
+    },
+    {
+      "id": "domain-logic",
+      "title": "Domain Logic Patterns",
+      "depends_on": ["boundary-coupling"],
+      "introduced_in": ["L33"],
+      "reinforced_in": ["L41"],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "transaction-script",
+      "title": "Transaction Script",
+      "depends_on": [],
+      "introduced_in": ["L33"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "domain-model",
+      "title": "Domain Model",
+      "depends_on": [],
+      "introduced_in": ["L33"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "anemic-model",
+      "title": "Anemic Domain Model",
+      "depends_on": [],
+      "introduced_in": ["L33"],
+      "reinforced_in": ["L41"],
+      "assessment_sources": ["M05", "M06"]
+    },
+    {
+      "id": "service-layer",
+      "title": "Service Layer Pattern",
+      "depends_on": ["boundary-coupling", "coordination-complexity"],
+      "introduced_in": ["L34"],
+      "reinforced_in": ["L46"],
+      "assessment_sources": ["M05", "M07"]
+    },
+    {
+      "id": "application-boundary",
+      "title": "Application Boundary",
+      "depends_on": [],
+      "introduced_in": ["L34"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "use-case-coordination",
+      "title": "Use Case Coordination",
+      "depends_on": [],
+      "introduced_in": ["L34"],
+      "reinforced_in": ["L37"],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "repository-pattern",
+      "title": "Repository Pattern",
+      "depends_on": ["boundary-coupling", "selective-decoupling"],
+      "introduced_in": ["L35"],
+      "reinforced_in": ["L36", "L46"],
+      "assessment_sources": ["M05", "M07"]
+    },
+    {
+      "id": "query-abstraction",
+      "title": "Query Abstraction",
+      "depends_on": [],
+      "introduced_in": ["L35"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "persistence-ignorance",
+      "title": "Persistence Ignorance",
+      "depends_on": [],
+      "introduced_in": ["L35"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "data-mapper",
+      "title": "Data Mapper Pattern",
+      "depends_on": ["repository-pattern", "boundary-mismatch"],
+      "introduced_in": ["L36"],
+      "reinforced_in": ["L46"],
+      "assessment_sources": ["M05", "M07"]
+    },
+    {
+      "id": "schema-independence",
+      "title": "Schema Independence",
+      "depends_on": [],
+      "introduced_in": ["L36"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "impedance-mismatch",
+      "title": "Impedance Mismatch",
+      "depends_on": [],
+      "introduced_in": ["L36"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "unit-of-work",
+      "title": "Unit of Work Pattern",
+      "depends_on": ["coordination-complexity", "use-case-coordination"],
+      "introduced_in": ["L37"],
+      "reinforced_in": ["L46"],
+      "assessment_sources": ["M05", "M07"]
+    },
+    {
+      "id": "transaction-coordination",
+      "title": "Transaction Coordination",
+      "depends_on": [],
+      "introduced_in": ["L37"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "change-tracking",
+      "title": "Change Tracking",
+      "depends_on": [],
+      "introduced_in": ["L37"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "special-case",
+      "title": "Special Case Pattern",
+      "depends_on": ["boundary-coupling"],
+      "introduced_in": ["L38"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "null-object",
+      "title": "Null Object Pattern",
+      "depends_on": [],
+      "introduced_in": ["L38"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "edge-case-isolation",
+      "title": "Edge Case Isolation",
+      "depends_on": [],
+      "introduced_in": ["L38"],
+      "reinforced_in": [],
+      "assessment_sources": ["M05"]
+    },
+    {
+      "id": "indirection-cost",
+      "title": "Indirection Cost",
+      "depends_on": ["justified-indirection"],
+      "introduced_in": ["L39"],
+      "reinforced_in": ["L53"],
+      "assessment_sources": ["M06", "M09"]
+    },
+    {
+      "id": "abstraction-penalty",
+      "title": "Abstraction Penalty",
+      "depends_on": [],
+      "introduced_in": ["L39"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "premature-abstraction",
+      "title": "Premature Abstraction",
+      "depends_on": [],
+      "introduced_in": ["L39"],
+      "reinforced_in": ["L40", "L50"],
+      "assessment_sources": ["M06", "M07"]
+    },
+    {
+      "id": "premature-pattern",
+      "title": "Premature Pattern Application",
+      "depends_on": ["premature-abstraction", "tipping-point"],
+      "introduced_in": ["L40"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "speculative-flexibility",
+      "title": "Speculative Flexibility",
+      "depends_on": [],
+      "introduced_in": ["L40"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "yagni",
+      "title": "YAGNI (You Aren't Gonna Need It)",
+      "depends_on": [],
+      "introduced_in": ["L40"],
+      "reinforced_in": ["L44"],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "anemic-domain-anti-pattern",
+      "title": "Anemic Domain Model Anti-Pattern",
+      "depends_on": ["anemic-model", "domain-logic"],
+      "introduced_in": ["L41"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "behavioral-hollowness",
+      "title": "Behavioral Hollowness",
+      "depends_on": [],
+      "introduced_in": ["L41"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "singleton-misuse",
+      "title": "Singleton Misuse",
+      "depends_on": ["ambient-access", "dependency-hiding"],
+      "introduced_in": ["L42"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "global-state-hazard",
+      "title": "Global State Hazard",
+      "depends_on": [],
+      "introduced_in": ["L42"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "pattern-obsolescence",
+      "title": "Pattern Obsolescence",
+      "depends_on": [],
+      "introduced_in": ["L43"],
+      "reinforced_in": ["L46"],
+      "assessment_sources": ["M06", "M08"]
+    },
+    {
+      "id": "language-workaround",
+      "title": "Language Workaround",
+      "depends_on": [],
+      "introduced_in": ["L43"],
+      "reinforced_in": ["L46"],
+      "assessment_sources": ["M06", "M08"]
+    },
+    {
+      "id": "first-class-functions",
+      "title": "First-Class Functions",
+      "depends_on": [],
+      "introduced_in": ["L43"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "simplicity-threshold",
+      "title": "Simplicity Threshold",
+      "depends_on": ["yagni", "tipping-point", "justified-indirection"],
+      "introduced_in": ["L44"],
+      "reinforced_in": [],
+      "assessment_sources": ["M06"]
+    },
+    {
+      "id": "pattern-justification-heuristic",
+      "title": "Pattern Justification Heuristic",
+      "depends_on": [],
+      "introduced_in": ["L44"],
+      "reinforced_in": ["L54"],
+      "assessment_sources": ["M06", "M10"]
+    },
+    {
+      "id": "pattern-responsibility",
+      "title": "Pattern Responsibility",
+      "depends_on": ["pattern-composition", "pattern-language"],
+      "introduced_in": ["L47"],
+      "reinforced_in": [],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "composition-coherence",
+      "title": "Composition Coherence",
+      "depends_on": [],
+      "introduced_in": ["L47"],
+      "reinforced_in": ["L46", "L48", "L49", "L50", "L52", "L55", "L56"],
+      "assessment_sources": ["M07", "M09", "M10"]
+    },
+    {
+      "id": "accidental-complexity",
+      "title": "Accidental Complexity",
+      "depends_on": [],
+      "introduced_in": ["L47"],
+      "reinforced_in": ["L50"],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "enterprise-pattern-stack",
+      "title": "Enterprise Pattern Stack",
+      "depends_on": ["service-layer", "repository-pattern", "data-mapper", "unit-of-work", "composition-coherence"],
+      "introduced_in": ["L46"],
+      "reinforced_in": ["L55"],
+      "assessment_sources": ["M07", "M10"]
+    },
+    {
+      "id": "layered-architecture",
+      "title": "Layered Architecture",
+      "depends_on": [],
+      "introduced_in": ["L46"],
+      "reinforced_in": [],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "workflow-pattern-stack",
+      "title": "Workflow Pattern Stack",
+      "depends_on": ["command-pattern", "state-pattern", "observer-pattern", "composition-coherence"],
+      "introduced_in": ["L48"],
+      "reinforced_in": ["L56"],
+      "assessment_sources": ["M07", "M10"]
+    },
+    {
+      "id": "event-driven-architecture",
+      "title": "Event-Driven Architecture",
+      "depends_on": [],
+      "introduced_in": ["L48"],
+      "reinforced_in": [],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "plugin-pattern-stack",
+      "title": "Plugin Pattern Stack",
+      "depends_on": ["plugin-pattern", "service-locator", "strategy-pattern", "composition-coherence"],
+      "introduced_in": ["L49"],
+      "reinforced_in": [],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "extensibility-architecture",
+      "title": "Extensibility Architecture",
+      "depends_on": [],
+      "introduced_in": ["L49"],
+      "reinforced_in": [],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "composition-anti-pattern",
+      "title": "Composition Anti-Pattern",
+      "depends_on": ["accidental-complexity", "premature-abstraction"],
+      "introduced_in": ["L50"],
+      "reinforced_in": [],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "competing-abstractions",
+      "title": "Competing Abstractions",
+      "depends_on": [],
+      "introduced_in": ["L50"],
+      "reinforced_in": [],
+      "assessment_sources": ["M07"]
+    },
+    {
+      "id": "di-vs-locator",
+      "title": "DI vs Service Locator Debate",
+      "depends_on": ["dependency-injection", "service-locator", "ambient-access"],
+      "introduced_in": ["L45"],
+      "reinforced_in": [],
+      "assessment_sources": ["M08"]
+    },
+    {
+      "id": "dependency-visibility",
+      "title": "Dependency Visibility",
+      "depends_on": [],
+      "introduced_in": ["L45"],
+      "reinforced_in": [],
+      "assessment_sources": ["M08"]
+    },
+    {
+      "id": "wiring-tradeoff",
+      "title": "Wiring Tradeoff",
+      "depends_on": [],
+      "introduced_in": ["L45"],
+      "reinforced_in": [],
+      "assessment_sources": ["M08"]
+    },
+    {
+      "id": "pattern-endurance",
+      "title": "Pattern Endurance",
+      "depends_on": ["pattern-obsolescence", "language-workaround"],
+      "introduced_in": ["L46"],
+      "reinforced_in": [],
+      "assessment_sources": ["M08"]
+    },
+    {
+      "id": "implementation-form-vs-problem",
+      "title": "Implementation Form vs Problem",
+      "depends_on": [],
+      "introduced_in": ["L46"],
+      "reinforced_in": [],
+      "assessment_sources": ["M08"]
+    },
+    {
+      "id": "threshold-uncertainty",
+      "title": "Threshold Uncertainty",
+      "depends_on": ["indirection-cost", "pattern-justification-heuristic"],
+      "introduced_in": ["L53"],
+      "reinforced_in": [],
+      "assessment_sources": ["M09"]
+    },
+    {
+      "id": "context-dependent-justification",
+      "title": "Context-Dependent Justification",
+      "depends_on": [],
+      "introduced_in": ["L53"],
+      "reinforced_in": [],
+      "assessment_sources": ["M09"]
+    },
+    {
+      "id": "domain-coverage-gap",
+      "title": "Domain Coverage Gap",
+      "depends_on": ["composition-coherence"],
+      "introduced_in": ["L51"],
+      "reinforced_in": [],
+      "assessment_sources": ["M09"]
+    },
+    {
+      "id": "case-study-limits",
+      "title": "Case Study Limits",
+      "depends_on": [],
+      "introduced_in": ["L51"],
+      "reinforced_in": [],
+      "assessment_sources": ["M09"]
+    },
+    {
+      "id": "pressure-first-framework",
+      "title": "Pressure-First Framework",
+      "depends_on": ["design-pressure", "pattern-justification-heuristic", "composition-coherence"],
+      "introduced_in": ["L54"],
+      "reinforced_in": ["L55", "L56", "L57"],
+      "assessment_sources": ["M10"]
+    },
+    {
+      "id": "pattern-selection-process",
+      "title": "Pattern Selection Process",
+      "depends_on": [],
+      "introduced_in": ["L54"],
+      "reinforced_in": [],
+      "assessment_sources": ["M10"]
+    },
+    {
+      "id": "case-study-ecommerce",
+      "title": "E-commerce Case Study",
+      "depends_on": ["pressure-first-framework", "enterprise-pattern-stack", "composition-coherence"],
+      "introduced_in": ["L55"],
+      "reinforced_in": [],
+      "assessment_sources": ["M10"]
+    },
+    {
+      "id": "case-study-editor",
+      "title": "Text Editor Case Study",
+      "depends_on": ["pressure-first-framework", "workflow-pattern-stack", "composition-coherence"],
+      "introduced_in": ["L56"],
+      "reinforced_in": [],
+      "assessment_sources": ["M10"]
+    },
+    {
+      "id": "design-judgment",
+      "title": "Design Judgment",
+      "depends_on": ["pressure-first-framework", "force-response"],
+      "introduced_in": ["L57"],
+      "reinforced_in": [],
+      "assessment_sources": ["M10"]
+    },
+    {
+      "id": "pattern-mastery",
+      "title": "Pattern Mastery",
+      "depends_on": [],
+      "introduced_in": ["L57"],
+      "reinforced_in": [],
+      "assessment_sources": ["M10"]
+    }
+  ]
+}

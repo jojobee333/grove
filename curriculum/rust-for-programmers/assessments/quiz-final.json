@@ -1,0 +1,393 @@
+{
+  "id": "quiz-final",
+  "type": "final",
+  "title": "Rust for Programmers — Final Assessment",
+  "generated": "2026-06-18",
+  "passing_score": 75,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L00",
+      "claim_ref": "C1",
+      "question": "What was Rust built to solve?",
+      "options": {
+        "A": "Web development",
+        "B": "The tradeoff between speed/control (C/C++) and safety (managed languages) — achieving both through compile-time guarantees",
+        "C": "Mobile apps",
+        "D": "Data science"
+      },
+      "correct": "B",
+      "explanation": "Rust was built to solve the decades-old tradeoff: C/C++ give raw control but allow memory bugs; managed languages are safe but add GC cost. Rust achieves both through compile-time type system guarantees. (C1, L00)"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "question": "What are the three ownership rules?",
+      "options": {
+        "A": "No rules",
+        "B": "(1) Each value has exactly one owner, (2) Only one owner at a time, (3) When owner goes out of scope, value is dropped",
+        "C": "Manual memory management",
+        "D": "Garbage collection"
+      },
+      "correct": "B",
+      "explanation": "The three ownership rules: (1) Each value has exactly one owner. (2) There can only be one owner at a time. (3) When the owner goes out of scope, the value is dropped. (C2, L04)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L12",
+      "claim_ref": "C3",
+      "question": "What is Option<T>?",
+      "options": {
+        "A": "A hash map",
+        "B": "Rust's null alternative — enum with Some(T) or None; type system forces you to handle absence",
+        "C": "A string type",
+        "D": "A thread"
+      },
+      "correct": "B",
+      "explanation": "Option<T>: Rust's null alternative. Enum with Some(T) (value present) or None (no value). Type system forces you to handle absence before using the value. Eliminates null pointer exceptions. (C3, L12)"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L19",
+      "claim_ref": "C3",
+      "question": "What is monomorphization?",
+      "options": {
+        "A": "Runtime polymorphism",
+        "B": "Compiler generates specialized code for each concrete type used with generics — zero-cost abstraction",
+        "C": "Type erasure",
+        "D": "Dynamic dispatch"
+      },
+      "correct": "B",
+      "explanation": "Monomorphization: compiler generates specialized code for each concrete type used with generics. Zero-cost abstraction — no runtime overhead. (C3, L19)"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L27",
+      "claim_ref": "C7",
+      "question": "What is Arc<Mutex<T>>?",
+      "options": {
+        "A": "Single-threaded only",
+        "B": "Standard pattern for shared mutable state across threads — Arc for ownership, Mutex for exclusive access",
+        "C": "No synchronization",
+        "D": "Read-only"
+      },
+      "correct": "B",
+      "explanation": "Arc<Mutex<T>>: standard pattern for shared mutable state across threads. Arc provides thread-safe shared ownership, Mutex provides safe exclusive access. (C7, L27)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "question": "What are the two borrowing rules?",
+      "options": {
+        "A": "No rules",
+        "B": "(1) Either one &mut OR any number of &T (never both), (2) References must always point to valid data",
+        "C": "Unlimited borrows",
+        "D": "Only mutable"
+      },
+      "correct": "B",
+      "explanation": "Two borrowing rules: (1) At any time, either one &mut OR any number of &T, never both simultaneously. (2) References must always point to valid data (no dangling). (C2, L05)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "question": "Why prefer &str over &String for function parameters?",
+      "options": {
+        "A": "&String is better",
+        "B": "&str accepts both &String (via deref coercion) and &str callers — more flexible, idiomatic",
+        "C": "No difference",
+        "D": "Performance only"
+      },
+      "correct": "B",
+      "explanation": "Prefer &str for read-only parameters: accepts both &String callers (via deref coercion) and &str callers. More flexible and idiomatic than &String. (C2, L06)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "question": "What does 'exhaustive' mean for match expressions?",
+      "options": {
+        "A": "Optional coverage",
+        "B": "Must handle every case — if you add a new variant and forget to update match, compile error",
+        "C": "Partial matching",
+        "D": "No checking"
+      },
+      "correct": "B",
+      "explanation": "match is exhaustive: must handle every enum variant. If you add a new variant and forget to update the match, compiler error. Turns missed cases from runtime bugs to compile errors. (C3, L11)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L14",
+      "claim_ref": "C1",
+      "question": "What is the entry API pattern for word counting?",
+      "options": {
+        "A": "Always overwrite",
+        "B": "`map.entry(word).or_insert(0)` returns mutable reference — inserts 0 if absent, then increment: `*count += 1`",
+        "C": "Manual checking",
+        "D": "No pattern"
+      },
+      "correct": "B",
+      "explanation": "Entry API word counting: `let count = map.entry(word).or_insert(0); *count += 1;`. Returns mutable reference to value, inserts 0 if key absent. Idiomatic pattern. (C1, L14)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "question": "What is lifetime elision?",
+      "options": {
+        "A": "Manual annotation",
+        "B": "Compiler infers lifetimes automatically using elision rules — no explicit annotations needed for common cases",
+        "C": "No lifetimes",
+        "D": "Runtime checking"
+      },
+      "correct": "B",
+      "explanation": "Lifetime elision: compiler infers lifetimes automatically using elision rules. No explicit annotations needed for common cases: single reference input, &self methods. Vast majority of code doesn't need annotations. (C5, L21)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L24",
+      "claim_ref": "C6",
+      "question": "What does 'lazy evaluation' mean for iterators?",
+      "options": {
+        "A": "Always slow",
+        "B": "Iterator adapters (map, filter) do no work until a consuming adapter (collect, sum) is called",
+        "C": "Immediate evaluation",
+        "D": "No evaluation"
+      },
+      "correct": "B",
+      "explanation": "Lazy evaluation: iterator adapters (map, filter) do no work until consuming adapter (collect, sum) is called. Builds description first, evaluates when consumed. No intermediate allocations. (C6, L24)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L26",
+      "claim_ref": "C7",
+      "question": "What happens to a channel receiver when all transmitters are dropped?",
+      "options": {
+        "A": "Blocks forever",
+        "B": "Receiver iteration ends — `for received in rx` loop terminates",
+        "C": "Runtime error",
+        "D": "Nothing"
+      },
+      "correct": "B",
+      "explanation": "When all transmitters are dropped, receiver iteration ends. `for received in rx` loop terminates. `recv()` returns Err indicating channel closed. (C7, L26)"
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "question": "Code: `let x = 5; x = 6;` — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: cannot assign twice to immutable variable; need `let mut x = 5;`",
+        "C": "Runtime error",
+        "D": "Undefined behavior"
+      },
+      "correct": "B",
+      "explanation": "Compile error: variables are immutable by default. `let x = 5;` cannot be reassigned. Need `let mut x = 5; x = 6;` for mutation. (C1, L02)"
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "question": "Code: `let s1 = String::from(\"hello\"); let s2 = s1; println!(\"{s1}\");` — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: value borrowed after move; s1 was moved to s2",
+        "C": "Runtime error",
+        "D": "Undefined"
+      },
+      "correct": "B",
+      "explanation": "Compile error: 'value borrowed after move'. `let s2 = s1;` moves ownership from s1 to s2. s1 is no longer valid. Can't use s1 after the move. (C2, L04)"
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "question": "Define enum Coin with variants Penny, Nickel. How to instantiate Nickel?",
+      "options": {
+        "A": "Nickel",
+        "B": "`Coin::Nickel` — use enum name prefix",
+        "C": "new Coin(Nickel)",
+        "D": "Coin.Nickel"
+      },
+      "correct": "B",
+      "explanation": "Instantiate enum variant: `Coin::Nickel` — use enum name as namespace prefix. Example: `enum Coin { Penny, Nickel }; let c = Coin::Nickel;`. (C3, L10)"
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L13",
+      "claim_ref": "C1",
+      "question": "Code: `let v = vec![1, 2, 3]; let x = v.pop();` — what is x?",
+      "options": {
+        "A": "3",
+        "B": "`Some(3)` — pop returns Option<T>, Some if vec non-empty, None if empty",
+        "C": "None",
+        "D": "Compile error"
+      },
+      "correct": "B",
+      "explanation": "`.pop()` returns `Option<T>`: `Some(last_element)` if vec non-empty, `None` if empty. Example: `vec![1,2,3].pop()` → `Some(3)`. (C1, L13)"
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L20",
+      "claim_ref": "C3",
+      "question": "What does `fn notify(item: &impl Summary)` accept?",
+      "options": {
+        "A": "Only Summary trait",
+        "B": "Any type that implements Summary trait — static dispatch",
+        "C": "Nothing",
+        "D": "Only strings"
+      },
+      "correct": "B",
+      "explanation": "`fn notify(item: &impl Summary)`: accepts any type that implements Summary trait. Static dispatch — compiler generates specialized code for each concrete type. (C3, L20)"
+    },
+    {
+      "id": "Q18",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L22",
+      "claim_ref": "C6",
+      "question": "Code: `let threshold = 5; let f = |x| x > threshold;` — will this compile?",
+      "options": {
+        "A": "No",
+        "B": "Yes — closure captures 'threshold' from surrounding scope",
+        "C": "Runtime error",
+        "D": "Undefined"
+      },
+      "correct": "B",
+      "explanation": "Yes — closure captures 'threshold' from surrounding scope automatically. Regular functions cannot capture environment. This is the key advantage of closures. (C6, L22)"
+    },
+    {
+      "id": "Q19",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L25",
+      "claim_ref": "C7",
+      "question": "Code: `let data = vec![1,2,3]; thread::spawn(|| println!(\"{data:?}\"));` — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: needs `move` to transfer ownership: `thread::spawn(move || ...)`",
+        "C": "Runtime error",
+        "D": "Undefined"
+      },
+      "correct": "B",
+      "explanation": "Compile error: closure may outlive current function but borrows `data`. Fix: `thread::spawn(move || ...)` — transfers ownership to thread. (C7, L25)"
+    },
+    {
+      "id": "Q20",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L00",
+      "claim_ref": "C1",
+      "question": "When would you NOT choose Rust?",
+      "options": {
+        "A": "Systems programming",
+        "B": "Rapid prototyping, throwaway scripts, simple CRUD apps where type/memory safety overhead doesn't justify benefit",
+        "C": "Performance-critical services",
+        "D": "Concurrent code"
+      },
+      "correct": "B",
+      "explanation": "Don't choose Rust for: rapid prototyping (borrow checker slows iteration), throwaway scripts, simple CRUD apps. Rust shines for systems programming, performance-critical services, safe concurrency. (C1, L00)"
+    },
+    {
+      "id": "Q21",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L05",
+      "claim_ref": "C4",
+      "question": "How does the borrow checker prevent data races at compile time?",
+      "options": {
+        "A": "Runtime checks",
+        "B": "Enforces: either one &mut (single writer) OR any number of &T (multiple readers) — never both; prevents simultaneous read/write",
+        "C": "Locking",
+        "D": "No prevention"
+      },
+      "correct": "B",
+      "explanation": "Borrow checker prevents data races: enforces either one &mut (single writer) OR any number of &T (multiple readers) at compile time. Never both — prevents read during write (data race). (C4, L05)"
+    },
+    {
+      "id": "Q22",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "question": "What is the key advantage of exhaustive pattern matching for long-term maintenance?",
+      "options": {
+        "A": "Faster execution",
+        "B": "When you add a new enum variant, every match expression that doesn't handle it becomes a compile error — forces update across codebase",
+        "C": "Shorter code",
+        "D": "No advantage"
+      },
+      "correct": "B",
+      "explanation": "Exhaustive matching: when you add a new enum variant, every match that doesn't handle it becomes a compile error. Forces you to update all handling sites. Prevents 'forgot to update' runtime bugs. (C3, L11)"
+    },
+    {
+      "id": "Q23",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L24",
+      "claim_ref": "C6",
+      "question": "Why are Rust iterator chains zero-cost abstractions?",
+      "options": {
+        "A": "Always slower",
+        "B": "Compiler optimizes iterator chains into single efficient loop — no intermediate allocations, same machine code as hand-written loops",
+        "C": "Runtime overhead",
+        "D": "No optimization"
+      },
+      "correct": "B",
+      "explanation": "Zero-cost abstractions: compiler optimizes iterator chains into single efficient loop. No intermediate allocations (lazy evaluation), same machine code as hand-written loops. Expressive without performance penalty. (C6, L24)"
+    },
+    {
+      "id": "Q24",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L27",
+      "claim_ref": "C7",
+      "question": "What is the key strategy to avoid deadlocks with multiple Mutexes?",
+      "options": {
+        "A": "Use more locks",
+        "B": "Acquire locks in consistent order across all threads — hold locks for minimum time; never acquire lock B while holding lock A unless all code does so in same order",
+        "C": "Random order",
+        "D": "Never release locks"
+      },
+      "correct": "B",
+      "explanation": "Avoid deadlocks: (1) Acquire locks in consistent order across all threads, (2) Hold locks for minimum time, (3) Never acquire lock B while holding lock A unless all code does so in same order. (C7, L27)"
+    }
+  ]
+}

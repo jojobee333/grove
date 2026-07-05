@@ -19,7 +19,7 @@ This is why the highest-leverage investment in a security career is not memorizi
 
 You are learning security to apply it practically — to diagnose systems, find weaknesses, and build defenses that hold up under real attack. A practitioner who has only memorized attacks is fragile: the moment an attacker uses a technique that is not on the list, the practitioner has no tools to respond. A practitioner who has internalized the "how could this be abused?" question can reason about systems they have never seen before.
 
-Every lesson in this course uses that question as its starting point. You will read how a protocol works, identify the design decision that made it useful, and then ask: what happens if a participant does not cooperate with that design decision? The answer is always an attack. This is not a coincidence — it is the structure of how attacks work. Understanding it at this level means you can derive the attack from the specification, not just recognize it from a CVE database.
+Every lesson in this course uses that question as its starting point. You will read how a protocol works, identify the design decision that made it useful, and then ask: what happens if a participant does not cooperate with that design decision? The answer is always an attack. This is not a coincidence — it is the structure of how attacks work. Understanding it at this level means you can derive the attack from the specification, not just recognize it from a CVE (Common Vulnerabilities and Exposures) database.
 
 ## A concrete example
 
@@ -31,7 +31,7 @@ Notice that every single bypass is derivable from the system's design without sp
 
 This is exactly how network protocol attacks work, how operating system vulnerabilities work, and how application security vulnerabilities work. The "lock" in each case is a design assumption. The attack is what happens when that assumption is violated.
 
-**Example 2 — digital equivalent**: A website login form is designed to accept a username and password, look up the username in a database, compare the stored hash, and grant access if it matches. Ask the abuse question: what happens if the username field contains `' OR '1'='1' --`? A developer who wrote the query as `SELECT * FROM users WHERE username = '` + input + `'` has unknowingly created a trust assumption: that the username field will contain a username. SQL injection violates that assumption by putting SQL syntax in a field designed for a name. The result is that the query always returns true, bypassing authentication entirely.
+**Example 2 — digital equivalent**: A website login form is designed to accept a username and password, look up the username in a database, compare the stored hash, and grant access if it matches. Ask the abuse question: what happens if the username field contains `' OR '1'='1' --`? A developer who wrote the query as `SELECT * FROM users WHERE username = '` + input + `'` has unknowingly created a trust assumption: that the username field will contain a username. SQL injection (inserting SQL syntax into input fields) violates that assumption by putting SQL commands in a field designed for a name. The result is that the query always returns true, bypassing authentication entirely.
 
 Both the lock example and the SQL injection example follow the same structure: identify the trust assumption, violate it, observe the unintended behavior.
 

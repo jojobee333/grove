@@ -21,11 +21,11 @@ Manual options trading exposes you to four systematic failure modes:
 
 1. **Emotional override** — you set a stop loss at $300 per contract, but when it triggers you tell yourself "it'll come back" and hold. The automated system executes the stop every time, without exception.
 
-2. **Inconsistent rule application** — your entry rule says "only sell puts when IV rank > 40." On a slow day you convince yourself "35 is close enough." Over hundreds of trades, these small exceptions compound into significant performance drag.
+2. **Inconsistent rule application** — your entry rule says "only sell puts when IV rank > 40" (IV rank = implied volatility percentile, where the current IV sits within its 52-week range). On a slow day you convince yourself "35 is close enough." Over hundreds of trades, these small exceptions compound into significant performance drag.
 
-3. **Missed timing** — options profits are time-sensitive. A covered call you intended to roll at 7 DTE might not get rolled because you were busy. Automation executes the roll at exactly the right time.
+3. **Missed timing** — options profits are time-sensitive. A covered call you intended to roll at 7 DTE (days to expiration) might not get rolled because you were busy. Automation executes the roll at exactly the right time.
 
-4. **Cognitive fatigue** — managing 10 open positions while monitoring signals for 3 new opportunities while tracking Greeks requires splitting attention. Automated systems handle monitoring in the background without fatigue.
+4. **Cognitive fatigue** — managing 10 open positions while monitoring signals for 3 new opportunities while tracking Greeks (risk measures: delta, gamma, theta, vega from options-fundamentals) requires splitting attention. Automated systems handle monitoring in the background without fatigue.
 
 ## What automation actually gives you
 

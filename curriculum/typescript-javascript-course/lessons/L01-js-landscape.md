@@ -13,7 +13,7 @@ JavaScript is not one thing — it is three things stacked on top of each other,
 
 The **ECMAScript specification** defines the language: syntax, data types, operators, the event loop model, `Array.prototype.map`, `Promise`, and so on. This is the part that is identical whether you run JavaScript in Chrome, Firefox, Node.js, Deno, or Bun.
 
-The **JavaScript engine** (V8 in Chrome and Node.js, SpiderMonkey in Firefox) reads your code and executes it. The engine implements the spec and compiles your JS to native machine code via JIT compilation. You almost never interact with the engine directly.
+The **JavaScript engine** (V8 in Chrome and Node.js, SpiderMonkey in Firefox) reads your code and executes it. The engine implements the spec and compiles your JS to native machine code via JIT (Just-In-Time) compilation — translating code to machine instructions during execution. You almost never interact with the engine directly.
 
 The **host environment** is the runtime that embeds the engine and provides APIs beyond the language itself. In a browser, the host provides `window`, `document`, `fetch`, `setTimeout`, `localStorage`, and the entire DOM. In Node.js, the host provides `process`, `require`, `Buffer`, `fs`, `http`, and operating-system-level I/O. These APIs are **not part of JavaScript** — they are gifts from the host.
 
@@ -21,7 +21,7 @@ This distinction explains why `document.querySelector` works in a browser but th
 
 ## Why it matters
 
-Practically, this model tells you what you can depend on being available and what you cannot. When you write a utility function that does pure string manipulation, it will run identically in a browser, in Node.js, and in a test runner. When you write code that calls `fetch` or `localStorage`, you need to either be in a browser or use a polyfill/mock.
+Practically, this model tells you what you can depend on being available and what you cannot. When you write a utility function that does pure string manipulation, it will run identically in a browser, in Node.js, and in a test runner. When you write code that calls `fetch` or `localStorage`, you need to either be in a browser or use a polyfill (code that provides a missing feature in older environments) or mock.
 
 For TypeScript in particular, this matters because the TypeScript compiler lets you configure which host environment's types to include. Setting `"lib": ["ES2022", "DOM"]` in `tsconfig.json` adds DOM types; setting `"lib": ["ES2022"]` without DOM tells TypeScript that `document` does not exist in your environment.
 
@@ -56,7 +56,7 @@ function greet(name) {
 }
 ```
 
-TypeScript's type annotations are fully erased during compilation. There is no `string` check at runtime. What you get is documentation, IDE autocomplete, and compile-time errors — at zero runtime cost.
+TypeScript's type annotations are fully erased during compilation (the process of converting TypeScript to JavaScript using tsc, the TypeScript compiler). There is no `string` check at runtime. What you get is documentation, IDE autocomplete, and compile-time errors — at zero runtime cost.
 
 ```bash
 # Compile and emit JS:

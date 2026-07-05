@@ -117,3 +117,37 @@ make it clearly illustrative, not a new factual claim.
 - Don't list everything — select the most important 3 things
 - Don't end with "In conclusion, we have learned..." — trust the reader
 - Don't add sections for their own sake — if you have nothing to say, cut the section
+
+---
+
+## Quality Gate — Prerequisite Scaffolding Audit
+
+**After generating each lesson:** invoke `agents/scaffolding-auditor.md` to detect
+concept-before-definition violations.
+
+**Invocation pattern:**
+```
+invoke agents/scaffolding-auditor.md
+  course_slug: [current course]
+  lesson_id: [just-generated lesson]
+  strictness: medium
+  auto_fix: false
+```
+
+**Validation rule:**
+- If HIGH-severity violations detected → fail the lesson generation, show violations, require fix
+- If MEDIUM-severity violations detected → show warnings, allow user to proceed or fix
+- If no violations → continue to next lesson
+
+**Common scaffolding violations to avoid:**
+- Using technical terms or acronyms in "Core idea" or "Worked example" sections before defining them
+- Referencing strategies, patterns, or tools by name before explaining their purpose
+- Assuming domain-specific vocabulary knowledge that wasn't taught in prior lessons
+
+**Remediation:**
+- Add inline definitions at first use: "IV (implied volatility)"
+- Add a "Key terms" glossary section at the beginning of the lesson
+- Move examples that use undefined concepts to later sections
+- Add forward references: "(We'll cover this in detail in Lesson X)"
+
+See `agents/scaffolding-auditor.md` for full algorithm and severity heuristics.

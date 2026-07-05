@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "slug": "python-scripting-best-practices",
-  "bundled": "2026-05-16T16:26:40.183Z",
+  "bundled": "2026-06-20T04:53:22.173Z",
   "course": {
     "topic": "Python Scripting Best Practices",
     "slug": "python-scripting-best-practices",
@@ -476,7 +476,7 @@
     "session_time_min": 15
   },
   "lessons": {
-    "L01": "# Automating Quality: ruff, mypy, and pytest\r\n\r\n**Module**: M01 · The Python Quality Toolchain  \r\n**Type**: core  \r\n**Estimated time**: 15 minutes  \r\n**Claims**: C1, C11 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nThe quality foundation for any production Python script is three tools working together: **ruff** (style, lint, and formatting), **mypy** (static type checking), and **pytest** (behaviour verification). A script is not production-ready until all three pass. This is not a preference or a team convention — it is the convergence point of four independent authoritative sources including [PEP 8](https://peps.python.org/pep-0008/), [PEP 257](https://peps.python.org/pep-0257/), the [mypy documentation](https://mypy.readthedocs.io/en/stable/), and [ruff's own rule reference](https://docs.astral.sh/ruff/).\r\n\r\nEach tool occupies a distinct and non-overlapping failure domain. ruff enforces style correctness and catches a class of common bugs (unreachable code, unused imports, mutable default arguments) before the code runs. mypy performs static type analysis — it finds function calls that pass a `str` where an `int` is expected, and it does this at development time rather than in a production stack trace. pytest verifies behavioural correctness: that the script's logic actually produces the right output on real inputs. No one tool substitutes for the others, and the combination is strictly more powerful than any two of them.\r\n\r\nRuff alone replaced five previously separate tools — flake8, black, isort, pydocstyle, and pyupgrade — running at 10–100× the speed of any individual tool because it is implemented in Rust ([S017](https://docs.astral.sh/ruff/)). That speed difference matters when running as a pre-commit hook or in CI: the faster the feedback, the more often a developer runs it.\r\n\r\n## Why this matters when teaching\r\n\r\nWhen a developer asks \"do I really need all three?\", the honest answer is a three-part response: each tool prevents a category of failure the others cannot catch.\r\n\r\n**Without ruff**: style inconsistencies accumulate until code review becomes a style argument instead of a logic review. Import ordering ambiguity causes merge conflicts. The `Optional[str]` versus `str | None` debate consumes meeting time instead of being auto-resolved in milliseconds.\r\n\r\n**Without mypy**: a function that accepts `path: str` is called with a `pathlib.Path` object and fails only when the specific branch is reached on the specific input. In a script that runs weekly, that bug might survive for months. Mypy's `strict` mode — which [the mypy documentation recommends for all new projects](https://mypy.readthedocs.io/en/stable/) — catches this before the first test runs.\r\n\r\n**Without pytest**: the script \"works on my machine\" with the test file someone created manually. When the input format changes, the script silently produces wrong output. Tests are the only mechanism that proves a script does what the developer claims it does, not just that it runs without crashing.\r\n\r\nThe meta-point to communicate to learners: **enforcement by toolchain is categorically more reliable than enforcement by discipline**. A rule in a config file never gets tired, never feels awkward raising the issue with a senior engineer, and never makes exceptions for the deadline.\r\n\r\n## Full pyproject.toml configuration for all three\r\n\r\nThis is the production-ready starting point. Add it to any new project and you have all three tools configured and running:\r\n\r\n```toml\r\n[tool.ruff]\r\nline-length = 88\r\ntarget-version = \"py310\"\r\n\r\n[tool.ruff.lint]\r\nselect = [\r\n    \"E\",   # pycodestyle errors\r\n    \"W\",   # pycodestyle warnings\r\n    \"F\",   # Pyflakes\r\n    \"B\",   # flake8-bugbear (common bug patterns)\r\n    \"I\",   # isort\r\n    \"UP\",  # pyupgrade (modernize old syntax automatically)\r\n    \"N\",   # pep8-naming\r\n    \"D\",   # pydocstyle (docstring checks)\r\n    \"S\",   # bandit security checks\r\n]\r\nfixable = [\"ALL\"]\r\n\r\n[tool.ruff.lint.pydocstyle]\r\nconvention = \"google\"\r\n\r\n[tool.mypy]\r\npython_version = \"3.10\"\r\nstrict = true\r\n# strict enables: disallow_untyped_defs, disallow_any_generics,\r\n# warn_return_any, warn_unused_ignores, strict_equality, and 8 more flags.\r\n\r\n[tool.pytest.ini_options]\r\ntestpaths = [\"tests\"]\r\naddopts = [\"--import-mode=importlib\", \"--strict-markers\", \"-q\"]\r\n```\r\n\r\nOne file, three tools, zero ambiguity. Run them together:\r\n\r\n```bash\r\nruff check . --fix   # lint + auto-fix safe issues\r\nruff format .        # format (Black-compatible)\r\nmypy .               # type-check the whole project\r\npytest               # run all tests\r\n```\r\n\r\nWhen a developer adds a function missing a return type annotation, `mypy --strict` fails with a clear error. When they write `Optional[str]` in Python 3.10+, ruff's `UP007` rule auto-upgrades it to `str | None`. When they break a behaviour, pytest catches it with a clear failure message. The entire feedback loop runs in under two seconds on a typical script project.\r\n\r\n## Incremental adoption for existing codebases\r\n\r\nThe [mypy documentation](https://mypy.readthedocs.io/en/stable/) explicitly supports gradual adoption: you do not need to turn on `strict = true` on an existing codebase with thousands of unannotated functions. Instead, phase it in:\r\n\r\n```toml\r\n[tool.mypy]\r\npython_version = \"3.10\"\r\n# Phase 1: catch the most common issues without requiring annotations\r\ncheck_untyped_defs = true\r\nwarn_return_any = true\r\nwarn_unused_ignores = true\r\nno_implicit_optional = true\r\n\r\n# Phase 2 (add later): require annotations on new code\r\ndisallow_untyped_defs = true\r\ndisallow_incomplete_defs = true\r\n```\r\n\r\nAdd `strict = true` once Phase 2 passes cleanly. This approach was used by major open-source projects like Pandas to migrate millions of lines of code to typed Python without a big-bang rewrite.\r\n\r\n## Limitations\r\n\r\nThe three-tool stack assumes a project context — a `pyproject.toml` and a `tests/` directory. For single-file throwaway scripts, running `ruff check script.py` and `mypy script.py` from the command line is a practical minimum. The [pytest documentation](https://docs.pytest.org/en/stable/explanation/goodpractices.html) recommends `--import-mode=importlib` for new projects to avoid `sys.path` manipulation; on older projects, the default mode is safe.\r\n\r\nThe other limitation: ruff's auto-fix for some \"unsafe\" rules (marked `--fix-only`) may change code semantics in rare edge cases. Review auto-fix output before committing, especially for rules in the `B` (bugbear) and `S` (security) categories where the correct fix requires human judgment.\r\n\r\n## Key points\r\n\r\n- ruff replaces five tools (flake8, black, isort, pydocstyle, pyupgrade) at 10–100× speed — configure once in `pyproject.toml`, run everywhere\r\n- mypy `strict = true` is the right setting for new projects; use incremental strictness flags for existing codebases\r\n- pytest's `--import-mode=importlib` prevents `sys.path` side effects and is the recommended default for new projects\r\n- All three belong in `pyproject.toml` — one file, one place to look, no inconsistency between tools\r\n\r\n## Go deeper\r\n\r\n- [S017 — Ruff docs](https://docs.astral.sh/ruff/) — the full rule reference, unsafe vs. safe auto-fixes, and monorepo configuration with cascading config\r\n- [S011 — mypy docs](https://mypy.readthedocs.io/en/stable/) — the exact flags `--strict` enables, per-module overrides for third-party stubs, and the incremental adoption path\r\n- [S006 — pytest integration practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html) — `--import-mode=importlib`, fixture patterns, parametrize, and exception testing\r\n\r\n---\r\n\r\n*[Next lesson: pyproject.toml — One File to Configure Them All →](./L02-pyproject-toml.md)*\r\n",
+    "L01": "# Automating Quality: ruff, mypy, and pytest\r\n\r\n**Module**: M01 · The Python Quality Toolchain  \r\n**Type**: core  \r\n**Estimated time**: 15 minutes  \r\n**Claims**: C1, C11 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nThe quality foundation for any production Python script is three tools working together: **ruff** (style, lint, and formatting), **mypy** (static type checking), and **pytest** (behaviour verification). A script is not production-ready until all three pass. This is not a preference or a team convention — it is the convergence point of four independent authoritative sources including [PEP 8](https://peps.python.org/pep-0008/) (PEP = Python Enhancement Proposal, the standards process for Python), [PEP 257](https://peps.python.org/pep-0257/), the [mypy documentation](https://mypy.readthedocs.io/en/stable/), and [ruff's own rule reference](https://docs.astral.sh/ruff/).\r\n\r\nEach tool occupies a distinct and non-overlapping failure domain. ruff enforces style correctness and catches a class of common bugs (unreachable code, unused imports, mutable default arguments) before the code runs. mypy performs static type analysis — it finds function calls that pass a `str` where an `int` is expected, and it does this at development time rather than in a production stack trace. pytest verifies behavioural correctness: that the script's logic actually produces the right output on real inputs. No one tool substitutes for the others, and the combination is strictly more powerful than any two of them.\r\n\r\nRuff alone replaced five previously separate tools — flake8, black, isort, pydocstyle, and pyupgrade — running at 10–100× the speed of any individual tool because it is implemented in Rust ([S017](https://docs.astral.sh/ruff/)). That speed difference matters when running as a pre-commit hook or in CI: the faster the feedback, the more often a developer runs it.\r\n\r\n## Why this matters when teaching\r\n\r\nWhen a developer asks \"do I really need all three?\", the honest answer is a three-part response: each tool prevents a category of failure the others cannot catch.\r\n\r\n**Without ruff**: style inconsistencies accumulate until code review becomes a style argument instead of a logic review. Import ordering ambiguity causes merge conflicts. The `Optional[str]` versus `str | None` debate consumes meeting time instead of being auto-resolved in milliseconds.\r\n\r\n**Without mypy**: a function that accepts `path: str` is called with a `pathlib.Path` object and fails only when the specific branch is reached on the specific input. In a script that runs weekly, that bug might survive for months. Mypy's `strict` mode — which [the mypy documentation recommends for all new projects](https://mypy.readthedocs.io/en/stable/) — catches this before the first test runs.\r\n\r\n**Without pytest**: the script \"works on my machine\" with the test file someone created manually. When the input format changes, the script silently produces wrong output. Tests are the only mechanism that proves a script does what the developer claims it does, not just that it runs without crashing.\r\n\r\nThe meta-point to communicate to learners: **enforcement by toolchain is categorically more reliable than enforcement by discipline**. A rule in a config file never gets tired, never feels awkward raising the issue with a senior engineer, and never makes exceptions for the deadline.\r\n\r\n## Full pyproject.toml configuration for all three\r\n\r\nThis is the production-ready starting point. Add it to any new project and you have all three tools configured and running:\r\n\r\n```toml\r\n[tool.ruff]\r\nline-length = 88\r\ntarget-version = \"py310\"\r\n\r\n[tool.ruff.lint]\r\nselect = [\r\n    \"E\",   # pycodestyle errors\r\n    \"W\",   # pycodestyle warnings\r\n    \"F\",   # Pyflakes\r\n    \"B\",   # flake8-bugbear (common bug patterns)\r\n    \"I\",   # isort\r\n    \"UP\",  # pyupgrade (modernize old syntax automatically)\r\n    \"N\",   # pep8-naming\r\n    \"D\",   # pydocstyle (docstring checks)\r\n    \"S\",   # bandit security checks\r\n]\r\nfixable = [\"ALL\"]\r\n\r\n[tool.ruff.lint.pydocstyle]\r\nconvention = \"google\"\r\n\r\n[tool.mypy]\r\npython_version = \"3.10\"\r\nstrict = true\r\n# strict enables: disallow_untyped_defs, disallow_any_generics,\r\n# warn_return_any, warn_unused_ignores, strict_equality, and 8 more flags.\r\n\r\n[tool.pytest.ini_options]\r\ntestpaths = [\"tests\"]\r\naddopts = [\"--import-mode=importlib\", \"--strict-markers\", \"-q\"]\r\n```\r\n\r\nOne file, three tools, zero ambiguity. Run them together:\r\n\r\n```bash\r\nruff check . --fix   # lint + auto-fix safe issues\r\nruff format .        # format (Black-compatible)\r\nmypy .               # type-check the whole project\r\npytest               # run all tests\r\n```\r\n\r\nWhen a developer adds a function missing a return type annotation, `mypy --strict` fails with a clear error. When they write `Optional[str]` in Python 3.10+, ruff's `UP007` rule auto-upgrades it to `str | None`. When they break a behaviour, pytest catches it with a clear failure message. The entire feedback loop runs in under two seconds on a typical script project.\r\n\r\n## Incremental adoption for existing codebases\r\n\r\nThe [mypy documentation](https://mypy.readthedocs.io/en/stable/) explicitly supports gradual adoption: you do not need to turn on `strict = true` on an existing codebase with thousands of unannotated functions. Instead, phase it in:\r\n\r\n```toml\r\n[tool.mypy]\r\npython_version = \"3.10\"\r\n# Phase 1: catch the most common issues without requiring annotations\r\ncheck_untyped_defs = true\r\nwarn_return_any = true\r\nwarn_unused_ignores = true\r\nno_implicit_optional = true\r\n\r\n# Phase 2 (add later): require annotations on new code\r\ndisallow_untyped_defs = true\r\ndisallow_incomplete_defs = true\r\n```\r\n\r\nAdd `strict = true` once Phase 2 passes cleanly. This approach was used by major open-source projects like Pandas to migrate millions of lines of code to typed Python without a big-bang rewrite.\r\n\r\n## Limitations\r\n\r\nThe three-tool stack assumes a project context — a `pyproject.toml` and a `tests/` directory. For single-file throwaway scripts, running `ruff check script.py` and `mypy script.py` from the command line is a practical minimum. The [pytest documentation](https://docs.pytest.org/en/stable/explanation/goodpractices.html) recommends `--import-mode=importlib` for new projects to avoid `sys.path` manipulation; on older projects, the default mode is safe.\r\n\r\nThe other limitation: ruff's auto-fix for some \"unsafe\" rules (marked `--fix-only`) may change code semantics in rare edge cases. Review auto-fix output before committing, especially for rules in the `B` (bugbear) and `S` (security) categories where the correct fix requires human judgment.\r\n\r\n## Key points\r\n\r\n- ruff replaces five tools (flake8, black, isort, pydocstyle, pyupgrade) at 10–100× speed — configure once in `pyproject.toml`, run everywhere\r\n- mypy `strict = true` is the right setting for new projects; use incremental strictness flags for existing codebases\r\n- pytest's `--import-mode=importlib` prevents `sys.path` side effects and is the recommended default for new projects\r\n- All three belong in `pyproject.toml` — one file, one place to look, no inconsistency between tools\r\n\r\n## Go deeper\r\n\r\n- [S017 — Ruff docs](https://docs.astral.sh/ruff/) — the full rule reference, unsafe vs. safe auto-fixes, and monorepo configuration with cascading config\r\n- [S011 — mypy docs](https://mypy.readthedocs.io/en/stable/) — the exact flags `--strict` enables, per-module overrides for third-party stubs, and the incremental adoption path\r\n- [S006 — pytest integration practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html) — `--import-mode=importlib`, fixture patterns, parametrize, and exception testing\r\n\r\n---\r\n\r\n*[Next lesson: pyproject.toml — One File to Configure Them All →](./L02-pyproject-toml.md)*\r\n",
     "L02": "# pyproject.toml: One File to Configure Them All\r\n\r\n**Module**: M01 · The Python Quality Toolchain  \r\n**Type**: core  \r\n**Estimated time**: 15 minutes  \r\n**Claim**: C2 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\n`pyproject.toml` is the single configuration file for a Python script project — for both dev tooling and, since Python 3.11, for the runtime configuration of the script itself. It holds `[tool.ruff]`, `[tool.mypy]`, and `[tool.pytest.ini_options]` for the quality stack, and via `tomllib` (stdlib since 3.11), it can serve as the runtime config source too.\r\n\r\nFour independent tools each document `pyproject.toml` as their canonical configuration home: [pytest](https://docs.pytest.org/en/stable/explanation/goodpractices.html), [mypy](https://mypy.readthedocs.io/en/stable/), [ruff](https://docs.astral.sh/ruff/), and [tomllib](https://docs.python.org/3/library/tomllib.html). The convergence is not coincidental — it reflects a deliberate Python ecosystem decision made through PEP 517/518 (2016–2018) to end the proliferation of incompatible tool-specific config formats.\r\n\r\nBefore `pyproject.toml`, a typical Python project might carry `setup.py`, `setup.cfg`, `mypy.ini`, `.flake8`, `.isort.cfg`, and `pytest.ini` — six configuration files with no enforced consistency between them. A change to line length in `.flake8` was invisible to black and mypy unless manually replicated. `pyproject.toml` makes that class of inconsistency structurally impossible.\r\n\r\n## Why this matters when teaching\r\n\r\nThe most common objection is \"we already have a `setup.cfg` / `tox.ini` / `.flake8` / `mypy.ini`.\" The reply: that is four files, any of which can drift out of sync. `pyproject.toml` eliminates the question \"which config applies here?\" — the answer is always the same file.\r\n\r\nThe second teaching point is the dual role. `tomllib` (read-only, stdlib since 3.11) means the script can read its own *application* configuration from a TOML file at runtime — the same format and the same file used by the dev tools. Once developers are fluent in TOML for tool config, they use it naturally for application config too. This eliminates the \"what format should I use for config?\" decision for most new projects.\r\n\r\nThe third teaching point is TOML's type safety. `configparser` stores everything as strings; you must call `.getint()`, `.getboolean()` explicitly. TOML natively represents integers, floats, booleans, dates, and arrays — [the type conversion table in tomllib](https://docs.python.org/3/library/tomllib.html) maps TOML types directly to Python types with no manual conversion required.\r\n\r\n## Dev tool configuration example\r\n\r\nThe complete starting configuration for a new project:\r\n\r\n```toml\r\n# pyproject.toml\r\n[tool.ruff]\r\nline-length = 88\r\ntarget-version = \"py310\"\r\n\r\n[tool.ruff.lint]\r\nselect = [\"E\", \"W\", \"F\", \"B\", \"I\", \"UP\", \"N\", \"D\", \"S\"]\r\nfixable = [\"ALL\"]\r\n\r\n[tool.ruff.lint.pydocstyle]\r\nconvention = \"google\"\r\n\r\n[tool.mypy]\r\npython_version = \"3.10\"\r\nstrict = true\r\n\r\n[[tool.mypy.overrides]]\r\nmodule = [\"requests.*\", \"boto3.*\"]  # third-party stubs — relax when missing\r\nignore_missing_imports = true\r\n\r\n[tool.pytest.ini_options]\r\ntestpaths = [\"tests\"]\r\naddopts = [\"--import-mode=importlib\", \"--strict-markers\", \"-q\"]\r\n```\r\n\r\nThis file is the complete configuration for the three-tool quality stack. No other configuration files are needed.\r\n\r\n## Runtime config with tomllib\r\n\r\nThe same project can use `pyproject.toml` as the runtime config source. The `[tool.myscript]` section namespace is the convention:\r\n\r\n```python\r\nimport tomllib\r\nfrom pathlib import Path\r\n\r\n\r\ndef load_config(project_root: Path | None = None) -> dict[str, object]:\r\n    \"\"\"Load runtime config from pyproject.toml or a standalone config.toml.\r\n\r\n    Args:\r\n        project_root: Directory containing pyproject.toml. Defaults to cwd.\r\n\r\n    Returns:\r\n        A dict of configuration values under [tool.myscript].\r\n    \"\"\"\r\n    root = project_root or Path.cwd()\r\n    config_path = root / \"pyproject.toml\"\r\n\r\n    if not config_path.exists():\r\n        return {}  # graceful fallback to defaults in calling code\r\n\r\n    with config_path.open(\"rb\") as f:   # tomllib REQUIRES binary mode \"rb\"\r\n        data = tomllib.load(f)\r\n\r\n    # Navigate: pyproject.toml → tool → myscript\r\n    return data.get(\"tool\", {}).get(\"myscript\", {})\r\n```\r\n\r\nYour `pyproject.toml` then carries:\r\n\r\n```toml\r\n[tool.myscript]\r\ntimeout_seconds = 30\r\nworkers = 4\r\nlog_level = \"INFO\"\r\nallowed_paths = [\"/data\", \"/tmp\"]  # TOML array → Python list[str] natively\r\n```\r\n\r\nTOML integers, booleans, and arrays come back as native Python types — no `.getint()` calls needed. The timeout is already an `int`, not the string `\"30\"`.\r\n\r\n## Validating TOML config against a schema\r\n\r\nBecause `tomllib.load()` returns `dict[str, object]`, mypy cannot statically verify the shape of the loaded config. The pattern for production-quality config loading is to define a `TypedDict` for the expected shape and validate at runtime:\r\n\r\n```python\r\nimport tomllib\r\nfrom pathlib import Path\r\nfrom typing import TypedDict\r\n\r\n\r\nclass ScriptConfig(TypedDict):\r\n    \"\"\"Expected structure of [tool.myscript] in pyproject.toml.\"\"\"\r\n    timeout_seconds: int\r\n    workers: int\r\n    log_level: str\r\n\r\n\r\ndef load_and_validate_config(path: Path) -> ScriptConfig:\r\n    \"\"\"Load and validate the [tool.myscript] section from a TOML file.\r\n\r\n    Args:\r\n        path: Path to the TOML configuration file.\r\n\r\n    Returns:\r\n        Validated ScriptConfig typed dict.\r\n\r\n    Raises:\r\n        KeyError: If required keys are missing.\r\n        TypeError: If a value has the wrong type.\r\n    \"\"\"\r\n    with path.open(\"rb\") as f:\r\n        data = tomllib.load(f)\r\n\r\n    section = data.get(\"tool\", {}).get(\"myscript\", {})\r\n\r\n    # Explicit runtime validation — TypedDict is not enforced at runtime\r\n    required_int_keys = [\"timeout_seconds\", \"workers\"]\r\n    for key in required_int_keys:\r\n        if key not in section:\r\n            raise KeyError(f\"Missing required config key: tool.myscript.{key}\")\r\n        if not isinstance(section[key], int):\r\n            raise TypeError(f\"Config key {key!r} must be int, got {type(section[key]).__name__}\")\r\n\r\n    return section  # type: ignore[return-value]  # runtime check above validates shape\r\n```\r\n\r\nThis pattern is worth teaching: TOML gives you correct types from the file, but you still need runtime validation to give users clear error messages when their config is malformed. The `TypedDict` documents the expected shape for static analysis; the explicit checks produce meaningful errors instead of cryptic `KeyError` tracebacks.\r\n\r\n## Limitations\r\n\r\nThe critical caveat to teach clearly: **tomllib is read-only**. It parses TOML but provides no `dump()` function. If a script needs to *write* config back to disk — storing user preferences, updating a generated file — you need a third-party library. `tomli_w` is write-only and minimal. `tomlkit` preserves formatting and comments (useful for tools that edit `pyproject.toml` in place, like `uv add`).\r\n\r\nFor Python versions older than 3.11, `tomllib` does not exist in the stdlib. Use the `tomli` backport (`pip install tomli`) with a conditional import:\r\n\r\n```python\r\ntry:\r\n    import tomllib        # Python 3.11+\r\nexcept ImportError:\r\n    import tomli as tomllib  # backport for 3.8–3.10  # type: ignore[no-redef]\r\n```\r\n\r\nFor *end-user-facing* config that non-technical users edit by hand — think application settings for a desktop tool — INI format (`configparser`) is still a valid choice. TOML's integer arrays and datetime types can confuse non-developers. The guidance: TOML for developer-facing config, INI for end-user-facing config.\r\n\r\n## Key points\r\n\r\n- `pyproject.toml` is the single config artifact — every dev tool reads from `[tool.<toolname>]`; nothing else needed\r\n- `tomllib` (Python 3.11+) makes TOML a first-class runtime config format with native Python type conversion; use `tomli` as the backport for 3.8–3.10\r\n- tomllib is read-only by design — if write-back is needed, use `tomli_w` (write-only) or `tomlkit` (style-preserving read+write)\r\n- For end-user-editable config where TOML might intimidate, `configparser` (INI format) remains valid\r\n\r\n## Go deeper\r\n\r\n- [S009 — tomllib docs](https://docs.python.org/3/library/tomllib.html) — full TOML-to-Python type conversion table, binary mode requirement, and `pyproject.toml` section patterns\r\n- [S006 — pytest integration practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html) — the full `[tool.pytest.ini_options]` reference including `--import-mode=importlib`\r\n- [S008 — configparser docs](https://docs.python.org/3/library/configparser.html) — when INI is appropriate, typed getters, and the DEFAULT section pattern\r\n\r\n---\r\n\r\n*[← L01: Automating Quality](./L01-quality-toolchain.md)* · *[L03: The Universal Script Skeleton →](./L03-script-skeleton.md)*\r\n",
     "L03": "# The Universal Script Skeleton\r\n\r\n**Module**: M02 · Script Structure and Observability  \r\n**Type**: core  \r\n**Estimated time**: 15 minutes  \r\n**Claim**: C5 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nEvery Python script should follow a fixed structural pattern: define a `main()` function, call it from an `if __name__ == \"__main__\"` guard, and execute its body in a strict four-step sequence. This is not a personal style choice — [the Google Style Guide](https://google.github.io/styleguide/pyguide.html), [the argparse docs](https://docs.python.org/3/library/argparse.html), [the logging HOWTO](https://docs.python.org/3/howto/logging.html), and [the asyncio docs](https://docs.python.org/3/library/asyncio.html) all independently document this as the standard entry pattern.\r\n\r\nThe four-step sequence inside `main()` is fixed and non-negotiable:\r\n\r\n1. **Parse arguments** (`argparse`) — determine what the user wants\r\n2. **Configure logging** (`logging.basicConfig()`) — set up observability before anything else runs\r\n3. **Validate inputs** — catch bad inputs before any expensive or side-effecting work starts\r\n4. **Dispatch to domain functions** — the actual work of the script\r\n\r\nThis order is load-bearing. If you configure logging *after* the first domain function call, any logging from that function is silently swallowed (or sent to the root logger with the wrong format). If you validate inputs *after* making a network call or writing to a file, you have already done side-effecting work with invalid inputs.\r\n\r\n## Why the `if __name__ == \"__main__\"` guard matters\r\n\r\nThis guard is one of the most-copied Python idioms and one of the least-explained. The reason it matters: when Python imports a module, it executes all module-level code. Without the guard, `import myscript` in a test file runs the entire script — opens files, makes network calls, parses production arguments. That makes the module untestable in isolation.\r\n\r\nWith the guard, `import myscript` in a test file imports all the functions without executing them. Tests can call `myscript.process()` directly, pass controlled inputs, and assert on controlled outputs. The script becomes a collection of testable functions plus a thin entry-point wrapper. This is the primary reason [the Google Style Guide](https://google.github.io/styleguide/pyguide.html) marks this pattern mandatory for all scripts: it is the structural precondition for testability.\r\n\r\n## A complete script skeleton\r\n\r\n```python\r\n\"\"\"Process records from a CSV file and write a summary report.\r\n\r\nUsage:\r\n    python process_records.py input.csv --output report.txt --log-level INFO\r\n\"\"\"\r\nimport argparse\r\nimport logging\r\nfrom pathlib import Path\r\n\r\nlogger = logging.getLogger(__name__)   # module-level, named __name__\r\n\r\n\r\ndef load_records(path: Path) -> list[dict[str, str]]:\r\n    \"\"\"Load records from a CSV file.\r\n\r\n    Args:\r\n        path: Path to the input CSV file.\r\n\r\n    Returns:\r\n        List of row dicts with string keys and values.\r\n\r\n    Raises:\r\n        FileNotFoundError: If path does not exist.\r\n    \"\"\"\r\n    import csv\r\n    logger.info(\"Loading records from %s\", path)\r\n    with path.open(encoding=\"utf-8\") as f:\r\n        return list(csv.DictReader(f))\r\n\r\n\r\ndef summarise(records: list[dict[str, str]]) -> str:\r\n    \"\"\"Produce a one-line summary of loaded records.\r\n\r\n    Args:\r\n        records: Rows from the input CSV.\r\n\r\n    Returns:\r\n        A human-readable summary string.\r\n    \"\"\"\r\n    return f\"Processed {len(records)} records.\"\r\n\r\n\r\ndef parse_args() -> argparse.Namespace:\r\n    parser = argparse.ArgumentParser(\r\n        description=__doc__,\r\n        formatter_class=argparse.ArgumentDefaultsHelpFormatter,\r\n    )\r\n    parser.add_argument(\"input\", type=Path, help=\"Input CSV file.\")\r\n    parser.add_argument(\"--output\", type=Path, default=None,\r\n                        help=\"Output file for the report.\")\r\n    parser.add_argument(\r\n        \"--log-level\",\r\n        default=\"WARNING\",\r\n        choices=[\"DEBUG\", \"INFO\", \"WARNING\", \"ERROR\"],\r\n        help=\"Logging verbosity.\",\r\n    )\r\n    return parser.parse_args()\r\n\r\n\r\ndef main() -> None:\r\n    args = parse_args()                                   # Step 1: parse\r\n\r\n    logging.basicConfig(                                  # Step 2: logging\r\n        level=args.log_level,\r\n        format=\"%(asctime)s %(levelname)s %(name)s — %(message)s\",\r\n    )\r\n\r\n    if not args.input.exists():                           # Step 3: validate\r\n        raise SystemExit(f\"Input file not found: {args.input}\")\r\n\r\n    records = load_records(args.input)                    # Step 4: dispatch\r\n    summary = summarise(records)\r\n\r\n    if args.output:\r\n        args.output.write_text(summary, encoding=\"utf-8\")\r\n        logger.info(\"Report written to %s\", args.output)\r\n    else:\r\n        print(summary)\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    main()\r\n```\r\n\r\nNotice what this structure buys: every function (`load_records`, `summarise`) is independently importable and testable. A test file can call `load_records(Path(\"fixtures/test.csv\"))` without triggering argument parsing or logging setup. The entry point (`main()`) is thin — it is just the glue connecting parsed arguments to domain functions.\r\n\r\n## The async entry point\r\n\r\nFor async scripts (Python 3.10+), the pattern is identical — only the entry point changes:\r\n\r\n```python\r\nimport asyncio\r\n\r\nasync def main() -> None:\r\n    args = parse_args()                    # Step 1: parse (sync — fine here)\r\n    logging.basicConfig(level=args.log_level)  # Step 2: logging (sync)\r\n    # ... Steps 3 and 4 use await\r\n    results = await fetch_all(args.urls)\r\n\r\nif __name__ == \"__main__\":\r\n    asyncio.run(main())                    # creates, runs, and closes the event loop\r\n```\r\n\r\nThe [asyncio docs](https://docs.python.org/3/library/asyncio.html) are explicit: `asyncio.run()` is the canonical top-level entry point. Do not call `loop.run_until_complete()` in new code. Do not call `asyncio.run()` inside a function that is already running in an event loop — it will raise `RuntimeError`.\r\n\r\n## Limitations\r\n\r\nThe fixed sequence assumes synchronous argument parsing, which is always the case with `argparse`. The only scenario requiring adjustment: if the script loads config from a file before logging setup (for example, to determine the log level from config rather than CLI), the sequence becomes parse-args → load-config → configure-logging → validate → dispatch. The principle remains the same — logging is configured from the parsed values before any domain work begins.\r\n\r\n## Key points\r\n\r\n- `if __name__ == \"__main__\": main()` makes every function importable and testable without side effects — without it, `import myscript` in a test runs the whole script\r\n- The execution sequence is fixed: parse → configure logging → validate → dispatch; logging must be configured before domain functions so their log output is correctly routed\r\n- For async scripts, `asyncio.run(main())` is the canonical entry point; `main()` must be `async def` and the sequence inside it is identical\r\n\r\n## Go deeper\r\n\r\n- [S003 — Google Style Guide](https://google.github.io/styleguide/pyguide.html) — the mandatory `if __name__ == \"__main__\"` rule, `main()` return type convention, and import ordering\r\n- [S005 — argparse docs](https://docs.python.org/3/library/argparse.html) — `ArgumentDefaultsHelpFormatter`, `BooleanOptionalAction`, and the subcommand pattern for multi-command scripts\r\n- [S012 — asyncio docs](https://docs.python.org/3/library/asyncio.html) — `asyncio.run()` lifecycle, why `loop.run_until_complete()` is deprecated for new code\r\n\r\n---\r\n\r\n*[← L02: pyproject.toml](./L02-pyproject-toml.md)* · *[L04: Structured Logging →](./L04-structured-logging.md)*\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nEvery Python script should follow a fixed structural pattern: define a `main()` function that executes in a specific sequence, and call it from an `if __name__ == \"__main__\"` guard at the bottom of the file. This is not style preference — the Google Style Guide ([S003](https://google.github.io/styleguide/pyguide.html)), the argparse docs ([S005](https://docs.python.org/3/library/argparse.html)), the logging HOWTO ([S004](https://docs.python.org/3/howto/logging.html)), and the asyncio docs ([S012](https://docs.python.org/3/library/asyncio.html)) all independently converge on this structure.\r\n\r\nThe execution sequence inside `main()` must follow a fixed order:\r\n1. Parse arguments (argparse)\r\n2. Configure logging (`basicConfig()`)\r\n3. Validate inputs\r\n4. Dispatch to domain functions\r\n\r\nThis order is not arbitrary. Logging must be configured *before* domain functions run so their log output is correctly routed. Arguments must be parsed before logging configuration so the `--log-level` flag can be applied.\r\n\r\n## Why it matters when teaching\r\n\r\nThe `if __name__ == \"__main__\"` guard is widely known but rarely explained. The payoff: it makes the script *importable* in tests without triggering execution. Without it, `import myscript` in a test file runs the entire script. With it, tests can import and call individual functions in isolation.\r\n\r\nThe fixed execution sequence matters for a different reason: it creates a predictable mental model. Anyone reading an unfamiliar script knows exactly where to look for CLI behaviour, where to look for log configuration, and where the \"real work\" starts. This is leverage when teaching onboarding — every script in the codebase is structured the same way.\r\n\r\n## A concrete example\r\n\r\n```python\r\nimport argparse\r\nimport logging\r\n\r\nlogger = logging.getLogger(__name__)\r\n\r\n\r\ndef process(data: str) -> str:\r\n    logger.debug(\"Processing: %s\", data)\r\n    return data.upper()\r\n\r\n\r\ndef parse_args() -> argparse.Namespace:\r\n    parser = argparse.ArgumentParser(description=\"My script\")\r\n    parser.add_argument(\"data\", help=\"Input string to process\")\r\n    parser.add_argument(\r\n        \"--log-level\",\r\n        default=\"WARNING\",\r\n        choices=[\"DEBUG\", \"INFO\", \"WARNING\", \"ERROR\"],\r\n    )\r\n    return parser.parse_args()\r\n\r\n\r\ndef main() -> None:\r\n    args = parse_args()                          # 1. parse\r\n    logging.basicConfig(level=args.log_level)    # 2. configure logging\r\n    result = process(args.data)                  # 3+4. validate + dispatch\r\n    print(result)\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    main()\r\n```\r\n\r\nFor async scripts, only the entry point changes — the sequence is identical:\r\n\r\n```python\r\nimport asyncio\r\n\r\nasync def main() -> None:\r\n    ...\r\n\r\nif __name__ == \"__main__\":\r\n    asyncio.run(main())\r\n```\r\n\r\n## Key points\r\n\r\n- `if __name__ == \"__main__\": main()` enables test imports with zero side effects\r\n- The execution order is fixed: parse → configure logging → validate → dispatch\r\n- All domain logic lives in importable functions, never at module level\r\n\r\n## Go deeper\r\n\r\n- [S003 — Google Style Guide](https://google.github.io/styleguide/pyguide.html) — the `main()` pattern and entry guard requirement\r\n- [S005 — argparse docs](https://docs.python.org/3/library/argparse.html) — argument definition, subparsers, and env var defaults\r\n\r\n---\r\n\r\n*[← L02: pyproject.toml](./L02-pyproject-toml.md)* · *[L04: Structured Logging →](./L04-structured-logging.md)*\r\n",
     "L04": "# Structured Logging Over print()\r\n\r\n**Module**: M02 · Script Structure and Observability  \r\n**Type**: core  \r\n**Estimated time**: 14 minutes  \r\n**Claim**: C4 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nReplace every `print()` call used for status or diagnostic output with the standard `logging` module. The pattern is three rules:\r\n\r\n1. **One `getLogger` per module**, at module level, named `__name__`\r\n2. **One `basicConfig()` call**, in `main()`, applied once at startup\r\n3. **Level controlled at runtime** via a `--log-level` CLI argument, never by editing source code\r\n\r\nAll three rules are documented in the [Python Logging HOWTO](https://docs.python.org/3/howto/logging.html), reinforced by the [Google Style Guide](https://google.github.io/styleguide/pyguide.html), and integrated with [argparse](https://docs.python.org/3/library/argparse.html) through the `--log-level` convention. Together they make scripts *observable* — their internal state is readable without modifying source code.\r\n\r\n## Why print() is not a logging system\r\n\r\n`print()` is a debugging tool that too often ships to production. Its limitations are categorical, not matters of degree:\r\n\r\n- Cannot be silenced without deleting or commenting out lines\r\n- Cannot be redirected to a file without shell redirection (`python script.py 2>&1 | tee log.txt`)\r\n- Carries no severity level — `print(\"ERROR: ...\")` is indistinguishable from `print(\"Starting...\")` to any downstream system\r\n- Produces no timestamp, no source location, and no module context\r\n- Cannot be filtered by severity or module name\r\n\r\nThe [logging HOWTO](https://docs.python.org/3/howto/logging.html) is explicit about when `print()` is appropriate: for normal end-user output that is the *result* of the program. Everything else — status updates, diagnostics, warnings, errors — belongs in the logging hierarchy.\r\n\r\nThe decision table from the logging HOWTO:\r\n\r\n| Situation | Use |\r\n|---|---|\r\n| Normal CLI output — the answer the user asked for | `print()` |\r\n| Status during execution | `logger.info()` |\r\n| Detailed internal diagnostics | `logger.debug()` |\r\n| Unexpected event, program still working | `logger.warning()` |\r\n| Function could not complete its work | `logger.error()` |\r\n| Fatal — program cannot continue | `logger.critical()` |\r\n| Inside an `except` block with full traceback | `logger.exception()` |\r\n\r\n## The library/script distinction\r\n\r\nThere is a rule that intermediate developers often get wrong: **libraries and scripts follow different logging rules**.\r\n\r\nScripts are the top-level application. They own the logging configuration — they call `basicConfig()` and decide where log output goes and at what level.\r\n\r\nLibraries must never configure logging. A library that calls `logging.basicConfig()` silently changes the logging configuration of every application that imports it. The correct library pattern is:\r\n\r\n```python\r\n# In any library module — never configure, only get a named logger\r\nimport logging\r\nlogger = logging.getLogger(__name__)\r\nlogging.getLogger(__name__).addHandler(logging.NullHandler())\r\n```\r\n\r\nThe `NullHandler` ensures that if no application has configured logging, the library's log records are silently discarded rather than generating \"No handlers could be found for logger X\" warnings. This rule is documented in both the [logging HOWTO](https://docs.python.org/3/howto/logging.html) and the [Google Style Guide](https://google.github.io/styleguide/pyguide.html).\r\n\r\n## Complete logging setup for a script\r\n\r\n```python\r\nimport argparse\r\nimport logging\r\nfrom pathlib import Path\r\n\r\nlogger = logging.getLogger(__name__)   # module-level, named __name__\r\n                                       # (__name__ = module's dotted path)\r\n\r\n\r\ndef fetch_records(source: Path) -> list[str]:\r\n    \"\"\"Fetch records from the given file.\r\n\r\n    Args:\r\n        source: Path to the data file.\r\n\r\n    Returns:\r\n        List of record strings.\r\n    \"\"\"\r\n    logger.info(\"Reading records from %s\", source)   # note: lazy % formatting\r\n    lines = source.read_text(encoding=\"utf-8\").splitlines()\r\n    logger.debug(\"Loaded %d lines\", len(lines))\r\n    return lines\r\n\r\n\r\ndef parse_args() -> argparse.Namespace:\r\n    parser = argparse.ArgumentParser(\r\n        formatter_class=argparse.ArgumentDefaultsHelpFormatter,\r\n    )\r\n    parser.add_argument(\"source\", type=Path)\r\n    parser.add_argument(\r\n        \"--log-level\",\r\n        default=\"WARNING\",\r\n        choices=[\"DEBUG\", \"INFO\", \"WARNING\", \"ERROR\", \"CRITICAL\"],\r\n        help=\"Set logging verbosity (default: %(default)s).\",\r\n    )\r\n    return parser.parse_args()\r\n\r\n\r\ndef main() -> None:\r\n    args = parse_args()\r\n\r\n    logging.basicConfig(            # one call, in main(), applied once at startup\r\n        level=args.log_level,\r\n        format=\"%(asctime)s %(levelname)-8s %(name)s — %(message)s\",\r\n        datefmt=\"%Y-%m-%d %H:%M:%S\",\r\n    )\r\n    logger.debug(\"Logging initialised at level %s\", args.log_level)\r\n\r\n    records = fetch_records(args.source)\r\n    print(f\"Found {len(records)} records.\")   # print() is fine for the result\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    main()\r\n```\r\n\r\nRun with `--log-level DEBUG` to see every internal step. Run without it to see only `WARNING` and above. No source edits required — the script's verbosity is a runtime parameter.\r\n\r\nNote the format string uses `%s` lazy formatting (not f-strings): `logger.info(\"Reading %s\", source)` rather than `logger.info(f\"Reading {source}\")`. The lazy form defers string interpolation until the log record is actually emitted, saving CPU cycles when the message level is below the current threshold.\r\n\r\n## Rotating file handlers for long-running scripts\r\n\r\nFor scripts that run continuously or on a schedule, writing to a rotating file prevents unbounded disk usage. The `RotatingFileHandler` is the standard choice:\r\n\r\n```python\r\nimport logging\r\nfrom logging.handlers import RotatingFileHandler\r\n\r\n\r\ndef configure_logging(level: str, log_file: str | None = None) -> None:\r\n    \"\"\"Configure logging to stderr and optionally a rotating file.\r\n\r\n    Args:\r\n        level: Log level string, e.g. \"DEBUG\", \"INFO\".\r\n        log_file: Optional path for a rotating log file.\r\n    \"\"\"\r\n    handlers: list[logging.Handler] = [logging.StreamHandler()]\r\n    if log_file:\r\n        handlers.append(\r\n            RotatingFileHandler(\r\n                log_file,\r\n                maxBytes=10 * 1024 * 1024,  # 10 MB\r\n                backupCount=5,              # keep 5 rotated files\r\n                encoding=\"utf-8\",\r\n            )\r\n        )\r\n    logging.basicConfig(\r\n        level=level,\r\n        format=\"%(asctime)s %(levelname)-8s %(name)s — %(message)s\",\r\n        handlers=handlers,\r\n    )\r\n```\r\n\r\nThe `backupCount=5` setting keeps `.log`, `.log.1`, `.log.2`, `.log.3`, `.log.4`, `.log.5` — six files maximum, capped at 60 MB total.\r\n\r\n## Limitations\r\n\r\n`basicConfig()` must be called before any other logging call — including any `logger.info()` or `logger.debug()` in imported modules — or it is silently ignored (the root logger already has a handler). This is the most common logging setup mistake. The fix: always call `basicConfig()` as the *first* statement in `main()`, immediately after argument parsing.\r\n\r\nFor structured logging with JSON output and correlation IDs — useful in cloud environments where log aggregators parse JSON fields — the standard library is sufficient for basic use but the `structlog` library offers richer context injection, processor pipelines, and native JSON output without requiring a custom formatter.\r\n\r\n## Key points\r\n\r\n- `logger = logging.getLogger(__name__)` at module level provides automatic source location in log output — use it in every module\r\n- Call `logging.basicConfig()` exactly once, in `main()`, before any domain code runs — subsequent calls are silently ignored\r\n- Libraries must never call `basicConfig()` — they install `NullHandler` only; scripts own the logging configuration\r\n- Use lazy `%s` formatting in log calls, not f-strings — it avoids string interpolation when the message level is filtered out\r\n\r\n## Go deeper\r\n\r\n- [S004 — Python Logging HOWTO](https://docs.python.org/3/howto/logging.html) — the `NullHandler` pattern, the full handler type reference, and `dictConfig()` for complex setups\r\n- [S005 — argparse docs](https://docs.python.org/3/library/argparse.html) — wiring `--log-level` choices to `logging.setLevel()` and using `%(default)s` in help text\r\n- [S003 — Google Style Guide](https://google.github.io/styleguide/pyguide.html) — the library/script logging distinction stated explicitly with examples\r\n\r\n---\r\n\r\n*[← L03: The Universal Script Skeleton](./L03-script-skeleton.md)* · *[L05: Self-Documenting Functions →](./L05-self-documenting-functions.md)*\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nReplace every `print()` call used for status or diagnostic output with the standard `logging` module. The pattern has three rules:\r\n\r\n1. **One `getLogger` per module**, at module level, named `__name__`\r\n2. **One `basicConfig()` call**, in `main()`, applied once at startup\r\n3. **Level controlled at runtime** via a `--log-level` CLI argument, not by editing source code\r\n\r\nThis pattern is documented in the Python logging HOWTO ([S004](https://docs.python.org/3/howto/logging.html)) and is the baseline across every professional Python codebase.\r\n\r\n## Why it matters when teaching\r\n\r\n`print()` is a debugger that shipped to production. It cannot be silenced without deleting it. It cannot be redirected to a file. It cannot carry severity levels. It produces no timestamps or source location. When you teach someone to reach for `logger.info()` instead of `print(\"Starting...\")`, you are teaching them to write observable code — code that can be monitored, filtered, and retained without modification.\r\n\r\nThere is one important distinction to teach clearly: **scripts and libraries follow different rules**. Scripts configure logging (they are the application). Libraries must never configure logging — they emit log records and install a `NullHandler`. This prevents silent log pollution when a library is imported into a larger application.\r\n\r\n```python\r\n# ✅ Correct: in a library module\r\nimport logging\r\nlogging.getLogger(__name__).addHandler(logging.NullHandler())\r\n```\r\n\r\n## A concrete example\r\n\r\nComplete logging setup for a script:\r\n\r\n```python\r\nimport argparse\r\nimport logging\r\n\r\nlogger = logging.getLogger(__name__)   # module-level, named __name__\r\n\r\n\r\ndef fetch_data(url: str) -> bytes:\r\n    logger.info(\"Fetching %s\", url)\r\n    # ...\r\n    return b\"\"\r\n\r\n\r\ndef main() -> None:\r\n    parser = argparse.ArgumentParser()\r\n    parser.add_argument(\"url\")\r\n    parser.add_argument(\"--log-level\", default=\"WARNING\")\r\n    args = parser.parse_args()\r\n\r\n    logging.basicConfig(            # one call, in main(), never elsewhere\r\n        level=args.log_level,\r\n        format=\"%(asctime)s %(levelname)s %(name)s — %(message)s\",\r\n    )\r\n\r\n    data = fetch_data(args.url)\r\n    logger.debug(\"Got %d bytes\", len(data))\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    main()\r\n```\r\n\r\nRun with `python fetch.py https://example.com --log-level DEBUG` to see all output. Without `--log-level`, only `WARNING` and above appears. No source edits required.\r\n\r\n## Key points\r\n\r\n- `logger = logging.getLogger(__name__)` at module level provides automatic source location in logs\r\n- Call `logging.basicConfig()` exactly once, in `main()`, never inside imported library code\r\n- Export a `--log-level` argument so callers can change verbosity without touching source code\r\n\r\n## Go deeper\r\n\r\n- [S004 — Python logging HOWTO](https://docs.python.org/3/howto/logging.html) — `NullHandler` pattern, structlog integration, and handler configuration\r\n- [S003 — Google Style Guide](https://google.github.io/styleguide/pyguide.html) — the library/script distinction stated explicitly\r\n\r\n---\r\n\r\n*[← L03: Script Skeleton](./L03-script-skeleton.md)* · *[L05: Self-Documenting Functions →](./L05-self-documenting-functions.md)*\r\n",
@@ -2111,57 +2111,60 @@
       "id": "quiz-M01",
       "type": "module",
       "module": "M01",
-      "title": "Assessment: The Python Quality Toolchain",
-      "generated": "2026-04-12",
+      "title": "The Python Quality Toolchain — Module Quiz",
+      "generated": "2026-06-18",
       "passing_score": 70,
       "questions": [
         {
           "id": "Q01",
           "type": "mcq",
-          "question": "A colleague proposes adding separate .flake8, mypy.ini, and pytest.ini files to a new Python project. What is the strongest counter-argument?",
-          "options": {
-            "A": "Those file formats are deprecated and no longer supported by the tools",
-            "B": "All three tools support [tool.*] sections in pyproject.toml, so the project can use a single authoritative config file",
-            "C": "It is impossible to run ruff, mypy, and pytest from the same project without conflicts",
-            "D": "pyproject.toml is only for packaging and cannot configure dev tools"
-          },
-          "correct": "B",
-          "explanation": "ruff, mypy, and pytest all support pyproject.toml configuration under [tool.ruff], [tool.mypy], and [tool.pytest.ini_options] respectively. Separate config files still work but add unnecessary fragmentation. A, C, and D are factually incorrect.",
-          "lesson_ref": "L02",
-          "claim_ref": "C2",
-          "difficulty": "comprehension",
-          "concepts": [
-            "pyproject-config"
-          ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
-          "remediation_lesson_ids": [
-            "L02"
-          ]
-        },
-        {
-          "id": "Q02",
-          "type": "mcq",
-          "question": "A script codebase has ruff configured but not mypy. A function that returns str | None is called later in the same file with .upper() called on the result without a None check. What does ruff catch that mypy would catch, and vice versa?",
-          "options": {
-            "A": "Ruff would catch the missing None check; mypy would catch the style issue",
-            "B": "Ruff would catch style and formatting issues; mypy would catch the missing None check as a type error",
-            "C": "Both tools would flag the missing None check equally",
-            "D": "Neither tool would flag the missing None check — it would only be caught at runtime"
-          },
-          "correct": "B",
-          "explanation": "Ruff is a linter/formatter — it checks style, formatting, and some static code issues but does not perform type inference. Mypy is a static type checker — it would flag `result.upper()` as a potential AttributeError because result could be None. This illustrates why both tools are necessary.",
+          "difficulty": "recall",
           "lesson_ref": "L01",
           "claim_ref": "C1",
-          "difficulty": "analysis",
+          "question": "What are the three tools that form the quality foundation for production Python scripts?",
+          "options": {
+            "A": "black, flake8, and isort",
+            "B": "ruff, mypy, and pytest",
+            "C": "pylint, bandit, and coverage",
+            "D": "autopep8, pydocstyle, and unittest"
+          },
+          "correct": "B",
+          "explanation": "The three-tool quality stack is ruff (style, lint, formatting), mypy (static type checking), and pytest (behaviour verification). Each occupies a distinct failure domain. Ruff alone replaced five tools including flake8, black, and isort. (Traced to C1 and L01)",
           "concepts": [
             "quality-toolchain",
             "ruff",
             "mypy",
             "pytest"
           ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L01"
+          ]
+        },
+        {
+          "id": "Q02",
+          "type": "mcq",
+          "difficulty": "recall",
+          "lesson_ref": "L01",
+          "claim_ref": "C1",
+          "question": "Which five tools did ruff replace?",
+          "options": {
+            "A": "pylint, autopep8, bandit, coverage, unittest",
+            "B": "flake8, black, isort, pydocstyle, pyupgrade",
+            "C": "mypy, pytest, tox, pip, virtualenv",
+            "D": "nose, doctest, setuptools, wheel, twine"
+          },
+          "correct": "B",
+          "explanation": "Ruff replaced five previously separate tools: flake8 (linting), black (formatting), isort (import sorting), pydocstyle (docstring checks), and pyupgrade (syntax modernization). It runs 10–100× faster because it is implemented in Rust. (Traced to C1 and L01)",
+          "concepts": [
+            "quality-toolchain",
+            "ruff",
+            "mypy",
+            "pytest"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
           "remediation_lesson_ids": [
             "L01"
           ]
@@ -2169,96 +2172,42 @@
         {
           "id": "Q03",
           "type": "mcq",
-          "question": "You are starting a new project and decide to enable mypy --strict from the first commit rather than adding it later. What is the primary benefit of this timing?",
-          "options": {
-            "A": "mypy --strict is only compatible with projects under 1000 lines of code",
-            "B": "Enabling --strict at the start means every new function is checked immediately; retrofitting it to a large codebase requires annotating hundreds of existing functions at once",
-            "C": "mypy --strict automatically generates type annotations for unannotated code",
-            "D": "CI pipelines reject projects that add mypy --strict after the initial commit"
-          },
-          "correct": "B",
-          "explanation": "The cost of adopting mypy --strict scales with codebase size. Starting from the first commit means the 'annotation debt' is always zero — every added function must be annotated before the check passes. A, C, and D are incorrect.",
-          "lesson_ref": "L01",
-          "claim_ref": "C11",
-          "difficulty": "application",
-          "concepts": [
-            "quality-toolchain",
-            "ruff",
-            "mypy",
-            "pytest"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L01"
-          ]
-        },
-        {
-          "id": "Q04",
-          "type": "mcq",
-          "question": "A Python script needs to read its own pyproject.toml at runtime to display the project version. Which approach is correct?",
-          "options": {
-            "A": "Use json.load() after renaming the file to .json",
-            "B": "Open the file in text mode and use tomllib.load()",
-            "C": "Open the file in binary mode ('rb') and use tomllib.load()",
-            "D": "tomllib cannot read pyproject.toml at runtime — use configparser instead"
-          },
-          "correct": "C",
-          "explanation": "tomllib.load() requires a binary file object — it validates UTF-8 encoding at the binary level. Opening in text mode ('r') raises a TypeError. D is wrong because tomllib is specifically designed for TOML files. A is incorrect because TOML and JSON are different formats.",
+          "difficulty": "recall",
           "lesson_ref": "L02",
           "claim_ref": "C2",
-          "difficulty": "application",
+          "question": "What is the canonical configuration file for Python dev tools since PEP 517/518?",
+          "options": {
+            "A": "setup.cfg",
+            "B": "tox.ini",
+            "C": "pyproject.toml",
+            "D": "requirements.txt"
+          },
+          "correct": "C",
+          "explanation": "pyproject.toml is the single configuration file for Python dev tools (ruff, mypy, pytest) and runtime config. PEP 517/518 (2016–2018) ended the proliferation of incompatible config formats (setup.cfg, mypy.ini, .flake8, etc.). (Traced to C2 and L02)",
           "concepts": [
             "pyproject-config"
           ],
-          "cognitive_level": "application",
-          "weight": 1,
+          "cognitive_level": "recall",
+          "weight": 0.5,
           "remediation_lesson_ids": [
             "L02"
           ]
         },
         {
-          "id": "Q05",
+          "id": "Q04",
           "type": "mcq",
-          "question": "Your team is releasing a Python library that will be imported into other applications. You want users to be able to silence all logging from your library. What should your library's __init__.py do?",
-          "options": {
-            "A": "Call logging.basicConfig(level=logging.WARNING) to set a default quiet level",
-            "B": "Add a NullHandler to the package logger: logging.getLogger(__name__).addHandler(logging.NullHandler())",
-            "C": "Set logging.disable(logging.CRITICAL) to suppress all messages by default",
-            "D": "Configure a FileHandler so library logs go to a separate file"
-          },
-          "correct": "B",
-          "explanation": "The NullHandler pattern is the correct library pattern — it discards records by default but allows the importing application to configure its own handlers for the library's logger. A, C, and D all configure logging from within the library, which overrides the importing application's logging setup.",
-          "lesson_ref": "L01",
-          "claim_ref": "C4",
-          "difficulty": "application",
-          "concepts": [
-            "quality-toolchain",
-            "ruff",
-            "mypy",
-            "pytest"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L01"
-          ]
-        },
-        {
-          "id": "Q06",
-          "type": "mcq",
-          "question": "A team member argues that because ruff replaces five tools, adding mypy is redundant. How would you respond?",
-          "options": {
-            "A": "Agree — ruff's type-checking rules cover the same ground as mypy",
-            "B": "Disagree — ruff's 'T' rules check type annotation syntax, but ruff does not perform cross-file type inference; mypy verifies that annotations are semantically correct",
-            "C": "Disagree — ruff is only a formatter and has no lint functionality",
-            "D": "Agree — running both tools causes configuration conflicts in pyproject.toml"
-          },
-          "correct": "B",
-          "explanation": "Ruff can check annotation syntax and flag missing annotations, but it does not perform type inference — it cannot verify that a function receiving str | None is called safely. Mypy performs full static type checking including cross-file inference. They serve different purposes.",
+          "difficulty": "comprehension",
           "lesson_ref": "L01",
           "claim_ref": "C1",
-          "difficulty": "analysis",
+          "question": "Why is enforcement by toolchain more reliable than enforcement by discipline?",
+          "options": {
+            "A": "Tools are free and discipline costs money",
+            "B": "A rule in a config file never gets tired, never feels awkward, and never makes deadline exceptions",
+            "C": "Toolchains prevent all bugs",
+            "D": "Discipline requires meetings"
+          },
+          "correct": "B",
+          "explanation": "Automated enforcement via toolchain is categorically more reliable than manual discipline. A config file rule is consistent, never fatigued, never makes exceptions for deadlines, and catches issues before code review. This is the meta-point of the quality stack. (Traced to C1 and L01)",
           "concepts": [
             "quality-toolchain",
             "ruff",
@@ -2272,22 +2221,71 @@
           ]
         },
         {
-          "id": "Q07",
-          "type": "short_answer",
-          "question": "Explain the dual role of pyproject.toml in a Python project and describe one limitation of tomllib that is relevant to its runtime use.",
-          "answer_key": {
-            "required_points": [
-              "Must identify pyproject.toml as dev tool config hub (replaces separate mypy.ini, .flake8, etc.)",
-              "Must identify pyproject.toml as readable at runtime via tomllib for project metadata/config",
-              "Must note that tomllib is read-only (cannot write/serialize TOML)"
-            ],
-            "acceptable_variations": "May phrase the dual role as 'build configuration' and 'tool configuration'. May mention tomli backport for pre-3.11.",
-            "full_credit": "Identifies both roles clearly and notes tomllib's read-only limitation with an explanation of why it matters.",
-            "partial_credit": "Identifies only one role, or mentions the limitation without explaining the consequence."
+          "id": "Q05",
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L01",
+          "claim_ref": "C1",
+          "question": "What category of failure does mypy catch that ruff and pytest cannot?",
+          "options": {
+            "A": "Style inconsistencies",
+            "B": "Type mismatches (e.g., passing str where int is expected) at development time",
+            "C": "Failing test cases",
+            "D": "Missing docstrings"
           },
+          "correct": "B",
+          "explanation": "Mypy performs static type analysis — it finds type mismatches (function called with wrong argument type) at development time, before tests run. Ruff catches style/lint issues. Pytest verifies behavioral correctness. Each tool occupies a distinct failure domain. (Traced to C1 and L01)",
+          "concepts": [
+            "quality-toolchain",
+            "ruff",
+            "mypy",
+            "pytest"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L01"
+          ]
+        },
+        {
+          "id": "Q06",
+          "type": "mcq",
+          "difficulty": "comprehension",
           "lesson_ref": "L02",
           "claim_ref": "C2",
+          "question": "What is the dual role of pyproject.toml in modern Python projects?",
+          "options": {
+            "A": "It configures dev tools only",
+            "B": "It configures dev tools AND serves as runtime config source via tomllib (Python 3.11+)",
+            "C": "It replaces requirements.txt only",
+            "D": "It is only for packaging metadata"
+          },
+          "correct": "B",
+          "explanation": "pyproject.toml configures dev tools (ruff, mypy, pytest) AND can serve as runtime application config via tomllib (stdlib since Python 3.11). This eliminates the 'what format for config?' decision. Developers use TOML for both tool and application config. (Traced to C2 and L02)",
+          "concepts": [
+            "pyproject-config"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L02"
+          ]
+        },
+        {
+          "id": "Q07",
+          "type": "mcq",
           "difficulty": "comprehension",
+          "lesson_ref": "L02",
+          "claim_ref": "C2",
+          "question": "How does TOML differ from configparser (INI format) in terms of type handling?",
+          "options": {
+            "A": "No difference — both store everything as strings",
+            "B": "TOML natively represents integers, floats, booleans, dates, and arrays with direct Python type mapping",
+            "C": "TOML is slower to parse",
+            "D": "TOML does not support nested structures"
+          },
+          "correct": "B",
+          "explanation": "configparser stores everything as strings — you must call .getint(), .getboolean() explicitly. TOML natively represents typed values (int, float, bool, date, array) and tomllib maps them directly to Python types with no manual conversion. (Traced to C2 and L02)",
           "concepts": [
             "pyproject-config"
           ],
@@ -2299,21 +2297,46 @@
         },
         {
           "id": "Q08",
-          "type": "short_answer",
-          "question": "Describe a scenario where running ruff without mypy would fail to catch a critical bug, and explain why mypy would catch it.",
-          "answer_key": {
-            "required_points": [
-              "Must describe a type-related scenario: e.g., calling a method on a potentially-None value, passing wrong type to a function, returning wrong type",
-              "Must explain that ruff does not perform type inference across the codebase",
-              "Must explain that mypy traces the type through the call chain and flags the mismatch"
-            ],
-            "acceptable_variations": "Any valid type error scenario is acceptable — None dereference, wrong argument type, unchecked union type.",
-            "full_credit": "Concrete scenario with an explanation of why type inference is required to catch it.",
-            "partial_credit": "Vague description without a specific scenario, or incorrect attribution of bug type."
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L01",
+          "claim_ref": "C11",
+          "question": "What is the mypy documentation's recommendation for new projects regarding strictness?",
+          "options": {
+            "A": "Do not use strict mode — too burdensome",
+            "B": "Use strict = true for new projects; use incremental flags for existing codebases",
+            "C": "Only use strict mode after 100% test coverage",
+            "D": "Strict mode is deprecated"
           },
+          "correct": "B",
+          "explanation": "The mypy documentation recommends strict = true for all new projects. For existing codebases with unannotated functions, phase in strictness incrementally (check_untyped_defs, then disallow_untyped_defs, then full strict). Major projects like Pandas used this approach. (Traced to C11 and L01)",
+          "concepts": [
+            "quality-toolchain",
+            "ruff",
+            "mypy",
+            "pytest"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L01"
+          ]
+        },
+        {
+          "id": "Q09",
+          "type": "mcq",
+          "difficulty": "application",
           "lesson_ref": "L01",
           "claim_ref": "C1",
-          "difficulty": "application",
+          "question": "A developer writes a function that accepts `path: str` but calls it with a `pathlib.Path` object. The script runs weekly and has not hit that branch yet. Which tool would catch this before the first test runs?",
+          "options": {
+            "A": "ruff",
+            "B": "mypy",
+            "C": "pytest",
+            "D": "None — requires manual code review"
+          },
+          "correct": "B",
+          "explanation": "Mypy performs static type analysis. It would catch the type mismatch (Path passed where str expected) at development time, before any tests run. Ruff catches style/lint issues. Pytest verifies behavior but only on paths executed. (Traced to C1 and L01)",
           "concepts": [
             "quality-toolchain",
             "ruff",
@@ -2327,22 +2350,81 @@
           ]
         },
         {
-          "id": "Q09",
-          "type": "essay",
-          "prompt": "A new Python team is debating whether to use the full quality triad (ruff + mypy + pytest) or just pytest, arguing that type annotations slow down development and ruff is 'just style'. Write a response that explains the distinct value of each tool, anticipates the team's objections, and makes the case for all three.",
-          "guidance": "A strong response distinguishes the failure modes each tool catches, uses a concrete example where only one tool catches a specific bug, and addresses the 'slow development' objection with the argument about early vs. late defect detection.",
-          "rubric": {
-            "A": "Distinguishes all three tools by failure mode, provides a concrete multi-tool example, addresses the development speed objection with a defensible argument, cites at least one lesson concept by name",
-            "B": "Distinguishes tools and addresses objections but without concrete examples or only partially",
-            "C": "Lists tools with descriptions but does not distinguish failure modes or address objections"
+          "id": "Q10",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L02",
+          "claim_ref": "C2",
+          "question": "What file mode must be used when opening a TOML file for tomllib.load()?",
+          "options": {
+            "A": "Text mode 'r'",
+            "B": "Binary mode 'rb'",
+            "C": "Append mode 'a'",
+            "D": "Any mode — tomllib handles both"
           },
-          "lesson_ref": "L01-L02",
+          "correct": "B",
+          "explanation": "tomllib.load() REQUIRES binary mode 'rb'. The standard pattern: `with config_path.open('rb') as f: data = tomllib.load(f)`. This is documented in the tomllib standard library reference. (Traced to C2 and L02 code example)",
+          "concepts": [
+            "pyproject-config"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L02"
+          ]
+        },
+        {
+          "id": "Q11",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L01",
+          "claim_ref": "C1",
+          "question": "A team has a legacy codebase with thousands of unannotated functions. They want to adopt mypy. What is the recommended approach?",
+          "options": {
+            "A": "Turn on strict = true immediately and fix all errors",
+            "B": "Use incremental flags: start with check_untyped_defs, then disallow_untyped_defs, then strict",
+            "C": "Do not use mypy on legacy code",
+            "D": "Rewrite the entire codebase first"
+          },
+          "correct": "B",
+          "explanation": "The mypy documentation explicitly supports gradual adoption. Phase in strictness: check_untyped_defs (catch common issues without requiring annotations), then disallow_untyped_defs (require annotations on new code), then strict. Major projects like Pandas used this path. (Traced to C1 and L01 'Incremental adoption' section)",
+          "concepts": [
+            "quality-toolchain",
+            "ruff",
+            "mypy",
+            "pytest"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L01"
+          ]
+        },
+        {
+          "id": "Q12",
+          "type": "mcq",
           "difficulty": "analysis",
-          "concepts": [],
+          "lesson_ref": "L01",
+          "claim_ref": "C1",
+          "question": "A developer argues: 'We have code review, so we don't need ruff or mypy — reviewers will catch style and type issues.' What is the correct counter-argument from the lesson's perspective?",
+          "options": {
+            "A": "Code review is always better than automated tools",
+            "B": "Enforcement by toolchain is categorically more reliable — tools are consistent, never fatigued, and catch issues before review consumes human time",
+            "C": "Tools are too expensive to run",
+            "D": "Code review and tools are exactly equivalent"
+          },
+          "correct": "B",
+          "explanation": "The core teaching point: enforcement by toolchain is categorically more reliable than discipline-based enforcement (including code review). Tools never get tired, never make exceptions, catch issues instantly. Code review should focus on logic, not style or type issues that tools catch automatically. (Traced to C1 and L01)",
+          "concepts": [
+            "quality-toolchain",
+            "ruff",
+            "mypy",
+            "pytest"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L01-L02"
+            "L01"
           ]
         }
       ]
@@ -2351,101 +2433,25 @@
       "id": "quiz-M02",
       "type": "module",
       "module": "M02",
-      "title": "Assessment: Script Structure and Observability",
-      "generated": "2026-04-12",
+      "title": "Script Structure and Observability — Module Quiz",
+      "generated": "2026-06-18",
       "passing_score": 70,
       "questions": [
         {
           "id": "Q01",
           "type": "mcq",
-          "question": "A Python script file contains this at the bottom: `main()` (no guard). A test file does `from myscript import process_data`. What happens when the test file is imported?",
-          "options": {
-            "A": "Nothing — Python only executes the imported module if explicitly called",
-            "B": "The entire script runs from top to bottom, including main(), triggering all side effects",
-            "C": "An ImportError is raised because scripts cannot be imported",
-            "D": "Only the function definitions are imported; module-level code is skipped"
-          },
-          "correct": "B",
-          "explanation": "Without the `if __name__ == '__main__'` guard, `main()` is a module-level call that runs on every import. When the test file imports from myscript, `main()` executes immediately, triggering all its side effects (network calls, file writes, etc.). This is why the guard is required for testability.",
-          "lesson_ref": "L03",
-          "claim_ref": "C5",
-          "difficulty": "comprehension",
-          "concepts": [
-            "script-structure",
-            "main-guard"
-          ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
-          "remediation_lesson_ids": [
-            "L03"
-          ]
-        },
-        {
-          "id": "Q02",
-          "type": "mcq",
-          "question": "In the standard script execution sequence, logging.basicConfig() must be called AFTER argument parsing. What breaks if the order is reversed?",
-          "options": {
-            "A": "argparse raises a RuntimeError if logging is already configured",
-            "B": "basicConfig() would be called with the default WARNING level before the --log-level flag is read, and calling it again later has no effect (basicConfig is a no-op if handlers already exist)",
-            "C": "The script would crash because logging is not thread-safe",
-            "D": "Nothing breaks — basicConfig() can be called at any point and reconfigures logging each time"
-          },
-          "correct": "B",
-          "explanation": "logging.basicConfig() is a no-op if root logger handlers already exist. If called before argument parsing, it uses the default level (WARNING). The subsequent call with args.log_level is ignored. This means --log-level DEBUG would have no effect, breaking level-controlled observability.",
-          "lesson_ref": "L03",
-          "claim_ref": "C5",
-          "difficulty": "analysis",
-          "concepts": [
-            "script-structure",
-            "main-guard"
-          ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
-          "remediation_lesson_ids": [
-            "L03"
-          ]
-        },
-        {
-          "id": "Q03",
-          "type": "mcq",
-          "question": "A script uses `print(f'Processing file: {path}')` for progress output. What capability does this lack that `logger.info('Processing file: %s', path)` provides?",
-          "options": {
-            "A": "print() does not support f-strings in Python 3.10+",
-            "B": "print() output cannot be redirected to stderr",
-            "C": "The print() output cannot be selectively silenced at runtime without editing source code, and carries no severity level, timestamp, or source module information",
-            "D": "print() output is buffered and may not appear before the script exits"
-          },
-          "correct": "C",
-          "explanation": "print() always produces output and carries no metadata. Logging output can be filtered by level at runtime (--log-level WARNING suppresses INFO), automatically includes timestamp and source module, and can be redirected to files/rotating handlers. B is partially true but not the primary issue. D is a minor concern, not the core difference.",
-          "lesson_ref": "L04",
-          "claim_ref": "C4",
-          "difficulty": "comprehension",
-          "concepts": [
-            "structured-logging",
-            "log-levels",
-            "module-logger"
-          ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
-          "remediation_lesson_ids": [
-            "L04"
-          ]
-        },
-        {
-          "id": "Q04",
-          "type": "mcq",
-          "question": "A developer writes an asyncio script and calls `asyncio.run(main())` inside `if __name__ == '__main__':`. The main() function is defined as `async def main()`. Is this pattern correct?",
-          "options": {
-            "A": "No — asyncio.run() is deprecated; use loop.run_until_complete() instead",
-            "B": "Yes — asyncio.run() is the correct entry point for an async main() since Python 3.7",
-            "C": "No — you must define main() as a regular function and make it call asyncio.run() internally",
-            "D": "Yes, but only if the script has no synchronous code at module level"
-          },
-          "correct": "B",
-          "explanation": "asyncio.run(main()) is the canonical pattern for async scripts since Python 3.7. It creates an event loop, runs the coroutine to completion, and closes the loop. asyncio.run() is not deprecated — loop.run_until_complete() is the older pattern it replaced.",
-          "lesson_ref": "L03",
-          "claim_ref": "C5",
           "difficulty": "recall",
+          "lesson_ref": "L03",
+          "claim_ref": "C5",
+          "question": "What is the four-step sequence inside main() that is fixed and non-negotiable?",
+          "options": {
+            "A": "Import, parse, validate, log",
+            "B": "Parse arguments, configure logging, validate inputs, dispatch to domain functions",
+            "C": "Log, parse, execute, cleanup",
+            "D": "Parse, execute, validate, log"
+          },
+          "correct": "B",
+          "explanation": "The fixed sequence is: (1) Parse arguments (argparse), (2) Configure logging (basicConfig), (3) Validate inputs, (4) Dispatch to domain functions. This order is load-bearing — logging must be configured before any logging calls, validation before side-effecting work. (Traced to C5 and L03)",
           "concepts": [
             "script-structure",
             "main-guard"
@@ -2457,20 +2463,96 @@
           ]
         },
         {
-          "id": "Q05",
+          "id": "Q02",
           "type": "mcq",
-          "question": "A library module contains this line at module level: `logging.basicConfig(level=logging.DEBUG)`. What effect does this have on applications that import the library?",
+          "difficulty": "recall",
+          "lesson_ref": "L03",
+          "claim_ref": "C5",
+          "question": "Why is the `if __name__ == '__main__'` guard mandatory for all scripts?",
           "options": {
-            "A": "No effect — basicConfig() in a library only affects the library's log output",
-            "B": "The importing application's root logger is configured to DEBUG before the application calls basicConfig(), leaving the application's own basicConfig() call as a no-op and forcing DEBUG output from all loggers",
-            "C": "The application's logging is automatically isolated from the library's logging",
-            "D": "Python raises ImportError when a library configures logging"
+            "A": "It makes the script run faster",
+            "B": "It prevents the script from executing when imported, making functions testable in isolation",
+            "C": "It is required by Python syntax",
+            "D": "It enables multi-threading"
           },
           "correct": "B",
-          "explanation": "basicConfig() configures the root logger, which is shared across the entire process. A library calling basicConfig() runs before the importing application can configure its own logging. The application's subsequent basicConfig() call is a no-op (handlers already exist), so the library has permanently configured all logging, including the application's own loggers.",
+          "explanation": "Without the guard, `import myscript` executes all module-level code (opens files, makes network calls). With the guard, import loads functions without executing them, making the module testable. The Google Style Guide marks this mandatory for testability. (Traced to C5 and L03)",
+          "concepts": [
+            "script-structure",
+            "main-guard"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L03"
+          ]
+        },
+        {
+          "id": "Q03",
+          "type": "mcq",
+          "difficulty": "recall",
           "lesson_ref": "L04",
           "claim_ref": "C4",
-          "difficulty": "analysis",
+          "question": "What are the three rules for structured logging?",
+          "options": {
+            "A": "Use print() everywhere, log to files, rotate daily",
+            "B": "One getLogger per module (named __name__), one basicConfig() in main(), level controlled at runtime via CLI",
+            "C": "One logger per function, configure in every function, hardcode levels",
+            "D": "Use logging.info() for everything, no configuration needed"
+          },
+          "correct": "B",
+          "explanation": "The three rules: (1) One getLogger(__name__) per module at module level, (2) One basicConfig() call in main() at startup, (3) Level controlled at runtime via --log-level CLI argument, never by editing source. Documented in Python Logging HOWTO. (Traced to C4 and L04)",
+          "concepts": [
+            "structured-logging",
+            "log-levels",
+            "module-logger"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L04"
+          ]
+        },
+        {
+          "id": "Q04",
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L03",
+          "claim_ref": "C5",
+          "question": "Why must logging be configured before calling domain functions?",
+          "options": {
+            "A": "It is required by Python syntax",
+            "B": "If logging is configured after domain functions call logger methods, those logs are silently swallowed or sent to root logger with wrong format",
+            "C": "Domain functions cannot run without logging",
+            "D": "Logging uses more memory if configured late"
+          },
+          "correct": "B",
+          "explanation": "If you configure logging after the first domain function call, any logging from that function is silently swallowed or sent to the root logger with the wrong format. Logging configuration in main() must happen before dispatch. This is why the order is load-bearing. (Traced to C5 and L03)",
+          "concepts": [
+            "script-structure",
+            "main-guard"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L03"
+          ]
+        },
+        {
+          "id": "Q05",
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L04",
+          "claim_ref": "C4",
+          "question": "What is the key difference between libraries and scripts regarding logging configuration?",
+          "options": {
+            "A": "No difference — both should call basicConfig()",
+            "B": "Scripts own logging configuration (call basicConfig); libraries NEVER configure logging, only get named loggers",
+            "C": "Libraries should configure logging, scripts should not",
+            "D": "Neither should use logging"
+          },
+          "correct": "B",
+          "explanation": "Scripts are the top-level application and own logging configuration (call basicConfig). Libraries must NEVER configure logging — a library calling basicConfig() silently changes every importing application's config. Libraries only get named loggers. (Traced to C4 and L04 'library/script distinction')",
           "concepts": [
             "structured-logging",
             "log-levels",
@@ -2485,47 +2567,70 @@
         {
           "id": "Q06",
           "type": "mcq",
-          "question": "Which logging call is more performant when the current log level is WARNING?",
-          "options": {
-            "A": "logger.debug(f'Computed result: {expensive_fn()}')",
-            "B": "logger.debug('Computed result: %s', expensive_fn())",
-            "C": "They are identical in performance",
-            "D": "logger.debug('Computed result: ' + str(expensive_fn()))"
-          },
-          "correct": "B",
-          "explanation": "With %-style formatting, the string is only built if the message will actually be emitted. At WARNING level, DEBUG messages are discarded before formatting — expensive_fn() is still called (that's the argument), but str() conversion is deferred. With f-strings (A and D), the full string is built and expensive_fn() is evaluated before the logger even checks the level.",
+          "difficulty": "comprehension",
           "lesson_ref": "L04",
           "claim_ref": "C4",
-          "difficulty": "application",
+          "question": "When is print() appropriate according to the Python Logging HOWTO?",
+          "options": {
+            "A": "Never — always use logging",
+            "B": "For normal end-user output (the result the user asked for); everything else goes to logging",
+            "C": "Only for debugging during development",
+            "D": "For all output — logging is optional"
+          },
+          "correct": "B",
+          "explanation": "print() is appropriate for normal CLI output — the answer the user asked for (the result). Everything else (status, diagnostics, warnings, errors) belongs in the logging hierarchy. The Logging HOWTO provides this decision table explicitly. (Traced to C4 and L04)",
           "concepts": [
             "structured-logging",
             "log-levels",
             "module-logger"
           ],
-          "cognitive_level": "application",
-          "weight": 1,
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
           "remediation_lesson_ids": [
             "L04"
           ]
         },
         {
           "id": "Q07",
-          "type": "short_answer",
-          "question": "Describe the complete main() execution sequence for a well-structured Python script, and explain why each step must come before the next.",
-          "answer_key": {
-            "required_points": [
-              "Step 1: Parse arguments (argparse) — must come first to provide --log-level",
-              "Step 2: Configure logging (basicConfig with args.log_level) — must come before domain functions so their output is routed correctly",
-              "Step 3: Validate inputs — must come before dispatch to prevent domain functions running with invalid data",
-              "Step 4: Dispatch to domain functions"
-            ],
-            "acceptable_variations": "Validation and dispatch may be described as a combined step. The key causal ordering between parsing and logging must be explained.",
-            "full_credit": "All four steps identified with the causal reasoning between parse→log and log→domain functions.",
-            "partial_credit": "Steps listed without explaining why the order matters, or missing the causal argument."
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L04",
+          "claim_ref": "C4",
+          "question": "What is the correct logging call to use inside an except block when you want to include the full traceback?",
+          "options": {
+            "A": "logger.error()",
+            "B": "logger.exception()",
+            "C": "logger.critical()",
+            "D": "logger.debug()"
           },
+          "correct": "B",
+          "explanation": "logger.exception() is specifically for use inside except blocks — it logs at ERROR level and automatically includes the full traceback. This is documented in the Logging HOWTO decision table. logger.error() does not include the traceback automatically. (Traced to C4 and L04 decision table)",
+          "concepts": [
+            "structured-logging",
+            "log-levels",
+            "module-logger"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L04"
+          ]
+        },
+        {
+          "id": "Q08",
+          "type": "mcq",
+          "difficulty": "comprehension",
           "lesson_ref": "L03",
           "claim_ref": "C5",
-          "difficulty": "comprehension",
+          "question": "What structural benefit does the main() function pattern provide?",
+          "options": {
+            "A": "Scripts run faster",
+            "B": "All domain functions become independently importable and testable; main() is just thin glue",
+            "C": "Less code to write",
+            "D": "Better memory usage"
+          },
+          "correct": "B",
+          "explanation": "The main() pattern makes every function (load_records, summarise, etc.) independently importable and testable. Tests can call functions directly without triggering argument parsing or logging setup. main() is thin glue connecting args to domain functions. (Traced to C5 and L03)",
           "concepts": [
             "script-structure",
             "main-guard"
@@ -2537,22 +2642,45 @@
           ]
         },
         {
-          "id": "Q08",
-          "type": "short_answer",
-          "question": "You are reviewing a script where a colleague used print() extensively for progress output and sys.stderr.write() for error messages. Describe two specific improvements the logging module provides over this approach, and explain how you would migrate the script.",
-          "answer_key": {
-            "required_points": [
-              "Must identify runtime level control (--log-level argument, no source edits)",
-              "Must identify automatic metadata (timestamp, module name, severity) or output routing (file, rotating handler)",
-              "Migration: replace print() with logger.info()/logger.debug(), replace stderr.write() with logger.error()/logger.warning(), add getLogger(__name__) at module level, add basicConfig() in main()"
-            ],
-            "acceptable_variations": "May focus on different log module capabilities as long as two distinct improvements are identified.",
-            "full_credit": "Two improvements explained with rationale plus a concrete migration approach.",
-            "partial_credit": "Only one improvement identified, or improvements listed without rationale."
+          "id": "Q09",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L03",
+          "claim_ref": "C5",
+          "question": "A script validates inputs after making a network call. What is the problem?",
+          "options": {
+            "A": "No problem — order does not matter",
+            "B": "You have already done side-effecting work (network call) with potentially invalid inputs",
+            "C": "Network calls require validation to run",
+            "D": "Validation is slower after network calls"
           },
+          "correct": "B",
+          "explanation": "Validation must happen BEFORE any side-effecting work (network calls, file writes). If you validate after, you've already done work with invalid inputs. The fixed sequence: parse, configure logging, VALIDATE, then dispatch. (Traced to C5 and L03)",
+          "concepts": [
+            "script-structure",
+            "main-guard"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L03"
+          ]
+        },
+        {
+          "id": "Q10",
+          "type": "mcq",
+          "difficulty": "application",
           "lesson_ref": "L04",
           "claim_ref": "C4",
-          "difficulty": "application",
+          "question": "You want to see detailed internal diagnostics during development but only warnings in production. How do you achieve this without editing source code?",
+          "options": {
+            "A": "Add print() calls for development, comment them out for production",
+            "B": "Use logger.debug() in code, then run with --log-level DEBUG (dev) or --log-level WARNING (prod)",
+            "C": "Use different source files for dev and prod",
+            "D": "Logging cannot be controlled at runtime"
+          },
+          "correct": "B",
+          "explanation": "Use logger.debug() for detailed diagnostics in source. Control level at runtime via --log-level CLI argument: DEBUG for development, WARNING for production. No source edits required. This is the core benefit of structured logging. (Traced to C4 and L04)",
           "concepts": [
             "structured-logging",
             "log-levels",
@@ -2565,22 +2693,54 @@
           ]
         },
         {
-          "id": "Q09",
-          "type": "essay",
-          "prompt": "A teammate argues: 'The script skeleton (main(), __name__ guard, fixed execution sequence) is over-engineering for a 50-line script. I'll add structure when the script grows.' Evaluate this argument and explain when the skeleton's overhead is justified and when it might genuinely be unnecessary.",
-          "guidance": "A strong response acknowledges that a truly one-off, never-imported script might not need full structure, but argues that the guard plus main() has near-zero cost and that testability and importability are the primary justifications even for small scripts. Should address the 'it will stay small' assumption.",
-          "rubric": {
-            "A": "Acknowledges the legitimate case for simple scripts, explains the near-zero cost of the pattern, uses testability/importability as the specific justification, addresses the 'it will stay small' assumption with a realistic engineering counterargument",
-            "B": "Argues for the skeleton without acknowledging any trade-offs, or acknowledges trade-offs without making a clear recommendation",
-            "C": "Simply restates that the skeleton is best practice without engaging with the specific objection"
+          "id": "Q11",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L04",
+          "claim_ref": "C4",
+          "question": "A library module adds `logging.basicConfig(level=logging.INFO)` at module level. What happens when an application imports this library?",
+          "options": {
+            "A": "Nothing — it works correctly",
+            "B": "The library silently changes the logging configuration of every importing application",
+            "C": "The import fails",
+            "D": "Only the library's logs are affected"
           },
-          "lesson_ref": "L03-L04",
+          "correct": "B",
+          "explanation": "Libraries must NEVER call basicConfig() — doing so silently changes the logging configuration of every importing application. The correct library pattern: only getLogger(__name__), never configure. This is why the library/script distinction matters. (Traced to C4 and L04)",
+          "concepts": [
+            "structured-logging",
+            "log-levels",
+            "module-logger"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L04"
+          ]
+        },
+        {
+          "id": "Q12",
+          "type": "mcq",
           "difficulty": "analysis",
-          "concepts": [],
+          "lesson_ref": "L03",
+          "claim_ref": "C5",
+          "question": "A developer writes a script with all logic at module level (no main() function, no if __name__ guard). Tests import the script to call its functions. What happens and why is this a problem?",
+          "options": {
+            "A": "Tests work fine — no problem",
+            "B": "Import executes all module-level code (opens files, makes network calls), making the script untestable in isolation",
+            "C": "The script runs twice",
+            "D": "Python raises a SyntaxError"
+          },
+          "correct": "B",
+          "explanation": "Without the if __name__ guard, import executes all module-level code — opens files, makes network calls, parses production arguments. This makes the module untestable in isolation. The guard is the structural precondition for testability. (Traced to C5 and L03)",
+          "concepts": [
+            "script-structure",
+            "main-guard"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L03-L04"
+            "L03"
           ]
         }
       ]
@@ -2589,25 +2749,103 @@
       "id": "quiz-M03",
       "type": "module",
       "module": "M03",
-      "title": "Assessment: Documentation and the Type System",
-      "generated": "2026-04-12",
+      "title": "Documentation and the Type System — Module Quiz",
+      "generated": "2026-06-18",
       "passing_score": 70,
       "questions": [
         {
           "id": "Q01",
           "type": "mcq",
-          "question": "A function's return type is annotated as `list[str]`. Mypy reports no errors. A docstring says 'Returns an empty list if no results found.' Is the annotation sufficient on its own?",
-          "options": {
-            "A": "Yes — list[str] implies the empty list case; no docstring is needed",
-            "B": "No — the annotation verifies the type is correct, but the docstring communicates intent and edge cases (empty list vs. None vs. exception) that mypy cannot verify",
-            "C": "No — list[str] is ambiguous; you should use list[str] | None to cover the empty case",
-            "D": "Yes — mypy's strict mode automatically generates docstrings from type annotations"
-          },
-          "correct": "B",
-          "explanation": "Type annotations are machine-verifiable contracts about types. Docstrings communicate intent, expected behavior in edge cases, and reasoning that no type checker can verify. `list[str]` tells mypy the return type; it does not tell a human reader whether an empty list means 'no results found' or 'something went wrong'.",
+          "difficulty": "recall",
           "lesson_ref": "L05",
           "claim_ref": "C3",
+          "question": "What three things must every public function have?",
+          "options": {
+            "A": "Comments, unit tests, and examples",
+            "B": "PEP 257 docstring, type annotations, and documented raised exceptions",
+            "C": "README entry, changelog note, and version tag",
+            "D": "Debug logging, error handling, and input validation"
+          },
+          "correct": "B",
+          "explanation": "Every public function must have: (1) concise summary docstring following PEP 257, (2) type annotations on all parameters and return values, and (3) documented raised exceptions when non-obvious. Enforced by ruff's D and ANN rule sets. (Traced to C3 and L05)",
+          "concepts": [
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L05"
+          ]
+        },
+        {
+          "id": "Q02",
+          "type": "mcq",
+          "difficulty": "recall",
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "What are the three sections in a Google-style docstring?",
+          "options": {
+            "A": "Summary, Details, Examples",
+            "B": "Args, Returns, Raises",
+            "C": "Input, Output, Errors",
+            "D": "Purpose, Usage, Notes"
+          },
+          "correct": "B",
+          "explanation": "Google-style docstrings use: Args (parameter meanings and constraints), Returns (happy-path value and empty case), Raises (exceptions caller must handle). PEP 257 specifies structure; Google Style Guide adds sectioned format. (Traced to C3 and L05)",
+          "concepts": [
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L05"
+          ]
+        },
+        {
+          "id": "Q03",
+          "type": "mcq",
+          "difficulty": "recall",
+          "lesson_ref": "L05",
+          "claim_ref": "C10",
+          "question": "What is the Python 3.10+ syntax for optional types?",
+          "options": {
+            "A": "Optional[str]",
+            "B": "str | None",
+            "C": "Maybe[str]",
+            "D": "str?"
+          },
+          "correct": "B",
+          "explanation": "Python 3.10+ uses union syntax: str | None instead of Optional[str]. ruff's UP007 rule auto-upgrades old syntax. This is part of the modern type annotation vocabulary. (Traced to C10 and L05-L06 modern type syntax)",
+          "concepts": [
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L05"
+          ]
+        },
+        {
+          "id": "Q04",
+          "type": "mcq",
           "difficulty": "comprehension",
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "Why are type annotations not redundant with docstrings?",
+          "options": {
+            "A": "They are redundant — one is sufficient",
+            "B": "Docstrings describe intent in prose; type annotations are machine-verifiable contracts that mypy can check",
+            "C": "Type annotations are faster to read",
+            "D": "Docstrings are optional but annotations are required"
+          },
+          "correct": "B",
+          "explanation": "Docstrings describe intent in prose (human-readable). Type annotations are machine-verifiable contracts — mypy catches type mismatches at development time before code runs. No docstring can replace static type checking. (Traced to C3 and L05)",
           "concepts": [
             "docstrings",
             "type-annotations",
@@ -2620,92 +2858,20 @@
           ]
         },
         {
-          "id": "Q02",
-          "type": "mcq",
-          "question": "You are annotating a function that accepts a configuration dictionary with known keys: host (str), port (int), and debug (bool). Which typing construct most precisely represents this parameter?",
-          "options": {
-            "A": "dict[str, Any]",
-            "B": "dict[str, str | int | bool]",
-            "C": "TypedDict with fields: host: str, port: int, debug: bool",
-            "D": "Mapping[str, object]"
-          },
-          "correct": "C",
-          "explanation": "TypedDict defines a dict with named, typed keys — mypy verifies that callers provide all required keys with correct types. dict[str, Any] loses all type information. dict[str, str | int | bool] allows any key name. Mapping[str, object] is too broad. TypedDict is the precise tool for dicts with known shapes.",
-          "lesson_ref": "L06",
-          "claim_ref": "C10",
-          "difficulty": "application",
-          "concepts": [
-            "modern-type-syntax"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L06"
-          ]
-        },
-        {
-          "id": "Q03",
-          "type": "mcq",
-          "question": "Which of these type annotation changes is correct when migrating code from Python 3.8 to Python 3.10+?",
-          "options": {
-            "A": "Change `Optional[str]` to `str | None` — equivalent syntax, new form preferred",
-            "B": "Change `str | None` to `Optional[str]` — the pipe syntax is only valid in Python 3.12+",
-            "C": "Change `list[str]` to `List[str]` — the lowercase form was deprecated in 3.10",
-            "D": "Change `Union[str, int]` to `str & int` — the & operator is the new union syntax"
-          },
-          "correct": "A",
-          "explanation": "PEP 604 (Python 3.10) introduced `X | Y` as equivalent to `Union[X, Y]` and `Optional[X]`. `str | None` is the modern preferred form — shorter and requires no imports. B and C are backwards. D is wrong — & is intersection (not in standard typing), | is union.",
-          "lesson_ref": "L06",
-          "claim_ref": "C10",
-          "difficulty": "recall",
-          "concepts": [
-            "modern-type-syntax"
-          ],
-          "cognitive_level": "recall",
-          "weight": 0.5,
-          "remediation_lesson_ids": [
-            "L06"
-          ]
-        },
-        {
-          "id": "Q04",
-          "type": "mcq",
-          "question": "A function should accept any object that has a `.write(data: bytes) -> None` method, regardless of class hierarchy. Which typing construct is best suited?",
-          "options": {
-            "A": "Union[io.FileIO, io.BytesIO, socket.socket]",
-            "B": "A Protocol class with a `write(self, data: bytes) -> None` method",
-            "C": "ABC with an abstract write() method that all writable classes must inherit",
-            "D": "Any — the function should accept any type to maximize flexibility"
-          },
-          "correct": "B",
-          "explanation": "Protocol enables structural typing — any class with a matching write() method satisfies the Protocol, without inheritance. Union with specific types is brittle (misses future classes). ABC requires all writable classes to explicitly inherit from it. Any loses all type safety.",
-          "lesson_ref": "L06",
-          "claim_ref": "C10",
-          "difficulty": "application",
-          "concepts": [
-            "modern-type-syntax"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L06"
-          ]
-        },
-        {
           "id": "Q05",
           "type": "mcq",
-          "question": "Ruff is configured with `select = ['D']`. A public function has no docstring. What happens?",
-          "options": {
-            "A": "Nothing — the 'D' rule group only checks docstring formatting, not presence",
-            "B": "A lint error is raised (D100-series) flagging the missing docstring, failing the ruff check step",
-            "C": "Ruff automatically generates a placeholder docstring",
-            "D": "A warning is emitted but the CI check still passes"
-          },
-          "correct": "B",
-          "explanation": "The 'D' ruff rule group includes D100 (missing docstring in public module), D101, D102, D103 for classes and functions. A missing public function docstring triggers a lint error that fails `ruff check`. A, C, and D are incorrect.",
+          "difficulty": "comprehension",
           "lesson_ref": "L05",
           "claim_ref": "C3",
-          "difficulty": "comprehension",
+          "question": "When should you write a function's docstring?",
+          "options": {
+            "A": "After the function is stable and tested",
+            "B": "Before implementation — it forces you to clarify what the function should do",
+            "C": "Only if someone asks for documentation",
+            "D": "Never — code should be self-documenting"
+          },
+          "correct": "B",
+          "explanation": "Write the docstring FIRST, before implementation. This forces you to clarify what the function should do (and why edge cases work the way they do) before committing to how. Waiting until 'stable' accumulates documentation debt. (Traced to C3 and L05)",
           "concepts": [
             "docstrings",
             "type-annotations",
@@ -2720,45 +2886,44 @@
         {
           "id": "Q06",
           "type": "mcq",
-          "question": "What does `MAX_RETRIES: Final = 3` communicate to mypy and to human readers?",
+          "difficulty": "comprehension",
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "How is the disagreement between PEP 484 ('never mandatory') and Google Style Guide ('annotate all functions') resolved?",
           "options": {
-            "A": "The variable is a class attribute and cannot be used outside the class",
-            "B": "The variable is read-only after assignment — mypy flags any subsequent reassignment as a type error, and the annotation signals to readers it is a constant",
-            "C": "The value is computed at runtime and cannot be changed by the interpreter",
-            "D": "Final is equivalent to const in other languages and enforced by the Python runtime"
+            "A": "There is no resolution — they are in conflict",
+            "B": "PEP 484 describes language policy (interpreter won't enforce); Google describes team practice (professional codebases should annotate new code)",
+            "C": "Google Style Guide is wrong",
+            "D": "PEP 484 is outdated and should be ignored"
           },
           "correct": "B",
-          "explanation": "Final[T] is a typing construct telling mypy to flag reassignment as a type error. It does not affect Python runtime behavior — Python has no built-in constant enforcement. The annotation serves two purposes: static analysis prevention of reassignment, and a signal to human readers that the value is intended as a constant.",
-          "lesson_ref": "L06",
-          "claim_ref": "C10",
-          "difficulty": "comprehension",
+          "explanation": "PEP 484 (2015) describes language policy: Python will remain dynamically typed, interpreter won't enforce annotations. Google Style Guide describes engineering practice: professional codebases should annotate new code. Different levels, no conflict. (Traced to C3 and L05 'real disagreement' section)",
           "concepts": [
-            "modern-type-syntax"
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L06"
+            "L05"
           ]
         },
         {
           "id": "Q07",
-          "type": "short_answer",
-          "question": "Explain the 'docstring first' practice: what it means, why it is recommended, and what evidence supports it.",
-          "answer_key": {
-            "required_points": [
-              "Write the docstring (Args, Returns, Raises sections) before writing the implementation",
-              "Forces clarification of the function contract before implementation decisions are made",
-              "Prevents documentation debt — function is hardest to document after implementation details are forgotten",
-              "Supported by Google Style Guide requirement for all public functions"
-            ],
-            "acceptable_variations": "May describe it as 'contract-first design'. The debt prevention argument is the key.",
-            "full_credit": "Explains the practice, the reasoning (contract clarification + debt prevention), and references the professional consensus.",
-            "partial_credit": "Describes the practice without explaining the reasoning, or cites only one benefit."
-          },
+          "type": "mcq",
+          "difficulty": "comprehension",
           "lesson_ref": "L05",
           "claim_ref": "C3",
-          "difficulty": "comprehension",
+          "question": "What does the ruff 'D' rule set enforce?",
+          "options": {
+            "A": "Directory structure",
+            "B": "PEP 257 docstring compliance",
+            "C": "Database schema",
+            "D": "Deployment configuration"
+          },
+          "correct": "B",
+          "explanation": "Ruff's D rule set enforces PEP 257 docstring compliance. With convention = 'google', it enables D400-D418 for Google-style sections. A function missing docstring produces D100/D101/D103. Missing Returns: section produces D415. (Traced to C3 and L05)",
           "concepts": [
             "docstrings",
             "type-annotations",
@@ -2772,48 +2937,132 @@
         },
         {
           "id": "Q08",
-          "type": "short_answer",
-          "question": "A codebase uses Python 3.11. Rewrite the following signature in idiomatic Python 3.10+ style, and explain each change:\n\n```python\nfrom typing import Optional, List, Dict\ndef find_records(ids: List[int], limit: Optional[int] = None) -> Dict[str, List[str]]:\n```",
-          "answer_key": {
-            "required_points": [
-              "Remove `from typing import Optional, List, Dict`",
-              "Change `List[int]` to `list[int]`",
-              "Change `Optional[int]` to `int | None`",
-              "Change `Dict[str, List[str]]` to `dict[str, list[str]]`"
-            ],
-            "acceptable_variations": "Result: `def find_records(ids: list[int], limit: int | None = None) -> dict[str, list[str]]:`",
-            "full_credit": "All four changes made with correct syntax and at least one explanation of why (PEP 604 / built-in generics in 3.9+).",
-            "partial_credit": "Correct syntax with no explanation, or some changes made but not all."
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "What defines a 'public' function that requires full documentation?",
+          "options": {
+            "A": "Any function with more than 10 lines",
+            "B": "Any function that forms the external interface of a module — anything a caller might import and use",
+            "C": "Only functions with the @public decorator",
+            "D": "All functions including those starting with _"
           },
-          "lesson_ref": "L06",
-          "claim_ref": "C10",
-          "difficulty": "application",
+          "correct": "B",
+          "explanation": "Public functions form the external interface — anything a caller might import and use. Functions starting with _ are internal implementation details (documentation optional). Test: would a developer using your function as a black box understand it from signature and docstring alone? (Traced to C3 and L05)",
           "concepts": [
-            "modern-type-syntax"
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
           ],
-          "cognitive_level": "application",
-          "weight": 1,
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
           "remediation_lesson_ids": [
-            "L06"
+            "L05"
           ]
         },
         {
           "id": "Q09",
-          "type": "essay",
-          "prompt": "You are onboarding a new Python developer who asks: 'If I have comprehensive tests and they all pass, why do I also need type annotations and docstrings? The tests prove the code works.' Write a response that distinguishes what tests verify versus what annotations and docstrings provide, using concrete examples.",
-          "guidance": "A strong response distinguishes three separate feedback mechanisms: tests verify runtime behavior, annotations verify type contracts statically before running, docstrings communicate intent and edge cases that neither tests nor annotations express. Should use a concrete example where passing tests don't prevent a type error or where the documented intent differs from the implementation.",
-          "rubric": {
-            "A": "Clearly distinguishes all three mechanisms with concrete examples, explains what each uniquely catches, and makes a coherent case for using all three without dismissing the objection",
-            "B": "Distinguishes two of three mechanisms with examples, or covers all three without concrete examples",
-            "C": "Restates that all three are important without distinguishing their different purposes"
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "A function has a raise ValueError statement but no Raises: section in its docstring. What happens when ruff runs?",
+          "options": {
+            "A": "Nothing — ruff does not check docstrings",
+            "B": "Ruff produces a D417 lint error (missing Raises: section)",
+            "C": "The code fails to run",
+            "D": "Mypy catches this, not ruff"
           },
-          "lesson_ref": "L05-L06",
+          "correct": "B",
+          "explanation": "With ruff's D rule set and convention = 'google', a function with raise statements but no Raises: section produces D417 lint error. This makes exception documentation automatic rather than relying on code review. (Traced to C3 and L05)",
+          "concepts": [
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L05"
+          ]
+        },
+        {
+          "id": "Q10",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "You write a function with type annotation `def process(data: str | None) -> int:` in Python 3.9. What error would mypy produce?",
+          "options": {
+            "A": "No error — this syntax is valid in 3.9",
+            "B": "Syntax error — union syntax (str | None) requires Python 3.10+",
+            "C": "Type mismatch error",
+            "D": "Missing return annotation"
+          },
+          "correct": "B",
+          "explanation": "Union syntax (str | None) requires Python 3.10+. In Python 3.9, must use typing.Optional[str] or typing.Union[str, None]. Ruff's UP007 rule auto-upgrades to union syntax when target-version is 3.10+. (Traced to C10 and L05-L06)",
+          "concepts": [
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L05"
+          ]
+        },
+        {
+          "id": "Q11",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "A junior developer says: 'I'll add docstrings when the function is stable.' What is the correct teaching response?",
+          "options": {
+            "A": "Good plan — wait until stable",
+            "B": "Write the docstring FIRST — before implementation — to clarify what the function should do before committing to how",
+            "C": "Docstrings are optional for junior developers",
+            "D": "Only add docstrings if someone complains"
+          },
+          "correct": "B",
+          "explanation": "The most valuable moment to document is when you write it — before you forget the design rationale. Writing docstring first forces clarity on what the function should do before implementation. Waiting accumulates documentation debt. (Traced to C3 and L05)",
+          "concepts": [
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L05"
+          ]
+        },
+        {
+          "id": "Q12",
+          "type": "mcq",
           "difficulty": "analysis",
-          "concepts": [],
+          "lesson_ref": "L05",
+          "claim_ref": "C3",
+          "question": "A codebase has detailed docstrings but no type annotations. Mypy is not used. A developer calls a function with the wrong argument type and the bug survives weeks in production before manifesting. What would have prevented this?",
+          "options": {
+            "A": "Better code review",
+            "B": "Type annotations + mypy would catch the type mismatch at development time before any code runs",
+            "C": "More unit tests",
+            "D": "Better documentation"
+          },
+          "correct": "B",
+          "explanation": "Docstrings cannot be checked by a machine. Type annotations + mypy catch type mismatches statically at development time, before tests run. This is why annotations are not redundant with docstrings — they provide machine-verifiable correctness. (Traced to C3 and L05)",
+          "concepts": [
+            "docstrings",
+            "type-annotations",
+            "type-annotation-policy"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L05-L06"
+            "L05"
           ]
         }
       ]
@@ -2822,150 +3071,25 @@
       "id": "quiz-M04",
       "type": "module",
       "module": "M04",
-      "title": "Assessment: Resource Management and Configuration",
-      "generated": "2026-04-12",
+      "title": "Resource Management and Configuration — Module Quiz",
+      "generated": "2026-06-18",
       "passing_score": 70,
       "questions": [
         {
           "id": "Q01",
           "type": "mcq",
-          "question": "A script builds a file path using: `output_path = base_dir + '/' + subdir + '/' + filename`. What is wrong with this approach and how should it be fixed?",
-          "options": {
-            "A": "Nothing is wrong — string concatenation for paths is correct on Linux",
-            "B": "The separator '/' fails on Windows; fix by using os.path.sep dynamically",
-            "C": "String concatenation for paths is fragile (leading/trailing slashes, platform separators); fix by using `Path(base_dir) / subdir / filename`",
-            "D": "The path must use os.path.join() — pathlib is not part of the standard library"
-          },
-          "correct": "C",
-          "explanation": "String concatenation fails when base_dir has a trailing slash, or subdir has a leading slash, or on Windows. `pathlib.Path` with the `/` operator handles all cases correctly, is cross-platform, and is part of the standard library since Python 3.4. os.path.join() also works but is less readable than pathlib.",
-          "lesson_ref": "L07",
-          "claim_ref": "C7",
-          "difficulty": "application",
-          "concepts": [
-            "pathlib",
-            "context-managers"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L07"
-          ]
-        },
-        {
-          "id": "Q02",
-          "type": "mcq",
-          "question": "Code opens a file with `f = open(path)`, processes it, calls `f.close()`, and then raises an exception in the processing step. What happens to the file handle?",
-          "options": {
-            "A": "The file is closed automatically by Python's garbage collector immediately",
-            "B": "f.close() is never called — the exception propagates before it is reached, leaving the file handle open",
-            "C": "Python raises ResourceWarning automatically and closes the file",
-            "D": "The exception is swallowed by the file system and f.close() is called anyway"
-          },
-          "correct": "B",
-          "explanation": "If an exception is raised before f.close() is reached, the close() call is skipped and the file handle leaks until the garbage collector collects the object — which may be indefinitely in CPython with circular references. The `with` statement's __exit__ is guaranteed to run even when exceptions occur, making it the correct pattern.",
-          "lesson_ref": "L07",
-          "claim_ref": "C8",
-          "difficulty": "comprehension",
-          "concepts": [
-            "pathlib",
-            "context-managers"
-          ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
-          "remediation_lesson_ids": [
-            "L07"
-          ]
-        },
-        {
-          "id": "Q03",
-          "type": "mcq",
-          "question": "A script uses `tmp = tempfile.mktemp(suffix='.db')` to get a temporary file path. A colleague flags this as a security issue. Why?",
-          "options": {
-            "A": "mktemp() creates world-readable files by default",
-            "B": "mktemp() only returns a name — between the name being returned and the script creating the file, another process can create a file at the same path (TOCTOU race condition)",
-            "C": "mktemp() does not clean up automatically, so the file persists after the script exits",
-            "D": "Both B and C are security concerns with mktemp()"
-          },
-          "correct": "D",
-          "explanation": "mktemp() has two problems: 1) TOCTOU race condition between name generation and file creation (B), and 2) no automatic cleanup (C). Use `tempfile.NamedTemporaryFile()` (as a context manager) or `tempfile.TemporaryDirectory()` which create the resource atomically and clean up on __exit__.",
-          "lesson_ref": "L07",
-          "claim_ref": "C8",
-          "difficulty": "analysis",
-          "concepts": [
-            "pathlib",
-            "context-managers"
-          ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
-          "remediation_lesson_ids": [
-            "L07"
-          ]
-        },
-        {
-          "id": "Q04",
-          "type": "mcq",
-          "question": "A deployment engineer sets the environment variable `APP_HOST=prod.example.com`. The script also has a pyproject.toml with `[tool.myapp] host = 'staging.example.com'` and the CLI receives `--host localhost`. Which value wins?",
-          "options": {
-            "A": "staging.example.com (config file — last written wins)",
-            "B": "prod.example.com (environment variable — most secure source wins)",
-            "C": "localhost (CLI flag — highest priority in the four-tier stack)",
-            "D": "The script raises a conflict error when multiple sources provide the same key"
-          },
-          "correct": "C",
-          "explanation": "The four-tier configuration priority stack from highest to lowest is: CLI > environment variables > config file > hardcoded defaults. CLI flags always win because they represent the user's explicit, per-run intent. The script must implement this ordering in code — it does not happen automatically.",
-          "lesson_ref": "L08",
-          "claim_ref": "C6",
-          "difficulty": "application",
-          "concepts": [
-            "config-layering",
-            "secrets-management"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L08"
-          ]
-        },
-        {
-          "id": "Q05",
-          "type": "mcq",
-          "question": "A developer stores an API key in config.toml under `[secrets] api_key = 'sk-...'`. What is the primary risk?",
-          "options": {
-            "A": "tomllib cannot parse string values containing hyphens",
-            "B": "The config.toml file may be committed to version control, exposing the secret permanently in git history",
-            "C": "Environment variables are more performant than file-based config",
-            "D": "TOML files are world-readable by default on Linux"
-          },
-          "correct": "B",
-          "explanation": "Once a secret is committed to a git repository, it exists in the git history permanently — even if the file is later deleted and a new commit pushes an empty secret. Secrets belong in environment variables only. The risk is not file permissions (D) but version control exposure.",
-          "lesson_ref": "L08",
-          "claim_ref": "C6",
-          "difficulty": "comprehension",
-          "concepts": [
-            "config-layering",
-            "secrets-management"
-          ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
-          "remediation_lesson_ids": [
-            "L08"
-          ]
-        },
-        {
-          "id": "Q06",
-          "type": "mcq",
-          "question": "A script must create a directory `/data/reports/2026/` and write a file inside it, creating all intermediate directories if they do not exist. Which pathlib call is correct?",
-          "options": {
-            "A": "Path('/data/reports/2026/').mkdir()",
-            "B": "Path('/data/reports/2026/').mkdir(parents=True, exist_ok=True)",
-            "C": "Path('/data/reports/2026/').makedirs()",
-            "D": "Path('/data/reports/2026/').create(recursive=True)"
-          },
-          "correct": "B",
-          "explanation": "`parents=True` creates all intermediate directories in the path. `exist_ok=True` suppresses the FileExistsError if the directory already exists. Without `parents=True`, mkdir() fails if parent directories don't exist. makedirs() and create() are not pathlib methods.",
-          "lesson_ref": "L07",
-          "claim_ref": "C7",
           "difficulty": "recall",
+          "lesson_ref": "L07",
+          "claim_ref": "C7",
+          "question": "What is the recommended replacement for os.path in modern Python?",
+          "options": {
+            "A": "shutil",
+            "B": "pathlib.Path",
+            "C": "glob",
+            "D": "os.walk"
+          },
+          "correct": "B",
+          "explanation": "pathlib.Path is the object-oriented Path API that replaces os.path entirely. Available since Python 3.4+, documented as the baseline for all new Python code. Provides cross-platform path logic and rich method API. (Traced to C7 and L07)",
           "concepts": [
             "pathlib",
             "context-managers"
@@ -2977,49 +3101,195 @@
           ]
         },
         {
-          "id": "Q07",
-          "type": "short_answer",
-          "question": "Describe a scenario where tomllib is the better choice over configparser, and a scenario where configparser is the better choice. Justify each decision.",
-          "answer_key": {
-            "required_points": [
-              "tomllib better when: developer-facing config with nested structure, typed values (int/bool/datetime), read-only config that should not be modified at runtime",
-              "configparser better when: end-user editable config where INI simplicity is preferred, config that must be written back (configparser supports read/write), Python < 3.11 without wanting to add dependencies"
-            ],
-            "acceptable_variations": "May use different concrete scenarios as long as the reasoning maps to the characteristics of each format.",
-            "full_credit": "Two concrete scenarios with appropriate justification referencing format characteristics.",
-            "partial_credit": "Only one scenario, or scenarios without justification."
+          "id": "Q02",
+          "type": "mcq",
+          "difficulty": "recall",
+          "lesson_ref": "L07",
+          "claim_ref": "C8",
+          "question": "Why are context managers (with statements) mandatory for all resources?",
+          "options": {
+            "A": "They are faster",
+            "B": "They guarantee __exit__ runs even when exceptions occur, ensuring resource cleanup",
+            "C": "They are required by Python syntax",
+            "D": "They reduce memory usage"
           },
+          "correct": "B",
+          "explanation": "The with statement guarantees __exit__ runs even when exceptions occur. Without it, resource cleanup (f.close(), cleanup, etc.) may not execute if an exception is raised. Mandated by PEP 8 and Google Style Guide. (Traced to C8 and L07)",
+          "concepts": [
+            "pathlib",
+            "context-managers"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        },
+        {
+          "id": "Q03",
+          "type": "mcq",
+          "difficulty": "recall",
+          "lesson_ref": "L07",
+          "claim_ref": "C8",
+          "question": "Why is tempfile.mktemp() deprecated?",
+          "options": {
+            "A": "It is too slow",
+            "B": "It has a security race condition (TOCTOU) — another process could create a file at that path before you do",
+            "C": "It does not work on Windows",
+            "D": "It requires admin privileges"
+          },
+          "correct": "B",
+          "explanation": "tempfile.mktemp() has a TOCTOU (time-of-check-to-time-of-use) vulnerability: between generating the name and creating the file, another process could create a file at that path. Use TemporaryDirectory or NamedTemporaryFile context managers instead. (Traced to C8 and L07)",
+          "concepts": [
+            "pathlib",
+            "context-managers"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        },
+        {
+          "id": "Q04",
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L07",
+          "claim_ref": "C7",
+          "question": "What are three fundamental problems with os.path that pathlib solves?",
+          "options": {
+            "A": "Speed, memory, compatibility",
+            "B": "No cross-platform path logic, no object model, silently accepts wrong types",
+            "C": "Syntax errors, runtime errors, type errors",
+            "D": "Size, complexity, documentation"
+          },
+          "correct": "B",
+          "explanation": "os.path problems: (1) No cross-platform logic (manual separator handling), (2) No object model (collection of functions, not methods), (3) Silently accepts wrong types inconsistently. pathlib solves all three. (Traced to C7 and L07)",
+          "concepts": [
+            "pathlib",
+            "context-managers"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        },
+        {
+          "id": "Q05",
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L07",
+          "claim_ref": "C7",
+          "question": "How do you join paths with pathlib?",
+          "options": {
+            "A": "Path.join('dir', 'file')",
+            "B": "Path('dir') / 'file' using the / operator",
+            "C": "Path.concat('dir', 'file')",
+            "D": "Path('dir').append('file')"
+          },
+          "correct": "B",
+          "explanation": "pathlib uses the / operator for path joining: Path('dir') / 'file' produces the correct platform path automatically. More intuitive than os.path.join() and works cross-platform without manual separator handling. (Traced to C7 and L07)",
+          "concepts": [
+            "pathlib",
+            "context-managers"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        },
+        {
+          "id": "Q06",
+          "type": "mcq",
+          "difficulty": "comprehension",
           "lesson_ref": "L08",
           "claim_ref": "C6",
-          "difficulty": "application",
+          "question": "What is the layered config priority recommended for Python scripts?",
+          "options": {
+            "A": "File > CLI > env > default",
+            "B": "CLI > env > file > default (most explicit wins)",
+            "C": "Default > file > env > CLI",
+            "D": "All sources have equal priority"
+          },
+          "correct": "B",
+          "explanation": "The layered config priority is: CLI arguments > environment variables > config file > defaults. Most explicit (CLI) wins. This allows runtime overrides without editing files. (Traced to C6 and L08)",
           "concepts": [
             "config-layering",
             "secrets-management"
           ],
-          "cognitive_level": "application",
-          "weight": 1,
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L08"
+          ]
+        },
+        {
+          "id": "Q07",
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L08",
+          "claim_ref": "C6",
+          "question": "Where should secrets (API keys, passwords) be stored?",
+          "options": {
+            "A": "In source code for convenience",
+            "B": "In environment variables or secure files, NEVER in source code",
+            "C": "In comments",
+            "D": "In README files"
+          },
+          "correct": "B",
+          "explanation": "Secrets must be in environment variables (os.environ.get()) or secure files, NEVER hardcoded in source. Source code goes into version control and is visible to all developers. Use env vars or secure config files for secrets. (Traced to C6 and L08)",
+          "concepts": [
+            "config-layering",
+            "secrets-management"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
           "remediation_lesson_ids": [
             "L08"
           ]
         },
         {
           "id": "Q08",
-          "type": "short_answer",
-          "question": "A script currently uses `os.path.join(base, 'data', filename)`, `open(output_path, 'r')` for reading, and `os.makedirs(output_dir, exist_ok=True)`. Rewrite all three lines using pathlib, and identify one additional improvement over the original.",
-          "answer_key": {
-            "required_points": [
-              "`Path(base) / 'data' / filename` — path joining with / operator",
-              "`Path(output_path).read_text(encoding='utf-8')` — or `with Path(output_path).open() as f:`",
-              "`Path(output_dir).mkdir(parents=True, exist_ok=True)`",
-              "Additional improvement: explicit encoding parameter in read_text; cross-platform path handling; or IDE autocompletion/type safety"
-            ],
-            "acceptable_variations": "The third line may use `parents=True` or omit it if output_dir is a single level. read_text() vs open() context manager both valid.",
-            "full_credit": "All three correct pathlib rewrites plus one additional improvement identified.",
-            "partial_credit": "Two of three rewrites correct, or all three correct without additional improvement."
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L07",
+          "claim_ref": "C8",
+          "question": "What happens to a temporary directory created with tempfile.TemporaryDirectory() when the with block exits?",
+          "options": {
+            "A": "Nothing — you must delete it manually",
+            "B": "The directory and all contents are automatically deleted, even if an exception was raised",
+            "C": "Only empty directories are deleted",
+            "D": "It persists for the session"
           },
+          "correct": "B",
+          "explanation": "TemporaryDirectory is a context manager that automatically deletes the directory and all contents when the with block exits, even if an exception was raised. This is why it is safer than mktemp() — guaranteed cleanup. (Traced to C8 and L07)",
+          "concepts": [
+            "pathlib",
+            "context-managers"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        },
+        {
+          "id": "Q09",
+          "type": "mcq",
+          "difficulty": "application",
           "lesson_ref": "L07",
           "claim_ref": "C7",
-          "difficulty": "application",
+          "question": "You need to read the text content of a file. What is the pathlib approach?",
+          "options": {
+            "A": "open(path, 'r').read()",
+            "B": "path.read_text(encoding='utf-8')",
+            "C": "with open(path) as f: return f.read()",
+            "D": "Path.load(path)"
+          },
+          "correct": "B",
+          "explanation": "pathlib.Path provides read_text(encoding='utf-8') for simple text reads — no open() needed. For more complex cases (large files, streaming), use context manager: with path.open() as f:. But for simple cases, read_text() is idiomatic. (Traced to C7 and L07)",
           "concepts": [
             "pathlib",
             "context-managers"
@@ -3031,25 +3301,78 @@
           ]
         },
         {
-          "id": "Q09",
-          "type": "essay",
-          "prompt": "A colleague argues: 'Storing secrets in environment variables is no more secure than a .env file — if someone has access to the machine, they can read both.' Evaluate this argument. Where is it correct, where is it wrong, and what is the actual threat the env-var rule is designed to prevent?",
-          "guidance": "A strong response identifies that the .env-vs-env-var distinction is not primarily about machine access (the colleague has a point there) — it is about version control exposure. The actual threat is accidental git commit of .env files. Should also note that env vars are ephemerally set by deployment tooling (CI/CD, containers), not persisted to disk in production.",
-          "rubric": {
-            "A": "Acknowledges the colleague's valid point about local machine access, identifies version control as the primary threat, explains ephemeral env var injection in deployment, gives a concrete recommendation (e.g., .gitignore + secret manager for production)",
-            "B": "Identifies version control as the main threat but without engaging with the colleague's valid point",
-            "C": "Simply re-asserts that env vars are best practice without engaging with the specific argument"
+          "id": "Q10",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L07",
+          "claim_ref": "C8",
+          "question": "You open a file, call process(f), and then f.close(). If process() raises an exception, what happens?",
+          "options": {
+            "A": "f.close() executes normally",
+            "B": "f.close() never executes — resource leak",
+            "C": "Python automatically closes f",
+            "D": "The exception is silently caught"
           },
+          "correct": "B",
+          "explanation": "Without a context manager, if process() raises, f.close() never executes — resource leak. This is why context managers are mandatory: `with open(...) as f: process(f)` guarantees f is closed even if process() raises. (Traced to C8 and L07)",
+          "concepts": [
+            "pathlib",
+            "context-managers"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L07"
+          ]
+        },
+        {
+          "id": "Q11",
+          "type": "mcq",
+          "difficulty": "application",
           "lesson_ref": "L08",
-          "difficulty": "analysis",
+          "claim_ref": "C6",
+          "question": "A script needs a database password. The developer hardcodes it: PASSWORD = 'secret123'. What is the correct approach?",
+          "options": {
+            "A": "Hardcoding is fine if the repo is private",
+            "B": "Use os.environ.get('DB_PASSWORD') to read from environment variables",
+            "C": "Store in a comment instead",
+            "D": "Encrypt the string in source"
+          },
+          "correct": "B",
+          "explanation": "Secrets must NEVER be hardcoded in source. Use os.environ.get('DB_PASSWORD') to read from environment variables. Source code goes into version control and is visible to all developers. Environment variables keep secrets out of source. (Traced to C6 and L08)",
           "concepts": [
             "config-layering",
             "secrets-management"
           ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L08"
+          ]
+        },
+        {
+          "id": "Q12",
+          "type": "mcq",
+          "difficulty": "analysis",
+          "lesson_ref": "L07",
+          "claim_ref": "C8",
+          "question": "A script creates temporary files with mktemp(), runs a long computation, and then deletes the files. Another process occasionally gets 'file already exists' errors. What is the root cause and solution?",
+          "options": {
+            "A": "Network latency — no solution",
+            "B": "mktemp() has a TOCTOU race condition; use TemporaryDirectory context manager for guaranteed unique paths and automatic cleanup",
+            "C": "The other process is buggy",
+            "D": "Temporary files cannot be used in concurrent environments"
+          },
+          "correct": "B",
+          "explanation": "mktemp() race condition: between generating the name and creating the file, another process can create a file at that path. TemporaryDirectory or NamedTemporaryFile context managers create unique paths atomically and guarantee cleanup. (Traced to C8 and L07)",
+          "concepts": [
+            "pathlib",
+            "context-managers"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L08"
+            "L07"
           ]
         }
       ]
@@ -3058,25 +3381,97 @@
       "id": "quiz-M05",
       "type": "module",
       "module": "M05",
-      "title": "Assessment: Data Serialization",
-      "generated": "2026-04-12",
+      "title": "Data Serialization — Module Quiz",
+      "generated": "2026-06-18",
       "passing_score": 70,
       "questions": [
         {
           "id": "Q01",
           "type": "mcq",
-          "question": "An application receives a binary payload from an HTTP POST request and deserializes it with `pickle.loads(data)`. What is the security risk?",
-          "options": {
-            "A": "pickle.loads() is slower than json.loads() for large payloads",
-            "B": "pickle.loads() executes arbitrary Python code embedded in the payload — a crafted payload is a remote code execution (RCE) vulnerability",
-            "C": "pickle.loads() only works with Python objects; binary HTTP data must be base64-decoded first",
-            "D": "There is no risk — pickle is part of the Python standard library and is sandboxed"
-          },
-          "correct": "B",
-          "explanation": "pickle deserialization executes Python code embedded in the payload via the __reduce__ protocol. An attacker who controls the payload can execute arbitrary system commands. The pickle documentation explicitly warns: 'Never unpickle data that could have come from an untrusted source.' This is not theoretical — pickle RCE exploits are well-documented.",
+          "difficulty": "recall",
           "lesson_ref": "L09",
           "claim_ref": "C9",
+          "question": "What is the trust-based rule for choosing between JSON, CSV, TOML, and pickle?",
+          "options": {
+            "A": "Use whichever is most convenient",
+            "B": "JSON/CSV for untrusted external data; TOML/INI for trusted config; pickle only for trusted internal caching",
+            "C": "Always use pickle for best performance",
+            "D": "JSON for everything"
+          },
+          "correct": "B",
+          "explanation": "Serialization choice is security-based: JSON/CSV for untrusted external data (APIs, web). TOML/INI for trusted developer/user config. Pickle ONLY for trusted internal caching (same process, same machine). Trust level determines format. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q02",
+          "type": "mcq",
+          "difficulty": "recall",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "What is the security warning in the pickle documentation?",
+          "options": {
+            "A": "Pickle is slow",
+            "B": "Only unpickle data you trust — pickle executes code during deserialization",
+            "C": "Pickle only works on Linux",
+            "D": "Pickle requires special permissions"
+          },
+          "correct": "B",
+          "explanation": "Pickle documentation explicit warning: 'Only unpickle data you trust.' Pickle executes Python code during deserialization — not theoretical, documented behavior. An attacker can encode arbitrary commands. Use only for data your process wrote. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q03",
+          "type": "mcq",
+          "difficulty": "recall",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "What format should you use for external data exchange and APIs?",
+          "options": {
+            "A": "pickle",
+            "B": "JSON",
+            "C": "TOML",
+            "D": "INI"
+          },
+          "correct": "B",
+          "explanation": "JSON is the correct format for any data crossing a process boundary or network. It is safe for untrusted data (parses data, never executes code), human-readable, and has universal tooling support. Standard for APIs and web data exchange. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "recall",
+          "weight": 0.5,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q04",
+          "type": "mcq",
           "difficulty": "comprehension",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "What is the difference between JSON and pickle regarding code execution?",
+          "options": {
+            "A": "No difference — both are safe",
+            "B": "json.loads() parses data and never executes code; pickle.loads() executes Python code during deserialization",
+            "C": "JSON is faster",
+            "D": "Pickle is safer"
+          },
+          "correct": "B",
+          "explanation": "json.loads() parses data, never executes code — worst case is json.JSONDecodeError. pickle.loads() executes Python code to reconstruct objects — this is its power and its danger. Malicious pickle can run arbitrary commands. (Traced to C9 and L09)",
           "concepts": [
             "serialization"
           ],
@@ -3087,92 +3482,20 @@
           ]
         },
         {
-          "id": "Q02",
-          "type": "mcq",
-          "question": "A script caches a trained ML model to disk with pickle for performance. The cache file lives in a local directory and is only ever loaded by the same script on the same machine. Is this a security concern?",
-          "options": {
-            "A": "Yes — all pickle usage is inherently insecure regardless of context",
-            "B": "Yes — trained models must use the joblib format, not pickle",
-            "C": "No — if the file was written by the same trusted process and loaded only on the same machine with no network transmission, this is within the safe use envelope for pickle",
-            "D": "No — pickle is always safe when the file extension is .pkl"
-          },
-          "correct": "C",
-          "explanation": "The trust-level rule is the key: pickle is safe for internal caching between trusted processes on the same machine. The risk is when pickle data crosses a trust boundary (network transmission, user-supplied files). A local ML model cache written and read by the same process is within the safe envelope — the recommendation is to document this explicitly with a comment.",
-          "lesson_ref": "L09",
-          "claim_ref": "C9",
-          "difficulty": "application",
-          "concepts": [
-            "serialization"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L09"
-          ]
-        },
-        {
-          "id": "Q03",
-          "type": "mcq",
-          "question": "Ruff reports a S301 security warning on a line that uses `pickle.load()`. The use is a legitimate internal cache, not a security risk. What is the correct response?",
-          "options": {
-            "A": "Add `# type: ignore` to suppress all type and lint warnings on the line",
-            "B": "Disable the S301 rule project-wide in [tool.ruff.lint] ignore",
-            "C": "Add `# noqa: S301` on the specific line with a comment explaining why the use is safe",
-            "D": "Rename pickle.load() to a helper function to avoid the warning"
-          },
-          "correct": "C",
-          "explanation": "Suppress security warnings on the specific line only, with an explanatory comment: `pickle.load(f)  # noqa: S301 — internal cache, written by this process only`. Disabling project-wide (B) would suppress the check on future unsafe uses. `# type: ignore` (A) suppresses mypy, not ruff. D doesn't suppress anything.",
-          "lesson_ref": "L09",
-          "claim_ref": "C9",
-          "difficulty": "application",
-          "concepts": [
-            "serialization"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L09"
-          ]
-        },
-        {
-          "id": "Q04",
-          "type": "mcq",
-          "question": "A script needs to store user-submitted survey responses — structured data with known fields — to send to an external analytics API. Which serialization format is most appropriate?",
-          "options": {
-            "A": "pickle — the fastest serialization method in the standard library",
-            "B": "JSON — safe for untrusted-origin data, universally accepted by HTTP APIs, standard library support",
-            "C": "TOML — designed for structured data with typed values",
-            "D": "INI — the simplest format for key-value data"
-          },
-          "correct": "B",
-          "explanation": "JSON is the correct choice: the data originates from untrusted users (pickle is excluded on security grounds), the data is going to an external API (JSON is the universal HTTP API data format), and json.dumps()/json.loads() are in the standard library. TOML and INI are for configuration, not data exchange.",
-          "lesson_ref": "L09",
-          "claim_ref": "C9",
-          "difficulty": "application",
-          "concepts": [
-            "serialization"
-          ],
-          "cognitive_level": "application",
-          "weight": 1,
-          "remediation_lesson_ids": [
-            "L09"
-          ]
-        },
-        {
           "id": "Q05",
           "type": "mcq",
-          "question": "What happens when `json.loads()` receives a maliciously crafted JSON string designed to cause harm?",
-          "options": {
-            "A": "It executes embedded JavaScript from the JSON payload",
-            "B": "It raises json.JSONDecodeError if the string is malformed, or parses valid JSON into Python objects — it cannot execute code",
-            "C": "It raises a SecurityWarning and drops the payload automatically",
-            "D": "The behavior depends on the Python version — Python 3.11+ has a sandboxed JSON parser"
-          },
-          "correct": "B",
-          "explanation": "JSON is a pure data format. The json module only parses data structures (strings, numbers, lists, dicts, booleans, null) — it cannot execute code in any Python version. The worst-case outcome from malicious JSON is a parsing exception or unexpected data values, both of which can be handled defensively.",
+          "difficulty": "comprehension",
           "lesson_ref": "L09",
           "claim_ref": "C9",
-          "difficulty": "comprehension",
+          "question": "When is pickle appropriate to use?",
+          "options": {
+            "A": "Never — always use JSON",
+            "B": "Only for data your own process wrote, on the same machine, never over network or untrusted paths (e.g., caching computed objects)",
+            "C": "For all Python object serialization",
+            "D": "Only in production"
+          },
+          "correct": "B",
+          "explanation": "Pickle is appropriate ONLY for data your process wrote, on the same machine, never over network or untrusted paths. Canonical use case: caching computed Python objects (trained models, large arrays) to avoid re-computation. (Traced to C9 and L09)",
           "concepts": [
             "serialization"
           ],
@@ -3184,21 +3507,19 @@
         },
         {
           "id": "Q06",
-          "type": "short_answer",
-          "question": "Describe the serialization format selection rule based on trust level. Give one concrete example format for each trust tier.",
-          "answer_key": {
-            "required_points": [
-              "Untrusted input (external/network): JSON or CSV — safe to deserialize because they cannot execute code",
-              "Trusted authors (developer config): TOML or INI — for config files written by developers",
-              "Trusted internal processes only: pickle — for caching between processes on same machine, never over network"
-            ],
-            "acceptable_variations": "May describe the tiers as 'external data', 'developer config', 'internal caching'. Format examples may vary as long as they map correctly to trust levels.",
-            "full_credit": "All three tiers identified with a format example and rationale for each.",
-            "partial_credit": "Two tiers correct, or all three tiers without rationale."
-          },
+          "type": "mcq",
+          "difficulty": "comprehension",
           "lesson_ref": "L09",
           "claim_ref": "C9",
-          "difficulty": "comprehension",
+          "question": "What do the ensure_ascii=False and indent=2 flags do in json.dumps()?",
+          "options": {
+            "A": "Make JSON faster",
+            "B": "ensure_ascii=False preserves Unicode; indent=2 makes output human-readable",
+            "C": "Compress the output",
+            "D": "Enable encryption"
+          },
+          "correct": "B",
+          "explanation": "ensure_ascii=False preserves Unicode characters in output (don't escape to \\uXXXX). indent=2 adds indentation making the file human-readable. Both are best practices for JSON files humans might inspect. (Traced to C9 and L09)",
           "concepts": [
             "serialization"
           ],
@@ -3210,21 +3531,139 @@
         },
         {
           "id": "Q07",
-          "type": "short_answer",
-          "question": "A colleague argues: 'We should ban pickle entirely from the codebase — if any use is dangerous, the safest policy is zero tolerance.' Write a response that evaluates this policy, identifying where it is reasonable and where it may be unnecessarily restrictive.",
-          "answer_key": {
-            "required_points": [
-              "The zero-tolerance policy is reasonable for network-facing code, user-supplied data, and any data that crosses a trust boundary",
-              "It is overly restrictive for legitimate internal use cases: ML model caching, IPC between trusted processes, test fixtures",
-              "The better policy: require documented justification (noqa comment) for any pickle use, and prohibit pickle for any data originating outside the process boundary"
-            ],
-            "acceptable_variations": "May advocate for zero tolerance with a strong argument. Key is engaging with the trade-off rather than simply agreeing or disagreeing.",
-            "full_credit": "Identifies valid cases for both sides of the argument with specific examples, proposes a nuanced policy.",
-            "partial_credit": "Only defends one side without engaging with the other."
-          },
+          "type": "mcq",
+          "difficulty": "comprehension",
           "lesson_ref": "L09",
           "claim_ref": "C9",
+          "question": "Why should callers of a JSON-loading function handle json.JSONDecodeError explicitly?",
+          "options": {
+            "A": "It is a Python syntax requirement",
+            "B": "Callers must decide how to handle corrupt files; silently swallowing errors leads to wrong program behavior with no signal",
+            "C": "JSON loading never fails",
+            "D": "JSONDecodeError is not a real exception"
+          },
+          "correct": "B",
+          "explanation": "Callers must decide how to handle corrupt files. Silently swallowing json.JSONDecodeError (common bug) leads to wrong program behavior with no error signal. Document in Raises: section so callers know to handle it. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q08",
+          "type": "mcq",
+          "difficulty": "comprehension",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "What is the canonical use case for pickle?",
+          "options": {
+            "A": "API responses",
+            "B": "Caching a computed Python object (trained model, preprocessed array) to disk to avoid re-computing",
+            "C": "User configuration files",
+            "D": "Database serialization"
+          },
+          "correct": "B",
+          "explanation": "Canonical pickle use case: caching computed Python objects between invocations of the same trusted script (e.g., trained scikit-learn model, large numpy array). Avoids re-computation. NEVER for data crossing trust boundaries. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q09",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "You are building an API that returns user data to a web frontend. What serialization format should you use?",
+          "options": {
+            "A": "pickle for efficiency",
+            "B": "JSON — safe for untrusted data, universal web standard",
+            "C": "TOML",
+            "D": "CSV"
+          },
+          "correct": "B",
+          "explanation": "JSON is the correct format for API responses and web data exchange. It is safe for untrusted data (never executes code), human-readable, and the universal web standard. Pickle is never safe for external data. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q10",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "A script caches a large numpy array to disk using pickle. A user manually edits the pickle file. What is the risk?",
+          "options": {
+            "A": "No risk — pickle files cannot be edited",
+            "B": "The user could encode arbitrary shell commands that execute when the script loads the pickle file",
+            "C": "The array might be slightly corrupted",
+            "D": "Python will detect the change automatically"
+          },
+          "correct": "B",
+          "explanation": "Pickle executes code during deserialization. If a user edits the pickle file (or an attacker replaces it), they can encode arbitrary commands that execute when pickle.loads() runs. This is why pickle is ONLY safe for data you wrote. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q11",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "You need to store developer configuration (build flags, paths). What format should you use?",
+          "options": {
+            "A": "JSON",
+            "B": "TOML — trusted authors, developer-editable config",
+            "C": "pickle",
+            "D": "CSV"
+          },
+          "correct": "B",
+          "explanation": "TOML is for developer/tool configuration with trusted authors. It is human-editable and has good Python support (tomllib in 3.11+). JSON is also valid, but TOML is more readable for config. Pickle is never appropriate for human-editable files. (Traced to C9 and L09)",
+          "concepts": [
+            "serialization"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L09"
+          ]
+        },
+        {
+          "id": "Q12",
+          "type": "mcq",
           "difficulty": "analysis",
+          "lesson_ref": "L09",
+          "claim_ref": "C9",
+          "question": "A production script receives a pickle file from an external service, unpickles it, and processes the data. After a security audit, the system is compromised. What is the root cause and solution?",
+          "options": {
+            "A": "Network failure — use retry logic",
+            "B": "Pickle from external/untrusted source is a remote code execution vector; replace with JSON",
+            "C": "The external service is buggy",
+            "D": "Pickle files need encryption"
+          },
+          "correct": "B",
+          "explanation": "Pickle from external/untrusted source is a remote code execution (RCE) vector. An attacker can encode arbitrary commands in the pickle. The solution: NEVER unpickle external data. Replace with JSON (safe for untrusted data). (Traced to C9 and L09)",
           "concepts": [
             "serialization"
           ],
@@ -3240,31 +3679,31 @@
       "id": "quiz-M06",
       "type": "module",
       "module": "M06",
-      "title": "Assessment: Concurrency and Graceful Shutdown",
-      "generated": "2026-04-12",
+      "title": "Concurrency and Graceful Shutdown — Module Quiz",
+      "generated": "2026-06-18",
       "passing_score": 70,
       "questions": [
         {
           "id": "Q01",
           "type": "mcq",
-          "question": "A script compresses 500 large files using a pure-Python compression algorithm. Which concurrency model should you use?",
-          "options": {
-            "A": "asyncio — it handles many concurrent tasks efficiently",
-            "B": "ThreadPoolExecutor — threads parallelize well in Python",
-            "C": "ProcessPoolExecutor — CPU-bound work requires separate processes to bypass the GIL",
-            "D": "No concurrency needed — Python is fast enough for batch compression sequentially"
-          },
-          "correct": "C",
-          "explanation": "File compression is CPU-bound (pure computation). The GIL prevents threads from parallelizing CPU-bound Python code — all threads share one interpreter. ProcessPoolExecutor spawns separate processes, each with their own GIL, enabling true CPU parallelism. asyncio is cooperative and would block the event loop on CPU-heavy work.",
+          "difficulty": "recall",
           "lesson_ref": "L10",
           "claim_ref": "C12",
-          "difficulty": "application",
+          "question": "What is the one diagnostic question to choose the correct Python concurrency model?",
+          "options": {
+            "A": "How many cores does the machine have?",
+            "B": "Is the program waiting for I/O, or computing?",
+            "C": "How much memory is available?",
+            "D": "What Python version is running?"
+          },
+          "correct": "B",
+          "explanation": "The diagnostic question: Is the program waiting for I/O, or computing? Waiting (I/O-bound) → asyncio or threads. Computing (CPU-bound) → processes. This determines the correct concurrency model. (Traced to C12 and L10)",
           "concepts": [
             "concurrency-model",
             "asyncio"
           ],
-          "cognitive_level": "application",
-          "weight": 1,
+          "cognitive_level": "recall",
+          "weight": 0.5,
           "remediation_lesson_ids": [
             "L10"
           ]
@@ -3272,49 +3711,49 @@
         {
           "id": "Q02",
           "type": "mcq",
-          "question": "An asyncio coroutine catches `asyncio.CancelledError` in an except block and returns normally without re-raising. What breaks?",
+          "difficulty": "recall",
+          "lesson_ref": "L10",
+          "claim_ref": "C12",
+          "question": "What is the GIL (Global Interpreter Lock)?",
           "options": {
-            "A": "Nothing — catching CancelledError and returning is the correct way to handle cancellation",
-            "B": "The coroutine is marked as failed and the event loop shuts down",
-            "C": "The TaskGroup or caller awaiting this coroutine never receives the cancellation signal, breaking cooperative cancellation and potentially leaving the group waiting indefinitely",
-            "D": "Python raises RuntimeError automatically if CancelledError is not re-raised"
+            "A": "A security feature",
+            "B": "A lock that prevents two threads from executing Python bytecode simultaneously in the same process",
+            "C": "A database transaction lock",
+            "D": "A network protocol"
           },
-          "correct": "C",
-          "explanation": "CancelledError is the propagation mechanism for structured concurrency. If caught and swallowed, the calling TaskGroup or gather() receives a normal completion — not a cancellation. The group may continue waiting for other tasks, and the cancellation chain is broken. Always: `except CancelledError: cleanup(); raise`.",
-          "lesson_ref": "L11",
-          "claim_ref": "C13",
-          "difficulty": "analysis",
+          "correct": "B",
+          "explanation": "The GIL (Global Interpreter Lock) prevents two threads from executing Python bytecode simultaneously in the same process. This is why threads don't give true parallelism for CPU-bound code. For I/O-bound work, threads release the GIL during I/O. (Traced to C12 and L10)",
           "concepts": [
-            "graceful-shutdown",
-            "signal-handling"
+            "concurrency-model",
+            "asyncio"
           ],
-          "cognitive_level": "comprehension",
-          "weight": 0.75,
+          "cognitive_level": "recall",
+          "weight": 0.5,
           "remediation_lesson_ids": [
-            "L11"
+            "L10"
           ]
         },
         {
           "id": "Q03",
           "type": "mcq",
-          "question": "A script fetches data from 1000 URLs. Which approach handles this most efficiently?",
-          "options": {
-            "A": "ThreadPoolExecutor with 1000 max_workers — one thread per URL",
-            "B": "ProcessPoolExecutor — each URL fetch is in its own process",
-            "C": "asyncio with an async HTTP client and TaskGroup — all fetches run concurrently on a single event loop thread",
-            "D": "Sequential requests.get() calls — simpler and equally fast for I/O-bound work"
-          },
-          "correct": "C",
-          "explanation": "HTTP fetching is I/O-bound — the process is waiting for network responses. asyncio handles thousands of concurrent waits on a single thread with minimal overhead. 1000 threads (A) consume gigabytes of stack space. 1000 processes (B) is far too heavy for I/O. Sequential (D) serializes 1000 waits rather than overlapping them.",
+          "difficulty": "recall",
           "lesson_ref": "L10",
           "claim_ref": "C12",
-          "difficulty": "application",
+          "question": "What Python 3.11+ feature provides structured concurrency with automatic cancellation?",
+          "options": {
+            "A": "asyncio.gather()",
+            "B": "asyncio.TaskGroup",
+            "C": "ThreadPoolExecutor",
+            "D": "multiprocessing.Pool"
+          },
+          "correct": "B",
+          "explanation": "asyncio.TaskGroup (Python 3.11+) provides structured concurrency: if any task raises an exception, all remaining tasks are cancelled and exceptions collected into ExceptionGroup. Prevents silent partial-success behavior. (Traced to C12 and L10)",
           "concepts": [
             "concurrency-model",
             "asyncio"
           ],
-          "cognitive_level": "application",
-          "weight": 1,
+          "cognitive_level": "recall",
+          "weight": 0.5,
           "remediation_lesson_ids": [
             "L10"
           ]
@@ -3322,24 +3761,24 @@
         {
           "id": "Q04",
           "type": "mcq",
-          "question": "An async script must call a synchronous third-party library function that may block for several seconds. What is the correct approach?",
-          "options": {
-            "A": "Call it directly inside a coroutine — asyncio handles blocking automatically",
-            "B": "Use `await asyncio.to_thread(blocking_fn, *args)` to run it in a thread pool without blocking the event loop",
-            "C": "Wrap it in `async def` and call it with await",
-            "D": "Use `asyncio.create_task(blocking_fn())` to run it as a background task"
-          },
-          "correct": "B",
-          "explanation": "asyncio.to_thread() runs the blocking function in a ThreadPoolExecutor, yielding control to the event loop while it waits. Calling it directly (A) blocks the entire event loop for all other coroutines. Simply wrapping it in async def (C) doesn't make it async. create_task() (D) requires a coroutine, not a regular function.",
+          "difficulty": "comprehension",
           "lesson_ref": "L10",
           "claim_ref": "C12",
-          "difficulty": "application",
+          "question": "Why do threads work for I/O-bound tasks but not CPU-bound tasks?",
+          "options": {
+            "A": "Threads are slower",
+            "B": "For I/O-bound work, threads release the GIL during I/O, allowing concurrency. For CPU-bound work, the GIL prevents true parallelism",
+            "C": "Threads use more memory",
+            "D": "Python threads are fake"
+          },
+          "correct": "B",
+          "explanation": "For I/O-bound work, threads release the GIL during I/O (network, disk), allowing other threads to run — concurrency without parallelism. For CPU-bound work, GIL prevents two threads from executing Python bytecode simultaneously — no speedup. (Traced to C12 and L10)",
           "concepts": [
             "concurrency-model",
             "asyncio"
           ],
-          "cognitive_level": "application",
-          "weight": 1,
+          "cognitive_level": "comprehension",
+          "weight": 0.75,
           "remediation_lesson_ids": [
             "L10"
           ]
@@ -3347,43 +3786,43 @@
         {
           "id": "Q05",
           "type": "mcq",
-          "question": "A containerized script receives SIGTERM from Kubernetes when it is being scaled down. The script has no signal handler. What happens?",
-          "options": {
-            "A": "The script receives a Python SystemExit exception that can be caught and handled",
-            "B": "The script terminates immediately without running any cleanup code — in-flight work is lost",
-            "C": "Python automatically drains the event loop and closes all context managers before exiting",
-            "D": "Kubernetes waits indefinitely for the script to finish before sending SIGTERM"
-          },
-          "correct": "B",
-          "explanation": "Without a SIGTERM handler, the default action is immediate process termination (SIGTERM's default disposition). No finally blocks run, no context managers are exited, no pending work is flushed. Kubernetes sends SIGTERM, waits for a configurable grace period (default 30s), then sends SIGKILL. A graceful handler must be registered explicitly.",
-          "lesson_ref": "L11",
-          "claim_ref": "C13",
           "difficulty": "comprehension",
+          "lesson_ref": "L10",
+          "claim_ref": "C12",
+          "question": "What is the correct concurrency model for image processing or numerical computation?",
+          "options": {
+            "A": "asyncio",
+            "B": "ThreadPoolExecutor",
+            "C": "ProcessPoolExecutor — bypasses the GIL by spawning separate OS processes",
+            "D": "Single-threaded"
+          },
+          "correct": "C",
+          "explanation": "CPU-bound work (image processing, numerical computation) requires ProcessPoolExecutor. It spawns separate OS processes, each with its own GIL, achieving true parallel execution. Threads and asyncio don't help CPU-bound code due to the GIL. (Traced to C12 and L10)",
           "concepts": [
-            "graceful-shutdown",
-            "signal-handling"
+            "concurrency-model",
+            "asyncio"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L11"
+            "L10"
           ]
         },
         {
           "id": "Q06",
           "type": "mcq",
-          "question": "What is the key behavioral difference between asyncio.TaskGroup and asyncio.gather() when one task raises an exception?",
-          "options": {
-            "A": "TaskGroup re-raises the exception; gather() silently swallows it",
-            "B": "TaskGroup automatically cancels all remaining tasks and re-raises; gather() by default completes all tasks regardless and collects exceptions",
-            "C": "They behave identically — both cancel remaining tasks on an exception",
-            "D": "TaskGroup is deprecated in 3.12; gather() should be used instead"
-          },
-          "correct": "B",
-          "explanation": "TaskGroup implements structured concurrency: if one task raises, all others are cancelled (via CancelledError) before the exception propagates. asyncio.gather() without return_exceptions=False completes remaining tasks and returns normally — exceptions from completed tasks are returned as results. TaskGroup's behaviour is generally safer for fan-out work.",
+          "difficulty": "comprehension",
           "lesson_ref": "L10",
           "claim_ref": "C12",
-          "difficulty": "comprehension",
+          "question": "When should you use asyncio over threads for I/O-bound work?",
+          "options": {
+            "A": "Never — threads are always better",
+            "B": "When your libraries support async natively (aiohttp, httpx async mode, aiofiles, asyncpg)",
+            "C": "Only for network code",
+            "D": "asyncio is only for servers"
+          },
+          "correct": "B",
+          "explanation": "Use asyncio when your libraries support async natively (aiohttp, httpx async, aiofiles, asyncpg). Single thread handles thousands of concurrent I/O waits. If libraries are blocking/sync, use ThreadPoolExecutor. Library support determines the choice. (Traced to C12 and L10)",
           "concepts": [
             "concurrency-model",
             "asyncio"
@@ -3397,45 +3836,43 @@
         {
           "id": "Q07",
           "type": "mcq",
-          "question": "A script registers a SIGTERM handler using `loop.add_signal_handler()`. The script is later run on Windows. What happens?",
+          "difficulty": "comprehension",
+          "lesson_ref": "L10",
+          "claim_ref": "C12",
+          "question": "What is the advantage of asyncio.TaskGroup over asyncio.gather(return_exceptions=True)?",
           "options": {
-            "A": "It works identically — Windows and Linux signal handling is abstracted by Python",
-            "B": "loop.add_signal_handler() raises NotImplementedError on Windows — Windows does not support UNIX signals",
-            "C": "Python automatically falls back to signal.signal() on Windows",
-            "D": "SIGTERM is available on Windows but SIGINT is not"
+            "A": "TaskGroup is faster",
+            "B": "TaskGroup cancels all remaining tasks if any fails, preventing silent partial-success behavior",
+            "C": "TaskGroup uses less memory",
+            "D": "TaskGroup works in Python 3.9"
           },
           "correct": "B",
-          "explanation": "loop.add_signal_handler() is not available on Windows — it is a UNIX-specific API. On Windows, use signal.signal(signal.SIGINT, handler) for keyboard interrupt (Ctrl+C), which is the primary graceful shutdown mechanism on Windows. SIGTERM cannot be registered on Windows.",
-          "lesson_ref": "L11",
-          "claim_ref": "C13",
-          "difficulty": "comprehension",
+          "explanation": "asyncio.TaskGroup provides structured concurrency: if any task raises, all remaining tasks are cancelled and exceptions collected into ExceptionGroup. gather(return_exceptions=True) allows silent partial success. TaskGroup is safer. (Traced to C12 and L10)",
           "concepts": [
-            "graceful-shutdown",
-            "signal-handling"
+            "concurrency-model",
+            "asyncio"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L11"
+            "L10"
           ]
         },
         {
           "id": "Q08",
-          "type": "short_answer",
-          "question": "Describe the decision matrix for choosing between asyncio, ThreadPoolExecutor, and ProcessPoolExecutor. For each model, state the primary workload it targets, the GIL constraint that makes it correct, and one example task.",
-          "answer_key": {
-            "required_points": [
-              "asyncio: I/O-bound, GIL released during network/disk waits, single thread handles thousands of concurrent waits — e.g. HTTP requests, database queries",
-              "ThreadPoolExecutor: I/O-bound (alternative to asyncio for sync code), GIL released during I/O, simpler than asyncio for blocking I/O libs — e.g. calling a blocking SDK with multiple calls",
-              "ProcessPoolExecutor: CPU-bound, GIL is bypassed by running separate interpreter processes — e.g. image processing, compression, parsing large datasets"
-            ],
-            "acceptable_variations": "asyncio and ThreadPoolExecutor may be described together as both being I/O-bound solutions. Example tasks may vary.",
-            "full_credit": "All three models with workload, GIL constraint, and example.",
-            "partial_credit": "Two models complete, or all three without GIL explanation."
-          },
+          "type": "mcq",
+          "difficulty": "comprehension",
           "lesson_ref": "L10",
           "claim_ref": "C12",
-          "difficulty": "comprehension",
+          "question": "What is asyncio.to_thread() used for?",
+          "options": {
+            "A": "Creating new threads",
+            "B": "Running one blocking call off the event loop without a full executor",
+            "C": "Debugging threads",
+            "D": "Synchronizing threads"
+          },
+          "correct": "B",
+          "explanation": "asyncio.to_thread() runs one blocking call off the event loop without needing a full ThreadPoolExecutor. Useful for single blocking calls inside async code where you don't want to block the event loop. (Traced to C12 and L10)",
           "concepts": [
             "concurrency-model",
             "asyncio"
@@ -3448,49 +3885,102 @@
         },
         {
           "id": "Q09",
-          "type": "short_answer",
-          "question": "Write the complete pattern for a graceful async task shutdown: the signal handler registration, the CancelledError handling inside a worker coroutine, and the cleanup guarantee. Explain each component.",
-          "answer_key": {
-            "required_points": [
-              "Signal handler: loop.add_signal_handler(signal.SIGTERM, event.set) or callback that sets asyncio.Event",
-              "Worker: try/except CancelledError with cleanup in finally block, re-raise CancelledError",
-              "Main: await shutdown_event; task.cancel(); await task (or TaskGroup handles it)",
-              "Cleanup guarantee: finally block runs even on CancelledError"
-            ],
-            "acceptable_variations": "May use different variable names. TaskGroup-based cancellation is an acceptable alternative to manual task.cancel().",
-            "full_credit": "All three components present with explanation of why each is necessary.",
-            "partial_credit": "Two of three components, or all three without explanation."
-          },
-          "lesson_ref": "L11",
-          "claim_ref": "C13",
+          "type": "mcq",
           "difficulty": "application",
+          "lesson_ref": "L10",
+          "claim_ref": "C12",
+          "question": "You need to fetch 100 URLs concurrently using the requests library (blocking/sync). What concurrency model should you use?",
+          "options": {
+            "A": "asyncio with async requests",
+            "B": "ThreadPoolExecutor — GIL released during I/O for blocking libraries",
+            "C": "ProcessPoolExecutor",
+            "D": "Single-threaded sequential"
+          },
+          "correct": "B",
+          "explanation": "requests is blocking/sync. For I/O-bound work with blocking libraries, use ThreadPoolExecutor — GIL is released during I/O, threads are cheap for waiting. If using async-native library (httpx async), use asyncio instead. (Traced to C12 and L10)",
           "concepts": [
-            "graceful-shutdown",
-            "signal-handling"
+            "concurrency-model",
+            "asyncio"
           ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
-            "L11"
+            "L10"
           ]
         },
         {
           "id": "Q10",
-          "type": "essay",
-          "prompt": "A team is designing a data pipeline that: (1) fetches data from 50 external APIs concurrently, (2) runs a heavy feature-extraction algorithm on each result, and (3) saves the results to a database. The pipeline runs as a containerized service. Design the concurrency architecture, explaining which model you use for each stage and how you implement graceful shutdown.",
-          "guidance": "A strong response uses asyncio for stage 1 (I/O-bound HTTP), ProcessPoolExecutor for stage 2 (CPU-bound extraction), and asyncio for stage 3 (I/O-bound DB writes), with asyncio.to_thread() or run_in_executor bridging stages 1+3 to stage 2. Graceful shutdown registers SIGTERM handler, drains the ProcessPoolExecutor context manager, and re-raises CancelledError in all async tasks.",
-          "rubric": {
-            "A": "Correct concurrency model for all three stages with justification, uses run_in_executor or to_thread to bridge async/sync boundary, describes a complete SIGTERM → cancel → drain shutdown sequence",
-            "B": "Correct models for two of three stages, or correct models without explaining the async/sync bridge",
-            "C": "Uses one concurrency model for all stages without justifying the choice based on workload type"
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L10",
+          "claim_ref": "C12",
+          "question": "You have a CPU-bound task running with ThreadPoolExecutor with 8 threads. Execution time is the same as single-threaded. Why?",
+          "options": {
+            "A": "Network latency",
+            "B": "The GIL prevents true parallelism for CPU-bound code in threads; use ProcessPoolExecutor instead",
+            "C": "Not enough memory",
+            "D": "Python version is too old"
           },
-          "lesson_ref": "L10-L11",
+          "correct": "B",
+          "explanation": "The GIL prevents two threads from executing Python bytecode simultaneously. For CPU-bound work, threads provide no speedup. Use ProcessPoolExecutor to spawn separate processes, each with its own GIL, for true parallel execution. (Traced to C12 and L10)",
+          "concepts": [
+            "concurrency-model",
+            "asyncio"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L10"
+          ]
+        },
+        {
+          "id": "Q11",
+          "type": "mcq",
+          "difficulty": "application",
+          "lesson_ref": "L10",
+          "claim_ref": "C12",
+          "question": "You are writing an async script with httpx async mode. You need to make one blocking disk I/O call. What is the correct approach?",
+          "options": {
+            "A": "Call it directly in async code",
+            "B": "Use asyncio.to_thread() to run the blocking call off the event loop",
+            "C": "Switch to synchronous code",
+            "D": "Blocking calls are not allowed in async"
+          },
+          "correct": "B",
+          "explanation": "Use asyncio.to_thread() to run one blocking call off the event loop without blocking it. This avoids needing a full ThreadPoolExecutor for a single blocking call. Keeps the async code non-blocking. (Traced to C12 and L10)",
+          "concepts": [
+            "concurrency-model",
+            "asyncio"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "remediation_lesson_ids": [
+            "L10"
+          ]
+        },
+        {
+          "id": "Q12",
+          "type": "mcq",
           "difficulty": "analysis",
-          "concepts": [],
+          "lesson_ref": "L10",
+          "claim_ref": "C12",
+          "question": "A script uses asyncio.gather() with return_exceptions=True to fetch data from 10 APIs. One API raises an exception, but the script continues silently and produces partial results. Users report incomplete data. What is the problem and solution?",
+          "options": {
+            "A": "Network failure — retry logic needed",
+            "B": "gather(return_exceptions=True) allows silent partial success; use TaskGroup (3.11+) to cancel all tasks on any failure",
+            "C": "The APIs are broken",
+            "D": "asyncio is the wrong choice"
+          },
+          "correct": "B",
+          "explanation": "gather(return_exceptions=True) allows silent partial success — some tasks succeed, one fails, no signal. TaskGroup (3.11+) provides structured concurrency: if any task fails, all remaining are cancelled and exceptions collected. Prevents partial results. (Traced to C12 and L10)",
+          "concepts": [
+            "concurrency-model",
+            "asyncio"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
-            "L10-L11"
+            "L10"
           ]
         }
       ]

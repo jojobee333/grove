@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "slug": "security-foundations",
-  "bundled": "2026-04-19T18:00:55.157Z",
+  "bundled": "2026-06-17T04:16:11.531Z",
   "course": {
     "topic": "Security Foundations",
     "slug": "security-foundations",
@@ -935,7 +935,7 @@
     "updated": "2026-04-19"
   },
   "lessons": {
-    "L01": "# The Security Mindset — Thinking Like an Attacker and a Defender\r\n\r\n**Module**: M01 · How Security Thinking Works  \r\n**Type**: core  \r\n**Estimated time**: 20 minutes  \r\n**Claim**: C17 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nSecurity is not a feature you add to a system when it is finished. It is a way of thinking about systems from the moment you encounter them. The single habit that separates a security practitioner from everyone else is this: before asking \"how does this work?\", ask \"how could this be abused?\"\r\n\r\nThat inversion sounds simple. It is not. Most people's mental model of a system is a description of normal, intended operation — the happy path. A security practitioner's mental model includes all the ways the system can be made to behave in ways its designer never intended. Both mental models are needed. But only one of them finds vulnerabilities.\r\n\r\nThis is why the highest-leverage investment in a security career is not memorizing a list of attacks. It is developing the habit of asking the abuse question automatically, for every system you encounter. Once that habit is in place, attacks on systems you have never studied become derivable — because you have the question, and the answer follows from reading the design.\r\n\r\n## Why it matters\r\n\r\nYou are learning security to apply it practically — to diagnose systems, find weaknesses, and build defenses that hold up under real attack. A practitioner who has only memorized attacks is fragile: the moment an attacker uses a technique that is not on the list, the practitioner has no tools to respond. A practitioner who has internalized the \"how could this be abused?\" question can reason about systems they have never seen before.\r\n\r\nEvery lesson in this course uses that question as its starting point. You will read how a protocol works, identify the design decision that made it useful, and then ask: what happens if a participant does not cooperate with that design decision? The answer is always an attack. This is not a coincidence — it is the structure of how attacks work. Understanding it at this level means you can derive the attack from the specification, not just recognize it from a CVE database.\r\n\r\n## A concrete example\r\n\r\nConsider a locked door. Its intended operation is: authorized person inserts key, cylinder turns, door opens. Now ask the abuse question. How could this be bypassed by someone without the key?\r\n\r\nA non-security thinker might say: \"You can't — it's locked.\" A security thinker generates a list: pick the lock (the cylinder's physical tolerances can be defeated with specialized tools), bump the lock (a differently-cut key struck with a hammer vibrates the pins into alignment), copy the key (authorized users leave their keys unattended), break the door (bypass the lock entirely by attacking the door frame or hinges), or social engineer the keyholder (get an authorized person to open it for you).\r\n\r\nNotice that every single bypass is derivable from the system's design without specialized knowledge of locks. The lock assumes that key-cutting is hard. Picking exploits that the mechanical tolerances of pins are not perfect. Bumping exploits that vibration briefly aligns pins that are not quite seated. Key copying exploits that there is no cryptographic challenge-response — if you have the physical key, you are automatically trusted.\r\n\r\nThis is exactly how network protocol attacks work, how operating system vulnerabilities work, and how application security vulnerabilities work. The \"lock\" in each case is a design assumption. The attack is what happens when that assumption is violated.\r\n\r\n**Example 2 — digital equivalent**: A website login form is designed to accept a username and password, look up the username in a database, compare the stored hash, and grant access if it matches. Ask the abuse question: what happens if the username field contains `' OR '1'='1' --`? A developer who wrote the query as `SELECT * FROM users WHERE username = '` + input + `'` has unknowingly created a trust assumption: that the username field will contain a username. SQL injection violates that assumption by putting SQL syntax in a field designed for a name. The result is that the query always returns true, bypassing authentication entirely.\r\n\r\nBoth the lock example and the SQL injection example follow the same structure: identify the trust assumption, violate it, observe the unintended behavior.\r\n\r\n## Key points\r\n\r\n- The security mindset is one habit: automatically ask \"how could this be abused?\" for every system you encounter\r\n- Attacks are derivable from design documents — you do not need a CVE list, you need the specification\r\n- Every major security domain (networking, cryptography, Linux, Windows) follows the same structure: design feature → trust assumption → attack that violates the assumption\r\n- Memorizing attacks produces fragile knowledge; internalizing the question produces transferable expertise\r\n\r\n## Go deeper\r\n\r\nThis lesson synthesizes Strata claim C17, which is built from five independent protocol domains all exhibiting the same pattern. The evidence for this claim is distributed across the networking, cryptography, and Windows authentication sections of the research:\r\n\r\n- Protocol design analysis: `../../../../vault/research/security-foundations/01-sources/` — S001 (TCP), S002 (ARP), S003 (HTTP), S005 (DNS), S012 (TLS)\r\n\r\n---\r\n\r\n*← Start* · *[Next lesson: How Protocols Work →](./L02-protocol-trust-assumptions.md)*\r\n",
+    "L01": "# The Security Mindset — Thinking Like an Attacker and a Defender\r\n\r\n**Module**: M01 · How Security Thinking Works  \r\n**Type**: core  \r\n**Estimated time**: 20 minutes  \r\n**Claim**: C17 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nSecurity is not a feature you add to a system when it is finished. It is a way of thinking about systems from the moment you encounter them. The single habit that separates a security practitioner from everyone else is this: before asking \"how does this work?\", ask \"how could this be abused?\"\r\n\r\nThat inversion sounds simple. It is not. Most people's mental model of a system is a description of normal, intended operation — the happy path. A security practitioner's mental model includes all the ways the system can be made to behave in ways its designer never intended. Both mental models are needed. But only one of them finds vulnerabilities.\r\n\r\nThis is why the highest-leverage investment in a security career is not memorizing a list of attacks. It is developing the habit of asking the abuse question automatically, for every system you encounter. Once that habit is in place, attacks on systems you have never studied become derivable — because you have the question, and the answer follows from reading the design.\r\n\r\n## Why it matters\r\n\r\nYou are learning security to apply it practically — to diagnose systems, find weaknesses, and build defenses that hold up under real attack. A practitioner who has only memorized attacks is fragile: the moment an attacker uses a technique that is not on the list, the practitioner has no tools to respond. A practitioner who has internalized the \"how could this be abused?\" question can reason about systems they have never seen before.\r\n\r\nEvery lesson in this course uses that question as its starting point. You will read how a protocol works, identify the design decision that made it useful, and then ask: what happens if a participant does not cooperate with that design decision? The answer is always an attack. This is not a coincidence — it is the structure of how attacks work. Understanding it at this level means you can derive the attack from the specification, not just recognize it from a CVE (Common Vulnerabilities and Exposures) database.\r\n\r\n## A concrete example\r\n\r\nConsider a locked door. Its intended operation is: authorized person inserts key, cylinder turns, door opens. Now ask the abuse question. How could this be bypassed by someone without the key?\r\n\r\nA non-security thinker might say: \"You can't — it's locked.\" A security thinker generates a list: pick the lock (the cylinder's physical tolerances can be defeated with specialized tools), bump the lock (a differently-cut key struck with a hammer vibrates the pins into alignment), copy the key (authorized users leave their keys unattended), break the door (bypass the lock entirely by attacking the door frame or hinges), or social engineer the keyholder (get an authorized person to open it for you).\r\n\r\nNotice that every single bypass is derivable from the system's design without specialized knowledge of locks. The lock assumes that key-cutting is hard. Picking exploits that the mechanical tolerances of pins are not perfect. Bumping exploits that vibration briefly aligns pins that are not quite seated. Key copying exploits that there is no cryptographic challenge-response — if you have the physical key, you are automatically trusted.\r\n\r\nThis is exactly how network protocol attacks work, how operating system vulnerabilities work, and how application security vulnerabilities work. The \"lock\" in each case is a design assumption. The attack is what happens when that assumption is violated.\r\n\r\n**Example 2 — digital equivalent**: A website login form is designed to accept a username and password, look up the username in a database, compare the stored hash, and grant access if it matches. Ask the abuse question: what happens if the username field contains `' OR '1'='1' --`? A developer who wrote the query as `SELECT * FROM users WHERE username = '` + input + `'` has unknowingly created a trust assumption: that the username field will contain a username. SQL injection (inserting SQL syntax into input fields) violates that assumption by putting SQL commands in a field designed for a name. The result is that the query always returns true, bypassing authentication entirely.\r\n\r\nBoth the lock example and the SQL injection example follow the same structure: identify the trust assumption, violate it, observe the unintended behavior.\r\n\r\n## Key points\r\n\r\n- The security mindset is one habit: automatically ask \"how could this be abused?\" for every system you encounter\r\n- Attacks are derivable from design documents — you do not need a CVE list, you need the specification\r\n- Every major security domain (networking, cryptography, Linux, Windows) follows the same structure: design feature → trust assumption → attack that violates the assumption\r\n- Memorizing attacks produces fragile knowledge; internalizing the question produces transferable expertise\r\n\r\n## Go deeper\r\n\r\nThis lesson synthesizes Strata claim C17, which is built from five independent protocol domains all exhibiting the same pattern. The evidence for this claim is distributed across the networking, cryptography, and Windows authentication sections of the research:\r\n\r\n- Protocol design analysis: `../../../../vault/research/security-foundations/01-sources/` — S001 (TCP), S002 (ARP), S003 (HTTP), S005 (DNS), S012 (TLS)\r\n\r\n---\r\n\r\n*← Start* · *[Next lesson: How Protocols Work →](./L02-protocol-trust-assumptions.md)*\r\n",
     "L02": "# How Protocols Work — Trust Assumptions as the Foundation of Everything\r\n\r\n**Module**: M01 · How Security Thinking Works  \r\n**Type**: core  \r\n**Estimated time**: 25 minutes  \r\n**Claim**: C1 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nA **protocol** is an agreed-upon set of rules that governs how two or more parties communicate. Every protocol — whether it governs how two computers set up a TCP connection, how a browser resolves a domain name, or how a client and server negotiate an encrypted channel — is built on a foundation of **trust assumptions**.\r\n\r\nA trust assumption is anything the protocol relies on being true without verifying it. The designers of a protocol choose which assumptions to make because verifying everything is expensive, slow, or sometimes technically impossible given the constraints of the era. Those assumptions are the exact places where attacks live.\r\n\r\nThe pattern is so consistent across all major network protocols that the research identifies it as the single highest-leverage mental model in security (Claim C1): **every major protocol's attack surface is embedded in its own design features**. TCP, ARP, HTTP, DNS, and TLS all follow the same structure. A learner who understands this pattern can look at any new protocol specification and immediately generate a list of potential attack surfaces — without looking up CVEs or reading security research.\r\n\r\nThink of a protocol as a contract between parties. The contract says: \"I will send you a SYN packet. You will send me a SYN-ACK. I will send you an ACK. We are now connected.\" The contract works because both parties are assumed to be cooperating. An attacker is a party who has read the contract and has no intention of cooperating — but who is still allowed to send packets.\r\n\r\n## Why it matters\r\n\r\nThis lesson is the theoretical foundation for every module that follows. Before you study TCP attacks, DNS attacks, TLS vulnerabilities, or Windows authentication exploitation, you need one thing: the ability to look at a protocol and predict where it will break.\r\n\r\nThat ability comes from identifying trust assumptions. Once you can do that reliably — for any protocol, not just the ones covered in this course — you have a skill that transfers to every new protocol you will encounter throughout your career. New protocols get designed constantly. New trust assumptions get made. The pattern for finding their weak points does not change.\r\n\r\nWithout this mental model, studying security is memorization. With it, studying security is inference.\r\n\r\n## A concrete example\r\n\r\n**Example 1 — ARP, the simplest case**\r\n\r\nThe Address Resolution Protocol (ARP) is used to translate an IP address (like 192.168.1.1) into a hardware MAC address (like `00:11:22:33:44:55`). MAC addresses are what Ethernet actually uses to send frames on a local network. When your computer wants to talk to 192.168.1.1, it needs to know the MAC address to put in the Ethernet frame header.\r\n\r\nARP works like this: your computer broadcasts a message to every device on the local network: \"Who has IP address 192.168.1.1? Tell me your MAC address.\" The device that owns that IP replies: \"I have 192.168.1.1. My MAC address is `00:11:22:33:44:55`.\"\r\n\r\nNow ask the trust question: **what does ARP assume to be true?**\r\n\r\n1. It assumes that the device replying actually owns the IP address it claims to own.\r\n2. It assumes that the most recent reply is the correct one.\r\n3. It assumes no device will send an unsolicited reply (a reply that was not requested).\r\n\r\nNot one of these assumptions is enforced. Any device on the local network can send an unsolicited ARP reply claiming to own any IP address. No cryptographic signature, no challenge, no verification. The protocol was designed when the threat model was \"routing errors and hardware failures\" — not \"adversarial machines on the same network.\"\r\n\r\nThe attack flows directly from assumption #1 and #3 being false: **ARP spoofing**. An attacker sends an unsolicited ARP reply to your computer saying \"I have IP 192.168.1.1 (your gateway). My MAC address is the attacker's MAC.\" Your computer updates its ARP cache. Now all your traffic destined for the gateway goes to the attacker instead. The attacker reads it, modifies it, or forwards it — a perfect man-in-the-middle position, derived entirely from reading the ARP specification.\r\n\r\n**Example 2 — TCP's three-way handshake**\r\n\r\nTCP establishes a connection via a three-step handshake:\r\n1. Client → Server: SYN (I want to connect, my sequence number starts at X)\r\n2. Server → Client: SYN-ACK (Okay, I'm half-open waiting for you, your seq is X, mine starts at Y)\r\n3. Client → Server: ACK (Confirmed, I acknowledge your seq Y)\r\n\r\nThe server must hold a \"half-open\" connection entry in memory from step 2 until step 3 arrives. What does TCP assume?\r\n\r\n**It assumes that the client who sent the SYN in step 1 will follow up with the ACK in step 3.**\r\n\r\nAn attacker who sends thousands of SYN packets with spoofed source IP addresses never sends the ACK. The server holds thousands of half-open entries, each occupying memory and kernel resources. When the table fills up, the server cannot accept legitimate connections. That is a **SYN flood** — a denial-of-service attack derived entirely from the half-open connection state machine.\r\n\r\nThe attack surface is the handshake design feature that makes TCP reliable: the three-step negotiation that ensures both parties have received each other's initial sequence numbers.\r\n\r\n## Key points\r\n\r\n- A protocol is a contract; a trust assumption is anything the contract does not verify\r\n- Every major network protocol has trust assumptions baked into its design — they were reasonable for the threat model of the time\r\n- The attack surface of a protocol is its trust assumptions; to find attacks, find the assumptions\r\n- You do not need to read security research to derive attacks — you need to read the protocol specification and ask \"what does this require to be true that it does not verify?\"\r\n- This pattern holds for TCP, ARP, HTTP, DNS, TLS, Kerberos, NTLM, and every other protocol examined in this research (Claim C1)\r\n\r\n## Go deeper\r\n\r\n- [S001](../../../../vault/research/security-foundations/01-sources/) — TCP sequence number trust assumption (SYN flood, RST injection)\r\n- [S002](../../../../vault/research/security-foundations/01-sources/) — ARP broadcast model and its absence of authentication\r\n- [S003](../../../../vault/research/security-foundations/01-sources/) — HTTP Host header as advisory, not enforced\r\n\r\n---\r\n\r\n*[← Previous: The Security Mindset](./L01-security-mindset.md)* · *[Next: Feature-to-Attack Derivation →](./L03-feature-to-attack.md)*\r\n",
     "L03": "# Feature-to-Attack Derivation — Applying the Mental Model Across Four Protocols\r\n\r\n**Module**: M01 · How Security Thinking Works  \r\n**Type**: applied  \r\n**Estimated time**: 25 minutes  \r\n**Claim**: C1 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nThe previous two lessons introduced the mental model: every protocol's trust assumption is an attack surface. This lesson makes it mechanical. You will walk through four protocol specifications — TCP, ARP, DNS, and HTTP — using only the protocol description, and derive the primary attack for each from the design decision that causes it. No CVE lookup required.\r\n\r\nBy the end of this lesson, the process should feel predictable enough that you can apply it to any protocol you have never studied. The goal is not to memorize four attacks — it is to practice the derivation process until it is automatic.\r\n\r\n## Why it matters\r\n\r\nProtocols you will encounter in your career include ones that do not yet exist. New authentication mechanisms, new transport protocols, new application-layer APIs, new cloud service interfaces. Each of these will have trust assumptions. Your ability to find those assumptions before an attacker does — or to recognize when an attacker has already found them — depends on having practiced this derivation process enough that it is a reflex.\r\n\r\nThis lesson is the practice session. After this, every subsequent module applies the same process to a specific domain.\r\n\r\n## A concrete example\r\n\r\n### TCP — The Half-Open Connection Table\r\n\r\n**The design feature**: TCP requires a three-step handshake to establish a connection. After the server receives the initial SYN from a client, it must hold an open slot in memory (\"half-open connection\") until the client's final ACK arrives. This is what guarantees that both sides have received each other's initial sequence numbers before data flows.\r\n\r\n**The trust assumption**: The client who sent the SYN will follow up with the ACK within the timeout window.\r\n\r\n**The derivation**: What happens if the assumption is violated at scale? If an attacker sends 100,000 SYN packets per second with random spoofed source IP addresses, the server creates 100,000 half-open entries. The ACK never arrives (the source IPs are fake). The half-open table fills. New legitimate connections are rejected.\r\n\r\n**The attack**: SYN flood denial-of-service. Derived directly from the half-open state design feature.\r\n\r\n**Second derivation from the same protocol**: TCP sequence numbers identify which data belongs to which position in the byte stream. Packets are accepted if their sequence number falls within the \"window\" of expected values. What if an attacker sends a TCP RST (reset) packet with a spoofed source IP, but with a sequence number inside the expected window? The receiving side terminates the connection, even though the packet came from the attacker, not from the real sender. That is **RST injection** — a TCP session termination attack, derived from the sequence number acceptance window.\r\n\r\n---\r\n\r\n### ARP — The Unauthenticated Cache Update\r\n\r\n**The design feature**: ARP lets any device on a local network announce its IP-to-MAC mapping. Any device can reply to a broadcast query. Crucially, devices also accept unsolicited ARP replies — replies that update their cache even when no query was sent.\r\n\r\n**The trust assumption**: Any device that claims to own an IP address on the local network actually owns it.\r\n\r\n**The derivation**: An attacker sends an unsolicited ARP reply to your machine: \"IP 192.168.1.1 (the gateway) is at MAC address AA:BB:CC:DD:EE:FF (the attacker's MAC).\" Your machine updates its ARP cache. All traffic you send to the gateway now goes to the attacker.\r\n\r\n**The attack**: ARP spoofing / ARP cache poisoning. The attacker now sits between your machine and the gateway: they can read all your unencrypted traffic, modify it in transit, or selectively drop packets.\r\n\r\n**Note**: This attack only works against devices on the same Layer 2 network segment — you have to be on the same switch broadcast domain as the victim. This constraint flows from the same design feature: ARP operates at Layer 2, not Layer 3.\r\n\r\n---\r\n\r\n### DNS — The Cached Forged Response\r\n\r\n**The design feature**: DNS resolves domain names to IP addresses via a chain of resolvers. Your computer asks your local resolver, which asks a root server, which points to a TLD server, which points to the authoritative server for the domain. The local resolver **caches** answers to avoid repeating the full chain for each query.\r\n\r\n**The trust assumption**: The first valid response to a DNS query is the correct answer. The resolver does not verify that the response came from the actual authoritative server (in classic DNS — before DNSSEC).\r\n\r\n**The derivation**: A DNS query uses UDP. UDP is connectionless and stateless — any machine can send a UDP packet claiming to be from any source IP. If an attacker can send a forged DNS response to a resolver before the real authoritative response arrives, the resolver will cache the attacker's forged mapping. The cache now points `bank.com` to the attacker's IP address.\r\n\r\n**The attack**: DNS cache poisoning. Every user whose requests go through that resolver is now sent to the attacker's server instead of the real bank. The resolver's cache is poisoned until the TTL expires.\r\n\r\n**Second derivation**: DNS zones (databases of all DNS records for a domain) are replicated between primary and secondary nameservers via \"zone transfers.\" Zone transfers are designed for legitimate replication. What does zone transfer expose? The complete list of every hostname and IP address in the organization's domain — including internal servers, developer machines, VPN gateways. An attacker who sends a zone transfer request to a misconfigured nameserver gets a complete map of the organization's internal infrastructure.\r\n\r\n---\r\n\r\n### HTTP — The Parsing Disagreement\r\n\r\n**The design feature**: HTTP/1.1 supports two ways to specify how long a request body is: `Content-Length` (a number of bytes) and `Transfer-Encoding: chunked` (body is delivered in size-prefixed chunks, terminated by a zero-size chunk). Both exist because different deployment environments need different mechanisms.\r\n\r\n**The trust assumption**: Every component in the chain (browser, reverse proxy, load balancer, application server) parses the request body boundaries the same way.\r\n\r\n**The derivation**: What if a reverse proxy uses `Transfer-Encoding` to determine where a request ends, but the backend application server uses `Content-Length`? An attacker can craft a single HTTP request that the proxy reads as one request, but the backend reads as two requests. The second \"request\" that only the backend sees can contain forged HTTP headers, modified paths, or smuggled credentials that bypass the proxy's security controls.\r\n\r\n**The attack**: HTTP request smuggling. An attacker uses the parsing disagreement to inject a partial request into the backend's queue that prefixes the next legitimate user's request, potentially stealing their session token or hijacking their request.\r\n\r\n**Second derivation**: The `Host` header in HTTP tells a web server which virtual host (website) to serve when multiple sites share one IP address. The Host header is set by the browser based on the URL you typed — but it is just text in the request. What if a web application uses the Host header to construct password reset links? An attacker intercepts a password reset request and replaces the Host header with their own domain. The application sends the reset link to the attacker's server. The attacker now has the victim's password reset token.\r\n\r\n## Key points\r\n\r\n- For each protocol, the derivation has three steps: (1) identify the design feature that makes the protocol useful, (2) identify the trust assumption that feature relies on, (3) construct what happens when that assumption is violated by a non-cooperating participant\r\n- TCP → half-open state table → SYN flood; sequence window → RST injection\r\n- ARP → unauthenticated cache updates → ARP spoofing\r\n- DNS → cached responses with no signature verification → cache poisoning; zone transfer → topology leakage\r\n- HTTP → dual body-length parsing mechanisms → request smuggling; advisory Host header → host header injection\r\n\r\n## Go deeper\r\n\r\n- [S001](../../../../vault/research/security-foundations/01-sources/) — TCP sequence numbers and the SYN flood / RST injection derivation\r\n- [S002](../../../../vault/research/security-foundations/01-sources/) — ARP broadcast mechanics and the spoofing attack\r\n- [S003](../../../../vault/research/security-foundations/01-sources/) — HTTP Host header and request smuggling\r\n- [S005](../../../../vault/research/security-foundations/01-sources/) — DNS recursive resolution and cache poisoning / zone transfer\r\n\r\n---\r\n\r\n*[← Previous: How Protocols Work](./L02-protocol-trust-assumptions.md)* · *[Next: TCP/IP — How the Three-Way Handshake Becomes a SYN Flood →](./L04-tcp-syn-flood.md)*\r\n",
     "L04": "# TCP/IP — How the Three-Way Handshake Becomes a SYN Flood\r\n\r\n**Module**: M02 · Networking Protocols and Their Attacks  \r\n**Type**: core  \r\n**Estimated time**: 28 minutes  \r\n**Claim**: C3 from Strata synthesis\r\n\r\n---\r\n\r\n## The core idea\r\n\r\nTCP (Transmission Control Protocol) is the protocol that makes the internet reliable. When you load a web page, stream a video, or send an email, TCP is the layer that guarantees your data arrives in order, without missing pieces, and without corruption. It achieves this guarantee through a carefully designed connection state machine — and that state machine is precisely what a SYN flood attack exploits.\r\n\r\nTo understand the attack mechanically (not just by name), you need to understand three things: how TCP establishes a connection, what state the server must hold during that process, and what happens when a participant refuses to cooperate with the design.\r\n\r\n**What is an IP address?** Every device on a network has an IP address — a numerical label like `192.168.1.10` that identifies it. Think of it like a mailing address: it tells the network where to deliver packets.\r\n\r\n**What is a port?** A server can run many services simultaneously. A port is a number (0–65535) that identifies which service a packet is intended for. Port 80 is HTTP (web), port 443 is HTTPS (encrypted web), port 22 is SSH (remote administration). When you connect to a web server, your connection goes to IP address port 443. Your computer uses a random high-numbered port on its end (say, port 54321) so the server can tell your connection from someone else's.\r\n\r\n**What is TCP?** IP delivers packets between addresses, but it makes no guarantees about order or delivery. TCP runs on top of IP and adds: (1) guaranteed delivery with retransmission, (2) ordered byte streams, (3) connection state so both sides know when they are \"in a conversation.\" TCP turns the unreliable packet delivery of IP into a reliable two-way channel.\r\n\r\n## Why it matters\r\n\r\nSYN flood attacks are among the most common forms of distributed denial-of-service (DDoS) on the internet. Understanding the mechanism — not just the name — tells you why SYN cookies exist, how modern CDN providers mitigate SYN floods at scale, and what the difference is between a network-level and application-level denial of service. More importantly, it gives you a template: any connection state machine that holds resources on behalf of an unauthenticated initiator is potentially vulnerable to a resource exhaustion attack built on the same pattern.\r\n\r\n## A concrete example\r\n\r\n### The Three-Way Handshake in Detail\r\n\r\nWhen a client (say, your browser) connects to a server (say, a web server), TCP uses a three-step process to establish the connection:\r\n\r\n**Step 1 — SYN**: The client sends a TCP segment with the SYN flag set. It includes an Initial Sequence Number (ISN) — a randomly chosen number (say, 1000) that identifies where the client's byte stream starts. The server receives this and creates a \"half-open connection\" entry in its connection table.\r\n\r\n**Step 2 — SYN-ACK**: The server responds with both the SYN flag and the ACK flag set. It acknowledges the client's ISN (ACK = 1001, meaning \"I received up to byte 1000, I'm ready for byte 1001\") and sends its own ISN (say, 5000). The server's half-open entry now waits for the client to confirm.\r\n\r\n**Step 3 — ACK**: The client sends a final ACK acknowledging the server's ISN (ACK = 5001). The connection is now fully established. Both sides know each other's starting sequence numbers and can begin exchanging data.\r\n\r\nThe critical detail: **between Step 2 and Step 3, the server holds a half-open connection entry in memory**. This entry occupies kernel resources — memory, a slot in the connection table. The server waits for Step 3 (the client's ACK) for a timeout period (typically 30–120 seconds before discarding it).\r\n\r\n### The SYN Flood\r\n\r\nThe SYN flood attack exploits the half-open connection window:\r\n\r\n1. The attacker sends thousands or millions of SYN packets per second to the target server.\r\n2. Each SYN uses a **spoofed (fake) source IP address** — the attacker puts random or deliberately chosen IP addresses in the source field of each packet. The packets still reach the server (routers do not generally verify that a packet's claimed source IP is real).\r\n3. The server responds to each SYN with a SYN-ACK directed at the spoofed source IP. These SYN-ACKs go to random machines on the internet that never sent a SYN — they either drop the packets or respond with RST, neither of which helps the server.\r\n4. The server's half-open connection table fills up. When the table is full, the server cannot create new half-open entries.\r\n5. Legitimate clients trying to connect get no response — the server has no capacity left in its connection table.\r\n\r\nThe server's service is now unavailable to legitimate users. The attacker did not need to exploit a bug or bypass authentication — they exploited the normal, correct behavior of the TCP state machine.\r\n\r\n### RST Injection — A Second Attack From the Same Design\r\n\r\nTCP RST (Reset) packets forcibly terminate a connection. If either side sends a RST, the connection is immediately closed, no graceful shutdown. RST packets are legitimate — used when a program crashes, when a connection times out, or when a server refuses an unexpected connection.\r\n\r\nTCP accepts a RST packet if the sequence number in the RST is within the \"receive window\" — the range of sequence numbers the receiving side currently considers valid for this connection.\r\n\r\n**The attack**: An attacker who can observe or guess the sequence numbers in an active TCP connection between Alice and a server can send a spoofed RST packet with a sequence number inside the window. The server (or Alice) terminates the connection, even though the RST came from the attacker, not from the other party. This is RST injection — useful for disrupting established connections (e.g., dropping a VPN session, terminating an active SSH connection, or disrupting a database connection).\r\n\r\nThe attack surface is the sequence number acceptance window: the same design feature that allows TCP to handle out-of-order packet delivery also means that a packet with a correct-ish sequence number is trusted even when it comes from the wrong source.\r\n\r\n## Key points\r\n\r\n- TCP's three-way handshake requires the server to hold a \"half-open\" connection entry between receiving a SYN and receiving the final ACK — this is the resource that SYN floods exhaust\r\n- A SYN flood sends massive numbers of SYN packets with spoofed source IPs, filling the half-open connection table and preventing legitimate connections\r\n- RST injection exploits the TCP sequence number acceptance window — a RST with a sequence number in the window is treated as legitimate even from an attacker\r\n- Both attacks are derived from TCP's connection reliability features, not from bugs in TCP implementations\r\n- Mitigation (SYN cookies) avoids holding state by encoding the connection parameters into the ISN — the server only creates a real entry when the final ACK arrives with the encoded information\r\n\r\n## Go deeper\r\n\r\n- [S001](../../../../vault/research/security-foundations/01-sources/) — TCP sequence numbers, the SYN flood, RST injection, and ISN prediction attacks in the context of RFC 793\r\n\r\n---\r\n\r\n*[← Previous: Feature-to-Attack Derivation](./L03-feature-to-attack.md)* · *[Next: ARP — Why Any Host on Your Network Can Lie →](./L05-arp-spoofing.md)*\r\n",
@@ -3635,7 +3635,8 @@
           "difficulty": "application",
           "concepts": [
             "protocol-attack-surface",
-            "trust-assumption-model"
+            "trust-assumption-model",
+            "security-mindset"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3660,7 +3661,8 @@
           "difficulty": "application",
           "concepts": [
             "protocol-attack-surface",
-            "trust-assumption-model"
+            "trust-assumption-model",
+            "security-mindset"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3685,7 +3687,8 @@
           "difficulty": "application",
           "concepts": [
             "protocol-attack-surface",
-            "trust-assumption-model"
+            "trust-assumption-model",
+            "security-mindset"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -3762,7 +3765,8 @@
           "difficulty": "comprehension",
           "concepts": [
             "protocol-attack-surface",
-            "trust-assumption-model"
+            "trust-assumption-model",
+            "security-mindset"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -3782,7 +3786,11 @@
           },
           "lesson_ref": "L01-L02",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "security-mindset",
+            "protocol-attack-surface",
+            "trust-assumption-model"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -3814,7 +3822,11 @@
           "lesson_ref": "L03",
           "claim_ref": "C2",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "protocol-attack-surface",
+            "trust-assumption-model",
+            "security-mindset"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -3836,7 +3848,11 @@
           "lesson_ref": "L03",
           "claim_ref": "C2",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "protocol-attack-surface",
+            "trust-assumption-model",
+            "security-mindset"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -3859,7 +3875,9 @@
           "claim_ref": "C2",
           "difficulty": "recall",
           "concepts": [
-            "tcp-attacks"
+            "tcp-attacks",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -3883,7 +3901,9 @@
           "claim_ref": "C2",
           "difficulty": "recall",
           "concepts": [
-            "tcp-attacks"
+            "tcp-attacks",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -3906,7 +3926,11 @@
           "lesson_ref": "L03",
           "claim_ref": "C2",
           "difficulty": "comprehension",
-          "concepts": [],
+          "concepts": [
+            "protocol-attack-surface",
+            "trust-assumption-model",
+            "security-mindset"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -3929,7 +3953,11 @@
           "lesson_ref": "L03",
           "claim_ref": "C2",
           "difficulty": "comprehension",
-          "concepts": [],
+          "concepts": [
+            "protocol-attack-surface",
+            "trust-assumption-model",
+            "security-mindset"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -3952,7 +3980,11 @@
           "lesson_ref": "L03",
           "claim_ref": "C2",
           "difficulty": "application",
-          "concepts": [],
+          "concepts": [
+            "protocol-attack-surface",
+            "trust-assumption-model",
+            "security-mindset"
+          ],
           "cognitive_level": "application",
           "weight": 1,
           "remediation_lesson_ids": [
@@ -3985,7 +4017,9 @@
           "claim_ref": "C11",
           "difficulty": "comprehension",
           "concepts": [
-            "arp-spoofing"
+            "arp-spoofing",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4009,7 +4043,9 @@
           "claim_ref": "C11",
           "difficulty": "comprehension",
           "concepts": [
-            "arp-spoofing"
+            "arp-spoofing",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4033,7 +4069,9 @@
           "claim_ref": "C11",
           "difficulty": "application",
           "concepts": [
-            "http-vulnerabilities"
+            "http-vulnerabilities",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4057,7 +4095,9 @@
           "claim_ref": "C11",
           "difficulty": "application",
           "concepts": [
-            "http-vulnerabilities"
+            "http-vulnerabilities",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4081,7 +4121,9 @@
           "claim_ref": "C15",
           "difficulty": "analysis",
           "concepts": [
-            "http-vulnerabilities"
+            "http-vulnerabilities",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4107,7 +4149,9 @@
           "claim_ref": "C11",
           "difficulty": "comprehension",
           "concepts": [
-            "arp-spoofing"
+            "arp-spoofing",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4133,7 +4177,9 @@
           "claim_ref": "C11",
           "difficulty": "application",
           "concepts": [
-            "http-vulnerabilities"
+            "http-vulnerabilities",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4167,7 +4213,9 @@
           "claim_ref": "C12",
           "difficulty": "analysis",
           "concepts": [
-            "dns-architecture"
+            "dns-architecture",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4191,7 +4239,9 @@
           "claim_ref": "C12",
           "difficulty": "recall",
           "concepts": [
-            "dns-architecture"
+            "dns-architecture",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4215,7 +4265,9 @@
           "claim_ref": "C13",
           "difficulty": "comprehension",
           "concepts": [
-            "dns-attacks"
+            "dns-attacks",
+            "dns-architecture",
+            "protocol-attack-surface"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4239,7 +4291,9 @@
           "claim_ref": "C13",
           "difficulty": "application",
           "concepts": [
-            "dns-attacks"
+            "dns-attacks",
+            "dns-architecture",
+            "protocol-attack-surface"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4263,7 +4317,9 @@
           "claim_ref": "C14",
           "difficulty": "application",
           "concepts": [
-            "dns-attacks"
+            "dns-attacks",
+            "dns-architecture",
+            "protocol-attack-surface"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4289,7 +4345,9 @@
           "claim_ref": "C13",
           "difficulty": "comprehension",
           "concepts": [
-            "dns-attacks"
+            "dns-attacks",
+            "dns-architecture",
+            "protocol-attack-surface"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4310,7 +4368,9 @@
           "lesson_ref": "L07",
           "difficulty": "analysis",
           "concepts": [
-            "dns-architecture"
+            "dns-architecture",
+            "protocol-attack-surface",
+            "trust-assumption-model"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4344,7 +4404,9 @@
           "claim_ref": "C4",
           "difficulty": "application",
           "concepts": [
-            "dns-c2-detection"
+            "dns-c2-detection",
+            "dns-attacks",
+            "dns-architecture"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4368,7 +4430,9 @@
           "claim_ref": "C4",
           "difficulty": "application",
           "concepts": [
-            "dns-c2-detection"
+            "dns-c2-detection",
+            "dns-attacks",
+            "dns-architecture"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4469,7 +4533,9 @@
           "claim_ref": "C4",
           "difficulty": "recall",
           "concepts": [
-            "dns-c2-detection"
+            "dns-c2-detection",
+            "dns-attacks",
+            "dns-architecture"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4530,7 +4596,10 @@
           "claim_ref": "C8",
           "difficulty": "recall",
           "concepts": [
-            "cbc-attacks"
+            "cbc-attacks",
+            "symmetric-encryption",
+            "aes-modes",
+            "protocol-attack-surface"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4554,7 +4623,10 @@
           "claim_ref": "C8",
           "difficulty": "comprehension",
           "concepts": [
-            "cbc-attacks"
+            "cbc-attacks",
+            "symmetric-encryption",
+            "aes-modes",
+            "protocol-attack-surface"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4578,7 +4650,9 @@
           "claim_ref": "C8",
           "difficulty": "recall",
           "concepts": [
-            "aead-encryption"
+            "aead-encryption",
+            "cbc-attacks",
+            "symmetric-encryption"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -4602,7 +4676,9 @@
           "claim_ref": "C8",
           "difficulty": "application",
           "concepts": [
-            "aead-encryption"
+            "aead-encryption",
+            "cbc-attacks",
+            "symmetric-encryption"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4626,7 +4702,9 @@
           "claim_ref": "C8",
           "difficulty": "analysis",
           "concepts": [
-            "aead-encryption"
+            "aead-encryption",
+            "cbc-attacks",
+            "symmetric-encryption"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4653,7 +4731,10 @@
           "claim_ref": "C8",
           "difficulty": "comprehension",
           "concepts": [
-            "cbc-attacks"
+            "cbc-attacks",
+            "symmetric-encryption",
+            "aes-modes",
+            "protocol-attack-surface"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4679,7 +4760,9 @@
           "claim_ref": "C8",
           "difficulty": "analysis",
           "concepts": [
-            "aead-encryption"
+            "aead-encryption",
+            "cbc-attacks",
+            "symmetric-encryption"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4714,7 +4797,8 @@
           "difficulty": "application",
           "concepts": [
             "key-exchange",
-            "diffie-hellman"
+            "diffie-hellman",
+            "symmetric-encryption"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4739,7 +4823,8 @@
           "difficulty": "analysis",
           "concepts": [
             "key-exchange",
-            "diffie-hellman"
+            "diffie-hellman",
+            "symmetric-encryption"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4764,7 +4849,8 @@
           "difficulty": "application",
           "concepts": [
             "key-exchange",
-            "diffie-hellman"
+            "diffie-hellman",
+            "symmetric-encryption"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4788,7 +4874,9 @@
           "claim_ref": "C10",
           "difficulty": "comprehension",
           "concepts": [
-            "forward-secrecy"
+            "forward-secrecy",
+            "key-exchange",
+            "diffie-hellman"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4812,7 +4900,9 @@
           "claim_ref": "C10",
           "difficulty": "analysis",
           "concepts": [
-            "forward-secrecy"
+            "forward-secrecy",
+            "key-exchange",
+            "diffie-hellman"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4838,7 +4928,9 @@
           "claim_ref": "C10",
           "difficulty": "application",
           "concepts": [
-            "forward-secrecy"
+            "forward-secrecy",
+            "key-exchange",
+            "diffie-hellman"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4859,7 +4951,9 @@
           "lesson_ref": "L14",
           "difficulty": "analysis",
           "concepts": [
-            "forward-secrecy"
+            "forward-secrecy",
+            "key-exchange",
+            "diffie-hellman"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4893,7 +4987,10 @@
           "claim_ref": "C9",
           "difficulty": "comprehension",
           "concepts": [
-            "tls-versions"
+            "tls-versions",
+            "forward-secrecy",
+            "aead-encryption",
+            "cbc-attacks"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -4917,7 +5014,10 @@
           "claim_ref": "C9",
           "difficulty": "application",
           "concepts": [
-            "tls-versions"
+            "tls-versions",
+            "forward-secrecy",
+            "aead-encryption",
+            "cbc-attacks"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -4941,7 +5041,10 @@
           "claim_ref": "C9",
           "difficulty": "application",
           "concepts": [
-            "tls-versions"
+            "tls-versions",
+            "forward-secrecy",
+            "aead-encryption",
+            "cbc-attacks"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5018,7 +5121,10 @@
           "claim_ref": "C9",
           "difficulty": "application",
           "concepts": [
-            "tls-versions"
+            "tls-versions",
+            "forward-secrecy",
+            "aead-encryption",
+            "cbc-attacks"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5074,7 +5180,9 @@
           "claim_ref": "C7",
           "difficulty": "recall",
           "concepts": [
-            "windows-event-logs"
+            "windows-event-logs",
+            "ntlm-kerberos",
+            "windows-registry"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -5098,7 +5206,9 @@
           "claim_ref": "C7",
           "difficulty": "comprehension",
           "concepts": [
-            "windows-event-logs"
+            "windows-event-logs",
+            "ntlm-kerberos",
+            "windows-registry"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5122,7 +5232,9 @@
           "claim_ref": "C8",
           "difficulty": "application",
           "concepts": [
-            "windows-persistence"
+            "windows-persistence",
+            "windows-registry",
+            "windows-event-logs"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5146,7 +5258,9 @@
           "claim_ref": "C8",
           "difficulty": "application",
           "concepts": [
-            "sysmon-detection"
+            "sysmon-detection",
+            "windows-event-logs",
+            "windows-persistence"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5170,7 +5284,9 @@
           "claim_ref": "C7",
           "difficulty": "comprehension",
           "concepts": [
-            "sysmon-detection"
+            "sysmon-detection",
+            "windows-event-logs",
+            "windows-persistence"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5194,7 +5310,9 @@
           "claim_ref": "C8",
           "difficulty": "application",
           "concepts": [
-            "sysmon-detection"
+            "sysmon-detection",
+            "windows-event-logs",
+            "windows-persistence"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5218,7 +5336,9 @@
           "claim_ref": "C8",
           "difficulty": "analysis",
           "concepts": [
-            "windows-persistence"
+            "windows-persistence",
+            "windows-registry",
+            "windows-event-logs"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5245,7 +5365,9 @@
           "claim_ref": "C8",
           "difficulty": "comprehension",
           "concepts": [
-            "windows-persistence"
+            "windows-persistence",
+            "windows-registry",
+            "windows-event-logs"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5272,7 +5394,9 @@
           "claim_ref": "C7",
           "difficulty": "application",
           "concepts": [
-            "windows-event-logs"
+            "windows-event-logs",
+            "ntlm-kerberos",
+            "windows-registry"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5292,7 +5416,13 @@
           },
           "lesson_ref": "L25-L27",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "windows-event-logs",
+            "ntlm-kerberos",
+            "windows-registry",
+            "sysmon-detection",
+            "windows-persistence"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -5325,7 +5455,11 @@
           "claim_ref": "C19",
           "difficulty": "application",
           "concepts": [
-            "layered-authentication"
+            "layered-authentication",
+            "ntlm-kerberos",
+            "pass-the-hash",
+            "kerberoasting",
+            "forward-secrecy"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5349,7 +5483,11 @@
           "claim_ref": "C19",
           "difficulty": "comprehension",
           "concepts": [
-            "layered-authentication"
+            "layered-authentication",
+            "ntlm-kerberos",
+            "pass-the-hash",
+            "kerberoasting",
+            "forward-secrecy"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5373,7 +5511,9 @@
           "claim_ref": "C19",
           "difficulty": "recall",
           "concepts": [
-            "control-bypass"
+            "control-bypass",
+            "least-privilege",
+            "security-mindset"
           ],
           "cognitive_level": "recall",
           "weight": 0.5,
@@ -5397,7 +5537,9 @@
           "claim_ref": "C19",
           "difficulty": "application",
           "concepts": [
-            "control-bypass"
+            "control-bypass",
+            "least-privilege",
+            "security-mindset"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5421,7 +5563,10 @@
           "claim_ref": "C19",
           "difficulty": "application",
           "concepts": [
-            "least-privilege"
+            "least-privilege",
+            "linux-permissions",
+            "windows-persistence",
+            "sysmon-detection"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5445,7 +5590,11 @@
           "claim_ref": "C19",
           "difficulty": "comprehension",
           "concepts": [
-            "layered-authentication"
+            "layered-authentication",
+            "ntlm-kerberos",
+            "pass-the-hash",
+            "kerberoasting",
+            "forward-secrecy"
           ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
@@ -5469,7 +5618,10 @@
           "claim_ref": "C19",
           "difficulty": "application",
           "concepts": [
-            "least-privilege"
+            "least-privilege",
+            "linux-permissions",
+            "windows-persistence",
+            "sysmon-detection"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5496,7 +5648,9 @@
           "claim_ref": "C19",
           "difficulty": "application",
           "concepts": [
-            "control-bypass"
+            "control-bypass",
+            "least-privilege",
+            "security-mindset"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5524,7 +5678,13 @@
           "claim_ref": "C19",
           "difficulty": "application",
           "concepts": [
-            "detection-imperative"
+            "detection-imperative",
+            "layered-authentication",
+            "control-bypass",
+            "least-privilege",
+            "sysmon-detection",
+            "dns-c2-detection",
+            "bash-log-analysis"
           ],
           "cognitive_level": "application",
           "weight": 1,
@@ -5544,7 +5704,17 @@
           },
           "lesson_ref": "L28-L31",
           "difficulty": "analysis",
-          "concepts": [],
+          "concepts": [
+            "least-privilege",
+            "linux-permissions",
+            "windows-persistence",
+            "sysmon-detection",
+            "detection-imperative",
+            "layered-authentication",
+            "control-bypass",
+            "dns-c2-detection",
+            "bash-log-analysis"
+          ],
           "cognitive_level": "comprehension",
           "weight": 0.75,
           "remediation_lesson_ids": [
@@ -7596,5 +7766,6 @@
         ]
       }
     ]
-  }
+  },
+  "glossary": []
 }

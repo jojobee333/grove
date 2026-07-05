@@ -1,162 +1,202 @@
 {
-  "course": "options-strategies",
+  "id": "quiz-M02",
+  "type": "module",
   "module": "M02",
-  "title": "Income Strategies — Covered Calls and Cash-Secured Puts",
-  "type": "quiz",
+  "title": "Income Strategies — Module Quiz",
+  "generated": "2026-06-18",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q-S-M02-01",
+      "id": "Q01",
       "type": "mcq",
-      "question": "You own 100 shares of XYZ at $50 and sell the $55 call for $1.50. What is your breakeven?",
-      "options": [
-        "$55.00",
-        "$51.50",
-        "$48.50",
-        "$53.50"
-      ],
-      "answer": "$48.50",
-      "explanation": "Breakeven for a covered call = stock purchase price − premium received = $50.00 − $1.50 = $48.50. The premium offsets downside.",
-      "concepts": [
-        "covered-call",
-        "covered-call-pnl",
-        "capped-upside",
-        "theta",
-        "short-call",
-        "implied-volatility",
-        "cash-secured-put",
-        "put-call-parity-practical",
-        "acquisition-strategy",
-        "short-put",
-        "rolling-options",
-        "roll-out",
-        "roll-up",
-        "roll-down"
-      ]
+      "difficulty": "recall",
+      "lesson_ref": "L04",
+      "claim_ref": "CLAIM-S02",
+      "question": "What is the structure of a covered call?",
+      "options": {
+        "A": "Sell 100 shares and buy a call option",
+        "B": "Own 100 shares and sell one OTM call option",
+        "C": "Buy a call and sell a put at the same strike",
+        "D": "Sell a call and a put at different strikes"
+      },
+      "correct": "B",
+      "explanation": "A covered call = own 100 shares (the 'covered' part) + sell one OTM call option against those shares. You collect premium immediately. If the stock stays below the strike, the call expires worthless and you keep premium and shares. (Traced to CLAIM-S02 and L04)"
     },
     {
-      "id": "Q-S-M02-02",
+      "id": "Q02",
       "type": "mcq",
-      "question": "You sell the $55 call for $1.50 against 100 XYZ shares at $50. The stock rises to $65. What is your total profit?",
-      "options": [
-        "$1,500",
-        "$650",
-        "$800",
-        "$651.50"
-      ],
-      "answer": "$650",
-      "explanation": "Max profit = (strike − purchase price + premium) × 100 = ($55 − $50 + $1.50) × 100 = $6.50 × 100 = $650. Your upside is capped at $55 even though the stock went to $65.",
-      "concepts": [
-        "covered-call",
-        "covered-call-pnl",
-        "capped-upside",
-        "theta",
-        "short-call",
-        "implied-volatility",
-        "cash-secured-put",
-        "put-call-parity-practical",
-        "acquisition-strategy",
-        "short-put",
-        "rolling-options",
-        "roll-out",
-        "roll-up",
-        "roll-down"
-      ]
+      "difficulty": "recall",
+      "lesson_ref": "L04",
+      "claim_ref": "CLAIM-S02",
+      "question": "What is the defining trade-off of a covered call?",
+      "options": {
+        "A": "Unlimited downside risk",
+        "B": "Capped upside in exchange for premium income",
+        "C": "Higher commission fees",
+        "D": "Requires margin account"
+      },
+      "correct": "B",
+      "explanation": "The covered call caps your upside at the strike price. If the stock rises above the strike, you are obligated to sell at that price — missing additional gains. You gave up the right to unlimited upside in exchange for the premium collected. (Traced to CLAIM-S02 and L04)"
     },
     {
-      "id": "Q-S-M02-03",
+      "id": "Q03",
       "type": "mcq",
-      "question": "A cash-secured put is equivalent to a covered call (same underlying, strike, expiration) because of:",
-      "options": [
-        "The Greeks being identical",
-        "Put-call parity",
-        "They are not equivalent",
-        "The same margin requirement"
-      ],
-      "answer": "Put-call parity",
-      "explanation": "Put-call parity is the fundamental relationship that makes a covered call and cash-secured put at the same strike and expiration have identical P&L profiles. They are different structural expressions of the same bet.",
-      "concepts": [
-        "covered-call",
-        "covered-call-pnl",
-        "capped-upside",
-        "theta",
-        "short-call",
-        "implied-volatility",
-        "cash-secured-put",
-        "put-call-parity-practical",
-        "acquisition-strategy",
-        "short-put",
-        "rolling-options",
-        "roll-out",
-        "roll-up",
-        "roll-down"
-      ]
+      "difficulty": "recall",
+      "lesson_ref": "L05",
+      "claim_ref": "CLAIM-S02",
+      "question": "What is the maximum loss for a cash-secured put?",
+      "options": {
+        "A": "The premium collected",
+        "B": "Unlimited",
+        "C": "Strike price minus premium collected, per share",
+        "D": "Zero — the cash secures the position"
+      },
+      "correct": "C",
+      "explanation": "Max loss = (strike price - premium) × 100. If you sell a $50 put for $2, your max loss is ($50 - $2) × 100 = $4,800 if the stock goes to zero. The 'cash-secured' part means you have the cash to buy the shares if assigned. (Traced to CLAIM-S02 and L05)"
     },
     {
-      "id": "Q-S-M02-04",
+      "id": "Q04",
       "type": "mcq",
-      "question": "When should you roll a covered call rather than close it entirely?",
-      "options": [
-        "When the stock has moved sharply against your thesis",
-        "When rolling generates a net debit and your thesis has changed",
-        "When you collect a meaningful net credit and your thesis still holds",
-        "Always — rolling is always better than closing"
-      ],
-      "answer": "When you collect a meaningful net credit and your thesis still holds",
-      "explanation": "Rolling is only beneficial if you collect meaningful credit AND the reason you entered the trade still applies. Rolling for a net debit or when your thesis has changed means you are paying to extend a losing position.",
-      "concepts": [
-        "covered-call",
-        "covered-call-pnl",
-        "capped-upside",
-        "theta",
-        "short-call",
-        "implied-volatility",
-        "cash-secured-put",
-        "put-call-parity-practical",
-        "acquisition-strategy",
-        "short-put",
-        "rolling-options",
-        "roll-out",
-        "roll-up",
-        "roll-down"
-      ]
+      "difficulty": "comprehension",
+      "lesson_ref": "L04",
+      "claim_ref": "CLAIM-S02",
+      "question": "When are covered calls most appropriate?",
+      "options": {
+        "A": "On high-conviction positions you expect to make large moves",
+        "B": "On stocks you expect to move sideways to moderately up, when IV is elevated",
+        "C": "Only during low IV environments",
+        "D": "Immediately before earnings announcements"
+      },
+      "correct": "B",
+      "explanation": "Covered calls are best for neutral-to-moderately bullish outlook when IV is elevated (higher premium). Avoid on high-conviction positions (you cap upside) or before binary events. Elevated IV (rank > 30) ensures meaningful premium collection. (Traced to CLAIM-S02 and L04)"
     },
     {
-      "id": "Q-S-M02-05",
-      "type": "short_answer",
-      "question": "You sell a $45 cash-secured put on ABC stock (currently at $50) for $2.00 premium. Describe what happens if: (a) the stock stays at $50 at expiration, and (b) the stock falls to $40 at expiration. Include the effective cost basis in scenario (b).",
-      "answer_key": "(a) Stock stays at $50: the $45 put expires worthless (stock is above strike). You keep the $200 premium as income. Your cash collateral ($4,500) is released. (b) Stock falls to $40: the $45 put is in-the-money. You are assigned — you must buy 100 shares at $45 using your reserved cash. Effective cost basis = $45 − $2.00 premium = $43.00 per share, which is lower than the $45 strike and far below the $50 price when you entered the trade.",
-      "concepts": [
-        "covered-call",
-        "covered-call-pnl",
-        "capped-upside",
-        "theta",
-        "short-call",
-        "implied-volatility",
-        "cash-secured-put",
-        "put-call-parity-practical",
-        "acquisition-strategy",
-        "short-put",
-        "rolling-options",
-        "roll-out",
-        "roll-up",
-        "roll-down"
-      ]
+      "id": "Q05",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L06",
+      "claim_ref": "CLAIM-S02",
+      "question": "What does rolling a covered call mean?",
+      "options": {
+        "A": "Closing the position entirely and reopening later",
+        "B": "Buying back the short call and simultaneously selling a new call at a later expiration or different strike",
+        "C": "Doubling the number of contracts",
+        "D": "Waiting until expiration and then selling a new call"
+      },
+      "correct": "B",
+      "explanation": "Rolling = buy to close the existing short call + sell to open a new call (typically later expiration and/or higher strike). This extends the position and collects additional premium. Critical: only roll for a net credit — never pay a debit to extend a covered call. (Traced to CLAIM-S02 and L06)"
     },
     {
-      "id": "Q-M02-SR-06",
-      "type": "short_answer",
-      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "call-option",
-        "put-option",
-        "implied-volatility",
-        "theta",
-        "short-call",
-        "short-put",
-        "max-loss-max-gain",
-        "vega"
-      ]
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L04",
+      "claim_ref": "CLAIM-S02",
+      "question": "Why is it a mistake to sell covered calls when IV is low?",
+      "options": {
+        "A": "Low IV increases assignment risk",
+        "B": "Low IV makes the strategy illegal",
+        "C": "Low IV means minimal premium collected — not worth capping upside",
+        "D": "Low IV prevents the options from expiring"
+      },
+      "correct": "C",
+      "explanation": "Low IV = low option prices = small premium. If you sell a $0.20 call to 'generate income,' you're not generating meaningful income — just adding complexity. Premium should be worth the capped upside. Only sell covered calls when IV is elevated enough for attractive premium (typically IV rank > 30). (Traced to CLAIM-S02 and L04)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "CLAIM-S02",
+      "question": "What is the primary risk of a cash-secured put?",
+      "options": {
+        "A": "Assignment — being forced to buy 100 shares at the strike price",
+        "B": "The option expiring worthless",
+        "C": "IV crush after entry",
+        "D": "Early assignment before expiration"
+      },
+      "correct": "A",
+      "explanation": "If the stock falls below the strike, you are assigned — forced to buy 100 shares at the strike price. This is only a 'risk' if you don't actually want to own the stock. If you're willing to own shares at the strike, assignment is the intended outcome. (Traced to CLAIM-S02 and L05)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L06",
+      "claim_ref": "CLAIM-S02",
+      "question": "Why should you only roll a covered call for a net credit?",
+      "options": {
+        "A": "Broker APIs do not support debit rolls",
+        "B": "Rolling for a debit extends a losing position and costs you money",
+        "C": "Net credit rolls provide better tax treatment",
+        "D": "Net debit rolls require margin"
+      },
+      "correct": "B",
+      "explanation": "Rolling for a net debit means you pay to extend the position — you're chasing a losing trade. If you can't roll for a credit (buy back for less than you sell the new call), let the position get assigned or close it entirely. Rolling is not therapy. (Traced to CLAIM-S02 and L06)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L04",
+      "claim_ref": "CLAIM-S02",
+      "question": "Stock at $25. Sell $27 call for $0.75. Stock closes at $30 at expiration. What is your total profit per share?",
+      "options": {
+        "A": "$0.75",
+        "B": "$2.00",
+        "C": "$2.75",
+        "D": "$5.00"
+      },
+      "correct": "C",
+      "explanation": "Call is exercised: sell shares at $27. Profit = ($27 - $25) stock gain + $0.75 premium = $2.75 per share. Even though stock is at $30, you're capped at $27. This is the covered call trade-off. (Traced to CLAIM-S02 and L04 example)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "CLAIM-S02",
+      "question": "Stock at $50. Sell $48 put for $2.00. Stock closes at $45 at expiration. What is your net cost per share if assigned?",
+      "options": {
+        "A": "$45",
+        "B": "$46",
+        "C": "$48",
+        "D": "$50"
+      },
+      "correct": "B",
+      "explanation": "Put is assigned: buy shares at $48 strike. Net cost = $48 - $2.00 premium = $46 per share. The $2 premium offsets part of the purchase price. Current market price ($45) is lower — you have an unrealized loss, but your effective entry is $46. (Traced to CLAIM-S02 and L05)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L06",
+      "claim_ref": "CLAIM-S02",
+      "question": "You sold a $50 call for $2. Stock is now $52, call trading at $3. You want to roll to the $55 call (next month) trading at $2. Should you roll?",
+      "options": {
+        "A": "Yes — rolling extends the position",
+        "B": "No — this would be a net debit roll ($3 buy back - $2 new sale = -$1 debit)",
+        "C": "Yes — the $55 strike is higher, so always roll up",
+        "D": "Cannot determine without knowing IV"
+      },
+      "correct": "B",
+      "explanation": "Buy back current call: pay $3. Sell new call: collect $2. Net debit = $1. This costs you money to extend. Only roll for a net credit. In this case, better to let it get assigned or close the position entirely. (Traced to CLAIM-S02 and L06)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L04",
+      "claim_ref": "CLAIM-S02",
+      "question": "A trader sells monthly covered calls on their favourite long-term holding for 6 months, collecting $0.50-$0.75 each month. On month 7, the stock jumps 40% and gets called away. The trader feels they 'lost' on the strategy. What is the correct analysis?",
+      "options": {
+        "A": "They should not have sold covered calls on a position they wanted to keep",
+        "B": "The covered call strategy failed",
+        "C": "They profited for 6 months and then profited again on assignment — the strategy worked as designed",
+        "D": "They should have rolled the call to avoid assignment"
+      },
+      "correct": "A",
+      "explanation": "Covered calls on high-conviction long-term holdings create regret when the stock makes a big move. If you want to hold a stock indefinitely and believe in large upside, don't cap it with covered calls. Reserve covered calls for holdings you're comfortable selling or neutral positions. The strategy worked — the trader's goal mismatch was the issue. (Traced to CLAIM-S02 and L04 mistake 1)"
     }
   ]
 }

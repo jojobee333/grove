@@ -2,130 +2,201 @@
   "id": "quiz-M05",
   "type": "module",
   "module": "M05",
-  "title": "Assessment: Use Mocks, Fakes, and Contracts Intentionally",
-  "generated": "2026-04-15",
+  "title": "Use Mocks, Fakes, and Contracts Intentionally — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "What makes a mock 'strict' in the sense taught by this course?",
-      "options": {
-        "A": "It records every possible call forever",
-        "B": "It is constrained to the real interface and used at a narrow owned collaborator boundary",
-        "C": "It replaces every dependency in the module",
-        "D": "It only works in unittest"
-      },
-      "correct": "B",
-      "explanation": "Strictness comes from autospec-like constraints and narrow use at collaborators the application owns.",
+      "difficulty": "recall",
       "lesson_ref": "L09",
       "claim_ref": "C5",
-      "difficulty": "recall",
-      "concepts": [
-        "strict-mocks",
-        "patch-location",
-        "autospec",
-        "owned-seams",
-        "boundary-targeting"
-      ]
+      "question": "What is the narrowed job of mocks in expert Python TDD?",
+      "options": {
+        "A": "Replace all external dependencies",
+        "B": "Stand in for a collaborator your application owns, constrained to resemble the real interface, placed at the lookup location",
+        "C": "Make tests faster",
+        "D": "Avoid writing real code"
+      },
+      "correct": "B",
+      "explanation": "Mocks are most useful when they stand in for a collaborator your application owns, when they are constrained to resemble the real interface (autospec), and when they are placed where the code under test actually looks the collaborator up (patch at lookup location). (Traced to C5 and L09)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "Where should a Python patch usually be applied?",
-      "options": {
-        "A": "Where the dependency was first implemented",
-        "B": "Where the code under test looks it up",
-        "C": "Only inside setup functions",
-        "D": "In a global conftest file"
-      },
-      "correct": "B",
-      "explanation": "Patching the lookup site changes the object the code under test actually uses.",
+      "difficulty": "recall",
       "lesson_ref": "L09",
       "claim_ref": "C5",
-      "difficulty": "comprehension",
-      "concepts": [
-        "strict-mocks",
-        "patch-location",
-        "autospec",
-        "owned-seams",
-        "boundary-targeting"
-      ]
+      "question": "What does create_autospec() do?",
+      "options": {
+        "A": "Creates a faster mock",
+        "B": "Locks the mock to the shape of the real object — raises TypeError if test calls method with wrong signature",
+        "C": "Auto-generates tests",
+        "D": "Optimizes performance"
+      },
+      "correct": "B",
+      "explanation": "create_autospec() locks the mock to the shape of the real object. It will raise TypeError if your test calls a method with the wrong signature. This prevents false confidence from unconstrained mocks that accept any attribute/call. (Traced to C5 and L09)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "When is a verified fake often better than a deep mock?",
+      "difficulty": "recall",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "Where should you patch in unittest.mock: at the definition location or the lookup location?",
       "options": {
-        "A": "When you need speed plus a stronger connection to real boundary behavior",
-        "B": "When you want to avoid learning the external system at all",
-        "C": "When your team dislikes adapters",
-        "D": "Only when writing UI tests"
+        "A": "Definition location",
+        "B": "Lookup location — where the code under test actually imports and sees the name",
+        "C": "Either works",
+        "D": "Neither"
       },
-      "correct": "A",
-      "explanation": "Verified fakes keep tests fast but are anchored more closely to real service behavior than deep mocks are.",
-      "lesson_ref": "L10",
-      "claim_ref": "C6",
-      "difficulty": "application",
-      "concepts": [
-        "verified-fakes",
-        "consumer-provider-contracts",
-        "contract-ambiguity",
-        "strict-mocks",
-        "service-adapter",
-        "persistence-boundary"
-      ]
+      "correct": "B",
+      "explanation": "Patch at the lookup location — where the code under test actually imports and sees the name. If code does 'from myapp.services import Notifier', patch 'myapp.module_under_test.Notifier', not 'myapp.services.Notifier'. (Traced to C5 and L09)"
     },
     {
       "id": "Q04",
-      "type": "short_answer",
-      "question": "Explain what question the course uses to choose among mocks, fakes, contract checks, and integration tests.",
-      "answer_key": {
-        "required_points": [
-          "Choose the cheapest test that still tells the truth about the boundary",
-          "Owned collaborators often justify strict mocks",
-          "External boundaries often need higher-fidelity checks"
-        ],
-        "full_credit": "Explains the decision rule and distinguishes owned-collaborator use from external-boundary use",
-        "partial_credit": "Mentions truth or cost but not both"
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "What is the danger of plain MagicMock() without autospec?",
+      "options": {
+        "A": "It is too slow",
+        "B": "It accepts any attribute access and any call — test can stay green after real interface changes; false confidence",
+        "C": "It uses too much memory",
+        "D": "It is deprecated"
       },
-      "lesson_ref": "L10",
-      "claim_ref": "C6",
-      "difficulty": "application",
-      "concepts": [
-        "verified-fakes",
-        "consumer-provider-contracts",
-        "contract-ambiguity",
-        "strict-mocks",
-        "service-adapter",
-        "persistence-boundary"
-      ]
+      "correct": "B",
+      "explanation": "Plain MagicMock() accepts any attribute access and any call. If you rename a method on the real class, the mock invents a new attribute and the old assertion never runs. Test passes, real behavior is broken, you don't find out until production. (Traced to C5 and L09)"
     },
     {
       "id": "Q05",
-      "type": "essay",
-      "prompt": "A team is deeply mocking a payment SDK and getting brittle tests. Use Module 5 to argue for a better combination of seam design, strict mocking, and higher-fidelity alternatives where appropriate.",
-      "guidance": "Strong answers narrow mocks to owned collaborators, move provider detail behind an adapter, and justify when verified fakes, contracts, or integration checks should replace deep mocks.",
-      "rubric": {
-        "A": "Presents a clear migration away from deep external mocks with defensible replacement choices",
-        "B": "Suggests fewer mocks but leaves the alternative coverage model unclear",
-        "C": "Mostly argues from preference without boundary-specific reasoning"
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "What happens if you patch at the wrong location (definition module instead of lookup module)?",
+      "options": {
+        "A": "Test fails immediately with clear error",
+        "B": "Patch replaces something in a namespace the code never looks at; test feels right, assertion passes, but code uses original unpatched version",
+        "C": "Python raises a syntax error",
+        "D": "Performance degrades"
       },
-      "lesson_ref": "L09-L10",
-      "claim_ref": "C5/C6",
+      "correct": "B",
+      "explanation": "Patching at the wrong location is invisible. The test feels right, the mock gets called, the assertion passes, but the code under test is using the original unpatched version because the patch replaced something in a namespace the code never looks at. (Traced to C5 and L09)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "What is the mock scope rule from the research?",
+      "options": {
+        "A": "Mock everything",
+        "B": "Keep mock scope narrow: assert one behavioral outcome, not an implementation path through multiple internal calls",
+        "C": "Never use mocks",
+        "D": "Mock only databases"
+      },
+      "correct": "B",
+      "explanation": "Keep mock scope narrow: assert one behavioral outcome, not an implementation path through multiple internal calls. Narrow mocks test behavior, not implementation details. Broad mocks become brittle and over-specify. (Traced to C5 and L09)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "Why do unconstrained mocks create bugs invisible until production?",
+      "options": {
+        "A": "They are too fast",
+        "B": "Test is green, assertion passes, but mock is not simulating anything real — doesn't catch regressions from dependency updates or interface refactoring",
+        "C": "They use wrong syntax",
+        "D": "They are deprecated"
+      },
+      "correct": "B",
+      "explanation": "Unconstrained mocks short-circuit TDD feedback. Test is green, assertion passes, but the mock is not actually simulating anything real. Teams find their test suite doesn't catch regressions from dependency updates or interface refactoring. autospec restores the feedback loop. (Traced to C5 and L09)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "What is the TDD value that autospec restores?",
+      "options": {
+        "A": "Speed",
+        "B": "TDD catches misunderstandings early; unconstrained mock agrees with any misunderstanding; autospec makes mock behave like real object at signature level",
+        "C": "Documentation",
+        "D": "Coverage"
+      },
+      "correct": "B",
+      "explanation": "TDD's value is catching misunderstandings early. An unconstrained mock will agree with any misunderstanding. autospec restores the feedback loop by making the mock behave like a real object at the signature level — catches wrong calls immediately. (Traced to C5 and L09)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "A test uses ledger = MagicMock() and calls ledger.record(invoice='INV-1', amount=200). The real Ledger.record() signature is record(invoice_id: str, amount_cents: int). What happens?",
+      "options": {
+        "A": "Test fails immediately",
+        "B": "Test passes (green) even though call has wrong argument names — false confidence; real call would fail",
+        "C": "Python raises SyntaxError",
+        "D": "Mock auto-corrects the call"
+      },
+      "correct": "B",
+      "explanation": "Plain MagicMock accepts any call. The test passes even though argument names are wrong (invoice vs invoice_id). False confidence — the real call would fail. With create_autospec(Ledger), the wrong call raises TypeError immediately. (Traced to C5 and L09)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "Code: from myapp.notifier import EmailNotifier. Test: with patch('myapp.notifier.EmailNotifier'). Why might the mock not work?",
+      "options": {
+        "A": "Mock is too slow",
+        "B": "Patched definition module, but code already imported EmailNotifier into its own namespace; patch should be 'myapp.onboarding.EmailNotifier' (lookup location)",
+        "C": "Wrong Python version",
+        "D": "Need more assertions"
+      },
+      "correct": "B",
+      "explanation": "Patched the definition module (myapp.notifier) but the code under test already imported EmailNotifier into its own namespace. Patch should be at the lookup location: 'myapp.onboarding.EmailNotifier' where the code sees it. (Traced to C5 and L09)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "You rename a method on the real Ledger class from record() to log_entry(). Tests still pass. What is happening?",
+      "options": {
+        "A": "Tests are correct",
+        "B": "Tests use unconstrained MagicMock which invented a new attribute for the new name; old assertion never runs; false confidence",
+        "C": "Python auto-updates tests",
+        "D": "Tests are cached"
+      },
+      "correct": "B",
+      "explanation": "Unconstrained MagicMock accepts any attribute access. When you rename the method, the mock invents a new MagicMock attribute for the new name. The old assertion never runs. Test passes, real behavior is broken. autospec would catch this. (Traced to C5 and L09)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "strict-mocks",
-        "patch-location",
-        "autospec",
-        "owned-seams",
-        "boundary-targeting",
-        "verified-fakes",
-        "consumer-provider-contracts",
-        "contract-ambiguity",
-        "service-adapter",
-        "persistence-boundary"
-      ]
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "A team uses MagicMock heavily. Their test suite is green. A dependency update breaks production. Investigation shows the real interface changed but tests didn't catch it. What is the root cause and solution?",
+      "options": {
+        "A": "Dependencies are unstable — pin versions",
+        "B": "Unconstrained mocks created false confidence; solution: use create_autospec() to lock mocks to real interface shape so signature changes break tests immediately",
+        "C": "Not enough tests",
+        "D": "Tests need better names"
+      },
+      "correct": "B",
+      "explanation": "Unconstrained MagicMock accepts any call — doesn't catch interface changes. False confidence. Solution: create_autospec() locks mock to real object shape. When real interface changes, mock raises TypeError on wrong calls, breaking tests immediately with clear feedback. (Traced to C5 and L09)"
     }
   ]
 }

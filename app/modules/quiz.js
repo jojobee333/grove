@@ -3,6 +3,24 @@
  */
 
 /**
+ * Validate quiz schema — enforces MCQ-only questions.
+ * @param {{ id: string, questions: Array<object> }} quiz
+ * @throws {Error} If quiz contains non-MCQ questions
+ */
+export function validateQuizSchema(quiz) {
+  if (!quiz.questions || quiz.questions.length === 0) {
+    return; // Empty quiz is valid
+  }
+
+  const invalidQuestions = quiz.questions.filter(q => q.type !== 'mcq');
+  
+  if (invalidQuestions.length > 0) {
+    const types = invalidQuestions.map(q => q.type).join(', ');
+    throw new Error(`Quiz validation failed: Only MCQ questions are supported. Found: ${types}`);
+  }
+}
+
+/**
  * Score a submitted quiz.
  * Only MCQ questions contribute to the numeric score.
  * Non-MCQ questions are self-assessed; their presence does not change the score.
@@ -20,7 +38,14 @@ export function computeQuizScore(quiz, answers) {
 
   let correct = 0;
   for (const q of mcqs) {
-    if (answers[q.id] === q.correct) correct++;
+    // Normalize correct answer: convert numeric index to letter key if needed
+    let correctAnswer = q.correct;
+    if (typeof correctAnswer === 'number') {
+      const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      correctAnswer = keys[correctAnswer];
+    }
+    
+    if (answers[q.id] === correctAnswer) correct++;
   }
 
   const score  = Math.round((correct / mcqs.length) * 100);

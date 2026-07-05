@@ -1,0 +1,366 @@
+{
+  "id": "quiz-M08",
+  "type": "module",
+  "module": "M08",
+  "title": "Assessment: Criticism, Overuse, and Pattern Economics",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What does YAGNI stand for?",
+      "options": {
+        "A": "You Ain't Gonna Need It",
+        "B": "You Always Get New Ideas",
+        "C": "You Are Gathering Negligible Information",
+        "D": "You Always Go New Iterations"
+      },
+      "correct": "A",
+      "explanation": "YAGNI (You Ain't Gonna Need It) is the principle of not adding functionality or abstraction until you have a concrete need. Defer patterns until pressure appears.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "recall",
+      "concepts": [
+        "yagni",
+        "pattern-criticism",
+        "premature-abstraction"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What is the most common pattern misuse?",
+      "options": {
+        "A": "Implementing patterns incorrectly",
+        "B": "Applying patterns before the pressure they solve exists — premature abstraction",
+        "C": "Using too few patterns",
+        "D": "Mixing patterns together"
+      },
+      "correct": "B",
+      "explanation": "The most common failure mode is premature pattern application: 'We might need this later, so add the abstraction now.' YAGNI says wait until the pressure is real.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "recall",
+      "concepts": [
+        "premature-abstraction",
+        "pattern-criticism",
+        "yagni"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "What is the 'Service Locator vs Dependency Injection' debate fundamentally about?",
+      "options": {
+        "A": "Performance differences",
+        "B": "Tradeoff between convenience (ambient access) and dependency visibility (explicit passing)",
+        "C": "Which pattern is in the GoF book",
+        "D": "Thread safety"
+      },
+      "correct": "B",
+      "explanation": "Service Locator provides convenience (no parameter threading) at the cost of hidden dependencies. DI makes dependencies visible but requires wiring. Neither is universally right — context determines the winner.",
+      "lesson_ref": "L23",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-locator-di-debate",
+        "dependency-visibility",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "How have modern languages affected the need for some GoF patterns?",
+      "options": {
+        "A": "Modern languages make all patterns obsolete",
+        "B": "First-class functions, closures, and advanced type systems provide simpler alternatives to some patterns (e.g., Strategy, Command)",
+        "C": "Modern languages require more patterns",
+        "D": "Patterns don't work in modern languages"
+      },
+      "correct": "B",
+      "explanation": "Modern languages (Python, JavaScript, Rust) have features that solve some GoF problems more directly. Strategy → pass a function. Command → closure. The problem remains; the form evolves.",
+      "lesson_ref": "L24",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "language-evolution",
+        "pattern-form-vs-problem",
+        "pattern-criticism"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "A developer adds a Strategy pattern for sorting even though there's only one sort algorithm and no plan to add more. What's wrong?",
+      "options": {
+        "A": "Strategy pattern should not be used for sorting",
+        "B": "Premature abstraction — adding indirection without present need",
+        "C": "Strategy requires at least three algorithms",
+        "D": "Nothing — this is good design"
+      },
+      "correct": "B",
+      "explanation": "If there's one algorithm with no variation pressure, Strategy adds interfaces and indirection for no benefit. YAGNI says: use a direct function call until variation appears.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "premature-abstraction",
+        "yagni",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "When is Service Locator a reasonable choice despite its hidden dependency cost?",
+      "options": {
+        "A": "Never — always use DI",
+        "B": "When framework constraints make explicit DI impractical (e.g., zero-arg constructors required)",
+        "C": "When performance is critical",
+        "D": "When the team prefers it"
+      },
+      "correct": "B",
+      "explanation": "Service Locator has legitimate uses when frameworks force zero-arg constructors or other constraints that make DI impossible. The tradeoff is justified by external constraints, not convenience.",
+      "lesson_ref": "L23",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "service-locator-di-debate",
+        "dependency-visibility",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "A codebase has Singleton, Factory, Builder, Abstract Factory, Prototype, and Object Pool for a single configuration class. What has gone wrong?",
+      "options": {
+        "A": "Nothing — using many patterns shows good design",
+        "B": "Pattern overload — stacking patterns without corresponding pressures creates unnecessary complexity",
+        "C": "Too few patterns",
+        "D": "Wrong combination of patterns"
+      },
+      "correct": "B",
+      "explanation": "Piling on patterns without distinct pressures is over-engineering. Each pattern costs indirection. If one simple constructor works, that's the right answer. Pressure-first means using patterns only when they solve real problems.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "premature-abstraction",
+        "pattern-overload",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "What does 'pattern form vs. problem' mean?",
+      "options": {
+        "A": "Patterns should always follow their GoF form exactly",
+        "B": "The underlying problem (pressure) persists even when language features provide simpler solutions than the classic pattern form",
+        "C": "Problems and patterns are unrelated",
+        "D": "Modern patterns are better than classic ones"
+      },
+      "correct": "B",
+      "explanation": "The problem (e.g., 'vary algorithm at runtime') is stable. The form (Strategy class hierarchy vs. passing a function) varies by language. Focus on the pressure, not the specific structure.",
+      "lesson_ref": "L24",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pattern-form-vs-problem",
+        "language-evolution"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "A team debates: 'Should we add Repository now or wait?' What is the pressure-first answer?",
+      "options": {
+        "A": "Always add Repository immediately",
+        "B": "Wait until persistence logic starts duplicating or tests need isolation from the database",
+        "C": "Add Repository only if using an ORM",
+        "D": "Never use Repository"
+      },
+      "correct": "B",
+      "explanation": "Pressure-first says: defer Repository until you have a boundary problem (duplication, testability, abstraction need). If direct queries work fine, Repository is premature.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "yagni",
+        "pressure-diagnosis",
+        "repository"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "Why might Python developers use a closure instead of a Command object?",
+      "options": {
+        "A": "Closures are faster",
+        "B": "Python's first-class functions provide undo/redo/queuing without needing a Command class",
+        "C": "Command pattern doesn't work in Python",
+        "D": "Closures are always better than objects"
+      },
+      "correct": "B",
+      "explanation": "If undo/redo/queuing is needed, closures can capture state and be stored in a history list without a Command class. The problem is solved more directly. Classic Command form is one solution, not the only one.",
+      "lesson_ref": "L24",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "language-evolution",
+        "pattern-form-vs-problem",
+        "command-pattern"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "What is the core economic principle of pattern application?",
+      "options": {
+        "A": "Always minimize code size",
+        "B": "A pattern's cost (indirection, learning curve) must be justified by the pressure it solves",
+        "C": "Patterns are free abstractions",
+        "D": "More patterns are always better"
+      },
+      "correct": "B",
+      "explanation": "Every pattern costs something (extra classes, indirection, complexity). The benefit must outweigh the cost. Pressure-first economics: pay for abstraction only when the problem justifies it.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pattern-economics",
+        "tradeoff-triage",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "A junior developer says 'I read we should always use Factory instead of new.' What is the pressure-first correction?",
+      "options": {
+        "A": "Correct — always use Factory",
+        "B": "Use Factory only when construction is complex, varies by environment, or centralizing creation logic solves duplication",
+        "C": "Never use Factory",
+        "D": "Factory is only for enterprise systems"
+      },
+      "correct": "B",
+      "explanation": "Factory earns its indirection when construction is non-trivial or varies. If 'new Thing()' works fine everywhere, Factory is premature. Defer until construction pressure appears.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "yagni",
+        "premature-abstraction",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "How does the Service Locator vs DI debate illustrate pattern economics?",
+      "options": {
+        "A": "One is always cheaper",
+        "B": "Neither is universally right — you trade dependency visibility (DI) for convenience (Service Locator) based on context",
+        "C": "DI is always more expensive",
+        "D": "The debate is purely theoretical"
+      },
+      "correct": "B",
+      "explanation": "DI costs wiring effort, gains visibility. Service Locator costs visibility, gains convenience. Which cost you accept depends on whether your context values testability or brevity more. Economics = choosing tradeoffs.",
+      "lesson_ref": "L23",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "service-locator-di-debate",
+        "pattern-economics",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "A codebase adds Adapter, Facade, Proxy, and Decorator around the same third-party library. What should you ask?",
+      "options": {
+        "A": "Which pattern is fastest?",
+        "B": "Does each pattern solve a distinct pressure, or are they stacked speculatively?",
+        "C": "Are all four patterns from the GoF book?",
+        "D": "Should we add more patterns?"
+      },
+      "correct": "B",
+      "explanation": "Adapter (interface mismatch), Facade (simplify complexity), Proxy (control access), Decorator (add behavior) solve different pressures. If only one pressure exists, the others are over-engineering. Pressure-first asks: what problem does each solve?",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "pattern-overload",
+        "pressure-diagnosis",
+        "structural-pattern-selection"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "What is the pressure-first alternative to 'design for future flexibility'?",
+      "options": {
+        "A": "Never think about the future",
+        "B": "Design for present needs; refactor to patterns when pressure appears",
+        "C": "Always add all patterns upfront",
+        "D": "Guess which patterns you'll need"
+      },
+      "correct": "B",
+      "explanation": "Pressure-first rejects speculative flexibility. Solve today's problem simply. When new pressure appears (duplication, variation, boundary mismatch), refactor to the pattern that solves it. Defer abstraction.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "yagni",
+        "pressure-diagnosis",
+        "premature-abstraction"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "Why do some developers argue against Singleton?",
+      "options": {
+        "A": "Singleton is too slow",
+        "B": "Singleton is commonly abused as disguised global state, harming testability and dependency visibility",
+        "C": "Singleton doesn't work in modern languages",
+        "D": "Singleton violates all SOLID principles"
+      },
+      "correct": "B",
+      "explanation": "Singleton's legitimate use (enforcing one instance) is often confused with ambient access (global state). Singleton.getInstance() scattered everywhere creates hidden dependencies and testing pain. The pattern itself is fine; the misuse is common.",
+      "lesson_ref": "L23",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "singleton",
+        "pattern-criticism",
+        "ambient-access"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "A developer says 'I'll add an Abstract Factory now so we can swap implementations later.' What is the YAGNI objection?",
+      "options": {
+        "A": "Abstract Factory is always wrong",
+        "B": "If there's no present need to swap implementations, Abstract Factory is speculative complexity — wait until variation pressure appears",
+        "C": "Abstract Factory should only be used with Singleton",
+        "D": "The developer should add more patterns"
+      },
+      "correct": "B",
+      "explanation": "Abstract Factory earns its indirection when you need to create families of related objects with variation. 'Might need it later' is speculation. YAGNI says: wait until the variation is real, then refactor.",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "yagni",
+        "premature-abstraction",
+        "pressure-diagnosis"
+      ]
+    }
+  ]
+}

@@ -19,6 +19,17 @@ The strategy framework is exactly this: answer "what will the market do?" and "h
 
 ---
 
+## Key Terms
+
+This course assumes completion of **options-fundamentals**. Key terms defined there:
+
+- **IV (Implied Volatility)** — Market's expectation of future price movement; high IV = expensive options
+- **Delta** — Rate of change in option price per $1 move in the underlying; 5-delta = low probability of profit
+- **Premium** — The price paid to buy an option contract
+- **Strike price** — The fixed price at which the option can be exercised
+
+---
+
 ## The core idea
 
 Before you trade a single options contract, you need to answer two questions: *What do I think the underlying is going to do?* and *How much am I willing to lose if I am wrong?* Every options strategy is an answer to these two questions. Get clear on both before looking at a single strike or expiration.
@@ -26,10 +37,10 @@ Before you trade a single options contract, you need to answer two questions: *W
 ## Common beginner mistakes
 
 **Mistake 1 — Choosing a strategy based on the premium amount alone**  
-"This call is only $0.50 — I'll buy 20 of them!" is strategy selection by price, not by framework. A $0.50 call might be a 5-delta option that needs a massive move to profit. Always choose strategy first (based on outlook + IV), then find the best contract within that strategy.
+"This call is only $0.50 — I'll buy 20 of them!" is strategy selection by price, not by framework. A $0.50 call might be a 5-delta option (delta = rate of change in option price per $1 move in the underlying; low delta = low probability) that needs a massive move to profit. Always choose strategy first (based on outlook + IV), then find the best contract within that strategy.
 
 **Mistake 2 — Ignoring IV when picking directional strategies**  
-Buying a long call when IV is at a 52-week high means you're paying a premium inflated by fear/uncertainty. The stock might go up — but the IV collapse as uncertainty resolves will work against you. If you're bullish in a high-IV environment, a bull call spread (debit spread) is more appropriate than a naked long call.
+Buying a long call when IV (implied volatility — the market's expectation of future price movement) is at a 52-week high means you're paying a premium inflated by fear/uncertainty. The stock might go up — but the IV collapse as uncertainty resolves will work against you. If you're bullish in a high-IV environment, a bull call spread (debit spread) is more appropriate than a naked long call.
 
 **Mistake 3 — Using the same strategy regardless of market conditions**  
 "I always sell covered calls" or "I always buy puts" is not a strategy — it's a habit. Iron condors work beautifully in high IV, range-bound markets. They get crushed in trending markets. Match strategy to conditions, not the other way around.

@@ -1,11 +1,12 @@
 import { simpleMarkdown }                                       from './modules/markdown.js';
 import { sm2Step }                                              from './modules/sm2.js';
+import { getJSON, setJSON }                                     from './modules/storage.js';
 import { masteryFromQuiz, masteryFromCard, masteryFromCodeChallenge } from './modules/mastery.js';
 import { computeQuizScore }                                     from './modules/quiz.js';
 import { isModcheckUnlocked as _isModcheckUnlocked, submitModcheckLogic } from './modules/modcheck.js';
 import { moduleProgress as _moduleProgress, isLessonLocked as _isLessonLocked } from './modules/progress-utils.js';
 import { computeNextSteps as _computeNextSteps }                from './modules/planner.js';
-import { buildCardModuleSummaries, getReviewableCards }         from './modules/cards.js';
+import { buildCardModuleSummaries, getReachedModuleIds, getReviewableCards } from './modules/cards.js';
 import { flattenPracticalApplications, getPracticalApplicationsForModule, summarizePracticalApplications } from './modules/practical-applications.js';
 import { mapKeyToCardAction }                                       from './modules/keyboard.js';
 import { parseClozeText, renderClozeQuestion, renderClozeAnswer, scoreClozeAnswer } from './modules/cloze.js';
@@ -22,6 +23,27 @@ import { lookup as glossaryLookup, searchTerms as glossarySearch, listAll as glo
 import { insertNoteFormat, noteToolbarHTML, renderMarkdownNote } from './modules/note-formatting.js';
 import { detectFunctionName, evalJavaScript, evalPython, evalRust, renderTestResults } from './modules/code-execution.js';
 import { toggleNotesPanel as toggleNotesPanelModule, toggleNotesDock as toggleNotesDockModule, initNotesPanelDrag } from './modules/notes-panel.js';
+import { renderProgressHTML, renderPathsHTML }                  from './modules/views/progress-view.js';
+import { renderGlossaryHTML, renderApplicationsHTML, renderNotesHTML, renderMistakesHTML } from './modules/views/panel-views.js';
+import { renderModuleCardHTML, renderModuleHTML }               from './modules/views/lesson-views.js';
+import { renderPlanHTML }                                       from './modules/views/plan-view.js';
+import { initTheme, setTheme }                                  from './modules/theme-manager.js';
+import {
+  renderConfidenceOptions,
+  renderCardView,
+  flipCardLogic,
+  setCardConfidenceLogic,
+  rateCardLogic,
+  renderQuizView,
+  renderQuestion,
+  selectOptionLogic,
+  selectQuizConfidenceLogic,
+  submitQuizLogic,
+} from './modules/views/review-views.js';
+
+// ── THEME INITIALIZATION ───────────────────────────────────
+// Initialize theme as early as possible to avoid flash of unstyled content
+initTheme();
 
 // ── STATE ──────────────────────────────────────────────────
 let course = null;
@@ -39,15 +61,53 @@ let glossary = [];
 let speedRound = { queue: [], current: 0, results: [], startMs: 0, cardStartMs: 0, timerInterval: null };
 let currentLessonId = null;
 
+function countMojibakeMarkers(text) {
+  if (!text) return 0;
+  const matches = String(text).match(/Ã.|Â.|â.|â€|â€™|â€œ|â€�|â€“|â€”|â€¦|â†’|â‰¤|â‰¥/g);
+  return matches ? matches.length : 0;
+}
+
+function repairLikelyMojibake(value) {
+  if (typeof value !== 'string' || !value) return value;
+  
+  // Replace mojibake patterns using String.fromCharCode to avoid encoding issues in this file
+  // Pattern: â€" (U+00E2 U+20AC U+201D) → em-dash (U+2014)
+  const patterns = [
+    { bad: String.fromCharCode(0x00E2, 0x20AC, 0x201D), good: String.fromCharCode(0x2014) },  // em-dash
+    { bad: String.fromCharCode(0x00E2, 0x20AC, 0x201C), good: String.fromCharCode(0x2013) },  // en-dash
+    { bad: String.fromCharCode(0x00E2, 0x20AC, 0x2122), good: String.fromCharCode(0x2019) },  // right single quote
+    { bad: String.fromCharCode(0x00E2, 0x20AC, 0x0153), good: String.fromCharCode(0x201C) },  // left double quote
+    { bad: String.fromCharCode(0x00E2, 0x20AC, 0xFFFD), good: String.fromCharCode(0x201D) },  // right double quote
+    { bad: String.fromCharCode(0x00E2, 0x20AC, 0x00A6), good: String.fromCharCode(0x2026) },  // ellipsis
+    { bad: String.fromCharCode(0x00E2, 0x2020, 0x2019), good: String.fromCharCode(0x2192) },  // right arrow
+    { bad: String.fromCharCode(0x00E2, 0x2030, 0x00A4), good: String.fromCharCode(0x2264) },  // less-than or equal
+    { bad: String.fromCharCode(0x00E2, 0x2030, 0x00A5), good: String.fromCharCode(0x2265) },  // greater-than or equal
+  ];
+  
+  let result = value;
+  for (const {bad, good} of patterns) {
+    result = result.split(bad).join(good);
+  }
+  return result;
+}
+
+function normalizeCardTextFields(card) {
+  return {
+    ...card,
+    front: repairLikelyMojibake(card.front),
+    back: repairLikelyMojibake(card.back),
+    source_ref: repairLikelyMojibake(card.source_ref),
+  };
+}
+
 function saveProgress() {
   if (!course) return;
-  localStorage.setItem('grove_progress_' + course.slug, JSON.stringify(progress));
+  setJSON('grove_progress_' + course.slug, progress);
 }
 
 function loadProgress() {
   if (!course) return;
-  const saved = localStorage.getItem('grove_progress_' + course.slug);
-  progress = saved ? JSON.parse(saved) : { lessons: {}, cards: {}, quizzes: {}, codeChallenges: {}, modchecks: {} };
+  progress = getJSON('grove_progress_' + course.slug, { lessons: {}, cards: {}, quizzes: {}, codeChallenges: {}, modchecks: {} });
   if (!progress.lessons)         progress.lessons         = {};
   if (!progress.cards)           progress.cards           = {};
   if (!progress.quizzes)         progress.quizzes         = {};
@@ -95,7 +155,8 @@ function initFromBundle(data) {
   Object.assign(assessments, data.quizzes || {});
   loadProgress();
   // Initialize SR on all cards and merge saved state
-  cards = (data.cards || []).map(c => {
+  cards = (data.cards || []).map(rawCard => {
+    const c = normalizeCardTextFields(rawCard);
     const sr = { ease: 2.5, interval: 0, reviews: 0, lapses: 0, next_review: null, ...(c.sr || {}) };
     const saved = progress.cards[c.id];
     if (saved) Object.assign(sr, saved);
@@ -124,6 +185,9 @@ function initFromBundle(data) {
   if (nnotes) nnotes.style.display = '';
   const nmistakes = document.getElementById('nav-mistakes');
   if (nmistakes) nmistakes.style.display = '';
+  const nassessments = document.getElementById('nav-assessments');
+  const hasAssessments = (course.modules || []).some(m => m.has_assessment);
+  if (nassessments) nassessments.style.display = hasAssessments ? '' : 'none';
   updateAdaptiveNavDots();
 }
 
@@ -132,7 +196,7 @@ function loadCards(file) {
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      cards = data.cards || [];
+      cards = (data.cards || []).map(normalizeCardTextFields);
       // Merge saved SR state (initialize SR if not present in source file)
       cards.forEach(c => {
         c.sr = { ease: 2.5, interval: 0, reviews: 0, lapses: 0, next_review: null, ...(c.sr || {}) };
@@ -221,27 +285,6 @@ function buildSessionPlan(nextSteps) {
   });
 }
 
-function renderConfidenceOptions(scope, id, selected = null) {
-  const levels = [
-    { value: 'low', label: 'Low' },
-    { value: 'medium', label: 'Medium' },
-    { value: 'high', label: 'High' },
-  ];
-  const buttons = levels.map(level => {
-    const active = selected === level.value ? ' active' : '';
-    const action = scope === 'quiz'
-      ? `selectQuizConfidence('${id}','${level.value}')`
-      : `setCardConfidence('${level.value}')`;
-    return `<button type="button" class="confidence-pill${active}" data-confidence-scope="${scope}" data-confidence-id="${id}" data-confidence-value="${level.value}" onclick="${action}">${level.label}</button>`;
-  }).join('');
-  return `
-    <div class="confidence-inline">
-      <span class="confidence-inline-label">Confidence</span>
-      <div class="confidence-pills">${buttons}</div>
-    </div>
-  `;
-}
-
 // ── MASTERY TRACKING ───────────────────────────────────────
 function updateConceptMasteryFromQuiz(moduleId) {
   if (!bundle) return;
@@ -273,92 +316,12 @@ function updateConceptMasteryFromCodeChallenge(moduleId, challengeId, testsPasse
 // ── ADAPTIVE VIEWS (Phase C) ─────────────────────────────
 function renderProgress() {
   const main = document.getElementById('main');
-  if (!bundle) {
-    main.innerHTML = '<div class="card"><p>Load a bundle.json to see your progress.</p></div>';
-    return;
-  }
-
-  const mastery      = progress.conceptMastery || {};
-  const allLessons   = course.modules.flatMap(m => m.lessons || []);
-  const doneLessons  = Object.keys(progress.lessons || {});
-  const completedSet = new Set(doneLessons);
-
-  const conceptList = (concepts.concepts || []).map(c => ({
-    ...c,
-    mastery:    mastery[c.id] ?? 0,
-    introduced: (c.introduced_in || []).some(lid => completedSet.has(lid))
-  }));
-  const introduced  = conceptList.filter(c => c.introduced);
-  const avgMastery  = introduced.length
-    ? Math.round(introduced.reduce((s, c) => s + c.mastery, 0) / introduced.length * 100)
-    : 0;
-  const strongCount = introduced.filter(c => c.mastery >= 0.7).length;
-  const weakCount   = introduced.filter(c => c.mastery  <  0.5).length;
-
-  const moduleSections = (course.modules || []).map(m => {
-    const mConcepts = conceptList.filter(c => (c.introduced_in || []).some(lid => m.lessons?.some(l => l.id === lid)));
-    if (!mConcepts.length) return '';
-    const items = mConcepts.map(c => {
-      const pct   = Math.round(c.mastery * 100);
-      const color = c.mastery >= 0.7 ? 'var(--accent)' : c.mastery >= 0.5 ? 'var(--warn)' : 'var(--danger)';
-      const cls   = c.introduced ? '' : ' locked';
-      return `
-        <div class="mastery-card${cls}">
-          <div style="font-size:13px;font-weight:500">${c.title}</div>
-          <div style="font-size:11px;color:var(--muted);margin:2px 0">${pct}% mastery</div>
-          <div class="mastery-bar-wrap">
-            <div class="mastery-bar-fill" style="width:${pct}%;background:${color}"></div>
-          </div>
-        </div>
-      `;
-    }).join('');
-    return `<h3 style="margin-top:1.5rem;margin-bottom:0.75rem">${m.title}</h3><div class="mastery-grid">${items}</div>`;
-  }).join('');
-
-  main.innerHTML = `
-    <h1>My progress</h1>
-    <div class="flex gap-8 items-center mb-4" style="flex-wrap:wrap">
-      <span class="badge badge-green">${doneLessons.length}/${allLessons.length} lessons</span>
-      <span class="badge badge-amber">${avgMastery}% avg mastery</span>
-      <span class="badge badge-green">${strongCount} strong concepts</span>
-      ${weakCount > 0 ? `<span class="badge badge-red">${weakCount} weak concepts</span>` : ''}
-    </div>
-    ${moduleSections}
-  `;
+  main.innerHTML = renderProgressHTML(bundle, progress, concepts);
 }
 
 function renderPaths() {
   const main = document.getElementById('main');
-  if (!bundle) {
-    main.innerHTML = '<div class="card"><p>Load a bundle.json to see learning paths.</p></div>';
-    return;
-  }
-  const paths = learningPaths.paths || [];
-  if (!paths.length) {
-    main.innerHTML = '<div class="card"><h1>Learning paths</h1><p>No learning paths defined.</p></div>';
-    return;
-  }
-  const selected = progress.selectedPath || null;
-  const pathCards = paths.map(p => {
-    const active = p.id === selected;
-    return `
-      <div class="module-card ${active ? 'path-active' : ''}" onclick="selectPath('${active ? '' : p.id}')">
-        <div class="module-header">
-          <span class="module-title">${p.title}</span>
-          ${active ? `<span class="badge badge-green">Active</span>` : ''}
-        </div>
-        <div class="module-meta">${p.description || ''}</div>
-        <div style="margin-top:8px;font-size:12px;color:var(--muted)">${(p.lessons||[]).length} lessons</div>
-      </div>
-    `;
-  }).join('');
-  main.innerHTML = `
-    <h1>Learning paths</h1>
-    <p class="text-muted">Select a path to focus your study. Click the active path to deselect.</p>
-    <div class="module-grid" style="margin-top:1.5rem">
-      ${pathCards}
-    </div>
-  `;
+  main.innerHTML = renderPathsHTML(bundle, progress, learningPaths);
 }
 
 function selectPath(pathId) {
@@ -370,66 +333,43 @@ function selectPath(pathId) {
 // ── GLOSSARY ───────────────────────────────────────────────
 function renderGlossaryView(query) {
   const main = document.getElementById('main');
-  if (!glossary.length) {
-    main.innerHTML = '<div class="card"><h1>Glossary</h1><p>No glossary available for this course.</p></div>';
-    return;
-  }
-  const q = (query ?? '').trim();
-  const terms = q ? glossarySearch(glossary, q) : glossaryListAll(glossary);
-
-  // Group by first letter for the full (unfiltered) view
-  const useGroups = !q;
-  let contentHtml;
-  if (useGroups) {
-    const groups = {};
-    for (const entry of terms) {
-      const letter = entry.term[0].toUpperCase();
-      if (!groups[letter]) groups[letter] = [];
-      groups[letter].push(entry);
-    }
-    contentHtml = Object.keys(groups).sort().map(letter => `
-      <div class="glossary-group">
-        <div class="glossary-letter" id="glossary-${letter}">${letter}</div>
-        ${groups[letter].map(e => `
-          <div class="glossary-entry">
-            <dt class="glossary-term">${e.term}</dt>
-            <dd class="glossary-def">${e.definition}</dd>
-          </div>
-        `).join('')}
-      </div>
-    `).join('');
-  } else {
-    if (!terms.length) {
-      contentHtml = `<p class="text-muted" style="margin-top:1rem">No terms match "<strong>${q}</strong>".</p>`;
-    } else {
-      contentHtml = terms.map(e => `
-        <div class="glossary-entry">
-          <dt class="glossary-term">${e.term}</dt>
-          <dd class="glossary-def">${e.definition}</dd>
-        </div>
-      `).join('');
-    }
-  }
-
-  main.innerHTML = `
-    <h1>Glossary</h1>
-    <p class="text-muted" style="margin-bottom:1rem">Domain vocabulary for this course — ${glossary.length} terms.</p>
-    <div style="margin-bottom:1.5rem">
-      <input
-        id="glossary-search"
-        type="search"
-        placeholder="Search terms…"
-        value="${q.replace(/"/g, '&quot;')}"
-        oninput="renderGlossaryView(this.value)"
-        style="width:100%;max-width:400px;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:6px;font-size:14px;background:var(--surface);color:var(--text)"
-        aria-label="Search glossary terms"
-      >
-    </div>
-    <dl class="glossary-list" id="glossary-list">
-      ${contentHtml}
-    </dl>
-  `;
+  main.innerHTML = renderGlossaryHTML(glossary, query, {
+    search: glossarySearch,
+    listAll: glossaryListAll
+  });
 }
+
+// ── ASSESSMENTS ────────────────────────────────────────────
+function renderAssessments() {
+  const main = document.getElementById('main');
+  
+  // Get all modules with assessments
+  const modulesWithAssessments = (course.modules || []).filter(m => m.has_assessment);
+  
+  let html = '<h1>Assessments</h1>';
+  
+  if (modulesWithAssessments.length === 0) {
+    html += '<p class="text-muted">No assessments available in this course.</p>';
+  } else {
+    modulesWithAssessments.forEach(m => {
+      const quizProgress = progress.quizzes[m.id];
+      const status = quizProgress ? `Score: ${quizProgress.score}%` : 'Not yet taken';
+      
+      html += `
+        <div class="card" style="margin-bottom: 1rem">
+          <h3>${m.title}</h3>
+          <div class="text-muted" style="margin-bottom: 0.5rem">${status}</div>
+          <button class="btn btn-primary" onclick="promptQuiz('${m.id}')">
+            ${quizProgress ? 'Retake' : 'Take quiz'}
+          </button>
+        </div>
+      `;
+    });
+  }
+  
+  main.innerHTML = html;
+}
+
 
 // ── SIDEBAR ────────────────────────────────────────────────
 function buildSidebar() {
@@ -475,6 +415,7 @@ function showView(view) {
   if (view === 'progress') renderProgress();
   if (view === 'paths')    renderPaths();
   if (view === 'glossary') renderGlossaryView();
+  if (view === 'assessments') renderAssessments();
 }
 
 function showModule(moduleId) {
@@ -487,259 +428,22 @@ function showModule(moduleId) {
 // ── LEARNING PLAN ──────────────────────────────────────────
 function renderPlan() {
   const m = document.getElementById('main');
-  const lp = course.learning_plan || {};
+  const nextSteps = computeNextSteps();
+  const dueMistakes = getDueMistakes(progress.mistakeJournal);
+  const mistakeSummary = summarizeMistakeJournal(progress.mistakeJournal);
+  const confidenceSummary = summarizeConfidenceLog(progress.confidenceLog);
+  const sessionPlan = buildSessionPlan(nextSteps);
 
-  let adaptiveHtml = '';
-  let masteryGateHtml = '';
-  if (bundle) {
-    const nextSteps = computeNextSteps();
-    const { nextLessons, weakConcepts, reviewQueue, blockedByMastery, unlockedModchecks } = nextSteps;
-    const completedCount = Object.keys(progress.lessons || {}).length;
-    const dueMistakes = getDueMistakes(progress.mistakeJournal);
-    const mistakeSummary = summarizeMistakeJournal(progress.mistakeJournal);
-    const confidenceSummary = summarizeConfidenceLog(progress.confidenceLog);
-    const sessionPlan = buildSessionPlan(nextSteps);
-
-    const missionHtml = sessionPlan.blocks.length > 0 ? `
-      <div class="card" style="margin-bottom:1rem;background:var(--surface-raised)">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:0.75rem">
-          <div>
-            <h2 style="margin-bottom:0.25rem">Today's mission</h2>
-            <p style="margin-bottom:0">${sessionPlan.totalMinutes}/${sessionPlan.budgetMinutes} min planned</p>
-          </div>
-          <span class="badge badge-gray">${sessionPlan.blocks.length} block${sessionPlan.blocks.length === 1 ? '' : 's'}</span>
-        </div>
-        <div class="insight-stack">
-          ${sessionPlan.blocks.map(block => {
-            const action = block.type === 'lesson'
-              ? `<button class="btn btn-primary" onclick="showLesson('${block.lessonId}','${block.moduleId}')">Open lesson</button>`
-              : block.type === 'card-review'
-                ? `<button class="btn btn-primary" onclick="showView('cards')">Review cards</button>`
-                : block.type === 'modcheck'
-                  ? `<button class="btn btn-primary" onclick="showModcheck('${block.moduleId}')">Start check</button>`
-                  : '';
-            const detail = block.type === 'mistake-review'
-              ? `${block.count} due misconception${block.count === 1 ? '' : 's'}`
-              : block.type === 'card-review'
-                ? `${block.count} due card${block.count === 1 ? '' : 's'}`
-                : block.type === 'modcheck'
-                  ? 'Checkpoint recall pass'
-                  : 'Focused study block';
-            return `
-              <div class="insight-card">
-                <div>
-                  <div style="font-size:14px;font-weight:600">${block.title}</div>
-                  <div class="text-muted">${detail}</div>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                  <span class="badge badge-gray">${block.minutes} min</span>
-                  ${action}
-                </div>
-              </div>`;
-          }).join('')}
-        </div>
-      </div>` : '';
-
-    const journalHtml = (mistakeSummary.openCount > 0 || dueMistakes.length > 0) ? `
-      <div class="card" style="margin-bottom:1rem;background:var(--danger-light);border-color:var(--danger)">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:0.75rem">
-          <h2 style="margin-bottom:0;color:var(--danger)">Mistake journal</h2>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <span class="badge badge-red">${mistakeSummary.openCount} open</span>
-            ${mistakeSummary.dueCount > 0 ? `<span class="badge badge-amber">${mistakeSummary.dueCount} due now</span>` : ''}
-            <button class="btn" onclick="showView('mistakes')" style="font-size:12px;padding:5px 10px">Open journal</button>
-          </div>
-        </div>
-        <div class="insight-stack">
-          ${dueMistakes.slice(0, 3).map(entry => `
-            <div class="insight-card">
-              <div>
-                <div style="font-size:14px;font-weight:600">${entry.sourceType === 'challenge' ? 'Code challenge retry' : 'Quiz correction'}</div>
-                <div class="text-muted">${escapeHtml((entry.prompt || '').slice(0, 90))}${(entry.prompt || '').length > 90 ? '…' : ''}</div>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-                ${(entry.conceptIds || []).slice(0, 2).map(conceptId => `<span class="badge badge-gray">${conceptId}</span>`).join('')}
-              </div>
-            </div>
-          `).join('')}
-          ${mistakeSummary.focusConceptIds.length ? `<div class="text-muted">Focus concepts: ${mistakeSummary.focusConceptIds.slice(0, 4).join(', ')}</div>` : ''}
-        </div>
-      </div>` : '';
-
-    const calibrationHtml = confidenceSummary.total > 0 ? `
-      <div class="card" style="margin-bottom:1rem;background:var(--accent-light);border-color:var(--accent)">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:0.75rem">
-          <h2 style="margin-bottom:0;color:var(--accent-text)">Confidence calibration</h2>
-          <span class="badge badge-green">${confidenceSummary.total} logged</span>
-        </div>
-        <div class="insight-stack">
-          <div class="insight-card">
-            <div>
-              <div style="font-size:14px;font-weight:600">High-confidence accuracy</div>
-              <div class="text-muted">${confidenceSummary.accuracy.high === null ? 'No data yet' : Math.round(confidenceSummary.accuracy.high * 100) + '%'} · ${confidenceSummary.counts.high} attempts</div>
-            </div>
-            <span class="badge badge-gray">${confidenceSummary.overconfidentCount} overconfident misses</span>
-          </div>
-          <div class="insight-card">
-            <div>
-              <div style="font-size:14px;font-weight:600">Low-confidence wins</div>
-              <div class="text-muted">${confidenceSummary.accuracy.low === null ? 'No data yet' : Math.round(confidenceSummary.accuracy.low * 100) + '%'} · ${confidenceSummary.counts.low} attempts</div>
-            </div>
-            <span class="badge badge-gray">${confidenceSummary.underconfidentCount} underconfident wins</span>
-          </div>
-          <div class="insight-card">
-            <div>
-              <div style="font-size:14px;font-weight:600">Medium-confidence accuracy</div>
-              <div class="text-muted">${confidenceSummary.accuracy.medium === null ? 'No data yet' : Math.round(confidenceSummary.accuracy.medium * 100) + '%'} · ${confidenceSummary.counts.medium} attempts</div>
-            </div>
-            <span class="badge badge-gray">${confidenceSummary.overconfidentConceptIds.length ? confidenceSummary.overconfidentConceptIds.slice(0, 2).join(', ') : 'No hot spots yet'}</span>
-          </div>
-        </div>
-      </div>` : '';
-
-    // Recommended next — prefer unlocked modchecks over new lessons
-    let nextHtml = '';
-    if (unlockedModchecks.length > 0) {
-      const mc = unlockedModchecks[0];
-      nextHtml = `
-        <div style="margin-bottom:${reviewQueue.length || weakConcepts.length ? '12px' : '0'}">
-          <div class="text-muted" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Recommended next</div>
-          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--warn-light);border:1px solid var(--warn);border-radius:var(--radius);cursor:pointer" onclick="showModcheck('${mc.moduleId}')">
-            <div style="width:32px;height:32px;border-radius:50%;background:var(--warn);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">✓?</div>
-            <div style="flex:1">
-              <div style="font-size:14px;font-weight:500;color:var(--text)">Module Check — ${mc.moduleTitle}</div>
-              <div class="text-muted">${mc.modcheck.questions?.length ?? 0} recall questions · self-graded</div>
-            </div>
-            <span style="color:var(--warn)">&#8594;</span>
-          </div>
-        </div>`;
-    } else if (nextLessons.length > 0) {
-      const next = nextLessons[0];
-      const mod  = course.modules.find(mod => mod.lessons?.some(l => l.id === next.id));
-      nextHtml = `
-        <div style="margin-bottom:${reviewQueue.length || weakConcepts.length ? '12px' : '0'}">
-          <div class="text-muted" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Recommended next</div>
-          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border-radius:var(--radius);cursor:pointer" onclick="showLesson('${next.id}','${mod?.id || ''}')">
-            <div style="width:32px;height:32px;border-radius:50%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">${next.id}</div>
-            <div style="flex:1">
-              <div style="font-size:14px;font-weight:500;color:var(--text)">${next.title}</div>
-              <div class="text-muted">${next.estimated_minutes}m &middot; difficulty ${next.difficulty ?? '&mdash;'}</div>
-            </div>
-            <span style="color:var(--accent)">&#8594;</span>
-          </div>
-        </div>`;
-    } else if (completedCount === 0) {
-      nextHtml = `<div style="margin-bottom:${reviewQueue.length || weakConcepts.length ? '12px' : '0'};padding:10px 12px;background:var(--surface);border-radius:var(--radius);font-size:14px;color:var(--muted)">Complete your first lesson to unlock personalized recommendations.</div>`;
-    } else {
-      nextHtml = `<div style="padding:10px 12px;background:var(--surface);border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--accent-text)">All available lessons unlocked!</div>`;
-    }
-
-    const reviewHtml = reviewQueue.length > 0 ? `
-      <div style="margin-bottom:${weakConcepts.length ? '12px' : '0'}">
-        <div class="text-muted" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Cards due for review</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surface);border-radius:var(--radius)">
-          <span style="font-size:14px;color:var(--text)">${reviewQueue.length} card${reviewQueue.length !== 1 ? 's' : ''} due today</span>
-          <button class="btn btn-primary" onclick="showView('cards')" style="padding:6px 12px;font-size:13px">Review</button>
-        </div>
-      </div>` : '';
-    const weakHtml = weakConcepts.length > 0 ? `
-      <div>
-        <div class="text-muted" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px">Weak areas</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">${weakConcepts.slice(0, 6).map(c => `<span class="badge badge-amber" title="${Math.round((c.mastery||0)*100)}% mastery">${c.title}</span>`).join('')}</div>
-      </div>` : '';
-    masteryGateHtml = blockedByMastery.length > 0 ? `
-      <div class="card" style="margin-bottom:1.5rem;background:var(--warn-light);border-color:var(--warn)">
-        <h2 style="margin-bottom:12px;color:var(--warn)">Milestone gate</h2>
-        ${blockedByMastery.map(l => `
-        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border-radius:var(--radius);margin-bottom:8px">
-          <div style="width:32px;height:32px;border-radius:50%;background:var(--warn);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0">&#128274;</div>
-          <div style="flex:1">
-            <div style="font-size:14px;font-weight:500;color:var(--text)">${l.title}</div>
-            <div class="text-muted">Avg mastery ${Math.round(l.avgMastery*100)}% &mdash; need ${Math.round(l.threshold*100)}%</div>
-          </div>
-        </div>
-        <p style="font-size:13px;color:var(--warn);margin:4px 0 0">Take the ${l.moduleName} quiz or review flashcards to unlock this milestone.</p>`).join('')}
-      </div>` : '';
-    adaptiveHtml = `${missionHtml}${journalHtml}${calibrationHtml}<div class="card" style="margin-bottom:1.5rem;background:var(--accent-light);border-color:var(--accent)">
-      <h2 style="margin-bottom:12px;color:var(--accent-text)">What's next?</h2>
-      ${nextHtml}${reviewHtml}${weakHtml}
-    </div>`;
-  }
-
-  const flashcardRow = bundle ? '' : `
-    <div class="card" style="margin-top:1rem">
-      <div class="flex justify-between items-center">
-        <div>
-          <h3>Flashcard deck</h3>
-          <p style="margin:0">Review all key concepts with spaced repetition</p>
-        </div>
-        <div>
-          <button class="btn" onclick="document.getElementById('cards-input').click()">Load cards.json</button>
-          <input type="file" id="cards-input" accept=".json" onchange="loadCards(this.files[0])" style="display:none">
-        </div>
-      </div>
-    </div>`;
-
-  m.innerHTML = `
-    <h1>${course.topic}</h1>
-    <p style="margin-bottom:1.5rem">${course.summary || ''}</p>
-    <div class="flex gap-8 items-center mb-4" style="flex-wrap:wrap">
-      <span class="badge badge-green">${course.total_lessons} lessons</span>
-      <span class="badge badge-gray">${Math.round((course.total_estimated_hours || 0) * 60)} min total</span>
-      <span class="badge badge-amber">${lp.suggested_schedule || ''}</span>
-    </div>
-    ${adaptiveHtml}${masteryGateHtml}
-    <div class="module-grid">
-      ${(course.modules || []).map(renderModuleCard).join('')}
-    </div>
-    ${flashcardRow}
-  `;
+  m.innerHTML = renderPlanHTML(course, progress, bundle, sessionPlan, nextSteps, mistakeSummary, dueMistakes, confidenceSummary, renderModuleCard);
   updateOverallProgress();
 }
 
 function renderModuleCard(m) {
-  const pct = moduleProgress(m);
-  const lessons = (m.lessons || []).map(l => {
-    const locked  = isLessonLocked(l);
-    const done    = !!progress.lessons[l.id];
-    const handler = locked ? '' : `onclick="showLesson('${l.id}','${m.id}')"`;
-    const lockIcon = locked
-      ? `<span title="Complete prerequisites first" style="margin-left:auto;font-size:13px;opacity:0.5">🔒</span>`
-      : `<span class="text-muted" style="margin-left:auto">${l.estimated_minutes}m</span>`;
-    return `
-    <li class="lesson-item${locked ? ' locked' : ''}" ${handler} style="${locked ? 'opacity:0.45;cursor:default;' : ''}">
-      <div class="lesson-check ${done ? 'done' : ''}">
-        ${done ? '✓' : ''}
-      </div>
-      <span>${l.title}</span>
-      ${lockIcon}
-    </li>
-  `;
-  }).join('');
-
-  // Module check row — shown only when all lessons are complete
-  const mc = bundle?.modchecks?.[m.id];
-  const mcUnlocked = isModcheckUnlocked(m.id);
-  const mcDone = !!progress.modchecks?.[m.id]?.done;
-  const modcheckRow = mc && mcUnlocked ? `
-    <li class="lesson-item modcheck-item" onclick="showModcheck('${m.id}')">
-      <div class="lesson-check ${mcDone ? 'done' : ''}" style="border-color:var(--warn);${mcDone ? 'background:var(--accent);border-color:var(--accent)' : ''}">
-        ${mcDone ? '✓' : ''}
-      </div>
-      <span>Module Check</span>
-      <span style="margin-left:auto;font-size:12px;color:var(--warn)">${mcDone ? 'Done' : mc.questions?.length + 'Q'}</span>
-    </li>` : '';
-
-  return `
-    <div class="module-card" onclick="toggleModule('${m.id}')">
-      <div class="module-header">
-        <span class="module-title">${m.id} · ${m.title}</span>
-        <span class="badge ${pct===100?'badge-green':pct>0?'badge-amber':'badge-gray'}">${pct}%</span>
-      </div>
-      <div class="module-meta">${(m.lessons||[]).length} lessons · ${m.description || ''}</div>
-      <ul class="lesson-list open" id="ll-${m.id}">${lessons}${modcheckRow}</ul>
-    </div>
-  `;
+  return renderModuleCardHTML(m, progress, bundle, {
+    moduleProgress,
+    isLessonLocked,
+    isModcheckUnlocked
+  });
 }
 
 function toggleModule(id) {
@@ -751,309 +455,33 @@ function renderModule(moduleId) {
   const m = course.modules.find(x => x.id === moduleId);
   if (!m) return;
   const main = document.getElementById('main');
-  const mc = bundle?.modchecks?.[moduleId];
-  const mcUnlocked = isModcheckUnlocked(moduleId);
-  const mcDone = !!progress.modchecks?.[moduleId]?.done;
   const cardSummary = buildCardModuleSummaries({ course, cards, progress }).find(summary => summary.moduleId === moduleId) || null;
   const moduleApplications = getPracticalApplicationsForModule(practicalApplications, moduleId);
 
-  const flashcardSection = cardSummary ? `
-    <div class="card card-sm flex justify-between items-center" style="margin-top:8px;${cardSummary.isReached ? '' : 'opacity:0.55;'}">
-      <div>
-        <div style="font-size:14px;font-weight:500">Module flashcards${cardSummary.isReached ? '' : ' 🔒'}</div>
-        <div class="text-muted">${cardSummary.isReached
-          ? `${cardSummary.dueCount} due now · ${cardSummary.totalCount} total · ${cardSummary.reviewedCount} reviewed`
-          : 'Reach this module in the learning flow to unlock its deck'}</div>
-      </div>
-      ${cardSummary.isReached
-        ? `<button class="btn ${cardSummary.dueCount > 0 ? 'btn-primary' : ''}" onclick="startCardSession('${moduleId}','${cardSummary.dueCount > 0 ? 'due' : 'all'}')">
-            ${cardSummary.dueCount > 0 ? `Review ${cardSummary.dueCount} due` : 'Review module'}
-          </button>`
-        : ''}
-    </div>`
-    : '';
-
-  const applicationsSection = moduleApplications.length ? `
-    <div class="card card-sm flex justify-between items-center" style="margin-top:8px;cursor:pointer" onclick="renderApplicationsView('${moduleId}')">
-      <div>
-        <div style="font-size:14px;font-weight:500">Practical applications</div>
-        <div class="text-muted">${moduleApplications.length} project idea${moduleApplications.length === 1 ? '' : 's'} for putting this module to work</div>
-      </div>
-      <button class="btn btn-primary" onclick="event.stopPropagation();renderApplicationsView('${moduleId}')">Open ideas</button>
-    </div>` : '';
-
-  const modcheckSection = mc ? `
-    <div class="card card-sm flex justify-between items-center" style="${mcUnlocked ? 'cursor:pointer;' : 'opacity:0.45;'}" ${mcUnlocked ? `onclick="showModcheck('${moduleId}')"` : ''}>
-      <div>
-        <div style="font-size:14px;font-weight:500">Module Check ${mcUnlocked ? '' : '🔒'}</div>
-        <div class="text-muted">${mcUnlocked
-          ? (mcDone ? 'Completed ✓' : mc.questions?.length + ' recall questions · self-graded')
-          : 'Complete all lessons to unlock'}</div>
-      </div>
-      ${mcUnlocked ? `<button class="btn ${mcDone ? '' : 'btn-primary'}" onclick="event.stopPropagation();showModcheck('${moduleId}')">
-        ${mcDone ? 'Review' : 'Start'}
-      </button>` : ''}
-    </div>` : '';
-
-  main.innerHTML = `
-    <div class="flex items-center gap-8 mb-4">
-      <h1>${m.title}</h1>
-      <span class="badge badge-gray">${moduleProgress(m)}%</span>
-    </div>
-    <p>${m.description}</p>
-    <h2 style="margin-top:1.5rem">Learning objectives</h2>
-    <ul style="padding-left:1.4rem;margin-bottom:1.5rem">
-      ${(m.objectives||[]).map(o => `<li style="font-size:14px;margin-bottom:4px">${o}</li>`).join('')}
-    </ul>
-    <h2>Lessons</h2>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem">
-      ${(m.lessons||[]).map(l => {
-        const locked = isLessonLocked(l);
-        const done   = !!progress.lessons[l.id];
-        return `
-        <div class="card card-sm flex justify-between items-center" style="${locked ? 'opacity:0.45;cursor:default;' : 'cursor:pointer;'}" ${locked ? '' : `onclick="showLesson('${l.id}','${m.id}')"`}>
-          <div class="flex items-center gap-8">
-            <div class="lesson-check ${done?'done':''}">${done?'✓':''}</div>
-            <div>
-              <div style="font-size:14px;font-weight:500">${l.title}</div>
-              <div class="text-muted">${l.type} · ${l.estimated_minutes} min${locked ? ' · 🔒 locked' : ''}</div>
-            </div>
-          </div>
-          <span>${locked ? '' : '→'}</span>
-        </div>
-      `;
-      }).join('')}
-    </div>
-    ${flashcardSection}
-    ${applicationsSection}
-    ${modcheckSection}
-    ${m.has_assessment ? `
-      <div class="card card-sm flex justify-between items-center" style="margin-top:8px">
-        <div>
-          <div style="font-size:14px;font-weight:500">Module assessment</div>
-          <div class="text-muted">${progress.quizzes[moduleId] ? 'Score: ' + progress.quizzes[moduleId].score + '%' : 'Not yet taken'}</div>
-        </div>
-        <div>
-          <button class="btn btn-primary" onclick="promptQuiz('${moduleId}')">
-            ${progress.quizzes[moduleId] ? 'Retake' : 'Take quiz'}
-          </button>
-        </div>
-      </div>
-    ` : ''}
-  `;
+  main.innerHTML = renderModuleHTML(m, progress, bundle, cardSummary, moduleApplications, {
+    moduleProgress,
+    isLessonLocked,
+    isModcheckUnlocked
+  });
 }
 
 function renderApplicationsView(moduleId = null) {
   const main = document.getElementById('main');
-  if (!bundle) {
-    main.innerHTML = '<div class="card"><p>Load a bundle.json to see practical applications.</p></div>';
-    return;
-  }
-
-  const summaries = summarizePracticalApplications(course, practicalApplications);
-  const scopedSummaries = moduleId ? summaries.filter(summary => summary.moduleId === moduleId) : summaries;
-  const scopedApplications = moduleId && practicalApplications[moduleId]
-    ? { [moduleId]: practicalApplications[moduleId] }
-    : practicalApplications;
-
-  if (!scopedSummaries.length) {
-    main.innerHTML = '<div class="card"><h1>Practical applications</h1><p class="text-muted">No practical application ideas found in this bundle.</p></div>';
-    return;
-  }
-
-  const rows = flattenPracticalApplications(course, scopedApplications);
-
-  const cardsHtml = rows.map(({ moduleId: applicationModuleId, moduleTitle, application }) => `
-    <div class="module-card" onclick="showPracticalApplication('${applicationModuleId}','${application.id}')" style="cursor:pointer">
-      <div class="module-header">
-        <span class="module-title" style="font-size:14px">${application.title}</span>
-        <span class="badge badge-${application.type === 'project' || application.type === 'implementation' ? 'green' : 'amber'}">${application.type}</span>
-      </div>
-      <div class="module-meta">${moduleTitle} · ${application.estimated_minutes} min · difficulty ${application.difficulty}</div>
-      <p style="margin:10px 0 0">${application.summary}</p>
-    </div>
-  `).join('');
-
-  main.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:0.75rem">
-      <div>
-        <h1>Practical applications</h1>
-        <p class="text-muted">Move from understanding to shipping something concrete: tools, workflows, artifacts, or small standalone projects.</p>
-      </div>
-      ${moduleId ? `<button class="btn" onclick="showModule('${moduleId}')">← Back to module</button>` : ''}
-    </div>
-    <div class="flex gap-8 items-center mb-4" style="flex-wrap:wrap">
-      <span class="badge badge-green">${rows.length} ideas</span>
-      <span class="badge badge-gray">${scopedSummaries.length} module${scopedSummaries.length === 1 ? '' : 's'}</span>
-    </div>
-    <div class="module-grid" style="margin-top:1.5rem">${cardsHtml}</div>
-  `;
+  main.innerHTML = renderApplicationsHTML(bundle, practicalApplications, moduleId, {
+    summarize: summarizePracticalApplications,
+    flatten: flattenPracticalApplications
+  });
 }
 
 function renderNotesView() {
   const main = document.getElementById('main');
-  if (!bundle || !course) {
-    main.innerHTML = '<div class="card"><p>Load a bundle.json to see your notes.</p></div>';
-    return;
-  }
-
-  const allNotes = getAllNotes(course.slug);
-
-  if (!allNotes.length) {
-    main.innerHTML = `
-      <div class="card" style="text-align:center;padding:2.5rem">
-        <h1 style="margin-bottom:0.5rem">My notes</h1>
-        <p class="text-muted">You haven't taken any notes yet. Open a lesson and start writing in the notes area below the content.</p>
-      </div>
-    `;
-    return;
-  }
-
-  // Build a lookup of lessonId → {lesson, module}
-  const lessonIndex = {};
-  course.modules.forEach(m => {
-    (m.lessons || []).forEach(l => { lessonIndex[l.id] = { lesson: l, module: m }; });
-  });
-
-  // Group notes by module
-  const byModule = {};
-  allNotes.forEach(note => {
-    const entry = lessonIndex[note.lessonId];
-    const moduleId = entry?.module?.id || '__unknown__';
-    const moduleTitle = entry?.module?.title || 'Unknown module';
-    if (!byModule[moduleId]) byModule[moduleId] = { moduleTitle, notes: [] };
-    byModule[moduleId].notes.push({ ...note, lessonTitle: entry?.lesson?.title || note.lessonId });
-  });
-
-  const formatDate = iso => new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-
-  const groupsHtml = Object.entries(byModule).map(([moduleId, group]) => `
-    <div style="margin-bottom:2rem">
-      <h3 style="font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.75rem">${group.moduleTitle}</h3>
-      ${group.notes.map(n => `
-        <div class="card" style="margin-bottom:1rem">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:0.5rem">
-            <button class="btn" style="font-size:12px;padding:4px 10px" onclick="showLesson('${n.lessonId}','${moduleId}')">${n.lessonTitle}</button>
-            <span style="font-size:12px;color:var(--muted)">${formatDate(n.savedAt)}</span>
-          </div>
-          <div id="notes-view-text-${n.lessonId}" class="notes-rendered">${renderMarkdownNote(n.text)}</div>
-        </div>
-      `).join('')}
-    </div>
-  `).join('');
-
-  main.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:1rem">
-      <div>
-        <h1>My notes</h1>
-        <p class="text-muted">${allNotes.length} note${allNotes.length === 1 ? '' : 's'} across ${Object.keys(byModule).length} module${Object.keys(byModule).length === 1 ? '' : 's'}</p>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <input id="notes-filter" type="search" placeholder="Filter notes…"
-          style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--surface);color:var(--text);width:180px"
-          oninput="filterNotes(this.value)">
-        <button class="btn" style="font-size:12px;padding:5px 10px" onclick="exportNotes('md')">Export .md</button>
-        <button class="btn" style="font-size:12px;padding:5px 10px" onclick="exportNotes('json')">Export .json</button>
-      </div>
-    </div>
-    <div id="notes-groups">${groupsHtml}</div>
-  `;
+  const allNotes = getAllNotes(course?.slug || '');
+  main.innerHTML = renderNotesHTML(bundle, course, allNotes, renderMarkdownNote);
 }
 
 function renderMistakesView() {
   const main = document.getElementById('main');
-  if (!bundle || !course) {
-    main.innerHTML = '<div class="card"><p>Load a bundle.json to see the mistake journal.</p></div>';
-    return;
-  }
-
-  const entries = [...(progress.mistakeJournal?.entries || [])];
-  const openEntries = entries.filter(entry => entry.status !== 'resolved');
-  const resolvedEntries = entries.filter(entry => entry.status === 'resolved').slice(-5).reverse();
-  const summary = summarizeMistakeJournal(progress.mistakeJournal);
-
-  if (!entries.length) {
-    main.innerHTML = `
-      <div class="card" style="text-align:center;padding:2.5rem">
-        <h1 style="margin-bottom:0.5rem">Mistake journal</h1>
-        <p class="text-muted">No mistakes logged yet. Wrong quiz answers, hard flashcards, and failed code challenge submissions will appear here.</p>
-      </div>
-    `;
-    return;
-  }
-
-  const openHtml = openEntries.length ? openEntries.map(entry => `
-    <div class="card" style="margin-bottom:1rem">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:0.75rem">
-        <div>
-          <h3 style="margin-bottom:0.25rem">${entry.sourceType === 'challenge' ? 'Code challenge retry' : entry.sourceType === 'card' ? 'Flashcard review' : 'Quiz correction'}</h3>
-          <div class="text-muted">${entry.moduleId || 'General'} · ${entry.itemId}</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <span class="badge badge-red">${entry.attempts} attempt${entry.attempts === 1 ? '' : 's'}</span>
-          <span class="badge badge-amber">Due ${new Date(entry.dueAt).toLocaleDateString()}</span>
-        </div>
-      </div>
-      <p style="margin-bottom:0.5rem;color:var(--text)">${escapeHtml(entry.prompt || '')}</p>
-      <div class="insight-stack" style="margin-bottom:0.75rem">
-        <div class="insight-card">
-          <div>
-            <div style="font-size:13px;font-weight:600">Your last answer</div>
-            <div class="text-muted">${escapeHtml(entry.learnerAnswer || 'No answer')}</div>
-          </div>
-        </div>
-        <div class="insight-card">
-          <div>
-            <div style="font-size:13px;font-weight:600">Correct answer</div>
-            <div class="text-muted">${escapeHtml(entry.correctAnswer || 'See source')}</div>
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          ${(entry.conceptIds || []).map(conceptId => `<span class="badge badge-gray">${conceptId}</span>`).join('')}
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" onclick="openMistakeSource('${entry.fingerprint}')">Open source</button>
-          <button class="btn btn-primary" onclick="resolveMistakeEntry('${entry.fingerprint}')">Mark resolved</button>
-        </div>
-      </div>
-    </div>
-  `).join('') : '<p class="text-muted">No open mistakes.</p>';
-
-  const resolvedHtml = resolvedEntries.length ? resolvedEntries.map(entry => `
-    <div class="insight-card">
-      <div>
-        <div style="font-size:13px;font-weight:600">${entry.itemId}</div>
-        <div class="text-muted">Resolved ${entry.resolvedAt ? new Date(entry.resolvedAt).toLocaleDateString() : ''}</div>
-      </div>
-      <span class="badge badge-green">resolved</span>
-    </div>
-  `).join('') : '<p class="text-muted">No resolved items yet.</p>';
-
-  main.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:1rem">
-      <div>
-        <h1>Mistake journal</h1>
-        <p class="text-muted">A running list of misconceptions and failed attempts that still need reinforcement.</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <span class="badge badge-red">${summary.openCount} open</span>
-        <span class="badge badge-amber">${summary.dueCount} due now</span>
-      </div>
-    </div>
-    <div class="card" style="margin-bottom:1rem;background:var(--surface-raised)">
-      <h2 style="margin-bottom:0.5rem">Focus concepts</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        ${summary.focusConceptIds.length ? summary.focusConceptIds.slice(0, 6).map(conceptId => `<span class="badge badge-gray">${conceptId}</span>`).join('') : '<span class="text-muted">No concept tags yet.</span>'}
-      </div>
-    </div>
-    ${openHtml}
-    <div class="card">
-      <h2 style="margin-bottom:0.75rem">Recently resolved</h2>
-      <div class="insight-stack">${resolvedHtml}</div>
-    </div>
-  `;
+  main.innerHTML = renderMistakesHTML(bundle, course, progress, summarizeMistakeJournal);
 }
 
 function openMistakeSource(fingerprint) {
@@ -1089,6 +517,74 @@ function exportNotes(format) {
   }
 
   const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+}
+
+function escapeForAnkiField(value) {
+  // Cards are already repaired during load, just escape for Anki format
+  return String(value ?? '')
+    .replace(/\r\n|\r|\n/g, '<br>')
+    .replace(/\t/g, '    ');
+}
+
+function buildAnkiRows(scope = 'all') {
+  if (!course || !cards?.length) return [];
+
+  const reached = getReachedModuleIds(course, progress);
+  const selectedCards = scope === 'reached'
+    ? cards.filter(card => reached.has(card.module))
+    : cards;
+
+  const moduleTitleById = new Map((course.modules || []).map(module => [module.id, module.title || module.id]));
+  return selectedCards.map(card => {
+    const baseTags = Array.isArray(card.tags) ? card.tags : [];
+    const normalizedTags = [
+      ...baseTags,
+      card.module ? `module-${card.module}` : '',
+      card.lesson ? `lesson-${card.lesson}` : '',
+      card.type ? `type-${card.type}` : '',
+    ].filter(Boolean);
+
+    const moduleTitle = moduleTitleById.get(card.module) || card.module || 'General';
+    const courseName = course.slug || 'grove';
+    const deck = `${courseName}::${moduleTitle}`;
+
+    return [
+      escapeForAnkiField(card.front),
+      escapeForAnkiField(card.back),
+      escapeForAnkiField(normalizedTags.join(' ')),
+      escapeForAnkiField(deck),
+    ].join('\t');
+  });
+}
+
+function exportCardsForAnki(scope = 'all') {
+  const rows = buildAnkiRows(scope);
+  if (!rows.length) {
+    alert('No cards available to export.');
+    return;
+  }
+
+  const header = [
+    '#separator:tab',
+    '#html:true',
+    '#notetype:Basic',
+    '#tags column:3',
+    '#deck column:4',
+  ].join('\n');
+
+  const content = `${header}\n${rows.join('\n')}\n`;
+  const fileScope = scope === 'reached' ? 'reached' : 'all';
+  const filename = `${course.slug || 'grove'}-anki-${fileScope}.txt`;
+
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -1364,9 +860,23 @@ function showModcheck(moduleId) {
     const qAnswer = q.answer ?? q.a ?? '';
 
     if (q.type === 'mcq' && q.options) {
-      const opts = Object.entries(q.options).map(([k, v]) => `
+      // Normalize options: convert array to object if needed
+      let options = q.options;
+      if (Array.isArray(options)) {
+        const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+        options = Object.fromEntries(options.map((text, idx) => [keys[idx], text]));
+      }
+      
+      // Normalize correct answer: convert numeric index to letter key if needed
+      let correctAnswer = q.correct;
+      if (typeof correctAnswer === 'number') {
+        const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+        correctAnswer = keys[correctAnswer];
+      }
+      
+      const opts = Object.entries(options).map(([k, v]) => `
         <div class="option" id="mcopt-${moduleId}-${q.id}-${k}"
-          onclick="selectModcheckOption('${moduleId}','${q.id}','${k}','${q.correct}')">
+          onclick="selectModcheckOption('${moduleId}','${q.id}','${k}','${correctAnswer}')">
           <span class="option-key">${k}</span> ${v}
         </div>`).join('');
       return `
@@ -1697,6 +1207,11 @@ function renderCards() {
         <span class="badge badge-amber">${reachedDue} due now</span>
         <span class="badge badge-gray">${totalCards} cards total</span>
       </div>
+      <div class="flex gap-8 items-center" style="flex-wrap:wrap">
+        <button class="btn" onclick="exportCardsForAnki('all')">Export all for Anki</button>
+        <button class="btn" onclick="exportCardsForAnki('reached')">Export reached for Anki</button>
+        <span class="text-muted" style="font-size:12px">Exports tab-separated file with front, back, tags, and deck columns.</span>
+      </div>
     </div>
     <div class="card speed-round-banner">
       <div class="flex items-center" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -1750,161 +1265,35 @@ function restartCardSession() {
 }
 
 function renderCard() {
-  const main = document.getElementById('main');
-  const { queue, current } = cardSession;
-  if (current >= queue.length) {
-    main.innerHTML = `
-      <h1>Session complete</h1>
-      <div class="card" style="text-align:center;padding:2.5rem">
-        <h2>Well done!</h2>
-        <p>Reviewed ${queue.length} cards from ${cardSession.label || 'this module'}.</p>
-        <div class="btn-row" style="justify-content:center">
-          <button class="btn btn-primary mt-4" onclick="restartCardSession()">Review module again</button>
-          <button class="btn mt-4" onclick="resetCardSession()">Choose another module</button>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  const card = queue[current];
-
-  if (card.type === 'cloze') {
-    const blanks = parseClozeText(card.front);
-    const inputs = blanks.map((_, i) =>
-      `<input id="cloze-input-${i}" class="cloze-input" placeholder="blank ${i + 1}" autocomplete="off" spellcheck="false">`
-    ).join('');
-    main.innerHTML = `
-      <h1>Flashcards</h1>
-      <p class="text-muted" style="margin-bottom:0.75rem">${cardSession.label}</p>
-      <div class="fc-progress">${current + 1} of ${queue.length} due in this module</div>
-      ${renderConfidenceOptions('card', card.id, cardSession.confidence)}
-      <div class="flashcard-wrap">
-        <div class="flashcard" id="fc" style="cursor:default">
-          <div class="fc-face" style="display:flex">
-            <div class="fc-label">Fill in the blank${blanks.length !== 1 ? 's' : ''}</div>
-            <div class="fc-text">${renderClozeQuestion(card.front)}</div>
-            <div class="cloze-inputs" style="margin-top:1rem;display:flex;flex-direction:column;gap:8px">${inputs}</div>
-            <div class="fc-source">${card.module} · cloze</div>
-          </div>
-        </div>
-      </div>
-      <div class="rating-row" style="margin-top:0.75rem">
-        <button class="btn btn-primary" id="cloze-check-btn" onclick="flipCard()">Check answers · Space</button>
-      </div>
-      <div id="rating-row" style="display:none" class="rating-row">
-        <button class="rating-btn hard" onclick="rateCard(1)">Hard</button>
-        <button class="rating-btn okay" onclick="rateCard(3)">Okay</button>
-        <button class="rating-btn easy" onclick="rateCard(5)">Easy</button>
-      </div>
-    `;
-    // Focus first input
-    requestAnimationFrame(() => document.getElementById('cloze-input-0')?.focus());
-    return;
-  }
-
-  main.innerHTML = `
-    <h1>Flashcards</h1>
-    <p class="text-muted" style="margin-bottom:0.75rem">${cardSession.label}</p>
-    <div class="fc-progress">${current + 1} of ${queue.length} due in this module</div>
-    ${renderConfidenceOptions('card', card.id, cardSession.confidence)}
-    <div class="flashcard-wrap">
-      <div class="flashcard" id="fc" onclick="flipCard()">
-        <div class="fc-face">
-          <div class="fc-label">Question · click to reveal</div>
-          <div class="fc-text">${card.front}</div>
-          <div class="fc-source">${card.module} · ${card.type}</div>
-        </div>
-        <div class="fc-face fc-back">
-          <div class="fc-label">Answer</div>
-          <div class="fc-text">${card.back}</div>
-          <div class="fc-source">${card.source_ref}</div>
-        </div>
-      </div>
-    </div>
-    <div id="rating-row" style="display:none" class="rating-row">
-      <button class="rating-btn hard" onclick="rateCard(1)">Hard</button>
-      <button class="rating-btn okay" onclick="rateCard(3)">Okay</button>
-      <button class="rating-btn easy" onclick="rateCard(5)">Easy</button>
-    </div>
-  `;
+  renderCardView(cardSession, renderConfidenceOptions);
 }
 
 function flipCard() {
-  const card = cardSession.queue[cardSession.current];
-
-  // Cloze: score inputs, replace UI with answer feedback
-  if (card?.type === 'cloze') {
-    if (cardSession.flipped) return; // already scored
-    const blanks = parseClozeText(card.front);
-    const userAnswers = blanks.map((_, i) => {
-      const el = document.getElementById(`cloze-input-${i}`);
-      return el ? el.value : '';
-    });
-    const results = blanks.map((expected, i) => scoreClozeAnswer(userAnswers[i], expected));
-    const allCorrect = results.every(Boolean);
-
-    // Replace card face with scored answer view
-    const fc = document.getElementById('fc');
-    if (fc) {
-      const answered = renderClozeAnswer(card.front).replace(/\[\[([^\]]*)\]\]/g, (_, ans, offset, full) => {
-        const idx = (full.slice(0, offset).match(/\[\[/g) || []).length;
-        const ok = results[idx] ?? false;
-        return `<span style="color:${ok ? 'var(--accent)' : 'var(--danger)'}">[[${ans}]]</span>`;
-      });
-      fc.innerHTML = `
-        <div class="fc-face fc-back" style="display:flex">
-          <div class="fc-label">${allCorrect ? '✓ All correct' : 'Review the blanks'}</div>
-          <div class="fc-text">${answered}</div>
-          <div class="fc-source">${card.source_ref}</div>
-        </div>
-      `;
-    }
-
-    // Hide check button, show rating row
-    const checkBtn = document.getElementById('cloze-check-btn');
-    if (checkBtn) checkBtn.closest('.rating-row').style.display = 'none';
-    const rr = document.getElementById('rating-row');
-    if (rr) rr.style.display = 'flex';
-    cardSession.flipped = true;
-    cardSession.lastCardCorrect = allCorrect;
-    return;
-  }
-
-  // Standard card flip
-  const fc = document.getElementById('fc');
-  const rr = document.getElementById('rating-row');
-  if (fc) fc.classList.toggle('flipped');
-  if (rr) rr.style.display = 'flex';
-  cardSession.flipped = true;
+  flipCardLogic(cardSession);
 }
 
 function setCardConfidence(level) {
-  cardSession.confidence = level;
-  document.querySelectorAll('[data-confidence-scope="card"]').forEach(el => {
-    el.classList.toggle('active', el.dataset.confidenceValue === level);
-  });
+  setCardConfidenceLogic(cardSession, level);
 }
 
 function rateCard(quality) {
-  const card   = cardSession.queue[cardSession.current];
-  const newSr  = sm2Step(card.sr, quality);
-  card.sr      = newSr;
-
-  const correct = cardSession.lastCardCorrect ?? quality >= 3;
-  if (cardSession.confidence) {
+  const result = rateCardLogic(cardSession, quality, sm2Step);
+  
+  // Additional app-specific logic not in the extracted module
+  const card = cardSession.queue[result.advance ? cardSession.current - 1 : cardSession.current];
+  if (result.confidence) {
     logConfidenceAttempt({
       sourceType: 'card',
       sourceId: card.id,
       itemId: card.id,
       moduleId: card.module,
-      confidence: cardSession.confidence,
-      correct,
+      confidence: result.confidence,
+      correct: result.correct,
       conceptIds: card.concepts ?? [],
       answeredAt: new Date().toISOString(),
     });
   }
-  if (!correct || quality === 1) {
+  if (!result.correct) {
     logMistake({
       sourceType: 'card',
       sourceId: card.id,
@@ -1921,14 +1310,9 @@ function rateCard(quality) {
   }
 
   updateConceptMasteryFromCard(card, quality);
-  progress.cards[card.id] = { ...newSr };
+  progress.cards[card.id] = { ...card.sr };
   saveProgress();
   updateAdaptiveNavDots();
-
-  cardSession.current++;
-  cardSession.confidence = null;
-  cardSession.lastCardCorrect = null;
-  cardSession.flipped = false;
   renderCard();
 }
 
@@ -2207,110 +1591,44 @@ function showQuiz(moduleId) {
   const quiz = assessments[moduleId];
   if (!quiz) return;
   quizState = { answers: {}, confidence: {}, submitted: false };
-
-  const main = document.getElementById('main');
-  const questions = (quiz.questions || []).map((q, i) => renderQuestion(q, i + 1)).join('');
-  const hasChallenges = (bundle?.codeChallenges?.[moduleId]?.challenges?.length ?? 0) > 0;
-  const challengesHint = hasChallenges
-    ? `<div style="margin-top:1rem;padding:10px 14px;background:var(--accent-light);border-radius:var(--radius);font-size:13px">
-         💻 This module has <strong>code challenges</strong> — find them under <strong>Code challenges</strong> in the sidebar.
-       </div>`
-    : '';
-
-  main.innerHTML = `
-    <h1>${quiz.title}</h1>
-    <p class="text-muted">${quiz.questions?.length} questions · Passing: ${quiz.passing_score}%</p>
-    ${challengesHint}
-    <div style="margin-top:1.5rem">${questions}</div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="submitQuiz('${moduleId}')">Submit</button>
-    </div>
-    <div id="quiz-result" style="margin-top:1rem;display:none"></div>
-  `;
-}
-
-function renderQuestion(q, i) {
-  if (q.type === 'mcq') {
-    const opts = Object.entries(q.options || {}).map(([k,v]) => `
-      <div class="option" id="opt-${q.id}-${k}" onclick="selectOption('${q.id}','${k}')">
-        <span class="option-key">${k}</span> ${v}
-      </div>
-    `).join('');
-    return `
-      <div class="question-card">
-        <div class="question-text">${i}. ${q.question}</div>
-        <div class="option-list">${opts}</div>
-        ${renderConfidenceOptions('quiz', q.id, quizState.confidence?.[q.id] ?? null)}
-        <div class="explanation" id="exp-${q.id}">${q.explanation || ''}</div>
-      </div>
-    `;
-  }
-  if (q.type === 'short_answer') {
-    return `
-      <div class="question-card">
-        <div class="question-text">${i}. ${q.question}</div>
-        <div class="short-answer">
-          <textarea id="sa-${q.id}" placeholder="Your answer..."></textarea>
-        </div>
-        <div class="answer-key" id="ak-${q.id}">
-          <strong>Answer key:</strong><br>
-          ${(q.answer_key?.required_points || []).map(p => '• ' + p).join('<br>')}
-          ${q.answer_key?.full_credit ? '<br><br><strong>Full credit:</strong> ' + q.answer_key.full_credit : ''}
-        </div>
-      </div>
-    `;
-  }
-  if (q.type === 'essay') {
-    return `
-      <div class="question-card">
-        <div class="question-text">${i}. ${q.prompt}</div>
-        <div class="short-answer">
-          <textarea id="sa-${q.id}" placeholder="Your essay response..." style="min-height:120px"></textarea>
-        </div>
-        <div class="answer-key" id="ak-${q.id}">
-          <strong>Guidance:</strong> ${q.guidance || ''}<br><br>
-          <strong>Rubric:</strong><br>
-          ${Object.entries(q.rubric || {}).map(([g,d]) => `<strong>${g}:</strong> ${d}`).join('<br>')}
-        </div>
-      </div>
-    `;
-  }
-  return '';
+  
+  // Bind quizState and renderConfidenceOptions to renderQuestion
+  const boundRenderQuestion = (q, i) => renderQuestion(q, i, quizState, renderConfidenceOptions);
+  
+  renderQuizView(moduleId, quiz, bundle, boundRenderQuestion);
 }
 
 function selectOption(qId, key) {
-  quizState.answers[qId] = key;
-  document.querySelectorAll(`[id^="opt-${qId}-"]`).forEach(el => el.classList.remove('selected'));
-  const sel = document.getElementById(`opt-${qId}-${key}`);
-  if (sel) sel.classList.add('selected');
+  selectOptionLogic(quizState, qId, key);
 }
 
 function selectQuizConfidence(qId, level) {
-  quizState.confidence[qId] = level;
-  document.querySelectorAll(`[data-confidence-scope="quiz"][data-confidence-id="${qId}"]`).forEach(el => {
-    el.classList.toggle('active', el.dataset.confidenceValue === level);
-  });
+  selectQuizConfidenceLogic(quizState, qId, level);
 }
 
 function submitQuiz(moduleId) {
   const quiz = assessments[moduleId];
-  const mcqs = (quiz.questions || []).filter(q => q.type === 'mcq');
-  let correct = 0;
-
-  mcqs.forEach(q => {
-    const chosen = quizState.answers[q.id];
-    const optEls = document.querySelectorAll(`[id^="opt-${q.id}-"]`);
-    optEls.forEach(el => {
-      const key = el.id.split('-').pop();
-      el.classList.remove('selected');
-      if (key === q.correct) el.classList.add('correct');
-      else if (key === chosen && chosen !== q.correct) el.classList.add('wrong');
-    });
-    const exp = document.getElementById('exp-' + q.id);
-    if (exp) exp.classList.add('show');
-    const isCorrect = chosen === q.correct;
-    if (isCorrect) correct++;
-
+  const result = submitQuizLogic(quizState, quiz);
+  
+  // Additional app-specific logic not in the extracted module
+  result.mcqResults.forEach((mcqResult, i) => {
+    const q = quiz.questions.filter(q => q.type === 'mcq')[i];
+    
+    // Normalize options and correct answer for display
+    let options = q.options || [];
+    let correctAnswer = q.correct;
+    
+    if (Array.isArray(options)) {
+      const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      options = Object.fromEntries(options.map((text, idx) => [keys[idx], text]));
+      if (typeof correctAnswer === 'number') {
+        correctAnswer = keys[correctAnswer];
+      }
+    } else if (typeof correctAnswer === 'number') {
+      const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+      correctAnswer = keys[correctAnswer];
+    }
+    
     if (quizState.confidence?.[q.id]) {
       logConfidenceAttempt({
         sourceType: 'quiz',
@@ -2318,21 +1636,21 @@ function submitQuiz(moduleId) {
         itemId: q.id,
         moduleId,
         confidence: quizState.confidence[q.id],
-        correct: isCorrect,
+        correct: mcqResult.correct,
         conceptIds: q.concepts ?? [],
         answeredAt: new Date().toISOString(),
       });
     }
 
-    if (!isCorrect) {
+    if (!mcqResult.correct) {
       logMistake({
         sourceType: 'quiz',
         sourceId: moduleId,
         itemId: q.id,
         moduleId,
-        prompt: q.question,
-        learnerAnswer: chosen ? (q.options?.[chosen] ?? chosen) : 'No answer',
-        correctAnswer: q.options?.[q.correct] ?? q.correct,
+        prompt: q.question || q.prompt,
+        learnerAnswer: mcqResult.chosen ? (options?.[mcqResult.chosen] ?? mcqResult.chosen) : 'No answer',
+        correctAnswer: options?.[correctAnswer] ?? correctAnswer,
         conceptIds: q.concepts ?? [],
         createdAt: new Date().toISOString(),
       });
@@ -2341,30 +1659,10 @@ function submitQuiz(moduleId) {
     }
   });
 
-  quiz.questions.filter(q => q.type !== 'mcq').forEach(q => {
-    const ak = document.getElementById('ak-' + q.id);
-    if (ak) ak.classList.add('show');
-  });
-
-  const score = mcqs.length ? Math.round((correct / mcqs.length) * 100) : null;
-  const passed = score === null || score >= quiz.passing_score;
-
-  progress.quizzes[moduleId] = { score, date: new Date().toISOString(), passed };
+  progress.quizzes[moduleId] = { score: result.score, date: new Date().toISOString(), passed: result.passed };
   updateConceptMasteryFromQuiz(moduleId);
-
   saveProgress();
   updateAdaptiveNavDots();
-  const result = document.getElementById('quiz-result');
-  if (result) {
-    result.style.display = 'block';
-    result.innerHTML = `
-      <div class="card" style="text-align:center;padding:1.5rem">
-        ${score !== null ? `<div class="quiz-score">${score}%</div>
-        <div class="quiz-score-label">${correct}/${mcqs.length} correct · ${passed ? 'Passed ✓' : 'Not yet — review and retry'}</div>` : ''}
-        <p style="margin-top:0.75rem">Short answer questions revealed above — review and self-assess.</p>
-      </div>
-    `;
-  }
 }
 
 // ── FEYNMAN MODE ───────────────────────────────────────────
@@ -2450,8 +1748,12 @@ function renderSpeedRoundCard() {
       <div class="speed-round-timer" id="speed-timer">${timerText}</div>
     </div>
     <div class="card speed-round-question">
-      <p class="speed-round-prompt">What does this mean?</p>
+      <p class="speed-round-prompt">Question</p>
       <h2 style="margin:0">${card.front ?? card.term ?? ''}</h2>
+    </div>
+    <div class="card speed-round-answer" style="margin-top:1rem;background:var(--card-bg);border:1px solid var(--border);padding:1rem;border-radius:8px">
+      <p class="speed-round-prompt">Answer</p>
+      <div style="margin-top:0.5rem">${card.back ?? card.definition ?? ''}</div>
     </div>
     <div class="speed-round-actions">
       <button class="btn btn-danger" onclick="rateSpeedCard(false)">✗ Missed</button>
@@ -2726,13 +2028,13 @@ function toggleNotesDock() {
 
 // ── GLOBAL BINDINGS (expose functions used in inline HTML onclick attributes) ──
 Object.assign(window, {
-  loadCourse, showView, showModule, toggleModule,
+  loadCourse, initFromBundle, showView, showModule, toggleModule,
   showLesson, markDone, showModcheck, toggleModcheckAnswer,
   checkModcheckAnswer, overrideModcheckScore, retakeModcheck,
   scoreModcheckQ, selectModcheckOption, submitModcheck, renderPlan, promptQuiz,
   submitQuiz, selectOption, renderCodeView, showChallenge,
   renderApplicationsView, showPracticalApplication,
-  runChallengeTests, submitChallenge, renderCards, startCardSession,
+  runChallengeTests, submitChallenge, renderCards, startCardSession, exportCardsForAnki,
   resetCardSession, restartCardSession, flipCard,
   rateCard, setCardConfidence, selectQuizConfidence, selectPath, loadCards, loadQuiz, loadLessonFile,
   exportNotes, filterNotes, renderMistakesView, openMistakeSource, resolveMistakeEntry,
@@ -2741,6 +2043,7 @@ Object.assign(window, {
   startSpeedRound, renderSpeedRoundCard, rateSpeedCard, renderSpeedRoundResult,
   applyHighlight, removeHighlightClick, toggleNotesPanel, toggleNotesDock,
   insertNoteFormat,
+  handleThemeChange: setTheme,  // Theme switcher
 });
 
 // ── KEYBOARD SHORTCUTS ───────────────────────────────────────
@@ -2757,9 +2060,53 @@ document.addEventListener('keydown', e => {
   else if (action === 'rate-easy') rateCard(5);
 });
 
+// ── SIDEBAR RESIZE ──────────────────────────────────────────
+function initSidebarResize() {
+  const sidebar = document.getElementById('sidebar');
+  const handle = document.getElementById('sidebar-resize-handle');
+  if (!sidebar || !handle) return;
+
+  // Load saved width
+  const savedWidth = localStorage.getItem('grove-sidebar-width');
+  if (savedWidth) {
+    sidebar.style.width = savedWidth + 'px';
+  }
+
+  let isResizing = false;
+  let startX = 0;
+  let startWidth = 0;
+
+  handle.addEventListener('mousedown', e => {
+    isResizing = true;
+    startX = e.clientX;
+    startWidth = sidebar.offsetWidth;
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!isResizing) return;
+    const delta = e.clientX - startX;
+    const newWidth = Math.max(180, Math.min(480, startWidth + delta));
+    sidebar.style.width = newWidth + 'px';
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (!isResizing) return;
+    isResizing = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+    // Save width
+    localStorage.setItem('grove-sidebar-width', sidebar.offsetWidth);
+  });
+}
+
 // ── STARTUP: auto-load from home page ─────────────────────
 initPomodoro();
 initNotesPanelDrag();
+initSidebarResize();
+
 (function autoLoad() {
   const params = new URLSearchParams(window.location.search);
   const slug   = params.get('course');

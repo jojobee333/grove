@@ -5,6 +5,8 @@
 // Modes:   focus (default 25 min) | short (5 min) | long (15 min)
 // States:  idle | running | paused | done
 
+import { getJSON, setJSON } from './storage.js';
+
 const STORAGE_KEY = 'grove_pomodoro';
 
 const PRESETS = {
@@ -26,20 +28,14 @@ function defaultState() {
 }
 
 function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
-    const s = JSON.parse(raw);
-    // Never restore a running timer — browser may have been closed mid-session
-    if (s.status === 'running') s.status = 'paused';
-    return s;
-  } catch {
-    return defaultState();
-  }
+  const s = getJSON(STORAGE_KEY, defaultState());
+  // Never restore a running timer — browser may have been closed mid-session
+  if (s.status === 'running') s.status = 'paused';
+  return s;
 }
 
 function persistState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(_state));
+  setJSON(STORAGE_KEY, _state);
 }
 
 // ── Tick ──────────────────────────────────────────────────────────────────────

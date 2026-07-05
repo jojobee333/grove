@@ -2,129 +2,201 @@
   "id": "quiz-M04",
   "type": "module",
   "module": "M04",
-  "title": "Assessment: Design Seams the Tests Can Trust",
-  "generated": "2026-04-15",
+  "title": "Design Seams the Tests Can Trust — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "What is the main purpose of an owned seam?",
-      "options": {
-        "A": "To increase class count regardless of need",
-        "B": "To let domain logic depend on application-owned concepts instead of foreign API detail",
-        "C": "To eliminate all integration tests",
-        "D": "To make patching impossible"
-      },
-      "correct": "B",
-      "explanation": "The course frames seams as a way to keep domain behavior expressed in your own language rather than a vendor's surface.",
+      "difficulty": "recall",
       "lesson_ref": "L07",
       "claim_ref": "C4",
-      "difficulty": "recall",
-      "concepts": [
-        "owned-seams",
-        "adapter-pattern",
-        "dependency-injection",
-        "pytest-default",
-        "migration-strategy"
-      ]
+      "question": "What is a seam in TDD context?",
+      "options": {
+        "A": "A database join",
+        "B": "A boundary that lets you express domain behavior without making tests speak the language of external systems (HTTP clients, SDKs, ORMs)",
+        "C": "A thread synchronization point",
+        "D": "A deployment stage"
+      },
+      "correct": "B",
+      "explanation": "A seam is a boundary that lets you express your own domain behavior without making every test speak the language of an HTTP client, cloud SDK, ORM detail, or vendor response object. It translates between external system shape and your application shape. (Traced to C4 and L07)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "Why does dependency injection usually help business tests?",
-      "options": {
-        "A": "It removes the need for adapters",
-        "B": "It gives tests direct control over collaborators instead of forcing deep patching",
-        "C": "It guarantees vendor stability",
-        "D": "It makes persistence realism unnecessary"
-      },
-      "correct": "B",
-      "explanation": "Injection lets the code receive collaborators explicitly, which makes tests focus on behavior rather than on construction details.",
+      "difficulty": "recall",
       "lesson_ref": "L07",
       "claim_ref": "C4",
-      "difficulty": "comprehension",
-      "concepts": [
-        "owned-seams",
-        "adapter-pattern",
-        "dependency-injection",
-        "pytest-default",
-        "migration-strategy"
-      ]
+      "question": "What is an adapter in the context of testing and design?",
+      "options": {
+        "A": "A hardware connector",
+        "B": "A translation layer that speaks both the external system's language and your application's language, so the rest of the app only needs to speak one",
+        "C": "A test runner",
+        "D": "A mock object"
+      },
+      "correct": "B",
+      "explanation": "An adapter translates from the external system's shape into your application's shape. It speaks both languages so that the rest of the application only needs to speak one. This creates a deliberate translation layer that reduces test brittleness. (Traced to C4 and L07)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "What still needs testing after you introduce a seam around an external service?",
-      "options": {
-        "A": "Only the domain unit test",
-        "B": "Nothing, because the seam has solved the integration problem",
-        "C": "The translation layer or adapter, using a higher-fidelity check where needed",
-        "D": "Only a style check"
-      },
-      "correct": "C",
-      "explanation": "A seam improves unit clarity, but the boundary translation still needs verification.",
-      "lesson_ref": "L08",
+      "difficulty": "recall",
+      "lesson_ref": "L07",
       "claim_ref": "C4",
-      "difficulty": "application",
-      "concepts": [
-        "boundary-targeting",
-        "service-adapter",
-        "persistence-boundary",
-        "owned-seams",
-        "adapter-pattern",
-        "transactional-test-isolation"
-      ]
+      "question": "What is dependency injection in testing context?",
+      "options": {
+        "A": "Installing packages",
+        "B": "Giving code a way to receive a collaborator rather than construct it internally, keeping the test in control of what the code uses",
+        "C": "A security vulnerability",
+        "D": "A database pattern"
+      },
+      "correct": "B",
+      "explanation": "Dependency injection gives code a way to receive a collaborator rather than construct it internally. This keeps the test in control of what the code under test actually uses, making tests more controlled and less brittle. (Traced to C4 and L07)"
     },
     {
       "id": "Q04",
-      "type": "short_answer",
-      "question": "Explain why a seam should often be placed where foreign detail becomes domain intent.",
-      "answer_key": {
-        "required_points": [
-          "That is where raw transport or vendor detail turns into a business action the application owns",
-          "It keeps domain tests focused on business meaning",
-          "It limits the amount of third-party structure that leaks into many tests"
-        ],
-        "full_credit": "Connects seam placement to meaning, readability, and reduced coupling",
-        "partial_credit": "Mentions abstraction or decoupling without the boundary-of-meaning idea"
-      },
-      "lesson_ref": "L08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
       "claim_ref": "C4",
-      "difficulty": "application",
-      "concepts": [
-        "boundary-targeting",
-        "service-adapter",
-        "persistence-boundary",
-        "owned-seams",
-        "adapter-pattern",
-        "transactional-test-isolation"
-      ]
+      "question": "Why do tests become brittle without owned seams?",
+      "options": {
+        "A": "They run slower",
+        "B": "A change to vendor SDK response structure, import path, or argument shape breaks tests even though domain behavior hasn't changed",
+        "C": "They use more memory",
+        "D": "They are harder to read"
+      },
+      "correct": "B",
+      "explanation": "Without owned seams, tests break for the wrong reason. A vendor SDK change (response structure, import path, argument shape) breaks tests even though domain behavior hasn't changed. Teams patch mock setup and ship fixes that restore green without improving real behavior. (Traced to C4 and L07)"
     },
     {
       "id": "Q05",
-      "type": "essay",
-      "prompt": "A service currently builds HTTP payloads, writes ORM entities, and emits messages inside one method. Use Module 4 to redesign the boundaries so domain tests stay readable while external correctness is still verifiable.",
-      "guidance": "Strong answers introduce owned seams, explain where adapters belong, and reserve higher-fidelity tests for the actual translation boundaries.",
-      "rubric": {
-        "A": "Creates clear owned boundaries and a believable split between domain tests and boundary verification",
-        "B": "Adds some abstraction but leaves unclear where realism checks happen",
-        "C": "Mostly renames methods without changing the underlying coupling problem"
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "What vocabulary should tests use to express behavior?",
+      "options": {
+        "A": "The vendor SDK's vocabulary",
+        "B": "Your application's domain vocabulary ('send welcome notification') not infrastructure detail ('call client.messages.create with these parameters')",
+        "C": "Database schema names",
+        "D": "HTTP status codes"
       },
-      "lesson_ref": "L07-L08",
-      "claim_ref": "C4/C7",
+      "correct": "B",
+      "explanation": "Tests should use your application's domain vocabulary: 'send a welcome notification to the new customer' is a good test-level concept. Infrastructure detail ('call client.messages.create with template_id, nested parameters') belongs inside the adapter, not in domain tests. (Traced to C4 and L07)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "How does writing the failing test first help with seam design?",
+      "options": {
+        "A": "It doesn't",
+        "B": "Writing the test in terms of what the application should do (not how) forces you to design an interface that makes intention legible — that interface becomes the seam",
+        "C": "It makes tests faster",
+        "D": "It reduces code size"
+      },
+      "correct": "B",
+      "explanation": "When you write the test in terms of what the application should do rather than how it will do it, you are forced to design an interface that makes the intention legible. That interface becomes the seam. TDD helps discover the right seam. (Traced to C4 and L07)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "Where does vendor detail (API keys, template IDs, response shapes) belong?",
+      "options": {
+        "A": "Spread across all domain code",
+        "B": "Inside the adapter — the rest of the application never sees it",
+        "C": "In test files",
+        "D": "In configuration only"
+      },
+      "correct": "B",
+      "explanation": "Vendor detail lives inside the adapter. The rest of the application never sees it. The adapter is where ThirdPartyMailer, template IDs, API keys, and response shapes live. Domain code depends on your owned interface, not vendor details. (Traced to C4 and L07)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "What happens when a vendor updates their SDK and you have owned seams?",
+      "options": {
+        "A": "All tests break",
+        "B": "Only the adapter class changes; domain tests stay green because the seam they depend on has not moved",
+        "C": "Tests must be rewritten",
+        "D": "Code stops working"
+      },
+      "correct": "B",
+      "explanation": "With owned seams: when the vendor changes their SDK, only the adapter class changes. Domain tests stay green because the seam (your owned interface) has not moved. The adapter absorbs the change. (Traced to C4 and L07)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "Domain code directly imports and calls ThirdPartyMailer. Every test that touches this code must patch ThirdPartyMailer with exact call shapes. What is the problem?",
+      "options": {
+        "A": "No problem — this is standard practice",
+        "B": "Tight coupling — tests inherit vendor API surface; vendor SDK changes break tests even when domain behavior is unchanged",
+        "C": "Tests run too fast",
+        "D": "Not enough documentation"
+      },
+      "correct": "B",
+      "explanation": "Direct vendor imports create tight coupling. Tests inherit the vendor API surface, patch location complexity, and response object model. Each vendor change breaks tests even though domain behavior hasn't changed. Solution: introduce owned seam (adapter + dependency injection). (Traced to C4 and L07)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "You introduce a Notifier ABC with send_welcome(). Domain code receives notifier: Notifier via dependency injection. How do you test this?",
+      "options": {
+        "A": "Call the real mail provider",
+        "B": "Use create_autospec(Notifier, instance=True) to mock the owned interface — test says nothing about vendor SDK",
+        "C": "Skip testing",
+        "D": "Patch ThirdPartyMailer"
+      },
+      "correct": "B",
+      "explanation": "Mock the owned interface (Notifier) using create_autospec(Notifier, instance=True). Test asserts send_welcome() is called with correct args. Test says nothing about ThirdPartyMailer, templates, or API keys. Clean, vendor-independent test. (Traced to C4 and L07)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "A function constructs ThirdPartyMailer internally: provider = ThirdPartyMailer(api_key=...). How can tests control which mail provider is used?",
+      "options": {
+        "A": "Tests cannot control it without complex patching",
+        "B": "Refactor to dependency injection: function receives provider: Notifier parameter, tests pass in test double",
+        "C": "Environment variables only",
+        "D": "Mock all imports"
+      },
+      "correct": "B",
+      "explanation": "Internal construction makes tests lose control. Refactor to dependency injection: function receives provider: Notifier parameter. Tests pass in a test double (mock or fake). This keeps tests in control of what the code uses. (Traced to C4 and L07)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "owned-seams",
-        "adapter-pattern",
-        "dependency-injection",
-        "pytest-default",
-        "migration-strategy",
-        "boundary-targeting",
-        "service-adapter",
-        "persistence-boundary",
-        "transactional-test-isolation"
-      ]
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "question": "A vendor renames template_id to template in their SDK. 47 tests fail even though the application's business logic (send welcome message) hasn't changed. What is the root cause and solution?",
+      "options": {
+        "A": "Vendor is unreliable — switch vendors",
+        "B": "Tests are tightly coupled to vendor SDK details; solution: introduce owned Notifier interface + adapter so vendor changes only affect adapter, not domain tests",
+        "C": "Tests need better documentation",
+        "D": "This is unavoidable"
+      },
+      "correct": "B",
+      "explanation": "Tests tightly coupled to vendor SDK break when vendor changes shape. Solution: owned interface (Notifier ABC) + adapter. Domain code depends on Notifier, adapter translates to vendor SDK. When vendor changes, only adapter updates — domain tests stay green. (Traced to C4 and L07)"
     }
   ]
 }

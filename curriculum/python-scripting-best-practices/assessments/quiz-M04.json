@@ -2,199 +2,201 @@
   "id": "quiz-M04",
   "type": "module",
   "module": "M04",
-  "title": "Assessment: Resource Management and Configuration",
-  "generated": "2026-04-12",
+  "title": "Resource Management and Configuration — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "A script builds a file path using: `output_path = base_dir + '/' + subdir + '/' + filename`. What is wrong with this approach and how should it be fixed?",
-      "options": {
-        "A": "Nothing is wrong — string concatenation for paths is correct on Linux",
-        "B": "The separator '/' fails on Windows; fix by using os.path.sep dynamically",
-        "C": "String concatenation for paths is fragile (leading/trailing slashes, platform separators); fix by using `Path(base_dir) / subdir / filename`",
-        "D": "The path must use os.path.join() — pathlib is not part of the standard library"
-      },
-      "correct": "C",
-      "explanation": "String concatenation fails when base_dir has a trailing slash, or subdir has a leading slash, or on Windows. `pathlib.Path` with the `/` operator handles all cases correctly, is cross-platform, and is part of the standard library since Python 3.4. os.path.join() also works but is less readable than pathlib.",
+      "difficulty": "recall",
       "lesson_ref": "L07",
       "claim_ref": "C7",
-      "difficulty": "application",
-      "concepts": [
-        "pathlib",
-        "context-managers",
-        "script-structure"
-      ]
+      "question": "What is the recommended replacement for os.path in modern Python?",
+      "options": {
+        "A": "shutil",
+        "B": "pathlib.Path",
+        "C": "glob",
+        "D": "os.walk"
+      },
+      "correct": "B",
+      "explanation": "pathlib.Path is the object-oriented Path API that replaces os.path entirely. Available since Python 3.4+, documented as the baseline for all new Python code. Provides cross-platform path logic and rich method API. (Traced to C7 and L07)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "Code opens a file with `f = open(path)`, processes it, calls `f.close()`, and then raises an exception in the processing step. What happens to the file handle?",
-      "options": {
-        "A": "The file is closed automatically by Python's garbage collector immediately",
-        "B": "f.close() is never called — the exception propagates before it is reached, leaving the file handle open",
-        "C": "Python raises ResourceWarning automatically and closes the file",
-        "D": "The exception is swallowed by the file system and f.close() is called anyway"
-      },
-      "correct": "B",
-      "explanation": "If an exception is raised before f.close() is reached, the close() call is skipped and the file handle leaks until the garbage collector collects the object — which may be indefinitely in CPython with circular references. The `with` statement's __exit__ is guaranteed to run even when exceptions occur, making it the correct pattern.",
+      "difficulty": "recall",
       "lesson_ref": "L07",
       "claim_ref": "C8",
-      "difficulty": "comprehension",
-      "concepts": [
-        "pathlib",
-        "context-managers",
-        "script-structure"
-      ]
+      "question": "Why are context managers (with statements) mandatory for all resources?",
+      "options": {
+        "A": "They are faster",
+        "B": "They guarantee __exit__ runs even when exceptions occur, ensuring resource cleanup",
+        "C": "They are required by Python syntax",
+        "D": "They reduce memory usage"
+      },
+      "correct": "B",
+      "explanation": "The with statement guarantees __exit__ runs even when exceptions occur. Without it, resource cleanup (f.close(), cleanup, etc.) may not execute if an exception is raised. Mandated by PEP 8 and Google Style Guide. (Traced to C8 and L07)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "A script uses `tmp = tempfile.mktemp(suffix='.db')` to get a temporary file path. A colleague flags this as a security issue. Why?",
-      "options": {
-        "A": "mktemp() creates world-readable files by default",
-        "B": "mktemp() only returns a name — between the name being returned and the script creating the file, another process can create a file at the same path (TOCTOU race condition)",
-        "C": "mktemp() does not clean up automatically, so the file persists after the script exits",
-        "D": "Both B and C are security concerns with mktemp()"
-      },
-      "correct": "D",
-      "explanation": "mktemp() has two problems: 1) TOCTOU race condition between name generation and file creation (B), and 2) no automatic cleanup (C). Use `tempfile.NamedTemporaryFile()` (as a context manager) or `tempfile.TemporaryDirectory()` which create the resource atomically and clean up on __exit__.",
+      "difficulty": "recall",
       "lesson_ref": "L07",
       "claim_ref": "C8",
-      "difficulty": "analysis",
-      "concepts": [
-        "pathlib",
-        "context-managers",
-        "script-structure"
-      ]
+      "question": "Why is tempfile.mktemp() deprecated?",
+      "options": {
+        "A": "It is too slow",
+        "B": "It has a security race condition (TOCTOU) — another process could create a file at that path before you do",
+        "C": "It does not work on Windows",
+        "D": "It requires admin privileges"
+      },
+      "correct": "B",
+      "explanation": "tempfile.mktemp() has a TOCTOU (time-of-check-to-time-of-use) vulnerability: between generating the name and creating the file, another process could create a file at that path. Use TemporaryDirectory or NamedTemporaryFile context managers instead. (Traced to C8 and L07)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "A deployment engineer sets the environment variable `APP_HOST=prod.example.com`. The script also has a pyproject.toml with `[tool.myapp] host = 'staging.example.com'` and the CLI receives `--host localhost`. Which value wins?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "C7",
+      "question": "What are three fundamental problems with os.path that pathlib solves?",
       "options": {
-        "A": "staging.example.com (config file — last written wins)",
-        "B": "prod.example.com (environment variable — most secure source wins)",
-        "C": "localhost (CLI flag — highest priority in the four-tier stack)",
-        "D": "The script raises a conflict error when multiple sources provide the same key"
+        "A": "Speed, memory, compatibility",
+        "B": "No cross-platform path logic, no object model, silently accepts wrong types",
+        "C": "Syntax errors, runtime errors, type errors",
+        "D": "Size, complexity, documentation"
       },
-      "correct": "C",
-      "explanation": "The four-tier configuration priority stack from highest to lowest is: CLI > environment variables > config file > hardcoded defaults. CLI flags always win because they represent the user's explicit, per-run intent. The script must implement this ordering in code — it does not happen automatically.",
-      "lesson_ref": "L08",
-      "claim_ref": "C6",
-      "difficulty": "application",
-      "concepts": [
-        "config-layering",
-        "secrets-management",
-        "pathlib"
-      ]
+      "correct": "B",
+      "explanation": "os.path problems: (1) No cross-platform logic (manual separator handling), (2) No object model (collection of functions, not methods), (3) Silently accepts wrong types inconsistently. pathlib solves all three. (Traced to C7 and L07)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "A developer stores an API key in config.toml under `[secrets] api_key = 'sk-...'`. What is the primary risk?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "C7",
+      "question": "How do you join paths with pathlib?",
       "options": {
-        "A": "tomllib cannot parse string values containing hyphens",
-        "B": "The config.toml file may be committed to version control, exposing the secret permanently in git history",
-        "C": "Environment variables are more performant than file-based config",
-        "D": "TOML files are world-readable by default on Linux"
+        "A": "Path.join('dir', 'file')",
+        "B": "Path('dir') / 'file' using the / operator",
+        "C": "Path.concat('dir', 'file')",
+        "D": "Path('dir').append('file')"
       },
       "correct": "B",
-      "explanation": "Once a secret is committed to a git repository, it exists in the git history permanently — even if the file is later deleted and a new commit pushes an empty secret. Secrets belong in environment variables only. The risk is not file permissions (D) but version control exposure.",
-      "lesson_ref": "L08",
-      "claim_ref": "C6",
-      "difficulty": "comprehension",
-      "concepts": [
-        "config-layering",
-        "secrets-management",
-        "pathlib"
-      ]
+      "explanation": "pathlib uses the / operator for path joining: Path('dir') / 'file' produces the correct platform path automatically. More intuitive than os.path.join() and works cross-platform without manual separator handling. (Traced to C7 and L07)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "A script must create a directory `/data/reports/2026/` and write a file inside it, creating all intermediate directories if they do not exist. Which pathlib call is correct?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "C6",
+      "question": "What is the layered config priority recommended for Python scripts?",
       "options": {
-        "A": "Path('/data/reports/2026/').mkdir()",
-        "B": "Path('/data/reports/2026/').mkdir(parents=True, exist_ok=True)",
-        "C": "Path('/data/reports/2026/').makedirs()",
-        "D": "Path('/data/reports/2026/').create(recursive=True)"
+        "A": "File > CLI > env > default",
+        "B": "CLI > env > file > default (most explicit wins)",
+        "C": "Default > file > env > CLI",
+        "D": "All sources have equal priority"
       },
       "correct": "B",
-      "explanation": "`parents=True` creates all intermediate directories in the path. `exist_ok=True` suppresses the FileExistsError if the directory already exists. Without `parents=True`, mkdir() fails if parent directories don't exist. makedirs() and create() are not pathlib methods.",
-      "lesson_ref": "L07",
-      "claim_ref": "C7",
-      "difficulty": "recall",
-      "concepts": [
-        "pathlib",
-        "context-managers",
-        "script-structure"
-      ]
+      "explanation": "The layered config priority is: CLI arguments > environment variables > config file > defaults. Most explicit (CLI) wins. This allows runtime overrides without editing files. (Traced to C6 and L08)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Describe a scenario where tomllib is the better choice over configparser, and a scenario where configparser is the better choice. Justify each decision.",
-      "answer_key": {
-        "required_points": [
-          "tomllib better when: developer-facing config with nested structure, typed values (int/bool/datetime), read-only config that should not be modified at runtime",
-          "configparser better when: end-user editable config where INI simplicity is preferred, config that must be written back (configparser supports read/write), Python < 3.11 without wanting to add dependencies"
-        ],
-        "acceptable_variations": "May use different concrete scenarios as long as the reasoning maps to the characteristics of each format.",
-        "full_credit": "Two concrete scenarios with appropriate justification referencing format characteristics.",
-        "partial_credit": "Only one scenario, or scenarios without justification."
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L08",
       "claim_ref": "C6",
-      "difficulty": "application",
-      "concepts": [
-        "config-layering",
-        "secrets-management",
-        "pathlib"
-      ]
+      "question": "Where should secrets (API keys, passwords) be stored?",
+      "options": {
+        "A": "In source code for convenience",
+        "B": "In environment variables or secure files, NEVER in source code",
+        "C": "In comments",
+        "D": "In README files"
+      },
+      "correct": "B",
+      "explanation": "Secrets must be in environment variables (os.environ.get()) or secure files, NEVER hardcoded in source. Source code goes into version control and is visible to all developers. Use env vars or secure config files for secrets. (Traced to C6 and L08)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "A script currently uses `os.path.join(base, 'data', filename)`, `open(output_path, 'r')` for reading, and `os.makedirs(output_dir, exist_ok=True)`. Rewrite all three lines using pathlib, and identify one additional improvement over the original.",
-      "answer_key": {
-        "required_points": [
-          "`Path(base) / 'data' / filename` — path joining with / operator",
-          "`Path(output_path).read_text(encoding='utf-8')` — or `with Path(output_path).open() as f:`",
-          "`Path(output_dir).mkdir(parents=True, exist_ok=True)`",
-          "Additional improvement: explicit encoding parameter in read_text; cross-platform path handling; or IDE autocompletion/type safety"
-        ],
-        "acceptable_variations": "The third line may use `parents=True` or omit it if output_dir is a single level. read_text() vs open() context manager both valid.",
-        "full_credit": "All three correct pathlib rewrites plus one additional improvement identified.",
-        "partial_credit": "Two of three rewrites correct, or all three correct without additional improvement."
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L07",
-      "claim_ref": "C7",
-      "difficulty": "application",
-      "concepts": [
-        "pathlib",
-        "context-managers",
-        "script-structure"
-      ]
+      "claim_ref": "C8",
+      "question": "What happens to a temporary directory created with tempfile.TemporaryDirectory() when the with block exits?",
+      "options": {
+        "A": "Nothing — you must delete it manually",
+        "B": "The directory and all contents are automatically deleted, even if an exception was raised",
+        "C": "Only empty directories are deleted",
+        "D": "It persists for the session"
+      },
+      "correct": "B",
+      "explanation": "TemporaryDirectory is a context manager that automatically deletes the directory and all contents when the with block exits, even if an exception was raised. This is why it is safer than mktemp() — guaranteed cleanup. (Traced to C8 and L07)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "A colleague argues: 'Storing secrets in environment variables is no more secure than a .env file — if someone has access to the machine, they can read both.' Evaluate this argument. Where is it correct, where is it wrong, and what is the actual threat the env-var rule is designed to prevent?",
-      "guidance": "A strong response identifies that the .env-vs-env-var distinction is not primarily about machine access (the colleague has a point there) — it is about version control exposure. The actual threat is accidental git commit of .env files. Should also note that env vars are ephemerally set by deployment tooling (CI/CD, containers), not persisted to disk in production.",
-      "rubric": {
-        "A": "Acknowledges the colleague's valid point about local machine access, identifies version control as the primary threat, explains ephemeral env var injection in deployment, gives a concrete recommendation (e.g., .gitignore + secret manager for production)",
-        "B": "Identifies version control as the main threat but without engaging with the colleague's valid point",
-        "C": "Simply re-asserts that env vars are best practice without engaging with the specific argument"
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "claim_ref": "C7",
+      "question": "You need to read the text content of a file. What is the pathlib approach?",
+      "options": {
+        "A": "open(path, 'r').read()",
+        "B": "path.read_text(encoding='utf-8')",
+        "C": "with open(path) as f: return f.read()",
+        "D": "Path.load(path)"
       },
+      "correct": "B",
+      "explanation": "pathlib.Path provides read_text(encoding='utf-8') for simple text reads — no open() needed. For more complex cases (large files, streaming), use context manager: with path.open() as f:. But for simple cases, read_text() is idiomatic. (Traced to C7 and L07)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L07",
+      "claim_ref": "C8",
+      "question": "You open a file, call process(f), and then f.close(). If process() raises an exception, what happens?",
+      "options": {
+        "A": "f.close() executes normally",
+        "B": "f.close() never executes — resource leak",
+        "C": "Python automatically closes f",
+        "D": "The exception is silently caught"
+      },
+      "correct": "B",
+      "explanation": "Without a context manager, if process() raises, f.close() never executes — resource leak. This is why context managers are mandatory: `with open(...) as f: process(f)` guarantees f is closed even if process() raises. (Traced to C8 and L07)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
       "lesson_ref": "L08",
+      "claim_ref": "C6",
+      "question": "A script needs a database password. The developer hardcodes it: PASSWORD = 'secret123'. What is the correct approach?",
+      "options": {
+        "A": "Hardcoding is fine if the repo is private",
+        "B": "Use os.environ.get('DB_PASSWORD') to read from environment variables",
+        "C": "Store in a comment instead",
+        "D": "Encrypt the string in source"
+      },
+      "correct": "B",
+      "explanation": "Secrets must NEVER be hardcoded in source. Use os.environ.get('DB_PASSWORD') to read from environment variables. Source code goes into version control and is visible to all developers. Environment variables keep secrets out of source. (Traced to C6 and L08)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "config-layering",
-        "secrets-management",
-        "pathlib"
-      ]
+      "lesson_ref": "L07",
+      "claim_ref": "C8",
+      "question": "A script creates temporary files with mktemp(), runs a long computation, and then deletes the files. Another process occasionally gets 'file already exists' errors. What is the root cause and solution?",
+      "options": {
+        "A": "Network latency — no solution",
+        "B": "mktemp() has a TOCTOU race condition; use TemporaryDirectory context manager for guaranteed unique paths and automatic cleanup",
+        "C": "The other process is buggy",
+        "D": "Temporary files cannot be used in concurrent environments"
+      },
+      "correct": "B",
+      "explanation": "mktemp() race condition: between generating the name and creating the file, another process can create a file at that path. TemporaryDirectory or NamedTemporaryFile context managers create unique paths atomically and guarantee cleanup. (Traced to C8 and L07)"
     }
   ]
 }

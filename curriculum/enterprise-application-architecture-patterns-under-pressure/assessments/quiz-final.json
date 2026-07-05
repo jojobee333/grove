@@ -1,0 +1,458 @@
+{
+  "id": "quiz-final",
+  "type": "final",
+  "module": "final",
+  "title": "Enterprise Application Architecture Patterns Under Pressure — Final Assessment",
+  "generated": "2026-06-23",
+  "passing_score": 75,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What makes a design pattern useful rather than decorative?",
+      "options": {
+        "A": "It appears in a famous book",
+        "B": "It addresses a recurring design pressure that makes naive code too costly to change, coordinate, or extend",
+        "C": "It uses many classes and interfaces",
+        "D": "It follows object-oriented principles"
+      },
+      "correct": "B",
+      "explanation": "Patterns become useful when recurring design pressures (coupling, volatility, coordination, boundary mismatch) make simple designs too costly. They are pressure-responses, not catalog items. (C1, L01)"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "question": "A developer notices that changing the email provider requires editing 15 different classes across the codebase. What is the design pressure, and what should be diagnosed before adding a pattern?",
+      "options": {
+        "A": "Coupling pressure; diagnose whether the change frequency justifies the indirection cost",
+        "B": "Performance pressure; optimize the email calls first",
+        "C": "Testing pressure; add more unit tests",
+        "D": "Documentation pressure; write better comments"
+      },
+      "correct": "A",
+      "explanation": "This is coupling pressure — the email provider concern is scattered. Before adding a pattern, diagnose if the change frequency is real enough to justify indirection. Speculative patterns add cost without benefit. (C1, L02)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L03",
+      "claim_ref": "C1,C6",
+      "question": "A team says 'we use Repository, Service Layer, and Factory everywhere for consistency.' What pattern principle are they violating?",
+      "options": {
+        "A": "Patterns should be applied as a language of related moves addressing distinct pressures, not as a checklist for uniformity",
+        "B": "They need more patterns for completeness",
+        "C": "They should use Singleton instead",
+        "D": "Consistency is the highest design value"
+      },
+      "correct": "A",
+      "explanation": "Pattern languages work by assigning different patterns to different pressures in context, not by maximizing pattern count or enforcing uniformity. 'Consistency' without pressure justification leads to ceremonial complexity. (C1, C6, L03)"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "question": "A class currently does `self.sender = EmailSender()` in `__init__`. Tests need a fake sender, and production needs different senders for different environments. What should change?",
+      "options": {
+        "A": "Add a global config singleton",
+        "B": "Use dependency injection: accept the sender as a constructor parameter so the construction site decides which implementation",
+        "C": "Add environment checks inside the class",
+        "D": "Use a service locator to hide the dependency"
+      },
+      "correct": "B",
+      "explanation": "Dependency injection solves construction coupling. Pass the sender as a parameter so the class doesn't decide which concrete implementation to build — the construction site makes that decision, enabling test fakes and environment variation. (C2, L04)"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "question": "How does the Plugin pattern centralize runtime variability?",
+      "options": {
+        "A": "By scattering conditionals across modules",
+        "B": "By defining an extension boundary where new behaviors can be added without editing the core, replacing scattered environment-specific branches",
+        "C": "By hardcoding all possible variants",
+        "D": "By using inheritance for every variant"
+      },
+      "correct": "B",
+      "explanation": "Plugin defines an extension boundary so new behaviors can be added without editing the core logic. This centralizes runtime variability instead of scattering `if env ==` checks throughout the code. (C2, L05)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "question": "A legacy system uses Prototype-style cloning to create new game entities from templates. A modern refactor is planned. When is it justified to keep Prototype?",
+      "options": {
+        "A": "Always keep it for backward compatibility",
+        "B": "Only if stateful variant construction is genuinely costly and language features don't provide a cleaner alternative (e.g., dataclass copy or factory methods)",
+        "C": "Never — Prototype is always obsolete",
+        "D": "When you want to follow the GoF catalog exactly"
+      },
+      "correct": "B",
+      "explanation": "Prototype earns its keep when cloning complex stateful objects is cheaper than full reconstruction and when the language doesn't offer cleaner alternatives (Python dataclasses with replace(), factory methods). Otherwise, it's often form without substance. (C2, L06, Contradiction 2)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L07",
+      "claim_ref": "C3,C5",
+      "question": "Registry centralizes lookup convenience. What is the hidden cost, and when does it become problematic?",
+      "options": {
+        "A": "No hidden cost — registries are always beneficial",
+        "B": "Registry hides dependencies at call sites, widening the dependency web silently; problematic when dependency visibility becomes important for testing and reasoning",
+        "C": "Registries are too slow",
+        "D": "They require too much configuration"
+      },
+      "correct": "B",
+      "explanation": "Registry offers ambient access convenience but hides dependencies — callers don't declare what they need. This can quietly widen coupling. The cost becomes real when visibility and testability matter more than convenience. (C3, C5, L07)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L08",
+      "claim_ref": "C3,C5",
+      "question": "Why is Service Locator described as 'a legitimate tool with sharp edges'?",
+      "options": {
+        "A": "It's always wrong and should never be used",
+        "B": "It solves configuration isolation in certain environments (plugins, frameworks) but hides dependencies and makes testing harder, so it's easy to misuse",
+        "C": "It's too complex to implement",
+        "D": "It requires special language support"
+      },
+      "correct": "B",
+      "explanation": "Service Locator is useful in plugin systems and frameworks where injection is impractical, but it hides dependencies from the call signature, making them invisible to callers and harder to test. Easy to overuse. (C3, C5, L08, Contradiction 1)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "question": "What is the most common misuse of Singleton?",
+      "options": {
+        "A": "Using it for logging",
+        "B": "Using it as ambient global access rather than for enforcing true single-instance constraints",
+        "C": "Using it in multithreaded code",
+        "D": "Using it with databases"
+      },
+      "correct": "B",
+      "explanation": "Singleton is commonly abused as a way to provide global access convenience rather than to enforce a genuine single-instance constraint. That degrades into hidden global state coupling. (C5, L09)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "question": "A Service Layer method orchestrates a multi-step checkout process. Where should the business rule 'customers with negative balance cannot place orders' live?",
+      "options": {
+        "A": "In the Service Layer alongside the orchestration logic",
+        "B": "In the Domain Model (Customer or Order class), so the Service Layer calls domain rules without duplicating them",
+        "C": "In the controller",
+        "D": "In the database as a stored procedure"
+      },
+      "correct": "B",
+      "explanation": "Service Layer orchestrates application workflows but should not own business rules. The rule 'negative balance blocks orders' belongs in the Domain Model where it can be tested and reused. Service Layer calls it, doesn't duplicate it. (C3, L10)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "question": "A codebase has 30 `if user is None: return default_user` checks scattered across modules. What pattern localizes this edge case?",
+      "options": {
+        "A": "Factory",
+        "B": "Special Case (Null Object) — replace None with a polymorphic default-behavior object",
+        "C": "Singleton",
+        "D": "Observer"
+      },
+      "correct": "B",
+      "explanation": "Special Case (Null Object) replaces repeated null/sentinel checks with a polymorphic object that provides default behavior. Localizes edge-case handling instead of scattering conditionals. (C3, L11)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
+      "claim_ref": "C3",
+      "question": "How should you choose between Service Layer, Special Case, Repository, and Registry for a boundary problem?",
+      "options": {
+        "A": "Always use all four for completeness",
+        "B": "Match the specific boundary mismatch to the pattern: orchestration → Service Layer, edge cases → Special Case, query centralization → Repository, lookup convenience → Registry",
+        "C": "Pick the one with the most documentation",
+        "D": "Use whichever the framework provides"
+      },
+      "correct": "B",
+      "explanation": "Structural patterns address different boundary pressures. Service Layer for orchestration, Special Case for edge-case localization, Repository for query abstraction, Registry for lookup. Match the pressure, don't stack speculatively. (C3, L12)"
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L13",
+      "claim_ref": "C3,C6",
+      "question": "Why does Data Mapper isolate the domain from relational models?",
+      "options": {
+        "A": "To make the database faster",
+        "B": "To prevent object-relational impedance mismatch from leaking into domain logic, keeping domain objects ignorant of persistence",
+        "C": "To eliminate SQL entirely",
+        "D": "To make testing unnecessary"
+      },
+      "correct": "B",
+      "explanation": "Data Mapper handles translation between object and relational models so domain classes don't know about tables, foreign keys, or SQL. This isolates the object-relational mismatch at a boundary. (C3, C6, L13)"
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L14",
+      "claim_ref": "C3,C6",
+      "question": "What pressure does Repository address that Data Mapper does not?",
+      "options": {
+        "A": "Repository handles query logic duplication and scattering; Data Mapper handles object-relational translation",
+        "B": "Repository replaces Data Mapper entirely",
+        "C": "Repository handles writes, Data Mapper handles reads",
+        "D": "They solve the same problem"
+      },
+      "correct": "A",
+      "explanation": "Repository centralizes query logic ('find all orders matching X') so it's not duplicated across services. Data Mapper translates objects to rows. Complementary patterns addressing different persistence pressures. (C3, C6, L14)"
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L15",
+      "claim_ref": "C4,C6",
+      "question": "Without Unit of Work, a developer writes `order_repo.save(order)` and `customer_repo.save(customer)` in separate calls. What coordination problem can arise?",
+      "options": {
+        "A": "None — separate saves are always safe",
+        "B": "Partial writes if one save fails, breaking transactional atomicity; Unit of Work coordinates writeback and transaction scope",
+        "C": "Performance degradation only",
+        "D": "Too many database connections"
+      },
+      "correct": "B",
+      "explanation": "Unit of Work tracks all modified objects and commits them atomically in one transaction. Without it, partial writes can leave inconsistent state if one save fails. (C4, C6, L15)"
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "question": "A text editor needs full undo/redo support for all editing actions. Which pattern turns actions into replayable, reversible objects?",
+      "options": {
+        "A": "Observer",
+        "B": "State",
+        "C": "Command — reifies actions as first-class objects that can be queued, logged, undone, and replayed",
+        "D": "Strategy"
+      },
+      "correct": "C",
+      "explanation": "Command reifies actions (insert text, delete line) into objects with execute() and undo() methods. This enables undo/redo, macro recording, and deferred execution. (C4, L16)"
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L17",
+      "claim_ref": "C4",
+      "question": "Observer enables decoupled notification across subsystems. What is the clarity cost?",
+      "options": {
+        "A": "No cost — Observer is always clearer",
+        "B": "Observer hides control flow, making it harder to trace who gets notified, in what order, and how failures propagate",
+        "C": "Observer is too slow",
+        "D": "Observer requires special language support"
+      },
+      "correct": "B",
+      "explanation": "Observer trades directness for decoupling. Notifications fan out invisibly — control flow is implicit, order is unclear, and failure propagation becomes harder to reason about. (C4, L17)"
+    },
+    {
+      "id": "Q18",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L18",
+      "claim_ref": "C4",
+      "question": "When does State pattern earn its indirection cost?",
+      "options": {
+        "A": "Always — State is always better than conditionals",
+        "B": "When behavior changes based on state are complex enough that condition-heavy code becomes unmanageable, and making state transitions explicit adds clarity",
+        "C": "Never — conditionals are always simpler",
+        "D": "Only in game development"
+      },
+      "correct": "B",
+      "explanation": "State pattern is justified when state-dependent behavior sprawls into nested conditionals and making state transitions explicit (via state objects) improves reasoning. For simple cases, a few `if` statements are clearer. (C4, L18)"
+    },
+    {
+      "id": "Q19",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L19",
+      "claim_ref": "C5",
+      "question": "When is Transaction Script a legitimate pattern choice?",
+      "options": {
+        "A": "Never — it's an anti-pattern",
+        "B": "When workflow complexity is modest and a procedural approach is simpler than richer domain modeling",
+        "C": "Only in legacy systems",
+        "D": "When you don't know Domain Model"
+      },
+      "correct": "B",
+      "explanation": "Transaction Script is simple procedural workflow logic. It's legitimate when business rules are thin, relationships are minimal, and domain modeling would add unnecessary indirection. Simple problems deserve simple solutions. (C5, L19, Contradiction 3)"
+    },
+    {
+      "id": "Q20",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L20",
+      "claim_ref": "C6",
+      "question": "What makes Domain Model valuable compared to Transaction Script?",
+      "options": {
+        "A": "It uses more classes",
+        "B": "It centralizes business rules, relationships, and stateful interactions in behavior-rich objects when complexity justifies the modeling cost",
+        "C": "It's always faster",
+        "D": "It follows enterprise best practices"
+      },
+      "correct": "B",
+      "explanation": "Domain Model becomes valuable when business rules are dense, relationships are complex, and stateful behavior benefits from encapsulation. For simple CRUD, Transaction Script may be cleaner. (C6, L20, Contradiction 3)"
+    },
+    {
+      "id": "Q21",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "question": "A system has rich domain objects (Customer, Order, Invoice) but all business logic lives in service methods. What anti-pattern is present?",
+      "options": {
+        "A": "Transaction Script",
+        "B": "Anemic Domain Model — domain objects are data containers without behavior, service layer does all the work",
+        "C": "God Object",
+        "D": "Singleton abuse"
+      },
+      "correct": "B",
+      "explanation": "Anemic Domain Model preserves the object shell (classes, properties) but pushes all behavior into services. You get the ceremony of domain modeling without the benefit of encapsulation. (C5, L21, Contradiction 3)"
+    },
+    {
+      "id": "Q22",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L22",
+      "claim_ref": "C5",
+      "question": "A developer adds a Factory and Strategy pattern to a 50-line script 'in case we need flexibility later.' What principle are they violating?",
+      "options": {
+        "A": "Open/Closed Principle",
+        "B": "YAGNI and avoidance of premature indirection — abstractions must pay rent by solving present cost, not hypothetical futures",
+        "C": "Single Responsibility Principle",
+        "D": "Dependency Inversion Principle"
+      },
+      "correct": "B",
+      "explanation": "This is premature indirection. Abstractions add complexity cost and must solve an actual present problem. 'In case we need it' is speculative. YAGNI: grow into patterns when pressure is real. (C5, L22)"
+    },
+    {
+      "id": "Q23",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L23",
+      "claim_ref": "C5",
+      "question": "What are the trade-offs between Dependency Injection, Service Locator, and Explicit Passing?",
+      "options": {
+        "A": "DI is always best",
+        "B": "DI: visible dependencies, testable; Service Locator: useful in plugin/framework contexts but hides dependencies; Explicit Passing: clearest but can create long parameter lists",
+        "C": "Service Locator is always wrong",
+        "D": "No meaningful differences"
+      },
+      "correct": "B",
+      "explanation": "DI makes dependencies explicit and testable. Service Locator hides dependencies but is useful in plugin systems. Explicit passing is clearest for simple cases but gets noisy at scale. Context decides. (C5, L23, Contradiction 1)"
+    },
+    {
+      "id": "Q24",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L24",
+      "claim_ref": "C5",
+      "question": "Why do some classic pattern implementations age badly while the underlying problem remains?",
+      "options": {
+        "A": "The problems were never real",
+        "B": "Language evolution provides cleaner solutions (closures, first-class functions, default parameters) that replace verbose class-based forms while addressing the same pressure",
+        "C": "Patterns are inherently flawed",
+        "D": "Modern developers are smarter"
+      },
+      "correct": "B",
+      "explanation": "Many GoF patterns were workarounds for missing language features (closures, first-class functions). Modern languages provide cleaner solutions, but the underlying force (e.g., command-like deferrability) remains. (C5, L24, Contradiction 2)"
+    },
+    {
+      "id": "Q25",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L25",
+      "claim_ref": "C6",
+      "question": "In a well-composed enterprise stack, what is each layer's distinct pressure? Service Layer, Domain Model, Data Mapper, Repository, Unit of Work.",
+      "options": {
+        "A": "All handle persistence",
+        "B": "Service Layer: orchestration; Domain Model: business rules; Data Mapper: object-relational translation; Repository: query abstraction; Unit of Work: transactional writeback coordination",
+        "C": "They all do the same thing with different names",
+        "D": "Service Layer does everything"
+      },
+      "correct": "B",
+      "explanation": "Coherent composition assigns each pattern a distinct responsibility: orchestration, rules, translation, querying, transaction scope. No overlap, no duplication. Each owns one pressure. (C6, L25)"
+    },
+    {
+      "id": "Q26",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L26",
+      "claim_ref": "C6",
+      "question": "How do Command, Observer, and State compose in an interactive editor?",
+      "options": {
+        "A": "They compete and shouldn't be combined",
+        "B": "Command for actions (edit operations), Observer for UI synchronization (view updates), State for mode transitions (insert vs select), each addressing different coordination needs",
+        "C": "Use only one pattern",
+        "D": "They're redundant"
+      },
+      "correct": "B",
+      "explanation": "In editors, Command handles undo/redo actions, Observer synchronizes views, State manages editing modes. Each addresses a distinct coordination pressure without overlap. (C6, L26)"
+    },
+    {
+      "id": "Q27",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L27",
+      "claim_ref": "C6",
+      "question": "What is the guidance for refactoring from naive design to a pattern stack?",
+      "options": {
+        "A": "Add all patterns upfront",
+        "B": "Accumulate patterns only when a concrete pressure appears — start simple, add Repository when queries duplicate, add Unit of Work when transactions sprawl, etc.",
+        "C": "Never refactor",
+        "D": "Use the most complex design from day one"
+      },
+      "correct": "B",
+      "explanation": "Start with the simplest design. Add each pattern when its specific pressure becomes real: query duplication → Repository, transaction coordination → Unit of Work. Grow the stack responsively, not speculatively. (C6, L27)"
+    },
+    {
+      "id": "Q28",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L28",
+      "claim_ref": "G005,G006,G007",
+      "question": "What are the main limits of the design patterns research base covered in this course?",
+      "options": {
+        "A": "No limits — the research is complete",
+        "B": "Missing GoF excerpts limit direct pattern coverage, context-dependent indirection thresholds are under-specified, and editor case studies are thinner than enterprise examples",
+        "C": "The research is entirely unreliable",
+        "D": "Only one source was used"
+      },
+      "correct": "B",
+      "explanation": "The research has real limits: some GoF patterns lack direct coverage, thresholds for when indirection pays off are context-dependent and not fully quantified, and editor patterns have fewer detailed case studies than enterprise patterns. Honest limits calibrate confidence. (G005, G006, G007, L28)"
+    }
+  ]
+}

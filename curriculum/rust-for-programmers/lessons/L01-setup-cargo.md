@@ -44,7 +44,7 @@ hello_world/
 The default `src/main.rs`:
 ```rust
 fn main() {
-    println!("Hello, world!");
+    println!("Hello, world!");  // ← println! is a macro (code generator), not a function
 }
 ```
 
@@ -68,7 +68,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-# add crates here
+# add crates (Rust packages/libraries) here
 ```
 
 **cargo commands you'll use daily:**

@@ -1,138 +1,202 @@
 {
-  "course": "options-automation",
+  "id": "quiz-M03",
+  "type": "module",
   "module": "M03",
-  "title": "Position Management and Risk",
-  "type": "quiz",
+  "title": "Position Management and Risk — Module Quiz",
+  "generated": "2026-06-18",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q-A-M03-01",
+      "id": "Q01",
       "type": "mcq",
-      "question": "Your automated position tracker records a short iron condor entered for $2.50 credit. The current MTM value of all four legs combined is $1.25. What is the unrealized P&L?",
-      "options": [
-        "−$1.25 (loss)",
-        "+$1.25 (profit)",
-        "+$2.50 (profit)",
-        "−$2.50 (loss)"
-      ],
-      "answer": "+$1.25 (profit)",
-      "explanation": "Unrealized P&L for a short position = credit received − current MTM cost to close = $2.50 − $1.25 = +$1.25. The position has decayed 50% in value, which is a standard profit target trigger for iron condors.",
-      "difficulty": "application",
+      "difficulty": "recall",
       "lesson_ref": "L07",
-      "concepts": [
-        "position-register",
-        "pnl-tracking",
-        "mark-to-market",
-        "position-polling",
-        "broker-api",
-        "multi-leg-order"
-      ]
+      "claim_ref": "CA07",
+      "question": "What is a position register in an automated options system?",
+      "options": {
+        "A": "A log file of all executed trades",
+        "B": "A data structure that tracks every open position with identity, entry data, current data, and P&L",
+        "C": "A database of closed trades for tax reporting",
+        "D": "A broker API endpoint for fetching account status"
+      },
+      "correct": "B",
+      "explanation": "A position register tracks every open position with: identity (contract, size, entry date), entry data (entry credit/debit, entry Greeks), current data (mark-to-market, current Greeks, DTE), and unrealized P&L. Without this register, your system is flying blind. (Traced to CA07 and L07)"
     },
     {
-      "id": "Q-A-M03-02",
+      "id": "Q02",
       "type": "mcq",
-      "question": "Which of the following is a 'hard stop' condition that should override ALL other logic in an automated risk manager?",
-      "options": [
-        "The underlying has moved 1% against the short strike",
-        "The position has lost 200% of the credit received (max loss reached)",
-        "DTE has dropped to 21 days",
-        "IV rank has fallen below 30"
-      ],
-      "answer": "The position has lost 200% of the credit received (max loss reached)",
-      "explanation": "A hard stop is an unconditional close trigger. Losing 200% of credit (the typical max loss rule) means the spread has moved significantly against you and further holding risks more. DTE of 21 and IV changes are management considerations, not unconditional stops.",
+      "difficulty": "recall",
+      "lesson_ref": "L08",
+      "claim_ref": "CA08",
+      "question": "What are the three risk layers every automated options system needs?",
+      "options": {
+        "A": "API key security, trade logging, error handling",
+        "B": "Position sizing, per-position stop loss, portfolio-level limits",
+        "C": "Entry signal, exit signal, risk calculator",
+        "D": "Account authentication, order validation, fill confirmation"
+      },
+      "correct": "B",
+      "explanation": "The three risk layers are: position sizing (how much capital per trade), per-position stop loss (when to close a losing trade), and portfolio-level limits (maximum aggregate exposure). Risk management is not optional — it is the difference between a system that survives and one that blows up. (Traced to CA08 and L08)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L08",
+      "claim_ref": "CA08",
+      "question": "The most common position sizing method for options is which of the following?",
+      "options": {
+        "A": "Fixed dollar amount per trade",
+        "B": "Percent of capital per max loss",
+        "C": "Equal number of contracts for every trade",
+        "D": "Based on win rate percentage"
+      },
+      "correct": "B",
+      "explanation": "Percent of capital per max loss is the standard method: calculate max loss per contract, determine dollar risk allowed (e.g., 2% of account), then divide to get contract quantity. This ensures consistent risk across all trades. (Traced to CA08 and L08)"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "CA07",
+      "question": "How often should an automated system update its position register during market hours?",
+      "options": {
+        "A": "Once per day at market close",
+        "B": "Every 1-5 minutes by polling the broker API",
+        "C": "Only when a new trade is executed",
+        "D": "Once per hour"
+      },
+      "correct": "B",
+      "explanation": "The position register is updated by polling the broker API at regular intervals — typically every 1-5 minutes during market hours. This keeps mark-to-market values, current Greeks, and P&L current so the system can make informed exit decisions. (Traced to CA07 and L07)"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L07",
+      "claim_ref": "CA07",
+      "question": "For an iron condor position, how is unrealized P&L calculated?",
+      "options": {
+        "A": "Current price minus entry price",
+        "B": "Entry net credit minus current net value (what you would pay to close)",
+        "C": "Sum of all leg deltas times underlying price change",
+        "D": "Entry theta multiplied by days held"
+      },
+      "correct": "B",
+      "explanation": "Unrealized P&L = entry net credit - current net value. For an iron condor you sold for $2.20 credit, if the current net value is $1.50 (what you would pay to close all legs), your unrealized P&L is $2.20 - $1.50 = $0.70 gain per share. (Traced to CA07 and L07 Position class)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
       "difficulty": "comprehension",
       "lesson_ref": "L08",
-      "concepts": [
-        "position-sizing",
-        "max-loss-rule",
-        "stop-conditions",
-        "portfolio-limits",
-        "kelly-criterion",
-        "pnl-tracking",
-        "defined-risk"
-      ]
+      "claim_ref": "CA08",
+      "question": "Why is risking 2% of capital per trade considered a conservative position sizing approach?",
+      "options": {
+        "A": "It guarantees profitability",
+        "B": "It allows the system to survive many consecutive losses without depleting capital",
+        "C": "It maximizes position size for better returns",
+        "D": "It is the minimum required by brokers"
+      },
+      "correct": "B",
+      "explanation": "Like the poker tournament example: betting a small, defined fraction of your stack on each hand lets you survive long enough for your edge to play out. Risking 2% means you can survive 50 consecutive max-loss trades before account depletion. (Traced to CA08 and L08)"
     },
     {
-      "id": "Q-A-M03-03",
+      "id": "Q07",
       "type": "mcq",
-      "question": "Your portfolio has 5 open iron condors. You calculate portfolio delta = +0.45 per $10K notional, exceeding your +0.30 limit. What is the appropriate automated response?",
-      "options": [
-        "Close all positions immediately",
-        "Do nothing — delta will naturally return to zero at expiration",
-        "Add a delta-reducing hedge (e.g. small long put position) or close the most delta-offending position",
-        "Open more iron condors on different underlyings to average out the delta"
-      ],
-      "answer": "Add a delta-reducing hedge (e.g. small long put position) or close the most delta-offending position",
-      "explanation": "When portfolio delta exceeds the configured limit, the system should reduce directional exposure. The least disruptive approach is a small hedge (e.g. buying a cheap put). Alternatively, close the position contributing the most delta. Opening more positions adds more risk, not less.",
-      "difficulty": "application",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "CA08",
+      "question": "For an iron condor, what is the maximum loss per contract?",
+      "options": {
+        "A": "The credit received",
+        "B": "The width of the spread minus the credit received, multiplied by 100",
+        "C": "Unlimited",
+        "D": "The strike price times 100"
+      },
+      "correct": "B",
+      "explanation": "Max loss = (spread width - credit received) × 100. For a $5-wide iron condor that collected $2.20 credit: max loss = ($5.00 - $2.20) × 100 = $280 per contract. This is the value used for position sizing. (Traced to CA08 and L08 example)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L09",
-      "concepts": [
-        "portfolio-delta",
-        "portfolio-vega",
-        "greek-aggregation",
-        "delta-neutrality",
-        "greek-limits",
-        "delta",
-        "gamma",
-        "vega",
-        "theta",
-        "position-register"
-      ]
+      "claim_ref": "CA09",
+      "question": "What is delta hedging in an automated options system?",
+      "options": {
+        "A": "Only trading delta-neutral strategies like iron condors",
+        "B": "Adjusting position size based on delta",
+        "C": "Buying or selling shares of the underlying to offset the directional risk of your options position",
+        "D": "Closing positions when delta exceeds a threshold"
+      },
+      "correct": "C",
+      "explanation": "Delta hedging means buying or selling shares to offset directional exposure. If your portfolio delta is +200 (bullish), you would sell 200 shares to neutralize. This keeps your position delta-neutral regardless of directional moves. (Traced to CA09 and L09)"
     },
     {
-      "id": "Q-A-M03-04",
+      "id": "Q09",
       "type": "mcq",
-      "question": "You are sizing a new iron condor position. Your portfolio is $50K, maximum per-trade risk is 2%, and the max loss per contract is $350. How many contracts should your system open?",
-      "options": [
-        "1 contract",
-        "2 contracts",
-        "7 contracts",
-        "14 contracts"
-      ],
-      "answer": "2 contracts",
-      "explanation": "Max capital at risk per trade = 2% × $50K = $1,000. Max loss per contract = $350. Max contracts = floor($1,000 / $350) = 2.86 → round down to 2. Never round up — that would exceed the risk limit.",
       "difficulty": "application",
       "lesson_ref": "L08",
-      "concepts": [
-        "position-sizing",
-        "max-loss-rule",
-        "stop-conditions",
-        "portfolio-limits",
-        "kelly-criterion",
-        "pnl-tracking",
-        "defined-risk"
-      ]
+      "claim_ref": "CA08",
+      "question": "Account value is $50,000. You want to risk 2% per trade. A $5-wide iron condor collected $2.20 credit. How many contracts should you trade?",
+      "options": {
+        "A": "1 contract",
+        "B": "3 contracts",
+        "C": "5 contracts",
+        "D": "10 contracts"
+      },
+      "correct": "B",
+      "explanation": "Max loss per contract = ($5.00 - $2.20) × 100 = $280. Risk budget = $50,000 × 0.02 = $1,000. Contracts = $1,000 / $280 = 3.57, rounded down to 3 contracts. This ensures you risk no more than 2% on the trade. (Traced to CA08 and L08 formula)"
     },
     {
-      "id": "Q-A-M03-05",
-      "type": "short_answer",
-      "question": "Describe the data structure of a position register entry for a short iron condor. Include at minimum: the fields needed for P&L tracking, Greeks monitoring, and the exit condition check.",
-      "answer_key": "Minimum fields: position_id, underlying, entry_date, expiration_date, dte_at_entry, legs: [{side: 'short'|'long', type: 'call'|'put', strike, fill_price}], net_credit_received, current_mtm, unrealized_pnl, portfolio_delta_contribution, portfolio_theta_contribution, status: 'open'|'closed', close_trigger (profit_target|stop_loss|dte_exit|manual). The exit condition check needs: (unrealized_pnl >= net_credit_received * 0.50) → profit target; (unrealized_pnl <= -net_credit_received * 2.00) → stop loss; (current_dte <= 7) → DTE exit.",
-      "difficulty": "synthesis",
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
       "lesson_ref": "L07",
-      "concepts": [
-        "position-register",
-        "pnl-tracking",
-        "mark-to-market",
-        "position-polling",
-        "broker-api",
-        "multi-leg-order"
-      ]
+      "claim_ref": "CA07",
+      "question": "You entered an iron condor for $2.20 credit. The current market value to close is $3.00. What is your unrealized P&L per share?",
+      "options": {
+        "A": "+$0.80 gain",
+        "B": "-$0.80 loss",
+        "C": "+$3.00 gain",
+        "D": "-$2.20 loss"
+      },
+      "correct": "B",
+      "explanation": "Unrealized P&L = entry credit - current value = $2.20 - $3.00 = -$0.80 loss per share (or -$80 per contract). The position has moved against you — it now costs more to close than you collected at entry. (Traced to CA07 and L07 P&L calculation)"
     },
     {
-      "id": "Q-M03-SR-06",
-      "type": "short_answer",
-      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "systematic-trading",
-        "automation-advantages",
-        "discretionary-vs-systematic",
-        "broker-api",
-        "market-data-feed",
-        "rest-api",
-        "authentication",
-        "rate-limits"
-      ]
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "CA09",
+      "question": "Your automated rolling rule is: roll when DTE ≤ 7 AND unrealized P&L > 50% of max credit. DTE is 6, P&L is +$110, max credit was $220. Should it roll?",
+      "options": {
+        "A": "Yes — both conditions are met",
+        "B": "No — DTE threshold not met",
+        "C": "No — P&L threshold not met",
+        "D": "Yes — DTE threshold met, P&L threshold does not matter"
+      },
+      "correct": "A",
+      "explanation": "DTE = 6 ≤ 7 ✓. P&L = $110 / $220 = 50% ✓. Both conditions are true simultaneously, so the system triggers the roll. This captures most of the profit and avoids late-cycle risk. (Traced to CA09 and L09)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L08",
+      "claim_ref": "CA08",
+      "question": "A trader calculates position size to risk 5% per trade. After 5 consecutive max losses, what percentage of the original account remains?",
+      "options": {
+        "A": "75%",
+        "B": "77.4%",
+        "C": "70%",
+        "D": "80%"
+      },
+      "correct": "B",
+      "explanation": "After each 5% loss, the account is multiplied by 0.95. After 5 losses: 0.95^5 = 0.7738 = 77.4% remaining. This shows why conservative sizing (2% or less) is critical — 5% per trade depletes capital rapidly in a losing streak. (Traced to CA08 and L08)"
     }
   ]
 }

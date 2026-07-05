@@ -1,134 +1,202 @@
 {
-  "course": "options-strategies",
+  "id": "quiz-M04",
+  "type": "module",
   "module": "M04",
-  "title": "Volatility Strategies and Strategy Automation Hooks",
-  "type": "quiz",
+  "title": "Volatility Strategies and Automation Hooks — Module Quiz",
+  "generated": "2026-06-18",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q-S-M04-01",
+      "id": "Q01",
       "type": "mcq",
-      "question": "Starbucks (SBUX) is at $52. You buy the $52 straddle for $4.85 total premium (call + put). What are the two breakeven prices at expiration?",
-      "options": [
-        "$47.15 and $56.85",
-        "$52.00 and $56.85",
-        "$47.15 and $52.00",
-        "$48.00 and $56.00"
-      ],
-      "answer": "$47.15 and $56.85",
-      "explanation": "Straddle breakevens = strike ± total premium = $52 − $4.85 = $47.15 (downside) and $52 + $4.85 = $56.85 (upside). The stock must move beyond either point for the straddle to profit.",
-      "difficulty": "application",
+      "difficulty": "recall",
       "lesson_ref": "L10",
-      "concepts": [
-        "straddle",
-        "straddle-breakeven",
-        "volatility-buying",
-        "implied-volatility",
-        "vega",
-        "theta"
-      ]
+      "claim_ref": "CLAIM-S05",
+      "question": "What is the structure of a straddle?",
+      "options": {
+        "A": "Buy an ATM call and an ATM put at the same strike and expiration",
+        "B": "Buy a call and sell a put at different strikes",
+        "C": "Sell a call and sell a put at the same strike",
+        "D": "Buy an OTM call and an OTM put"
+      },
+      "correct": "A",
+      "explanation": "Straddle = buy ATM call + ATM put (same strike, same expiration). Net debit = call premium + put premium. Profits if stock moves significantly in either direction past the total cost. (Traced to CLAIM-S05 and L10)"
     },
     {
-      "id": "Q-S-M04-02",
+      "id": "Q02",
       "type": "mcq",
-      "question": "Starbucks is at $52. You buy the $52C/$48P strangle for $5.85 total ($3.30 call + $2.55 put). What is the upside breakeven?",
-      "options": [
-        "$57.85",
-        "$52.00",
-        "$53.85",
-        "$56.00"
-      ],
-      "answer": "$57.85",
-      "explanation": "Upside breakeven for a strangle = call strike + total premium = $52 + $5.85 = $57.85. This is a wider breakeven than the straddle because the call is already OTM, requiring a larger move.",
-      "difficulty": "application",
+      "difficulty": "recall",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-S05",
+      "question": "What is the maximum loss for a straddle?",
+      "options": {
+        "A": "Unlimited",
+        "B": "The strike price",
+        "C": "Total premium paid (if stock closes exactly at strike)",
+        "D": "Zero — straddles are risk-free"
+      },
+      "correct": "C",
+      "explanation": "Max loss = total premium paid (call + put). Occurs if stock closes exactly at the strike price at expiration — both options expire worthless. Example: buy $50C for $2.90 + $50P for $2.95 = $5.85 max loss. (Traced to CLAIM-S05 and L10)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "recall",
       "lesson_ref": "L11",
-      "concepts": [
-        "strangle",
-        "strangle-breakeven",
-        "otm-strangle",
-        "straddle",
-        "volatility-buying",
-        "implied-volatility"
-      ]
+      "claim_ref": "CLAIM-S05",
+      "question": "How does a strangle differ from a straddle?",
+      "options": {
+        "A": "Strangle uses different expirations",
+        "B": "Strangle uses OTM strikes for both call and put (different strikes); straddle uses ATM (same strike)",
+        "C": "Strangle is a credit spread",
+        "D": "Strangle cannot profit"
+      },
+      "correct": "B",
+      "explanation": "Strangle = buy OTM call + OTM put at different strikes. Lower cost than straddle but requires larger move to profit. Breakevens are wider apart. Straddle = ATM call + put at same strike. (Traced to CLAIM-S05 and L11)"
     },
     {
-      "id": "Q-S-M04-03",
+      "id": "Q04",
       "type": "mcq",
-      "question": "When is a strangle preferred over a straddle for buying volatility?",
-      "options": [
-        "When you expect the stock to make a small move",
-        "When you want the lowest possible breakeven points",
-        "When you want to pay less premium and are willing to accept wider breakevens",
-        "When IV is very high and options are expensive"
-      ],
-      "answer": "When you want to pay less premium and are willing to accept wider breakevens",
-      "explanation": "A strangle uses OTM options on both sides — cheaper than buying ATM options for a straddle. The trade-off is that the underlying must make a larger move to hit the wider breakeven prices.",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
-      "concepts": [
-        "strangle",
-        "strangle-breakeven",
-        "otm-strangle",
-        "straddle",
-        "volatility-buying",
-        "implied-volatility"
-      ]
-    },
-    {
-      "id": "Q-S-M04-04",
-      "type": "mcq",
-      "question": "An iron condor and a short strangle both profit from the same general condition. What key advantage does the iron condor have over the short strangle?",
-      "options": [
-        "The iron condor collects more premium",
-        "The iron condor has defined maximum loss; the short strangle has uncapped risk",
-        "The iron condor has a wider profit zone",
-        "The iron condor profits from volatility expansion"
-      ],
-      "answer": "The iron condor has defined maximum loss; the short strangle has uncapped risk",
-      "explanation": "The short strangle sells naked options — if the underlying makes a large move, losses are theoretically unlimited. The iron condor adds long options as wings (spread structure) that define the maximum loss, making it appropriate for retail traders.",
       "difficulty": "comprehension",
       "lesson_ref": "L10",
-      "concepts": [
-        "straddle",
-        "straddle-breakeven",
-        "volatility-buying",
-        "implied-volatility",
-        "vega",
-        "theta"
-      ]
+      "claim_ref": "CLAIM-S05",
+      "question": "Why is buying a straddle right before earnings a common and costly mistake?",
+      "options": {
+        "A": "Straddles are illegal before earnings",
+        "B": "IV is already elevated (options are expensive), and IV crush after earnings can offset the price move",
+        "C": "Earnings always move stocks less than expected",
+        "D": "Brokers do not allow straddles during earnings"
+      },
+      "correct": "B",
+      "explanation": "Before earnings, IV rises (options inflate). You buy at peak IV. After earnings, IV collapses (IV crush). Even if the stock moves, both options lose value from IV drop. You need the stock to move MORE than the market expected to profit. (Traced to CLAIM-S05 and L10 mistake 1)"
     },
     {
-      "id": "Q-S-M04-05",
-      "type": "short_answer",
-      "question": "Describe how the covered call's entry conditions could be expressed as a set of code rules (entry signal, position sizing, and exit trigger). Use specific field names you would check in an option chain.",
-      "answer_key": "Entry signal: stock_price > 50-day-SMA AND iv_rank > 30 AND dte >= 21. Select a call with delta between 0.25 and 0.35, dte between 21 and 45. Position sizing: max 5% of portfolio per position, already holding 100 shares of underlying. Exit triggers: (1) buy_to_close if option value drops to 50% of credit received (profit target), (2) buy_to_close if dte <= 7 (time risk), (3) buy_to_close if underlying rises within 1% of strike (assignment risk). Valid answers will include specific measurable conditions for entry, strike selection, sizing, and exit — the key point is that every rule maps to a checkable field.",
-      "difficulty": "synthesis",
+      "id": "Q05",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-S05",
+      "question": "When are straddles most appropriate to buy?",
+      "options": {
+        "A": "High IV rank (options are expensive)",
+        "B": "Low IV rank (options are cheap) when you expect a large move",
+        "C": "Always before earnings",
+        "D": "Never — straddles always lose"
+      },
+      "correct": "B",
+      "explanation": "Buy straddles when IV is low (cheap options) and you expect a large move in either direction. Avoid high-IV environments where the expected move is already priced in. Best before IV has elevated for a known catalyst. (Traced to CLAIM-S05 and L10)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "CLAIM-S05",
+      "question": "What is the primary advantage of a strangle over a straddle?",
+      "options": {
+        "A": "Higher maximum profit",
+        "B": "Lower cost to enter (cheaper premium)",
+        "C": "Narrower breakevens",
+        "D": "Guaranteed profit"
+      },
+      "correct": "B",
+      "explanation": "Strangles cost less because you buy OTM options (cheaper than ATM). Trade-off: you need a larger move to profit because breakevens are wider apart. Choose based on cost tolerance and expected move size. (Traced to CLAIM-S05 and L11)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L12",
-      "concepts": [
-        "strategy-as-code",
-        "entry-rules",
-        "exit-rules",
-        "automation-readiness",
-        "covered-call",
-        "iron-condor",
-        "straddle",
-        "strangle"
-      ]
+      "claim_ref": "CLAIM-S05",
+      "question": "What does encoding a strategy 'as code' mean in the automation context?",
+      "options": {
+        "A": "Writing the strategy rules in a programming language for automated execution",
+        "B": "Encrypting the strategy for security",
+        "C": "Converting the strategy to a different format",
+        "D": "Documenting the strategy in a notebook"
+      },
+      "correct": "A",
+      "explanation": "Encoding strategies as code = writing the entry rules, position sizing, exit conditions, and risk checks in a programming language. This enables automated execution, backtesting, and systematic discipline. Example: 'if IV_rank > 50 and underlying in watchlist: sell iron_condor()'. (Traced to CLAIM-S05 and L12)"
     },
     {
-      "id": "Q-M04-SR-06",
-      "type": "short_answer",
-      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "call-option",
-        "put-option",
-        "implied-volatility",
-        "theta",
-        "short-call",
-        "short-put",
-        "max-loss-max-gain",
-        "vega"
-      ]
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
+      "claim_ref": "CLAIM-S05",
+      "question": "What is the most important architectural decision for automated options systems when choosing directional structures?",
+      "options": {
+        "A": "Always use naked longs",
+        "B": "Use spreads as the default directional structure (not naked longs) for capital efficiency",
+        "C": "Never trade directional strategies",
+        "D": "Only trade iron condors"
+      },
+      "correct": "B",
+      "explanation": "Spreads are more capital-efficient (lower cost, defined risk). A system requiring $300 per spread vs. $500 per naked long is 40% more capital-efficient. Over 20 positions, the difference is $4,000 in tied-up capital. Encoding spreads as default is critical. (Traced to CLAIM-S05 and L12, also reinforced in L07)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-S05",
+      "question": "SBUX at $50. Buy $50C for $2.90, buy $50P for $2.95. Total debit $5.85. Stock closes at $60. What is your profit per share?",
+      "options": {
+        "A": "$4.15",
+        "B": "$5.85",
+        "C": "$10.00",
+        "D": "$15.00"
+      },
+      "correct": "A",
+      "explanation": "Call worth $10 ($60 - $50), put expires worthless. Net P&L = $10.00 - $5.85 debit = $4.15 profit per share = $415 per straddle. Upper breakeven was $55.85, stock at $60 exceeds it. (Traced to CLAIM-S05 and L10 example)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-S05",
+      "question": "Stock at $50, straddle costs $5.85. What percentage move is required to break even?",
+      "options": {
+        "A": "5.85%",
+        "B": "10%",
+        "C": "11.7%",
+        "D": "15%"
+      },
+      "correct": "C",
+      "explanation": "Required % move = total debit / stock price = $5.85 / $50 = 11.7%. Stock must move to $55.85 or $44.15 to break even. Always calculate this before entering — many 'big' moves are smaller than the breakeven requirement. (Traced to CLAIM-S05 and L10 mistake 2)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "claim_ref": "CLAIM-S05",
+      "question": "Stock at $100. Buy $110C for $1.50, buy $90P for $1.50. Total debit $3.00. What are the breakevens?",
+      "options": {
+        "A": "$97 and $103",
+        "B": "$93 and $107",
+        "C": "$87 and $113",
+        "D": "$90 and $110"
+      },
+      "correct": "C",
+      "explanation": "Upper breakeven = call strike + total debit = $110 + $3 = $113. Lower breakeven = put strike - total debit = $90 - $3 = $87. Strangle requires larger move than straddle but costs less. (Traced to CLAIM-S05 and L11)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L10",
+      "claim_ref": "CLAIM-S05",
+      "question": "A trader buys 10 straddles before earnings (IV rank 90%). Stock moves 8% — a large move. All 10 straddles lose money. IV drops from 90% to 30% post-earnings. What went wrong?",
+      "options": {
+        "A": "The trader was unlucky",
+        "B": "The 8% move was priced into the straddle cost at elevated IV; IV crush offset the delta gain",
+        "C": "Straddles do not work on earnings",
+        "D": "The broker executed poorly"
+      },
+      "correct": "B",
+      "explanation": "High IV before earnings inflated the straddle cost. The market expected an ~8% move, so it was priced in. After earnings, IV collapsed (vega loss). Even with an 8% move, the loss from IV dropping exceeded the gain from delta. This is the volatility crush trap. (Traced to CLAIM-S05 and L10 'volatility crush trap' section)"
     }
   ]
 }

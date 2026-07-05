@@ -1,0 +1,368 @@
+{
+  "id": "quiz-M06",
+  "type": "module",
+  "module": "M06",
+  "title": "Assessment: Behavioral Patterns One by One",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What does the Command pattern solve?",
+      "options": {
+        "A": "Object construction coupling",
+        "B": "Deferred execution, undo/redo, and parameterization of operations",
+        "C": "Event notification across components",
+        "D": "State-dependent behavior"
+      },
+      "correct": "B",
+      "explanation": "Command encapsulates a request as an object, enabling deferred execution (queue it, log it, execute later), undo/redo (store command history), and parameterization (pass operations as data).",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "difficulty": "recall",
+      "concepts": [
+        "command-pattern",
+        "behavioral-coordination"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What does the Observer pattern solve?",
+      "options": {
+        "A": "State machine transitions",
+        "B": "Deferred execution",
+        "C": "Loose coupling for event notification — multiple listeners without sender knowing who they are",
+        "D": "Encapsulating algorithms"
+      },
+      "correct": "C",
+      "explanation": "Observer decouples event source from listeners. The subject fires events; observers react. The subject doesn't know who's listening. This solves 'how do I notify multiple interested parties without coupling to them?'",
+      "lesson_ref": "L17",
+      "claim_ref": "C4",
+      "difficulty": "recall",
+      "concepts": [
+        "observer-pattern",
+        "event-notification",
+        "behavioral-coordination"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "What does the State pattern solve?",
+      "options": {
+        "A": "Event notification",
+        "B": "Undo/redo functionality",
+        "C": "Conditional complexity when behavior varies by state — replaces large state-based if/switch blocks with polymorphism",
+        "D": "Deferred execution"
+      },
+      "correct": "C",
+      "explanation": "State pattern eliminates state-based conditionals. Instead of 'if state == A: doX, elif state == B: doY', each state becomes an object with its own implementation of the operation. Polymorphism replaces conditionals.",
+      "lesson_ref": "L18",
+      "claim_ref": "C4",
+      "difficulty": "recall",
+      "concepts": [
+        "state-pattern",
+        "state-conditional-elimination",
+        "behavioral-coordination"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "When is Command pattern justified over passing functions/lambdas?",
+      "options": {
+        "A": "Always — Command is always better",
+        "B": "When you need persistent operations (undo/redo, queuing, logging), not just one-shot callbacks",
+        "C": "When using object-oriented languages",
+        "D": "When performance is critical"
+      },
+      "correct": "B",
+      "explanation": "Modern languages have first-class functions, which cover simple callbacks. Command earns its keep when operations need identity, history, undo, serialization — capabilities raw functions don't provide.",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "command-pattern",
+        "behavioral-coordination",
+        "pattern-form-vs-problem"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "What is the main tradeoff of Observer?",
+      "options": {
+        "A": "Performance overhead from event dispatch",
+        "B": "Indirection and potential callback spaghetti in exchange for loose coupling",
+        "C": "Loss of type safety",
+        "D": "Inability to test observers"
+      },
+      "correct": "B",
+      "explanation": "Observer adds indirection — you can't see the control flow just by reading code. With many observers, debugging 'what happens when this event fires?' becomes harder. The benefit is decoupling event source from listeners.",
+      "lesson_ref": "L17",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "observer-pattern",
+        "event-notification",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "A text editor needs undo/redo for 20 different operations. What pattern handles this?",
+      "options": {
+        "A": "Observer — notify when operations happen",
+        "B": "Command — encapsulate each operation with execute() and undo() methods",
+        "C": "State — model undo as state transitions",
+        "D": "Strategy — select undo algorithm"
+      },
+      "correct": "B",
+      "explanation": "Command lets you store a history stack of operations, each with execute() and undo(). Undo = pop command, call undo(). Redo = call execute() again. Command is the classic undo/redo solution.",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "command-pattern",
+        "behavioral-coordination",
+        "undo-redo"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "A stock ticker needs to notify multiple UI components when prices change, but adding a component shouldn't require changing the ticker code. What pattern applies?",
+      "options": {
+        "A": "Command — encapsulate price changes",
+        "B": "Observer — ticker is subject, UI components are observers",
+        "C": "State — price changes trigger state transitions",
+        "D": "Service Locator — components find the ticker"
+      },
+      "correct": "B",
+      "explanation": "Observer decouples the event source (ticker) from listeners (UI components). The ticker fires 'price changed' events; observers register to receive them. Adding observers doesn't change ticker code.",
+      "lesson_ref": "L17",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "observer-pattern",
+        "event-notification",
+        "behavioral-coordination"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "A document approval workflow has Draft → Review → Approved → Published states with different behavior in each. What pattern removes state conditionals?",
+      "options": {
+        "A": "Command — encapsulate state transitions",
+        "B": "Observer — notify when state changes",
+        "C": "State — each state is an object with its own behavior implementation",
+        "D": "Strategy — select approval algorithm"
+      },
+      "correct": "C",
+      "explanation": "State pattern replaces 'if state == Draft: doX elif state == Review: doY' with polymorphic state objects. DraftState, ReviewState, ApprovedState each implement operations differently. Transitions change the state object.",
+      "lesson_ref": "L18",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "state-pattern",
+        "state-conditional-elimination",
+        "behavioral-coordination"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "When should State pattern be avoided?",
+      "options": {
+        "A": "Never — it's always better than conditionals",
+        "B": "When there are only 2-3 states with minimal behavior differences — a simple enum is clearer",
+        "C": "When using object-oriented languages",
+        "D": "When state transitions are complex"
+      },
+      "correct": "B",
+      "explanation": "State pattern adds indirection (new classes). If you have 2 states with one behavior difference, 'if state == A' is simpler. State earns its keep with many states or complex state-dependent behavior.",
+      "lesson_ref": "L18",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "state-pattern",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "What coordination pressure do all three behavioral patterns (Command, Observer, State) address?",
+      "options": {
+        "A": "Construction coupling",
+        "B": "Managing complexity across time, events, deferred work, and state-dependent behavior",
+        "C": "Boundary mismatch between systems",
+        "D": "Persistence logic separation"
+      },
+      "correct": "B",
+      "explanation": "Behavioral patterns manage coordination complexity: Command (deferred execution), Observer (event propagation), State (state-dependent behavior). They handle 'what happens when' rather than 'what this is'.",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "command-pattern",
+        "observer-pattern",
+        "state-pattern",
+        "behavioral-coordination"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "A simple button click calls a function immediately. Is Command pattern needed?",
+      "options": {
+        "A": "Yes — always encapsulate operations as Commands",
+        "B": "No — if there's no undo, queuing, or logging need, a function is simpler",
+        "C": "Yes — Command improves performance",
+        "D": "No — Command pattern is deprecated"
+      },
+      "correct": "B",
+      "explanation": "If the operation executes immediately with no undo/history/queueing, passing a function/lambda is simpler. Command earns its indirection when operations need identity or persistence.",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "command-pattern",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "What is 'callback spaghetti' in the context of Observer?",
+      "options": {
+        "A": "Performance degradation from too many observers",
+        "B": "Control flow becomes hard to follow when many observers chain additional events",
+        "C": "Memory leaks from unregistered observers",
+        "D": "Type safety issues with observer interfaces"
+      },
+      "correct": "B",
+      "explanation": "When observer A fires event X, triggering observer B to fire Y, triggering C to fire Z... control flow becomes nonlinear and hard to debug. This is the 'callback spaghetti' tradeoff of event-driven systems.",
+      "lesson_ref": "L17",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "observer-pattern",
+        "event-notification",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "How does State pattern relate to Strategy pattern?",
+      "options": {
+        "A": "They are identical patterns",
+        "B": "State manages state-dependent behavior transitions; Strategy selects an algorithm without transitions",
+        "C": "State is for UI; Strategy is for business logic",
+        "D": "Strategy is deprecated in favor of State"
+      },
+      "correct": "B",
+      "explanation": "State: behavior changes as internal state transitions (Draft → Review → Approved). Strategy: selecting an algorithm (sort by name vs date) with no state transitions. Both use polymorphism but for different pressures.",
+      "lesson_ref": "L18",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "state-pattern",
+        "behavioral-coordination",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "A macro system records user actions and replays them later. What pattern supports this?",
+      "options": {
+        "A": "Observer — record events",
+        "B": "Command — each action is a Command object that can be stored and replayed",
+        "C": "State — transition through action states",
+        "D": "Strategy — select replay algorithm"
+      },
+      "correct": "B",
+      "explanation": "Command lets you serialize operations ('Type "hello"', 'Click Save') and replay them by calling execute() on each stored Command. This is macro recording — Command's classic use case.",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "command-pattern",
+        "behavioral-coordination",
+        "undo-redo"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "What is the primary signal that Observer is justified?",
+      "options": {
+        "A": "The system has events",
+        "B": "Multiple components need to react to the same event without the event source coupling to them",
+        "C": "Performance is critical",
+        "D": "The language supports callbacks"
+      },
+      "correct": "B",
+      "explanation": "Observer earns its indirection when many listeners need to react to one event without the event source knowing who they are. If there's one listener, a direct call is simpler.",
+      "lesson_ref": "L17",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "observer-pattern",
+        "event-notification",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "A traffic light has Red/Yellow/Green states with different timing and transition rules for each. How does State pattern help?",
+      "options": {
+        "A": "State replaces 'if color == Red: wait 30, elif Yellow: wait 5' with RedState.getWaitTime(), YellowState.getWaitTime()",
+        "B": "State improves traffic light performance",
+        "C": "State eliminates the need for timing logic",
+        "D": "State allows observer notification"
+      },
+      "correct": "A",
+      "explanation": "State pattern makes each state an object with its own behavior implementation. RedState.getWaitTime() returns 30, YellowState.getWaitTime() returns 5. Polymorphism replaces conditionals.",
+      "lesson_ref": "L18",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "state-pattern",
+        "state-conditional-elimination",
+        "behavioral-coordination"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "Which behavioral pattern would you NOT use for a simple synchronous method call?",
+      "options": {
+        "A": "None — all three (Command, Observer, State) add unnecessary indirection for simple synchronous calls",
+        "B": "Command and Observer, but State is always appropriate",
+        "C": "Only Observer should be avoided",
+        "D": "All three should always be used"
+      },
+      "correct": "A",
+      "explanation": "Behavioral patterns manage coordination complexity. For a simple 'call this method now' with no undo, events, or state variation, they add indirection without benefit. Pressure-first defers abstraction.",
+      "lesson_ref": "L16",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "command-pattern",
+        "observer-pattern",
+        "state-pattern",
+        "pressure-diagnosis"
+      ]
+    }
+  ]
+}

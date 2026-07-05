@@ -2,258 +2,201 @@
   "id": "quiz-M07",
   "type": "module",
   "module": "M07",
-  "title": "Assessment: Generics, Traits & Lifetimes",
-  "generated": "2026-04-19",
+  "title": "Generics, Traits & Lifetimes — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "What is monomorphization in Rust?",
+      "difficulty": "recall",
+      "lesson_ref": "L19",
+      "claim_ref": "C3",
+      "question": "What is monomorphization in Rust generics?",
       "options": {
-        "A": "Generating a single runtime dispatch table for all generic types",
-        "B": "The compiler generating a concrete function for each type used with a generic",
-        "C": "A technique for converting trait objects to concrete types at runtime",
-        "D": "The process of boxing generic values to send them across threads"
+        "A": "Runtime polymorphism",
+        "B": "Compiler generates specialized code for each concrete type used — generics are zero-cost, no runtime overhead",
+        "C": "Type erasure",
+        "D": "Dynamic dispatch"
       },
       "correct": "B",
-      "explanation": "Monomorphization means the Rust compiler creates a separate, concrete copy of each generic function or struct for every type it is instantiated with. The result is zero runtime overhead — no boxing, no dispatch table.",
-      "lesson_ref": "L19",
-      "claim_ref": "C1",
-      "difficulty": "comprehension",
-      "concepts": [
-        "generic",
-        "generic-function",
-        "generic-struct",
-        "monomorphization",
-        "type-parameter",
-        "option",
-        "result"
-      ]
+      "explanation": "Monomorphization: compiler generates specialized code for each concrete type used with generics. Zero-cost abstraction — no runtime overhead. Example: `fn largest<T>(...)` used with i32 and char generates two specialized functions at compile time. (Traced to C3 and L19)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "What does the orphan rule prevent?",
+      "difficulty": "recall",
+      "lesson_ref": "L19",
+      "claim_ref": "C3",
+      "question": "What does `T: PartialOrd` mean in a generic function signature?",
       "options": {
-        "A": "Using the same trait in two different files",
-        "B": "Implementing a trait from an external crate on a type from another external crate",
-        "C": "Defining a trait and its implementation in the same module",
-        "D": "Using default trait methods alongside custom implementations"
+        "A": "T can be any type",
+        "B": "Trait bound — T must implement PartialOrd (comparison); restricts T to types that support ordering operators like `>`, `<`",
+        "C": "T must be numeric",
+        "D": "No restriction"
       },
       "correct": "B",
-      "explanation": "The orphan rule states: you can implement a trait for a type only if either the trait or the type is defined in your crate. This prevents two crates from providing conflicting implementations of the same trait for the same type.",
-      "lesson_ref": "L20",
-      "claim_ref": "C1",
-      "difficulty": "recall",
-      "concepts": [
-        "trait",
-        "trait-impl",
-        "trait-default",
-        "impl-trait-param",
-        "where-clause",
-        "orphan-rule",
-        "blanket-impl",
-        "generic",
-        "display-trait",
-        "clone-trait"
-      ]
+      "explanation": "Trait bound: `T: PartialOrd` means T must implement the PartialOrd trait (comparison). Restricts T to types that support ordering operators (>, <, >=, <=). Without bound, `>` wouldn't compile. (Traced to C3 and L19)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "When must you write explicit lifetime annotations on a function?",
+      "difficulty": "recall",
+      "lesson_ref": "L20",
+      "claim_ref": "C3",
+      "question": "What are traits in Rust?",
       "options": {
-        "A": "Whenever the function takes more than one parameter",
-        "B": "Only when the function returns a reference and the compiler cannot determine which input reference the output borrows from",
-        "C": "Whenever the function takes a &str parameter",
-        "D": "Only in unsafe functions"
+        "A": "Classes",
+        "B": "Define shared behavior types can implement — Rust's answer to interfaces, enable polymorphism without inheritance",
+        "C": "Variables",
+        "D": "Macros"
       },
       "correct": "B",
-      "explanation": "Rust applies lifetime elision rules automatically in most cases. Explicit annotations are needed when the compiler cannot determine the relationship between input and output reference lifetimes — typically when there are multiple reference inputs and the output reference could come from any of them.",
-      "lesson_ref": "L21",
-      "claim_ref": "C5",
-      "difficulty": "comprehension",
-      "concepts": [
-        "lifetime",
-        "lifetime-annotation",
-        "lifetime-elision",
-        "static-lifetime",
-        "borrow-checker-lifetime",
-        "borrow",
-        "reference",
-        "dangling-reference"
-      ]
+      "explanation": "Traits define shared behavior that types can implement. Rust's answer to interfaces — enable polymorphism without inheritance. Compiler resolves trait dispatch at compile time (static dispatch) by default. (Traced to C3 and L20)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "What is the key difference between `impl Trait` parameter syntax and `dyn Trait` (a trait object)?",
+      "difficulty": "recall",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "question": "What are lifetime annotations in Rust?",
       "options": {
-        "A": "impl Trait uses runtime dispatch; dyn Trait uses compile-time dispatch",
-        "B": "impl Trait resolves the concrete type at compile time (static dispatch); dyn Trait dispatches at runtime through a vtable",
-        "C": "impl Trait and dyn Trait are identical — one is just newer syntax",
-        "D": "dyn Trait is only for return types; impl Trait is only for parameters"
+        "A": "Runtime tracking",
+        "B": "Describe relationships between reference lifetimes — help compiler verify references are valid; don't change how long things live, just document constraints",
+        "C": "Manual memory management",
+        "D": "Garbage collection"
       },
       "correct": "B",
-      "explanation": "`impl Trait` (static dispatch) is monomorphized: the compiler generates concrete code per type, which is faster. `dyn Trait` stores a fat pointer (data pointer + vtable pointer) and dispatches method calls at runtime — slower but allows heterogeneous collections.",
-      "lesson_ref": "L20",
-      "claim_ref": "C1",
-      "difficulty": "comprehension",
-      "concepts": [
-        "trait",
-        "trait-impl",
-        "trait-default",
-        "impl-trait-param",
-        "where-clause",
-        "orphan-rule",
-        "blanket-impl",
-        "generic",
-        "display-trait",
-        "clone-trait"
-      ]
+      "explanation": "Lifetime annotations describe relationships between reference lifetimes. Help compiler verify references are valid when function has multiple reference inputs/outputs. Don't change how long things live, just document constraints. Example: `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`. (Traced to C5 and L21)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "What does the `'static` lifetime bound mean on a reference?",
-      "options": {
-        "A": "The referenced data is stored in static (global) memory and lives for the entire program",
-        "B": "The reference cannot be passed to functions",
-        "C": "The reference has been declared with the static keyword",
-        "D": "The referenced type implements the Copy trait"
-      },
-      "correct": "A",
-      "explanation": "'static means the reference is valid for the entire duration of the program. String literals have 'static lifetime because they are embedded in the binary. A common mistake is adding 'static to silence borrow errors — this is almost always wrong.",
-      "lesson_ref": "L21",
-      "claim_ref": "C5",
       "difficulty": "comprehension",
-      "concepts": [
-        "lifetime",
-        "lifetime-annotation",
-        "lifetime-elision",
-        "static-lifetime",
-        "borrow-checker-lifetime",
-        "borrow",
-        "reference",
-        "dangling-reference"
-      ]
+      "lesson_ref": "L19",
+      "claim_ref": "C3",
+      "question": "Why use `where` clause for trait bounds?",
+      "options": {
+        "A": "No reason",
+        "B": "Cleaner syntax for complex signatures with multiple bounds — separates type parameters from constraints, improves readability",
+        "C": "Required always",
+        "D": "Slower"
+      },
+      "correct": "B",
+      "explanation": "`where` clause: cleaner syntax for complex signatures with multiple trait bounds. Separates type parameters from constraints. Example: `fn compare<T>(a: T, b: T) where T: PartialOrd + Display { ... }` vs. `fn compare<T: PartialOrd + Display>(...)`. More readable. (Traced to C3 and L19)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "You want a function that accepts any type implementing both `Debug` and `Clone`. Which signature is correct?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L20",
+      "claim_ref": "C3",
+      "question": "What is the difference between `impl Trait` (static dispatch) and `Box<dyn Trait>` (dynamic dispatch)?",
       "options": {
-        "A": "fn process(x: T) where Debug + Clone",
-        "B": "fn process<T: Debug + Clone>(x: T)",
-        "C": "fn process(x: impl Debug | Clone)",
-        "D": "fn process(x: dyn Debug + dyn Clone)"
+        "A": "No difference",
+        "B": "`impl Trait`: compiler resolves at compile time, zero-cost, must return one concrete type; `Box<dyn Trait>`: runtime dispatch, vtable overhead, can return different types dynamically",
+        "C": "Both are the same",
+        "D": "dyn is faster"
       },
       "correct": "B",
-      "explanation": "Multiple trait bounds are written with `+`: `T: Debug + Clone`. The where clause equivalent is `where T: Debug + Clone`. Option C uses | which is not valid for trait bounds. Option D creates two separate trait objects, which is invalid syntax.",
-      "lesson_ref": "L20",
-      "claim_ref": "C1",
-      "difficulty": "application",
-      "concepts": [
-        "trait",
-        "trait-impl",
-        "trait-default",
-        "impl-trait-param",
-        "where-clause",
-        "orphan-rule",
-        "blanket-impl",
-        "generic",
-        "display-trait",
-        "clone-trait"
-      ]
+      "explanation": "`impl Trait` (static dispatch): compiler resolves at compile time, zero-cost, must return one concrete type. `Box<dyn Trait>` (dynamic dispatch): runtime vtable lookup, small overhead, can return different types dynamically. Trade-off: performance vs. flexibility. (Traced to C3 and L20)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "State Rust's three lifetime elision rules. For each rule, give a one-sentence example of when it applies.",
-      "answer_key": {
-        "required_points": [
-          "Rule 1: Each reference parameter gets its own lifetime — fn foo(x: &i32) becomes fn foo<'a>(x: &'a i32)",
-          "Rule 2: If there is exactly one input lifetime, it is assigned to all output lifetimes — fn first(s: &str) -> &str",
-          "Rule 3: If one input is &self or &mut self, its lifetime is assigned to all outputs — method with self returning a reference"
-        ],
-        "acceptable_variations": "Paraphrasing acceptable; examples may differ.",
-        "full_credit": "All three rules with correct examples.",
-        "partial_credit": "Two of three rules correctly stated."
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L21",
       "claim_ref": "C5",
-      "difficulty": "comprehension",
-      "concepts": [
-        "lifetime",
-        "lifetime-annotation",
-        "lifetime-elision",
-        "static-lifetime",
-        "borrow-checker-lifetime",
-        "borrow",
-        "reference",
-        "dangling-reference"
-      ]
+      "question": "What is lifetime elision?",
+      "options": {
+        "A": "Manual annotation",
+        "B": "Compiler infers lifetimes automatically using elision rules — no explicit annotations needed for common cases (single reference input, &self methods)",
+        "C": "No lifetimes",
+        "D": "Runtime checking"
+      },
+      "correct": "B",
+      "explanation": "Lifetime elision: compiler infers lifetimes automatically using elision rules. No explicit annotations needed for common cases: single reference input (lifetime flows to output), &self methods. Vast majority of code doesn't need annotations. (Traced to C5 and L21)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "Define a trait `Summary` with a required method `summarize(&self) -> String` and a default method `preview(&self) -> String` that returns the first 100 characters of summarize(). Write the trait definition only (not the implementation).",
-      "answer_key": {
-        "required_points": [
-          "Correct trait keyword and name",
-          "summarize declared without a body (required method)",
-          "preview implemented with a default body calling self.summarize()"
-        ],
-        "acceptable_variations": "Exact character count cutoff may vary; &self[..100] or chars().take(100) both acceptable.",
-        "full_credit": "```rust\ntrait Summary {\n    fn summarize(&self) -> String;\n    fn preview(&self) -> String {\n        self.summarize().chars().take(100).collect()\n    }\n}```",
-        "partial_credit": "Correct structure but missing default implementation or incorrect syntax."
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "question": "What does `'static` lifetime mean?",
+      "options": {
+        "A": "Short-lived",
+        "B": "Reference lives for the entire program duration — string literals are 'static",
+        "C": "Dynamic lifetime",
+        "D": "Local scope"
       },
-      "lesson_ref": "L20",
-      "claim_ref": "C1",
-      "difficulty": "application",
-      "concepts": [
-        "trait",
-        "trait-impl",
-        "trait-default",
-        "impl-trait-param",
-        "where-clause",
-        "orphan-rule",
-        "blanket-impl",
-        "generic",
-        "display-trait",
-        "clone-trait"
-      ]
+      "correct": "B",
+      "explanation": "`'static` lifetime: reference lives for the entire program duration. String literals are `'static`: `let s: &'static str = \"hello\";`. Also used in trait objects: `Box<dyn Error + 'static>`. Longest possible lifetime. (Traced to C5 and L21)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "Explain how generics, traits, and lifetimes work together in Rust to achieve code reuse without runtime cost. Use a concrete example — such as a generic sorting function with a trait bound — to illustrate each concept's role.",
-      "guidance": "Strong response: (1) generics = write once, compile to concrete types (no boxing); (2) trait bounds = constrain what operations T supports (compile-time checked); (3) lifetimes = guarantee references are valid as long as the algorithm runs; (4) concrete example tying all three together.",
-      "rubric": {
-        "A": "Covers all three concepts with correct roles, concrete example tying them together, and mentions zero-cost.",
-        "B": "Covers generics and traits correctly with an example; lifetime explanation vague.",
-        "C": "Describes generics only; traits and lifetimes are absent or incorrect."
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L19",
+      "claim_ref": "C3",
+      "question": "Code: `struct Pair<T> { first: T, second: T }` — can you create `Pair { first: 5, second: \"hello\" }`?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: both fields must be the same type (T); first is i32, second is &str; use two type parameters `Pair<T, U>`",
+        "C": "Runtime error",
+        "D": "Always allowed"
       },
-      "lesson_ref": "L19-L21",
+      "correct": "B",
+      "explanation": "Compile error: single type parameter `T` means both fields must be the same type. `first: 5` (i32), `second: \"hello\"` (&str) — type mismatch. Fix: use two type parameters `struct Pair<T, U> { first: T, second: U }`. (Traced to C3 and L19)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L20",
+      "claim_ref": "C3",
+      "question": "What does `fn notify(item: &impl Summary)` accept?",
+      "options": {
+        "A": "Only Summary trait",
+        "B": "Any type that implements Summary trait — static dispatch, compiler generates specialized code for each concrete type",
+        "C": "Nothing",
+        "D": "Only strings"
+      },
+      "correct": "B",
+      "explanation": "`fn notify(item: &impl Summary)`: accepts any type that implements Summary trait. Static dispatch — compiler generates specialized code for each concrete type (Article, Tweet, etc.). Equivalent to `fn notify<T: Summary>(item: &T)`. (Traced to C3 and L20)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "question": "Code: `fn longest(x: &str, y: &str) -> &str` (no annotations) — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: lifetime ambiguous; output could come from x or y, compiler needs annotation: `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`",
+        "C": "Runtime error",
+        "D": "Always works"
+      },
+      "correct": "B",
+      "explanation": "Compile error: lifetime ambiguous. Output reference could come from x or y — compiler can't infer which. Need annotation: `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str` — output lives as long as shorter of x and y. (Traced to C5 and L21)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "generic",
-        "generic-function",
-        "generic-struct",
-        "monomorphization",
-        "type-parameter",
-        "option",
-        "result",
-        "lifetime",
-        "lifetime-annotation",
-        "lifetime-elision",
-        "static-lifetime",
-        "borrow-checker-lifetime",
-        "borrow",
-        "reference",
-        "dangling-reference"
-      ]
+      "lesson_ref": "L21",
+      "claim_ref": "C5",
+      "question": "Why can't lifetime annotations make a reference to a local variable safe to return?",
+      "options": {
+        "A": "Annotations change lifetimes",
+        "B": "Lifetime annotations describe relationships, don't change how long things live — local variable dropped at function end; returning reference would be dangling, no annotation can fix that",
+        "C": "Always safe",
+        "D": "Need longer annotation"
+      },
+      "correct": "B",
+      "explanation": "Lifetime annotations describe relationships between lifetimes — they don't change how long things actually live. Local variable is dropped at function end. Returning reference would be dangling (use-after-free). No annotation can fix that — must return owned value instead. (Traced to C5 and L21)"
     }
   ]
 }

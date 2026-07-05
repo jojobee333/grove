@@ -3,7 +3,7 @@
 //   grove_note_<slug>_<lessonId>   → { text, savedAt }
 // The getAllNotes helper returns every note for a given slug so the
 // Notes view can display them without iterating the whole lesson list.
-
+import { getJSON, setJSON } from './storage.js';
 const NOTE_INDEX_PREFIX = 'grove_note_index_';
 
 function noteKey(slug, lessonId) {
@@ -16,8 +16,7 @@ function indexKey(slug) {
 
 /** @param {string} slug @returns {string[]} */
 function getIndex(slug) {
-  const raw = localStorage.getItem(indexKey(slug));
-  return raw ? JSON.parse(raw) : [];
+  return getJSON(indexKey(slug), []);
 }
 
 /** @param {string} slug @param {string} lessonId */
@@ -25,14 +24,14 @@ function addToIndex(slug, lessonId) {
   const idx = getIndex(slug);
   if (!idx.includes(lessonId)) {
     idx.push(lessonId);
-    localStorage.setItem(indexKey(slug), JSON.stringify(idx));
+    setJSON(indexKey(slug), idx);
   }
 }
 
 /** @param {string} slug @param {string} lessonId */
 function removeFromIndex(slug, lessonId) {
   const idx = getIndex(slug).filter(id => id !== lessonId);
-  localStorage.setItem(indexKey(slug), JSON.stringify(idx));
+  setJSON(indexKey(slug), idx);
 }
 
 /**
@@ -49,7 +48,7 @@ export function saveNote(slug, lessonId, text) {
     removeFromIndex(slug, lessonId);
     return;
   }
-  localStorage.setItem(key, JSON.stringify({ text, savedAt: new Date().toISOString() }));
+  setJSON(key, { text, savedAt: new Date().toISOString() });
   addToIndex(slug, lessonId);
 }
 
@@ -60,9 +59,8 @@ export function saveNote(slug, lessonId, text) {
  * @returns {string}
  */
 export function loadNote(slug, lessonId) {
-  const raw = localStorage.getItem(noteKey(slug, lessonId));
-  if (!raw) return '';
-  return JSON.parse(raw).text || '';
+  const data = getJSON(noteKey(slug, lessonId));
+  return data ? (data.text || '') : '';
 }
 
 /**
@@ -73,9 +71,9 @@ export function loadNote(slug, lessonId) {
 export function getAllNotes(slug) {
   return getIndex(slug)
     .map(lessonId => {
-      const raw = localStorage.getItem(noteKey(slug, lessonId));
-      if (!raw) return null;
-      const { text, savedAt } = JSON.parse(raw);
+      const data = getJSON(noteKey(slug, lessonId));
+      if (!data) return null;
+      const { text, savedAt } = data;
       return { lessonId, text, savedAt };
     })
     .filter(Boolean);

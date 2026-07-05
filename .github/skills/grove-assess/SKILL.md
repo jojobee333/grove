@@ -3,7 +3,7 @@ name: grove-assess
 description: >-
   Generates module assessments and a cumulative final assessment from lesson content
   and Strata claims. Produces JSON quiz files compatible with the Grove learning app.
-  Each quiz includes MCQ, short answer with answer key, and optional essay prompts.
+  Each quiz contains MCQ-only questions with automatic validation and difficulty stratification.
   Use when: creating quizzes, assessments, tests, or evaluation checkpoints.
 argument-hint: "Topic slug and optional module ID (e.g. 'ai-regulation' or 'ai-regulation M02')"
 user-invokable: true
@@ -19,16 +19,20 @@ Every question must have a defensible correct answer traceable to Strata researc
 ## Assessment types
 
 ### Module quiz (one per module)
-- 5-8 multiple choice questions
-- 2-3 short answer questions (with answer key)
-- 1 optional discussion/essay prompt
+- **15-20 multiple choice questions** with difficulty stratification
+  - 15% recall (identify, define, list)
+  - 30% comprehension (explain, summarize, paraphrase)
+  - 35% application (apply in new context, solve problems)
+  - 20% analysis (compare, evaluate, critique)
 
 ### Final assessment (one per course)
-- 10-15 multiple choice questions (sampling all modules)
-- 3-5 short answer questions
-- 1-2 essay prompts
+- **25-35 multiple choice questions** sampling all modules
+  - Same difficulty distribution as module quizzes
+  - Questions drawn proportionally from all modules
 
 ## Output: `assessments/quiz-M01.json`
+
+**MCQ-ONLY FORMAT — short_answer and essay question types are not supported.**
 
 ```json
 {
@@ -53,42 +57,61 @@ Every question must have a defensible correct answer traceable to Strata researc
       "explanation": "Why B is correct and why the others are wrong",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "recall | comprehension | application | analysis"
-    },    {
+      "difficulty": "recall"
+    },
+    {
       "id": "Q02",
-      "type": "short_answer",
-      "question": "Question text",
-      "answer_key": {
-        "required_points": [
-          "Must mention [specific point]",
-          "Must address [aspect]"
-        ],
-        "acceptable_variations": "Note any acceptable phrasings",
-        "full_credit": "What a complete answer looks like",
-        "partial_credit": "What earns partial credit"
+      "type": "mcq",
+      "question": "Question text requiring deeper understanding",
+      "options": {
+        "A": "Common misconception",
+        "B": "Another plausible distractor",
+        "C": "Correct answer requiring comprehension",
+        "D": "Superficially similar but wrong"
       },
+      "correct": "C",
+      "explanation": "Detailed explanation with claim reference",
       "lesson_ref": "L02",
-      "claim_ref": "C2",
+      "claim_ref": "C3",
       "difficulty": "comprehension"
     },
     {
       "id": "Q03",
-      "type": "essay",
-      "prompt": "Essay prompt text",
-      "guidance": "What a strong response addresses",
-      "rubric": {
-        "A": "Demonstrates X, Y, Z with specific evidence",
-        "B": "Demonstrates X and Y, limited Z",
-        "C": "Demonstrates X only"
+      "type": "mcq",
+      "question": "Scenario-based question requiring application",
+      "options": {
+        "A": "Correct application of concept",
+        "B": "Misapplication due to misconception X",
+        "C": "Misapplication due to misconception Y",
+        "D": "Related but incorrect approach"
       },
-      "lesson_ref": "L01-L05",
+      "correct": "A",
+      "explanation": "Why A correctly applies the principle",
+      "lesson_ref": "L03",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "Compare-and-contrast or evaluation question",
+      "options": {
+        "A": "Analysis option 1",
+        "B": "Analysis option 2 (correct)",
+        "C": "Superficial analysis",
+        "D": "Incorrect analysis"
+      },
+      "correct": "B",
+      "explanation": "Why this analysis is most defensible given the evidence",
+      "lesson_ref": "L01-L03",
+      "claim_ref": "C1,C3,C5",
       "difficulty": "analysis"
     }
   ]
 }
 ```
 
-## `lesson_ref` is required on every MCQ
+## `lesson_ref` is required on every question
 
 `lesson_ref` is not just for traceability — it is the key the bundler (`build-bundle.mjs`) uses
 to enrich each MCQ question at build time with adaptive metadata:
@@ -98,11 +121,9 @@ to enrich each MCQ question at build time with adaptive metadata:
 - `weight` — calculated from cognitive level + lesson difficulty
 - `remediation_lesson_ids` — filled from the lesson's `prerequisites` chain
 
-**Every MCQ question must have `lesson_ref`. Short-answer and essay entries do not need it
-(the bundler skips non-MCQ types for adaptive enrichment).**
-
-If a MCQ question is missing `lesson_ref`, its adaptive metadata will be empty and the app
-cannot direct the learner back to the relevant lesson when they answer incorrectly.
+**Every question must have `lesson_ref`.** If a question is missing `lesson_ref`, its adaptive
+metadata will be empty and the app cannot direct the learner back to the relevant lesson when
+they answer incorrectly.
 
 ## Writing good MCQ questions
 **The stem (question) must:**
@@ -125,17 +146,17 @@ module, what is the most likely explanation?"
 
 ## Difficulty calibration
 
-Use Bloom's taxonomy levels:
-- **Recall** (25% of questions): define, list, name, identify
-- **Comprehension** (40%): explain, summarize, describe in own words
-- **Application** (25%): apply, use, demonstrate in new context
-- **Analysis** (10%): compare, contrast, evaluate, critique
+Use Bloom's taxonomy levels (default distribution for deep understanding):
+- **Recall** (15% of questions): define, list, name, identify
+- **Comprehension** (30%): explain, summarize, describe in own words
+- **Application** (35%): apply, use, demonstrate in new context
+- **Analysis** (20%): compare, contrast, evaluate, critique
 
 Adjust ratio based on `learner.json`:
-- "understand broadly" goal → 40% recall, 40% comprehension, 20% application
-- "apply practically" goal → 15% recall, 30% comprehension, 40% application, 15% analysis
-- "teach others" goal → 10% recall, 35% comprehension, 35% application, 20% analysis
-- "pass an exam" goal → 35% recall, 35% comprehension, 20% application, 10% analysis
+- "understand broadly" goal → 30% recall, 40% comprehension, 25% application, 5% analysis
+- "apply practically" goal → 10% recall, 25% comprehension, 45% application, 20% analysis
+- "teach others" goal → 10% recall, 30% comprehension, 35% application, 25% analysis
+- "pass an exam" goal → 25% recall, 35% comprehension, 30% application, 10% analysis
 
 ## Answer key traceability
 
@@ -146,3 +167,15 @@ Every question's correct answer must be traceable to a specific Strata artifact:
 
 No question can have a correct answer that isn't supported by the Strata research.
 If you find yourself writing a question without a Strata source, stop and check.
+
+## Non-negotiable rules
+
+1. **MCQ-ONLY**: Do not generate `short_answer` or `essay` question types. Grove only supports MCQ questions with automatic validation.
+
+2. **Difficulty stratification**: Every quiz must include questions across all four Bloom's levels (recall, comprehension, application, analysis) following the specified ratios. Do not create quizzes with only one difficulty level.
+
+3. **Minimum question count**: Module quizzes must have 15-20 questions. Final assessments must have 25-35 questions. Do not create quizzes with fewer questions than specified.
+
+4. **Plausible distractors**: Every wrong option must represent a genuine misconception or plausible wrong approach. Do not create obviously nonsensical distractors.
+
+5. **Traceability**: Every question must have both `lesson_ref` and `claim_ref`. The explanation must cite specific evidence from the Strata research.

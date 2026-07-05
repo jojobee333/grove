@@ -1,0 +1,380 @@
+{
+  "id": "quiz-M01",
+  "type": "module",
+  "module": "M01",
+  "title": "Assessment: Pressure-First Foundations",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "A developer notices that three different services all construct their own database connections inside their constructors. Which design pressure category best describes the root cause?",
+      "options": {
+        "A": "Coordination pressure — the services need to share state",
+        "B": "Construction coupling — objects manage their own dependency acquisition",
+        "C": "Boundary mismatch — the database schema doesn't match the domain model",
+        "D": "Volatility pressure — the database changes frequently"
+      },
+      "correct": "B",
+      "explanation": "Construction coupling occurs when objects reach out and acquire their own dependencies rather than receiving them. This is not a schema mismatch (C), shared state issue (A), or change-frequency problem (D).",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "comprehension",
+      "concepts": [
+        "design-pressure",
+        "pressure-taxonomy",
+        "pattern-purpose",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "Which statement best captures the pressure-first design principle?",
+      "options": {
+        "A": "Always select a pattern from the GoF catalog before writing any code",
+        "B": "Identify and confirm a recurring design force before introducing any structural response",
+        "C": "Refactor code once it exceeds 200 lines, regardless of symptom",
+        "D": "Apply patterns preemptively to avoid future pain"
+      },
+      "correct": "B",
+      "explanation": "Pressure-first means confirming a recurring force exists before adding structure. Speculative or line-count-based application (A, C, D) leads to abstraction debt.",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pressure-diagnosis",
+        "tradeoff-triage",
+        "design-pressure",
+        "pressure-taxonomy",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "A team argues whether to add an Adapter before a third-party library exists. What is the pressure-first question they should ask?",
+      "options": {
+        "A": "How many lines of code will the Adapter save?",
+        "B": "Is the boundary mismatch real and present, or only imagined?",
+        "C": "Does the team know the Adapter pattern well enough to implement it?",
+        "D": "Has the library been used in other projects before?"
+      },
+      "correct": "B",
+      "explanation": "The pressure-first check is whether the force (boundary mismatch) is present now and recurring. Team skill (C) and prior usage (D) are irrelevant to whether the pressure is real. Line counts (A) miss the point entirely.",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "pressure-diagnosis",
+        "tradeoff-triage",
+        "design-pressure",
+        "pressure-taxonomy",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "What distinguishes a pattern language from a pattern catalog?",
+      "options": {
+        "A": "A catalog is more comprehensive; a pattern language only covers common patterns",
+        "B": "A pattern language includes UML diagrams; a catalog does not",
+        "C": "A pattern language shows how patterns relate and compose; a catalog lists them independently",
+        "D": "A catalog is used by beginners; a pattern language is for experts"
+      },
+      "correct": "C",
+      "explanation": "A pattern language is a vocabulary of related moves with compositional grammar — patterns know their natural neighbors. A catalog is an independent list without relational structure, encouraging pick-and-apply rather than composition.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pattern-language",
+        "composition-vocabulary",
+        "pattern-purpose",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "A codebase uses Service Layer + Repository + Unit of Work. A new developer says this is 'over-engineered pattern stacking.' What is the correct counter-argument?",
+      "options": {
+        "A": "All three are required by enterprise frameworks so they must be kept",
+        "B": "Each pattern addresses a distinct pressure; removing any one reintroduces that pressure",
+        "C": "The patterns came from the same book, so they naturally belong together",
+        "D": "Pattern stacking is fine as long as each pattern is well-documented"
+      },
+      "correct": "B",
+      "explanation": "Coherent composition means each pattern owns a distinct force. If removing a layer reintroduces a real cost, the layer is justified. The origins of the patterns (C) or their documentation (D) are irrelevant to whether they earn their presence.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "pattern-language",
+        "composition-vocabulary",
+        "pattern-purpose",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "Which of the five pressure categories best describes the situation where a class has ten if-elif branches checking deployment environment?",
+      "options": {
+        "A": "Coordination pressure",
+        "B": "Boundary mismatch",
+        "C": "Volatility pressure",
+        "D": "Coupling pressure",
+        "E": "Duplication pressure"
+      },
+      "correct": "C",
+      "explanation": "Volatility pressure arises when configuration or environment-specific variation is scattered rather than isolated. The class changes whenever a new environment is added — that's volatility, not coordination (A), mismatch (B), coupling (D), or duplication (E).",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "design-pressure",
+        "pressure-taxonomy",
+        "pattern-purpose",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "What is the primary risk of skipping tradeoff triage after identifying a real design pressure?",
+      "options": {
+        "A": "You may select the wrong pressure category",
+        "B": "The pattern you choose may cost more indirection than the pressure it relieves",
+        "C": "The pattern may not have a name in the GoF catalog",
+        "D": "Other developers may not recognize the pattern"
+      },
+      "correct": "B",
+      "explanation": "Tradeoff triage compares what a structural response costs (indirection, new abstractions, onboarding) against what it relieves. Skipping it risks choosing a pattern whose overhead exceeds the problem's cost. Naming concerns (C, D) and pressure classification (A) are separate from this economic check.",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "pressure-diagnosis",
+        "tradeoff-triage",
+        "design-pressure",
+        "pressure-taxonomy",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "According to the lesson, where did design patterns originally come from?",
+      "options": {
+        "A": "Academic researchers who invented them through formal methods",
+        "B": "Real software systems where they were observed and documented",
+        "C": "Corporate training programs that standardized best practices",
+        "D": "Open-source communities that voted on recommended structures"
+      },
+      "correct": "B",
+      "explanation": "Patterns were not invented theoretically — they were noticed in real field projects, collected across many systems, and named for communication. Fowler and collaborators documented roughly forty patterns observed repeatedly across enterprise platforms.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "recall",
+      "concepts": [
+        "pattern-purpose",
+        "design-pressure"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "Which scenario best demonstrates boundary mismatch pressure?",
+      "options": {
+        "A": "A service constructs its own database connection instead of receiving it",
+        "B": "Domain objects have `save()` methods that execute SQL directly",
+        "C": "Three handlers copy-paste the same discount calculation logic",
+        "D": "A class branches on environment variables throughout its methods"
+      },
+      "correct": "B",
+      "explanation": "Boundary mismatch occurs when two models meet awkwardly — here, domain behavior and relational persistence are entangled in the same object. Option A is coupling pressure (construction). Option C is duplication pressure. Option D is volatility pressure.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "design-pressure",
+        "pressure-taxonomy",
+        "pattern-purpose",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "A team wants to add a Factory pattern to a class that currently has one simple constructor. What is the pressure-first objection?",
+      "options": {
+        "A": "Factories always add unnecessary indirection",
+        "B": "The pattern name isn't in the GoF catalog",
+        "C": "No construction pressure is present yet — the cost outweighs the benefit",
+        "D": "The team should use Dependency Injection instead"
+      },
+      "correct": "C",
+      "explanation": "Pressure-first reasoning asks: is there a real construction problem now? If one simple constructor works, a factory adds indirection with no present benefit. Option A is too absolute. Option B is irrelevant. Option D doesn't address whether any pattern is justified yet.",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "difficulty": "analysis",
+      "concepts": [
+        "pressure-diagnosis",
+        "tradeoff-triage",
+        "design-pressure",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "What does it mean for a pattern to 'pay rent' in a codebase?",
+      "options": {
+        "A": "The pattern is well-documented with UML diagrams",
+        "B": "The pattern relieves a present, recurring cost that exceeds its indirection overhead",
+        "C": "The pattern appears in the original Gang of Four book",
+        "D": "Multiple developers recognize the pattern by name"
+      },
+      "correct": "B",
+      "explanation": "A pattern pays rent when the pressure it relieves costs more than the abstraction it introduces. Documentation (A), canonical status (C), and team familiarity (D) don't determine whether the pattern is economically justified.",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pressure-diagnosis",
+        "tradeoff-triage",
+        "pattern-purpose",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "In a pattern language, what happens when you introduce a Service Layer?",
+      "options": {
+        "A": "You've completed the design — no other patterns are needed",
+        "B": "You create expectations: something must live above it (API/UI) and below it (domain behavior)",
+        "C": "You must immediately add Repository and Unit of Work for consistency",
+        "D": "The pattern becomes a bottleneck that should be removed"
+      },
+      "correct": "B",
+      "explanation": "Pattern languages work like natural languages: one design move creates expectations about neighboring pressures. A Service Layer raises questions about what orchestration it coordinates (below) and what interfaces call it (above). Option C is speculative stacking. Options A and D miss the compositional point.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "pattern-language",
+        "composition-vocabulary",
+        "pattern-purpose"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "How many pressure categories does the pressure-first taxonomy define?",
+      "options": {
+        "A": "Three: coupling, volatility, and coordination",
+        "B": "Four: coupling, volatility, boundary mismatch, and duplication",
+        "C": "Five: coupling, volatility, coordination, boundary mismatch, and duplication",
+        "D": "Six: coupling, volatility, coordination, boundary mismatch, duplication, and scalability"
+      },
+      "correct": "C",
+      "explanation": "The course defines exactly five pressure types: coupling, volatility, coordination, boundary mismatch, and duplication. These are the diagnostic categories used throughout all lessons.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "recall",
+      "concepts": [
+        "design-pressure",
+        "pressure-taxonomy"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "According to the five-question diagnostic loop, what should you do if the new cost a pattern introduces (Question 5) exceeds its present benefit (Question 4)?",
+      "options": {
+        "A": "Choose a different pattern from the same family",
+        "B": "Add the pattern anyway for future flexibility",
+        "C": "Defer the pattern — it's not yet justified",
+        "D": "Split the pattern into smaller sub-patterns"
+      },
+      "correct": "C",
+      "explanation": "If the pattern's cost (readability, wiring, learning curve) exceeds the pressure it relieves today, it's premature. Option A might have the same problem. Option B is speculative abstraction. Option D doesn't address the economic mismatch.",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pressure-diagnosis",
+        "tradeoff-triage",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "Which term describes one pattern suggesting the next pressure to address in a design?",
+      "options": {
+        "A": "Pattern catalog",
+        "B": "Pattern library",
+        "C": "Pattern language",
+        "D": "Pattern framework"
+      },
+      "correct": "C",
+      "explanation": "A 'pattern language' is Ward Cunningham's framing: patterns form a language where one design move often suggests the next. A catalog (A) is just a list without relational structure. Library (B) and framework (D) are not the terms used in this context.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "pattern-language",
+        "composition-vocabulary"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "A text editor uses Command (for undo), State (for modal input), and Observer (for syntax highlighting). Why is this considered coherent composition?",
+      "options": {
+        "A": "All three patterns come from the behavioral pattern family",
+        "B": "Each pattern addresses a different pressure: undo/replay, mode switching, and event propagation",
+        "C": "The patterns were added at the same time during initial design",
+        "D": "All three patterns use the same base interface"
+      },
+      "correct": "B",
+      "explanation": "Coherent composition means each pattern owns a distinct force. Command handles action reversibility, State handles mode transitions, Observer handles decoupled notifications. Their shared pattern family (A), timing (C), or implementation details (D) don't determine coherence.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "pattern-language",
+        "composition-vocabulary",
+        "pattern-purpose",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "A checkout flow charges a card, reduces inventory, and sends confirmation emails. If the email step fails after inventory is reduced, the customer has no confirmation. Which pressure type does this represent?",
+      "options": {
+        "A": "Coupling pressure — the steps are too tightly bound",
+        "B": "Coordination pressure — success depends on all steps completing as a unit",
+        "C": "Boundary mismatch — email and inventory use different models",
+        "D": "Duplication pressure — the same flow exists in multiple handlers"
+      },
+      "correct": "B",
+      "explanation": "This is coordination pressure: correctness requires all three operations to succeed or fail atomically, but the current design has no rollback mechanism. Coupling (A) would be about changing one step forcing edits elsewhere. Boundary mismatch (C) isn't the core issue here. Duplication (D) is not mentioned.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "design-pressure",
+        "pressure-taxonomy",
+        "pattern-purpose",
+        "force-based-selection"
+      ]
+    }
+  ]
+}

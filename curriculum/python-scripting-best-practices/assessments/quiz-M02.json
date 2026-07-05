@@ -2,207 +2,201 @@
   "id": "quiz-M02",
   "type": "module",
   "module": "M02",
-  "title": "Assessment: Script Structure and Observability",
-  "generated": "2026-04-12",
+  "title": "Script Structure and Observability — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "A Python script file contains this at the bottom: `main()` (no guard). A test file does `from myscript import process_data`. What happens when the test file is imported?",
-      "options": {
-        "A": "Nothing — Python only executes the imported module if explicitly called",
-        "B": "The entire script runs from top to bottom, including main(), triggering all side effects",
-        "C": "An ImportError is raised because scripts cannot be imported",
-        "D": "Only the function definitions are imported; module-level code is skipped"
-      },
-      "correct": "B",
-      "explanation": "Without the `if __name__ == '__main__'` guard, `main()` is a module-level call that runs on every import. When the test file imports from myscript, `main()` executes immediately, triggering all its side effects (network calls, file writes, etc.). This is why the guard is required for testability.",
+      "difficulty": "recall",
       "lesson_ref": "L03",
       "claim_ref": "C5",
-      "difficulty": "comprehension",
-      "concepts": [
-        "script-structure",
-        "main-guard",
-        "pyproject-config"
-      ]
+      "question": "What is the four-step sequence inside main() that is fixed and non-negotiable?",
+      "options": {
+        "A": "Import, parse, validate, log",
+        "B": "Parse arguments, configure logging, validate inputs, dispatch to domain functions",
+        "C": "Log, parse, execute, cleanup",
+        "D": "Parse, execute, validate, log"
+      },
+      "correct": "B",
+      "explanation": "The fixed sequence is: (1) Parse arguments (argparse), (2) Configure logging (basicConfig), (3) Validate inputs, (4) Dispatch to domain functions. This order is load-bearing — logging must be configured before any logging calls, validation before side-effecting work. (Traced to C5 and L03)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "In the standard script execution sequence, logging.basicConfig() must be called AFTER argument parsing. What breaks if the order is reversed?",
-      "options": {
-        "A": "argparse raises a RuntimeError if logging is already configured",
-        "B": "basicConfig() would be called with the default WARNING level before the --log-level flag is read, and calling it again later has no effect (basicConfig is a no-op if handlers already exist)",
-        "C": "The script would crash because logging is not thread-safe",
-        "D": "Nothing breaks — basicConfig() can be called at any point and reconfigures logging each time"
-      },
-      "correct": "B",
-      "explanation": "logging.basicConfig() is a no-op if root logger handlers already exist. If called before argument parsing, it uses the default level (WARNING). The subsequent call with args.log_level is ignored. This means --log-level DEBUG would have no effect, breaking level-controlled observability.",
+      "difficulty": "recall",
       "lesson_ref": "L03",
       "claim_ref": "C5",
-      "difficulty": "analysis",
-      "concepts": [
-        "script-structure",
-        "main-guard",
-        "pyproject-config"
-      ]
+      "question": "Why is the `if __name__ == '__main__'` guard mandatory for all scripts?",
+      "options": {
+        "A": "It makes the script run faster",
+        "B": "It prevents the script from executing when imported, making functions testable in isolation",
+        "C": "It is required by Python syntax",
+        "D": "It enables multi-threading"
+      },
+      "correct": "B",
+      "explanation": "Without the guard, `import myscript` executes all module-level code (opens files, makes network calls). With the guard, import loads functions without executing them, making the module testable. The Google Style Guide marks this mandatory for testability. (Traced to C5 and L03)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "A script uses `print(f'Processing file: {path}')` for progress output. What capability does this lack that `logger.info('Processing file: %s', path)` provides?",
-      "options": {
-        "A": "print() does not support f-strings in Python 3.10+",
-        "B": "print() output cannot be redirected to stderr",
-        "C": "The print() output cannot be selectively silenced at runtime without editing source code, and carries no severity level, timestamp, or source module information",
-        "D": "print() output is buffered and may not appear before the script exits"
-      },
-      "correct": "C",
-      "explanation": "print() always produces output and carries no metadata. Logging output can be filtered by level at runtime (--log-level WARNING suppresses INFO), automatically includes timestamp and source module, and can be redirected to files/rotating handlers. B is partially true but not the primary issue. D is a minor concern, not the core difference.",
+      "difficulty": "recall",
       "lesson_ref": "L04",
       "claim_ref": "C4",
-      "difficulty": "comprehension",
-      "concepts": [
-        "structured-logging",
-        "log-levels",
-        "module-logger",
-        "script-structure"
-      ]
+      "question": "What are the three rules for structured logging?",
+      "options": {
+        "A": "Use print() everywhere, log to files, rotate daily",
+        "B": "One getLogger per module (named __name__), one basicConfig() in main(), level controlled at runtime via CLI",
+        "C": "One logger per function, configure in every function, hardcode levels",
+        "D": "Use logging.info() for everything, no configuration needed"
+      },
+      "correct": "B",
+      "explanation": "The three rules: (1) One getLogger(__name__) per module at module level, (2) One basicConfig() call in main() at startup, (3) Level controlled at runtime via --log-level CLI argument, never by editing source. Documented in Python Logging HOWTO. (Traced to C4 and L04)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "A developer writes an asyncio script and calls `asyncio.run(main())` inside `if __name__ == '__main__':`. The main() function is defined as `async def main()`. Is this pattern correct?",
-      "options": {
-        "A": "No — asyncio.run() is deprecated; use loop.run_until_complete() instead",
-        "B": "Yes — asyncio.run() is the correct entry point for an async main() since Python 3.7",
-        "C": "No — you must define main() as a regular function and make it call asyncio.run() internally",
-        "D": "Yes, but only if the script has no synchronous code at module level"
-      },
-      "correct": "B",
-      "explanation": "asyncio.run(main()) is the canonical pattern for async scripts since Python 3.7. It creates an event loop, runs the coroutine to completion, and closes the loop. asyncio.run() is not deprecated — loop.run_until_complete() is the older pattern it replaced.",
+      "difficulty": "comprehension",
       "lesson_ref": "L03",
       "claim_ref": "C5",
-      "difficulty": "recall",
-      "concepts": [
-        "script-structure",
-        "main-guard",
-        "pyproject-config"
-      ]
+      "question": "Why must logging be configured before calling domain functions?",
+      "options": {
+        "A": "It is required by Python syntax",
+        "B": "If logging is configured after domain functions call logger methods, those logs are silently swallowed or sent to root logger with wrong format",
+        "C": "Domain functions cannot run without logging",
+        "D": "Logging uses more memory if configured late"
+      },
+      "correct": "B",
+      "explanation": "If you configure logging after the first domain function call, any logging from that function is silently swallowed or sent to the root logger with the wrong format. Logging configuration in main() must happen before dispatch. This is why the order is load-bearing. (Traced to C5 and L03)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "A library module contains this line at module level: `logging.basicConfig(level=logging.DEBUG)`. What effect does this have on applications that import the library?",
-      "options": {
-        "A": "No effect — basicConfig() in a library only affects the library's log output",
-        "B": "The importing application's root logger is configured to DEBUG before the application calls basicConfig(), leaving the application's own basicConfig() call as a no-op and forcing DEBUG output from all loggers",
-        "C": "The application's logging is automatically isolated from the library's logging",
-        "D": "Python raises ImportError when a library configures logging"
-      },
-      "correct": "B",
-      "explanation": "basicConfig() configures the root logger, which is shared across the entire process. A library calling basicConfig() runs before the importing application can configure its own logging. The application's subsequent basicConfig() call is a no-op (handlers already exist), so the library has permanently configured all logging, including the application's own loggers.",
+      "difficulty": "comprehension",
       "lesson_ref": "L04",
       "claim_ref": "C4",
-      "difficulty": "analysis",
-      "concepts": [
-        "structured-logging",
-        "log-levels",
-        "module-logger",
-        "script-structure"
-      ]
+      "question": "What is the key difference between libraries and scripts regarding logging configuration?",
+      "options": {
+        "A": "No difference — both should call basicConfig()",
+        "B": "Scripts own logging configuration (call basicConfig); libraries NEVER configure logging, only get named loggers",
+        "C": "Libraries should configure logging, scripts should not",
+        "D": "Neither should use logging"
+      },
+      "correct": "B",
+      "explanation": "Scripts are the top-level application and own logging configuration (call basicConfig). Libraries must NEVER configure logging — a library calling basicConfig() silently changes every importing application's config. Libraries only get named loggers. (Traced to C4 and L04 'library/script distinction')"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "Which logging call is more performant when the current log level is WARNING?",
-      "options": {
-        "A": "logger.debug(f'Computed result: {expensive_fn()}')",
-        "B": "logger.debug('Computed result: %s', expensive_fn())",
-        "C": "They are identical in performance",
-        "D": "logger.debug('Computed result: ' + str(expensive_fn()))"
-      },
-      "correct": "B",
-      "explanation": "With %-style formatting, the string is only built if the message will actually be emitted. At WARNING level, DEBUG messages are discarded before formatting — expensive_fn() is still called (that's the argument), but str() conversion is deferred. With f-strings (A and D), the full string is built and expensive_fn() is evaluated before the logger even checks the level.",
+      "difficulty": "comprehension",
       "lesson_ref": "L04",
       "claim_ref": "C4",
-      "difficulty": "application",
-      "concepts": [
-        "structured-logging",
-        "log-levels",
-        "module-logger",
-        "script-structure"
-      ]
+      "question": "When is print() appropriate according to the Python Logging HOWTO?",
+      "options": {
+        "A": "Never — always use logging",
+        "B": "For normal end-user output (the result the user asked for); everything else goes to logging",
+        "C": "Only for debugging during development",
+        "D": "For all output — logging is optional"
+      },
+      "correct": "B",
+      "explanation": "print() is appropriate for normal CLI output — the answer the user asked for (the result). Everything else (status, diagnostics, warnings, errors) belongs in the logging hierarchy. The Logging HOWTO provides this decision table explicitly. (Traced to C4 and L04)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Describe the complete main() execution sequence for a well-structured Python script, and explain why each step must come before the next.",
-      "answer_key": {
-        "required_points": [
-          "Step 1: Parse arguments (argparse) — must come first to provide --log-level",
-          "Step 2: Configure logging (basicConfig with args.log_level) — must come before domain functions so their output is routed correctly",
-          "Step 3: Validate inputs — must come before dispatch to prevent domain functions running with invalid data",
-          "Step 4: Dispatch to domain functions"
-        ],
-        "acceptable_variations": "Validation and dispatch may be described as a combined step. The key causal ordering between parsing and logging must be explained.",
-        "full_credit": "All four steps identified with the causal reasoning between parse→log and log→domain functions.",
-        "partial_credit": "Steps listed without explaining why the order matters, or missing the causal argument."
-      },
-      "lesson_ref": "L03",
-      "claim_ref": "C5",
+      "type": "mcq",
       "difficulty": "comprehension",
-      "concepts": [
-        "script-structure",
-        "main-guard",
-        "pyproject-config"
-      ]
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "question": "What is the correct logging call to use inside an except block when you want to include the full traceback?",
+      "options": {
+        "A": "logger.error()",
+        "B": "logger.exception()",
+        "C": "logger.critical()",
+        "D": "logger.debug()"
+      },
+      "correct": "B",
+      "explanation": "logger.exception() is specifically for use inside except blocks — it logs at ERROR level and automatically includes the full traceback. This is documented in the Logging HOWTO decision table. logger.error() does not include the traceback automatically. (Traced to C4 and L04 decision table)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "You are reviewing a script where a colleague used print() extensively for progress output and sys.stderr.write() for error messages. Describe two specific improvements the logging module provides over this approach, and explain how you would migrate the script.",
-      "answer_key": {
-        "required_points": [
-          "Must identify runtime level control (--log-level argument, no source edits)",
-          "Must identify automatic metadata (timestamp, module name, severity) or output routing (file, rotating handler)",
-          "Migration: replace print() with logger.info()/logger.debug(), replace stderr.write() with logger.error()/logger.warning(), add getLogger(__name__) at module level, add basicConfig() in main()"
-        ],
-        "acceptable_variations": "May focus on different log module capabilities as long as two distinct improvements are identified.",
-        "full_credit": "Two improvements explained with rationale plus a concrete migration approach.",
-        "partial_credit": "Only one improvement identified, or improvements listed without rationale."
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L03",
+      "claim_ref": "C5",
+      "question": "What structural benefit does the main() function pattern provide?",
+      "options": {
+        "A": "Scripts run faster",
+        "B": "All domain functions become independently importable and testable; main() is just thin glue",
+        "C": "Less code to write",
+        "D": "Better memory usage"
       },
-      "lesson_ref": "L04",
-      "claim_ref": "C4",
-      "difficulty": "application",
-      "concepts": [
-        "structured-logging",
-        "log-levels",
-        "module-logger",
-        "script-structure"
-      ]
+      "correct": "B",
+      "explanation": "The main() pattern makes every function (load_records, summarise, etc.) independently importable and testable. Tests can call functions directly without triggering argument parsing or logging setup. main() is thin glue connecting args to domain functions. (Traced to C5 and L03)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "A teammate argues: 'The script skeleton (main(), __name__ guard, fixed execution sequence) is over-engineering for a 50-line script. I'll add structure when the script grows.' Evaluate this argument and explain when the skeleton's overhead is justified and when it might genuinely be unnecessary.",
-      "guidance": "A strong response acknowledges that a truly one-off, never-imported script might not need full structure, but argues that the guard plus main() has near-zero cost and that testability and importability are the primary justifications even for small scripts. Should address the 'it will stay small' assumption.",
-      "rubric": {
-        "A": "Acknowledges the legitimate case for simple scripts, explains the near-zero cost of the pattern, uses testability/importability as the specific justification, addresses the 'it will stay small' assumption with a realistic engineering counterargument",
-        "B": "Argues for the skeleton without acknowledging any trade-offs, or acknowledges trade-offs without making a clear recommendation",
-        "C": "Simply restates that the skeleton is best practice without engaging with the specific objection"
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L03",
+      "claim_ref": "C5",
+      "question": "A script validates inputs after making a network call. What is the problem?",
+      "options": {
+        "A": "No problem — order does not matter",
+        "B": "You have already done side-effecting work (network call) with potentially invalid inputs",
+        "C": "Network calls require validation to run",
+        "D": "Validation is slower after network calls"
       },
-      "lesson_ref": "L03-L04",
+      "correct": "B",
+      "explanation": "Validation must happen BEFORE any side-effecting work (network calls, file writes). If you validate after, you've already done work with invalid inputs. The fixed sequence: parse, configure logging, VALIDATE, then dispatch. (Traced to C5 and L03)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "question": "You want to see detailed internal diagnostics during development but only warnings in production. How do you achieve this without editing source code?",
+      "options": {
+        "A": "Add print() calls for development, comment them out for production",
+        "B": "Use logger.debug() in code, then run with --log-level DEBUG (dev) or --log-level WARNING (prod)",
+        "C": "Use different source files for dev and prod",
+        "D": "Logging cannot be controlled at runtime"
+      },
+      "correct": "B",
+      "explanation": "Use logger.debug() for detailed diagnostics in source. Control level at runtime via --log-level CLI argument: DEBUG for development, WARNING for production. No source edits required. This is the core benefit of structured logging. (Traced to C4 and L04)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "question": "A library module adds `logging.basicConfig(level=logging.INFO)` at module level. What happens when an application imports this library?",
+      "options": {
+        "A": "Nothing — it works correctly",
+        "B": "The library silently changes the logging configuration of every importing application",
+        "C": "The import fails",
+        "D": "Only the library's logs are affected"
+      },
+      "correct": "B",
+      "explanation": "Libraries must NEVER call basicConfig() — doing so silently changes the logging configuration of every importing application. The correct library pattern: only getLogger(__name__), never configure. This is why the library/script distinction matters. (Traced to C4 and L04)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "script-structure",
-        "main-guard",
-        "pyproject-config",
-        "structured-logging",
-        "log-levels",
-        "module-logger"
-      ]
+      "lesson_ref": "L03",
+      "claim_ref": "C5",
+      "question": "A developer writes a script with all logic at module level (no main() function, no if __name__ guard). Tests import the script to call its functions. What happens and why is this a problem?",
+      "options": {
+        "A": "Tests work fine — no problem",
+        "B": "Import executes all module-level code (opens files, makes network calls), making the script untestable in isolation",
+        "C": "The script runs twice",
+        "D": "Python raises a SyntaxError"
+      },
+      "correct": "B",
+      "explanation": "Without the if __name__ guard, import executes all module-level code — opens files, makes network calls, parses production arguments. This makes the module untestable in isolation. The guard is the structural precondition for testability. (Traced to C5 and L03)"
     }
   ]
 }

@@ -7,15 +7,13 @@
 
 ---
 
-## The core idea
+## Key Terms
 
-Test-driven development has a naming problem. "Test-driven" sounds like a testing technique, which causes most newcomers to reach for it as a way to verify code they have already designed. That framing misses the point entirely. TDD is a way of driving the design of code through small, explicit behavioral steps — the tests are the medium, not the purpose.
+- **Red-Green-Refactor** — The three-phase TDD cycle: write a failing test (red), write minimum code to pass (green), improve structure while keeping tests green (refactor)
+- **Test list** — A brief enumeration of behaviors to drive through TDD cycles, written before any code
 
-Martin Fowler defines the core loop precisely: write a failing test, write the minimum code to make it pass, then refactor to preserve structural integrity — in that order, without collapsing the steps [S006](../../research/test-driven-development-in-python/01-sources/web/S006-fowler-tdd.md). Kent Beck adds a layer that shorter summaries often omit: before any test is written, canonical TDD begins with a *test list* — a brief enumeration of the behaviors you intend to drive through the cycle [S007](../../research/test-driven-development-in-python/01-sources/web/S007-canon-tdd.md). That list is not a plan in the project-management sense. It is a thinking tool: you are deciding what the next meaningful behavior is before committing to the exact test that will specify it.
+---
 
-This changes what TDD actually demands. You are not proving code works after the fact. You are deciding, one small step at a time, what the code should do — and letting the test force you to express that decision in a form the system can verify. Fowler and Beck converge on this point even though they describe the rhythm slightly differently. Both treat behavioral sequencing as the core discipline, and both identify the same most common failure mode: skipping or deferring the refactor step [S006](../../research/test-driven-development-in-python/01-sources/web/S006-fowler-tdd.md).
-
-## Why it matters
 
 If you already have some exposure to Python and testing, the most dangerous mistake is collapsing TDD into the word "test." Once that collapse happens, developers preserve the label while losing the discipline. They build implementation-heavy code first, then write tests that merely confirm what already exists. Or they write a large batch of tests based on assumptions the final design will not keep. Both patterns produce tests, but neither uses tests to steer design.
 

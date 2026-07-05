@@ -1,0 +1,365 @@
+{
+  "id": "quiz-M03",
+  "type": "module",
+  "module": "M03",
+  "title": "Assessment: Ambient Access and Hidden Dependencies",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What is 'ambient access' in the context of design patterns?",
+      "options": {
+        "A": "Access to environment variables from any part of the code",
+        "B": "Global-style access to dependencies without explicit passing through the call chain",
+        "C": "Access to a service only when ambient conditions are met",
+        "D": "Background access that happens automatically without code"
+      },
+      "correct": "B",
+      "explanation": "Ambient access means retrieving dependencies from a global or quasi-global registry/locator instead of receiving them explicitly as parameters. This saves plumbing but hides dependencies.",
+      "lesson_ref": "L07",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "registry-pattern",
+        "ambient-access"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What is the primary convenience benefit of Registry and Service Locator patterns?",
+      "options": {
+        "A": "They improve runtime performance",
+        "B": "They eliminate the need to pass dependencies through long call chains",
+        "C": "They enforce type safety",
+        "D": "They prevent circular dependencies"
+      },
+      "correct": "B",
+      "explanation": "Registry/Service Locator patterns allow code to retrieve dependencies directly instead of threading them through multiple layers of constructors and method parameters. This convenience comes at the cost of hidden dependencies.",
+      "lesson_ref": "L07",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "registry-pattern",
+        "service-locator",
+        "ambient-access"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "What is the main hidden cost of using a Registry?",
+      "options": {
+        "A": "Performance overhead from hash lookups",
+        "B": "Dependencies become invisible in method signatures, making code harder to reason about",
+        "C": "Registries require complex configuration files",
+        "D": "Registries can only store singleton instances"
+      },
+      "correct": "B",
+      "explanation": "Registry's main cost is dependency invisibility. When a method calls `Registry.get('Logger')` internally, callers can't see that dependency from the signature. This makes testing and reasoning harder.",
+      "lesson_ref": "L07",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "registry-pattern",
+        "ambient-access",
+        "dependency-visibility"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "A function signature is `processOrder(order)` but internally it calls `ServiceLocator.get('PaymentGateway')`. What problem does this create?",
+      "options": {
+        "A": "The function violates the Single Responsibility Principle",
+        "B": "The hidden dependency on PaymentGateway is not visible to callers, making the code harder to test and understand",
+        "C": "Service Locator pattern is always wrong",
+        "D": "The function should return a value"
+      },
+      "correct": "B",
+      "explanation": "The dependency on PaymentGateway is hidden — not declared in the signature. Callers and tests can't see what the function needs to work. This is the core tradeoff of ambient access patterns.",
+      "lesson_ref": "L08",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "service-locator",
+        "dependency-visibility",
+        "ambient-access"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "When is Service Locator considered legitimate despite its hidden dependency cost?",
+      "options": {
+        "A": "Never — it should always be avoided",
+        "B": "When framework constraints or deep call chains make explicit passing impractical",
+        "C": "When performance is critical",
+        "D": "When working in functional programming languages"
+      },
+      "correct": "B",
+      "explanation": "Service Locator has legitimate uses in framework contexts where explicit DI is impractical (e.g., web framework controllers, plugin systems). The tradeoff is justified when the alternative is worse. But it's not a universal pattern.",
+      "lesson_ref": "L08",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-locator",
+        "dependency-visibility",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "What does Singleton actually solve when used correctly?",
+      "options": {
+        "A": "It makes global state acceptable",
+        "B": "It enforces exactly one instance of a class when multiple instances would cause logical errors",
+        "C": "It improves performance by reusing objects",
+        "D": "It simplifies dependency injection"
+      },
+      "correct": "B",
+      "explanation": "Singleton's legitimate use is when having multiple instances would break correctness (e.g., a connection pool manager, a configuration loader). The pattern is commonly misused as ambient global access, which is a different pressure.",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "singleton",
+        "global-state-risk"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "What is the most common misuse of the Singleton pattern?",
+      "options": {
+        "A": "Using it for thread safety",
+        "B": "Using it as a disguised global variable to avoid passing dependencies explicitly",
+        "C": "Using it for lazy initialization",
+        "D": "Using it in object-oriented languages"
+      },
+      "correct": "B",
+      "explanation": "Singleton is commonly abused as global access — 'I don't want to pass this dependency, so I'll make it a Singleton and access it anywhere.' This is ambient access disguised as pattern application.",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "singleton",
+        "global-state-risk",
+        "ambient-access"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "A team wants to add a Registry so 'services are easier to find.' What is the pressure-first question?",
+      "options": {
+        "A": "Is the Registry thread-safe?",
+        "B": "Is the difficulty of passing dependencies causing real pain, or are you hiding dependencies speculatively?",
+        "C": "Should the Registry use string keys or type-based keys?",
+        "D": "Is the Registry pattern in the GoF book?"
+      },
+      "correct": "B",
+      "explanation": "Pressure-first asks: is explicit passing painful now (deep call chains, framework constraints), or are you hiding dependencies to avoid wiring? If explicit passing works fine, Registry adds coupling risk without present benefit.",
+      "lesson_ref": "L07",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "registry-pattern",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "What is the key difference between Registry and Service Locator?",
+      "options": {
+        "A": "Registry stores data; Service Locator stores services",
+        "B": "They are the same pattern with different names",
+        "C": "Registry is a general key-value store; Service Locator specifically resolves service dependencies",
+        "D": "Service Locator is thread-safe; Registry is not"
+      },
+      "correct": "C",
+      "explanation": "Registry is a general-purpose centralized lookup pattern. Service Locator is a specialized registry focused on resolving service dependencies. They share ambient access characteristics but differ in scope.",
+      "lesson_ref": "L07",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "registry-pattern",
+        "service-locator",
+        "ambient-access"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "Why does hidden dependency cost matter more than implementation hiding cost?",
+      "options": {
+        "A": "Implementation hiding doesn't cost anything",
+        "B": "Hidden dependencies make it impossible to see what a piece of code needs to function, harming testability and reasoning",
+        "C": "Implementation hiding is always beneficial",
+        "D": "Dependencies are never hidden in well-designed systems"
+      },
+      "correct": "B",
+      "explanation": "Hidden dependencies (via ambient access) prevent you from seeing what a function needs at the call site. Implementation hiding (via interfaces) is beneficial abstraction. The lesson distinguishes beneficial hiding from harmful hiding.",
+      "lesson_ref": "L08",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "dependency-visibility",
+        "ambient-access",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "A `ConfigManager` Singleton loads app config once and caches it. Is this legitimate Singleton use?",
+      "options": {
+        "A": "No — Singleton should never be used",
+        "B": "Yes — if multiple config managers would cause inconsistency or waste, Singleton is justified",
+        "C": "No — config should always be passed explicitly",
+        "D": "Yes — all managers should be Singletons"
+      },
+      "correct": "B",
+      "explanation": "If having multiple config loaders would cause inconsistent state or unnecessary resource use, Singleton's single-instance enforcement is justified. The question is whether it's also being abused for ambient access (i.e., should the config still be passed explicitly?).",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "singleton",
+        "global-state-risk",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "How does ambient access affect unit testing?",
+      "options": {
+        "A": "It has no effect on testing",
+        "B": "It makes tests harder because dependencies must be set up globally before each test",
+        "C": "It makes tests easier by reducing setup code",
+        "D": "It eliminates the need for mocking"
+      },
+      "correct": "B",
+      "explanation": "Ambient access forces tests to manipulate global registries or locators to inject fakes. Explicit DI makes testing cleaner — just pass the fake. Hidden dependencies increase test setup complexity.",
+      "lesson_ref": "L07",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "ambient-access",
+        "dependency-visibility",
+        "service-locator"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "A web framework requires controllers to be zero-argument constructors. How does this constrain dependency strategy?",
+      "options": {
+        "A": "It forces the use of ambient access (Service Locator or similar) since constructor injection is not possible",
+        "B": "It means dependency injection cannot be used at all",
+        "C": "It requires all dependencies to be Singletons",
+        "D": "It has no effect on dependency management"
+      },
+      "correct": "A",
+      "explanation": "Framework constraints that prevent constructor injection create a legitimate use case for Service Locator. When you can't pass dependencies explicitly, ambient access becomes the least-bad option.",
+      "lesson_ref": "L08",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "service-locator",
+        "dependency-visibility",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "Which statement best captures the central debate around Service Locator?",
+      "options": {
+        "A": "Service Locator is always an anti-pattern",
+        "B": "Service Locator trades dependency visibility for convenience — justified in constrained contexts, problematic when used speculatively",
+        "C": "Service Locator is superior to dependency injection in all cases",
+        "D": "Service Locator and dependency injection are identical patterns"
+      },
+      "correct": "B",
+      "explanation": "Service Locator has legitimate uses (framework constraints, plugin systems) but is commonly misused to avoid wiring effort. The pattern is contextually valid, not universally good or bad.",
+      "lesson_ref": "L08",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-locator",
+        "dependency-visibility",
+        "ambient-access",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "What is 'dependency visibility' and why does it matter?",
+      "options": {
+        "A": "The ability to see all source code at once",
+        "B": "Whether a function's dependencies are declared in its signature (visible) or hidden via ambient access",
+        "C": "The performance profile of dependency resolution",
+        "D": "How many dependencies a class has"
+      },
+      "correct": "B",
+      "explanation": "Dependency visibility means: can I tell what this function needs by looking at its signature? Explicit parameters = visible. Ambient access (Registry, Service Locator) = hidden. Visibility helps reasoning and testing.",
+      "lesson_ref": "L08",
+      "claim_ref": "C5",
+      "difficulty": "recall",
+      "concepts": [
+        "dependency-visibility",
+        "ambient-access"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "A codebase has 50 classes all calling `Registry.get('DatabaseConnection')`. What coupling risk exists?",
+      "options": {
+        "A": "No risk — Registry decouples the classes",
+        "B": "All 50 classes are now coupled to the registry key and its resolution logic",
+        "C": "The database connection becomes a bottleneck",
+        "D": "Registry use prevents refactoring"
+      },
+      "correct": "B",
+      "explanation": "Ambient access spreads implicit coupling. All 50 classes now depend on the registry and the specific key. Changing what 'DatabaseConnection' means affects all 50 silently. This is hidden coupling.",
+      "lesson_ref": "L07",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "registry-pattern",
+        "ambient-access",
+        "dependency-visibility"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "When should Singleton be avoided even if only one instance is needed?",
+      "options": {
+        "A": "Never — if one instance is needed, use Singleton",
+        "B": "When the single instance can be passed explicitly instead of accessed globally",
+        "C": "When using statically typed languages",
+        "D": "When the class has methods"
+      },
+      "correct": "B",
+      "explanation": "Even if only one instance exists, explicit passing is often cleaner than global access. Singleton's getInstance() is ambient access. If you can pass the instance explicitly, do that instead — it preserves dependency visibility.",
+      "lesson_ref": "L09",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "singleton",
+        "ambient-access",
+        "dependency-visibility"
+      ]
+    }
+  ]
+}

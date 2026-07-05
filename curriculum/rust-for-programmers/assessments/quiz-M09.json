@@ -2,246 +2,201 @@
   "id": "quiz-M09",
   "type": "module",
   "module": "M09",
-  "title": "Assessment: Concurrency",
-  "generated": "2026-04-19",
+  "title": "Concurrency — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "Why must closures passed to `thread::spawn` typically use the `move` keyword?",
-      "options": {
-        "A": "move is required syntax for all thread closures — it is not optional",
-        "B": "The spawned thread may outlive the current scope; move transfers ownership so the thread doesn't hold dangling references",
-        "C": "move prevents the compiler from optimising the closure",
-        "D": "Without move, the thread cannot access variables from the outer scope"
-      },
-      "correct": "B",
-      "explanation": "The thread::spawn call gives no lifetime guarantee — the spawned thread may run past the end of the enclosing function. Without move, captured references could dangle. Moving ownership into the thread eliminates this risk.",
+      "difficulty": "recall",
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "comprehension",
-      "concepts": [
-        "thread-spawn",
-        "join-handle",
-        "move-closure-thread",
-        "send-trait",
-        "move-closure",
-        "ownership-rules"
-      ]
+      "question": "What does `.join()` do on a JoinHandle?",
+      "options": {
+        "A": "Spawns a thread",
+        "B": "Blocks current thread until spawned thread finishes — returns Result<T> with thread's return value",
+        "C": "Deletes the thread",
+        "D": "Does nothing"
+      },
+      "correct": "B",
+      "explanation": "`.join()` blocks the current thread until the spawned thread finishes, returns `Result<T>` with the thread's return value. Without join(), spawned thread is killed when main() exits. Use to wait for thread completion and collect results. (Traced to C7 and L25)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "What does `JoinHandle::join()` return?",
-      "options": {
-        "A": "The thread ID of the finished thread",
-        "B": "() — it only synchronises, not returns a value",
-        "C": "Result<T, Box<dyn Any + Send>> — the thread's return value or panic payload",
-        "D": "Option<T> — Some(value) if the thread completed normally, None if it panicked"
-      },
-      "correct": "C",
-      "explanation": ".join() blocks until the thread finishes and returns a Result: Ok(T) where T is the closure's return value, or Err if the thread panicked (the panic payload is a Box<dyn Any>).",
+      "difficulty": "recall",
       "lesson_ref": "L25",
       "claim_ref": "C7",
-      "difficulty": "recall",
-      "concepts": [
-        "thread-spawn",
-        "join-handle",
-        "move-closure-thread",
-        "send-trait",
-        "move-closure",
-        "ownership-rules"
-      ]
+      "question": "Why is `move` required for closures in `thread::spawn()`?",
+      "options": {
+        "A": "No reason",
+        "B": "`move` transfers ownership of captured variables to thread — without it, closure borrows, but compiler can't guarantee thread finishes before captured data is dropped",
+        "C": "Just style",
+        "D": "Optional"
+      },
+      "correct": "B",
+      "explanation": "`move` transfers ownership of captured variables to the thread. Without `move`, closure borrows — but compiler can't guarantee thread finishes before captured data is dropped in spawning function. `move` makes thread own its data, ensuring safety. (Traced to C7 and L25)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "What does mpsc stand for and what constraint does it describe?",
-      "options": {
-        "A": "Multiple Protocol Synchronised Communication — allows any number of producers and consumers",
-        "B": "Multiple Producer, Single Consumer — many senders, one receiver",
-        "C": "Message Passing Synchronised Channel — describes the blocking behaviour of recv",
-        "D": "Mutex Protected Shared Context — wraps a Mutex around the channel"
-      },
-      "correct": "B",
-      "explanation": "mpsc = Multiple Producer, Single Consumer. The Sender<T> can be cloned to allow multiple producers, but there is only one Receiver<T>. If you need multiple consumers, you need a different channel type (e.g., from the crossbeam crate).",
+      "difficulty": "recall",
       "lesson_ref": "L26",
       "claim_ref": "C7",
-      "difficulty": "recall",
-      "concepts": [
-        "mpsc-channel",
-        "sender",
-        "receiver",
-        "channel-send",
-        "channel-recv",
-        "multiple-producers",
-        "thread-spawn",
-        "ownership-rules"
-      ]
+      "question": "What is mpsc in Rust channels?",
+      "options": {
+        "A": "Single producer",
+        "B": "Multi-producer, single-consumer queue — multiple threads can send (tx.clone()), one thread receives (rx)",
+        "C": "No concurrency",
+        "D": "Multi-consumer"
+      },
+      "correct": "B",
+      "explanation": "mpsc: multi-producer, single-consumer queue. Multiple threads can send messages (via tx.clone()), one thread receives (rx). Ownership transfers with each message — sender no longer owns sent value. Eliminates shared mutable state. (Traced to C7 and L26)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "Why can't `Rc<T>` be used to share data across threads?",
-      "options": {
-        "A": "Rc<T> is too slow for multi-threaded use",
-        "B": "Rc<T> does not implement the Send trait because its reference counting is not atomic",
-        "C": "Rc<T> is deprecated in favour of Arc<T> even in single-threaded code",
-        "D": "The compiler allows it but panics at runtime if two threads access the counter simultaneously"
-      },
-      "correct": "B",
-      "explanation": "Rc<T> uses non-atomic (non-thread-safe) reference counting, so it doesn't implement Send. The compiler rejects sending Rc<T> to another thread at compile time. Arc<T> uses atomic operations to make reference counting thread-safe.",
+      "difficulty": "recall",
       "lesson_ref": "L27",
       "claim_ref": "C7",
-      "difficulty": "comprehension",
-      "concepts": [
-        "arc",
-        "mutex",
-        "mutex-lock",
-        "mutex-guard",
-        "sync-trait",
-        "deadlock",
-        "ownership-rules",
-        "raii",
-        "send-trait"
-      ]
+      "question": "What is Arc<Mutex<T>>?",
+      "options": {
+        "A": "Single-threaded only",
+        "B": "Standard pattern for shared mutable state across threads — Arc provides thread-safe shared ownership, Mutex provides safe exclusive access",
+        "C": "No synchronization",
+        "D": "Read-only"
+      },
+      "correct": "B",
+      "explanation": "Arc<Mutex<T>>: standard pattern for shared mutable state across threads. Arc (atomic reference counting) provides thread-safe shared ownership. Mutex provides safe exclusive access (lock/unlock). Together: safe concurrent mutation. (Traced to C7 and L27)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "What happens when a `MutexGuard<T>` is dropped?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L25",
+      "claim_ref": "C7",
+      "question": "How does Rust's ownership system prevent data races at compile time?",
       "options": {
-        "A": "The Mutex itself is destroyed",
-        "B": "The lock is automatically released via the Drop trait",
-        "C": "The inner value T is deallocated",
-        "D": "Other threads waiting on the lock receive an error"
+        "A": "Runtime checks",
+        "B": "Same rules preventing memory bugs in single-threaded code also prevent data races — compiler rejects concurrent access patterns that could cause races",
+        "C": "No prevention",
+        "D": "Locks only"
       },
       "correct": "B",
-      "explanation": "MutexGuard implements Drop — when it goes out of scope, the lock is automatically released. This is RAII: you cannot forget to unlock because the unlock is tied to the guard's lifetime, not a manual call.",
-      "lesson_ref": "L27",
-      "claim_ref": "C7",
-      "difficulty": "comprehension",
-      "concepts": [
-        "arc",
-        "mutex",
-        "mutex-lock",
-        "mutex-guard",
-        "sync-trait",
-        "deadlock",
-        "ownership-rules",
-        "raii",
-        "send-trait"
-      ]
+      "explanation": "Rust's ownership system prevents data races at compile time: same rules preventing memory bugs in single-threaded code (ownership, borrowing) also prevent data races in multi-threaded code. Compiler rejects unsafe concurrent access patterns before runtime. 'Fearless concurrency'. (Traced to C7 and L25)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "You have a function that takes `Arc<Mutex<Vec<String>>>`. To add an item, what is the correct sequence?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L26",
+      "claim_ref": "C7",
+      "question": "What happens to a channel receiver when all transmitters are dropped?",
       "options": {
-        "A": "arc.push(item) — Arc provides direct access",
-        "B": "arc.lock().unwrap().push(item) — lock the Mutex to get the guard, call push on the guard",
-        "C": "arc.borrow_mut().push(item) — Arc implements RefCell methods",
-        "D": "unsafe { arc.get_mut().push(item) } — Arc requires unsafe for mutation"
+        "A": "Blocks forever",
+        "B": "Receiver iteration ends — `for received in rx` loop terminates; `recv()` returns Err indicating channel closed",
+        "C": "Runtime error",
+        "D": "Nothing"
       },
       "correct": "B",
-      "explanation": "Arc<Mutex<T>> requires calling .lock() to acquire the Mutex guard, which returns a MutexGuard<T> that derefs to T. Then .push() is called on the guard. The lock is released when the guard drops at end of statement.",
-      "lesson_ref": "L27",
-      "claim_ref": "C7",
-      "difficulty": "application",
-      "concepts": [
-        "arc",
-        "mutex",
-        "mutex-lock",
-        "mutex-guard",
-        "sync-trait",
-        "deadlock",
-        "ownership-rules",
-        "raii",
-        "send-trait"
-      ]
+      "explanation": "When all transmitters (tx) are dropped, receiver iteration ends. `for received in rx` loop terminates. `recv()` returns Err indicating channel closed. This signals completion of message stream. Pattern: send messages, drop tx, receiver processes until channel closes. (Traced to C7 and L26)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Explain how Rust prevents data races at compile time. Name the two marker traits involved and what each guarantees.",
-      "answer_key": {
-        "required_points": [
-          "Send: a type can be moved safely to another thread",
-          "Sync: a type can be shared (referenced) across threads safely (T is Sync if &T is Send)",
-          "The compiler checks Send/Sync at spawn sites; types that don't implement these cannot cross thread boundaries",
-          "Combined with ownership (no aliased mutable access), this eliminates data races statically"
-        ],
-        "acceptable_variations": "May phrase Sync differently; key is that both traits are named and defined.",
-        "full_credit": "Both Send and Sync defined correctly with explanation of how ownership + these traits prevent data races.",
-        "partial_credit": "Names one trait correctly or describes the mechanism without naming the traits."
-      },
-      "lesson_ref": "L25",
-      "claim_ref": "C7",
+      "type": "mcq",
       "difficulty": "comprehension",
-      "concepts": [
-        "thread-spawn",
-        "join-handle",
-        "move-closure-thread",
-        "send-trait",
-        "move-closure",
-        "ownership-rules"
-      ]
+      "lesson_ref": "L27",
+      "claim_ref": "C7",
+      "question": "What is the difference between Rc<T> and Arc<T>?",
+      "options": {
+        "A": "No difference",
+        "B": "Rc<T> is single-threaded shared ownership (reference counting); Arc<T> is thread-safe version (atomic reference counting) — Arc has small overhead for atomic operations",
+        "C": "Both are thread-safe",
+        "D": "Rc is faster in threads"
+      },
+      "correct": "B",
+      "explanation": "Rc<T>: single-threaded shared ownership via reference counting — not thread-safe. Arc<T>: thread-safe version using atomic reference counting — can be shared across threads. Arc has small overhead for atomic operations. Use Rc for single-threaded, Arc for multi-threaded. (Traced to C7 and L27)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "When would you choose message passing (mpsc channels) over shared state (Arc<Mutex<T>>) for inter-thread communication? Give one use case for each.",
-      "answer_key": {
-        "required_points": [
-          "Channels: prefer when threads have a producer/consumer relationship and data flows one-way (e.g., worker pool feeding results to aggregator)",
-          "Arc<Mutex>: prefer when multiple threads need to read/write the same shared structure (e.g., a shared cache or counter incremented by many threads)"
-        ],
-        "acceptable_variations": "Any valid and distinct use case for each.",
-        "full_credit": "Clear distinction with a concrete, plausible use case for each.",
-        "partial_credit": "One use case described correctly."
-      },
-      "lesson_ref": "L26",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L27",
       "claim_ref": "C7",
-      "difficulty": "analysis",
-      "concepts": [
-        "mpsc-channel",
-        "sender",
-        "receiver",
-        "channel-send",
-        "channel-recv",
-        "multiple-producers",
-        "thread-spawn",
-        "ownership-rules"
-      ]
+      "question": "When should you use RwLock instead of Mutex?",
+      "options": {
+        "A": "Never",
+        "B": "When reads are much more common than writes — RwLock allows multiple simultaneous readers OR one exclusive writer; better performance for read-heavy workloads",
+        "C": "Always",
+        "D": "Only for single threads"
+      },
+      "correct": "B",
+      "explanation": "RwLock: use when reads are much more common than writes. Allows multiple simultaneous readers (`.read()`) OR one exclusive writer (`.write()`). Better performance for read-heavy workloads. Mutex: simpler but exclusive for all access (read or write). (Traced to C7 and L27)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "Rust claims 'fearless concurrency.' Explain how the ownership system — combined with the Send and Sync marker traits, Arc<T>, and Mutex<T> — makes this claim defensible. Compare to how data races are handled in Python (GIL) or Java (synchronized keyword).",
-      "guidance": "Strong response: (1) ownership prevents aliased mutation → the root cause of data races; (2) Send/Sync enforce thread-safety at compile time — not at runtime; (3) Arc + Mutex provide safe shared state; (4) Python GIL is a runtime lock preventing all multi-core parallelism; Java synchronized is runtime, can be forgotten; (5) Rust: the compiler refuses to compile unsafe patterns.",
-      "rubric": {
-        "A": "Explains ownership + Send/Sync mechanism, Arc/Mutex pattern, and meaningfully contrasts with Python or Java with specific examples.",
-        "B": "Covers Rust's mechanism and one comparison language correctly, but comparison lacks specifics.",
-        "C": "Describes Arc/Mutex correctly but doesn't explain Send/Sync or the ownership connection."
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L25",
+      "claim_ref": "C7",
+      "question": "Code: `let data = vec![1,2,3]; thread::spawn(|| println!(\"{data:?}\"));` — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: closure may outlive current function; needs `move` to transfer ownership: `thread::spawn(move || ...)`",
+        "C": "Runtime error",
+        "D": "Undefined behavior"
       },
-      "lesson_ref": "L25-L27",
+      "correct": "B",
+      "explanation": "Compile error: closure may outlive current function but borrows `data`. Thread might run after `data` is dropped. Fix: `thread::spawn(move || println!(\"{data:?}\"))` — transfers ownership to thread. `data` no longer accessible in spawning function. (Traced to C7 and L25)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L26",
+      "claim_ref": "C7",
+      "question": "How do you create multiple producers for a channel?",
+      "options": {
+        "A": "Create multiple channels",
+        "B": "Clone the transmitter: `let tx2 = tx.clone();` — each clone can be moved to a different thread; receiver (rx) cannot be cloned",
+        "C": "Clone the receiver",
+        "D": "Not possible"
+      },
+      "correct": "B",
+      "explanation": "Clone the transmitter: `let tx2 = tx.clone();`. Each clone can be moved to a different thread. Receiver (rx) cannot be cloned — single consumer only (mpsc). Multiple threads send messages via cloned tx, one thread receives via rx. (Traced to C7 and L26)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L27",
+      "claim_ref": "C7",
+      "question": "Code: `let m = Mutex::new(5); *m = 6;` — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: can't dereference Mutex directly; must call `.lock()` to get MutexGuard: `*m.lock().unwrap() = 6;`",
+        "C": "Runtime error",
+        "D": "Always succeeds"
+      },
+      "correct": "B",
+      "explanation": "Compile error: can't dereference Mutex directly. Must call `.lock()` to acquire lock and get MutexGuard: `*m.lock().unwrap() = 6;`. Lock released when guard is dropped. Compiler enforces lock acquisition. (Traced to C7 and L27)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "thread-spawn",
-        "join-handle",
-        "move-closure-thread",
-        "send-trait",
-        "move-closure",
-        "ownership-rules",
-        "arc",
-        "mutex",
-        "mutex-lock",
-        "mutex-guard",
-        "sync-trait",
-        "deadlock",
-        "raii"
-      ]
+      "lesson_ref": "L27",
+      "claim_ref": "C7",
+      "question": "What is the key strategy to avoid deadlocks with multiple Mutexes?",
+      "options": {
+        "A": "Use more locks",
+        "B": "Acquire locks in a consistent order across all threads — never acquire lock B while holding lock A unless all code does so in same order; hold locks for minimum time",
+        "C": "Random order",
+        "D": "Never release locks"
+      },
+      "correct": "B",
+      "explanation": "Avoid deadlocks: (1) Acquire locks in consistent order across all threads, (2) Hold locks for minimum time (drop guards ASAP), (3) Never acquire lock B while holding lock A unless all code does so in same order. Deadlock occurs when thread 1 locks A→B, thread 2 locks B→A. (Traced to C7 and L27)"
     }
   ]
 }

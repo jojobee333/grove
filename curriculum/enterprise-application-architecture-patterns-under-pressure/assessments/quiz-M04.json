@@ -1,0 +1,364 @@
+{
+  "id": "quiz-M04",
+  "type": "module",
+  "module": "M04",
+  "title": "Assessment: Application and Boundary-Shaping Patterns",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What is the primary responsibility of a Service Layer?",
+      "options": {
+        "A": "Direct database access and query execution",
+        "B": "Application-level orchestration of domain behavior and transaction boundaries",
+        "C": "UI rendering and user input validation",
+        "D": "Business rule implementation"
+      },
+      "correct": "B",
+      "explanation": "Service Layer orchestrates application workflows, coordinates domain objects, and defines transaction boundaries. It does not implement business rules (that's domain model's job) or handle databases directly.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "service-layer",
+        "application-orchestration"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What does 'application orchestration' mean in the context of Service Layer?",
+      "options": {
+        "A": "Deploying the application to production",
+        "B": "Coordinating calls to domain objects, persistence, and external services to complete a use case",
+        "C": "Optimizing application performance",
+        "D": "Managing application configuration"
+      },
+      "correct": "B",
+      "explanation": "Orchestration means coordinating multiple components (domain objects, repositories, external services) to complete a business operation. The Service Layer doesn't execute business rules — it coordinates the objects that do.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "service-layer",
+        "application-orchestration"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "When does the Special Case pattern become useful?",
+      "options": {
+        "A": "When you need to handle exceptional errors",
+        "B": "When null checks or sentinel value handling start duplicating across many callers",
+        "C": "When implementing complex algorithms",
+        "D": "When writing unit tests"
+      },
+      "correct": "B",
+      "explanation": "Special Case (including Null Object) replaces repeated null/sentinel checks with polymorphic behavior. Instead of 'if x is None: do Y' scattered everywhere, the special case object handles its own edge-case behavior.",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "special-case",
+        "edge-case-localization"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "What pressure does Service Layer address?",
+      "options": {
+        "A": "Coupling pressure from objects constructing their own dependencies",
+        "B": "Duplication pressure from the same orchestration logic appearing in multiple UI handlers",
+        "C": "Coordination pressure from multi-step state machines",
+        "D": "Boundary mismatch from object-relational translation"
+      },
+      "correct": "B",
+      "explanation": "Service Layer prevents orchestration duplication. Without it, each UI controller or API endpoint duplicates the workflow logic. Service Layer centralizes 'how to complete this use case' in one place.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "A REST API has three endpoints that all start a transaction, call domain methods, and commit. What pattern addresses this duplication?",
+      "options": {
+        "A": "Repository — centralize queries",
+        "B": "Service Layer — centralize orchestration",
+        "C": "Factory — centralize construction",
+        "D": "Observer — decouple event handling"
+      },
+      "correct": "B",
+      "explanation": "The duplication is orchestration logic (start transaction → call domain → commit). Service Layer centralizes this workflow so each endpoint just calls the service, which handles the common sequence.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "What is the 'anemic domain model' risk with Service Layer?",
+      "options": {
+        "A": "Service Layer becomes too large",
+        "B": "Business logic migrates into the Service Layer instead of staying in domain objects",
+        "C": "Service Layer requires too many dependencies",
+        "D": "Domain objects become too complex"
+      },
+      "correct": "B",
+      "explanation": "If the Service Layer starts implementing business rules instead of just orchestrating, domain objects become anemic (data bags with no behavior). Service Layer should coordinate, not implement rules.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "anemic-domain-model"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "How does Special Case differ from traditional exception handling?",
+      "options": {
+        "A": "Special Case handles errors; exceptions handle success",
+        "B": "Special Case uses polymorphism to handle edge cases inline; exceptions use control flow jumps",
+        "C": "Special Case is only for null values",
+        "D": "They are the same pattern"
+      },
+      "correct": "B",
+      "explanation": "Special Case provides a polymorphic object that behaves correctly for the edge case (e.g., NullUser.getName() returns 'Guest'). Exceptions interrupt control flow. Different mechanisms for different problems.",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "special-case",
+        "edge-case-localization",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "A system has 20 places checking `if user is None: display 'Guest'`. What pattern reduces this duplication?",
+      "options": {
+        "A": "Service Layer",
+        "B": "Special Case (Null Object) returning a GuestUser",
+        "C": "Singleton for the Guest user",
+        "D": "Observer to notify when user is null"
+      },
+      "correct": "B",
+      "explanation": "Instead of 20 null checks, return a NullUser/GuestUser object that responds to .getName() with 'Guest', .hasPermission() with False, etc. Polymorphism eliminates the conditional branches.",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "special-case",
+        "edge-case-localization"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "What boundary does Service Layer define?",
+      "options": {
+        "A": "The boundary between UI and persistence",
+        "B": "The boundary between application use cases and domain implementation",
+        "C": "The boundary between testing and production code",
+        "D": "The boundary between client and server"
+      },
+      "correct": "B",
+      "explanation": "Service Layer sits between 'what the application wants to do' (use cases) and 'how the domain does it' (domain model + persistence). It's the application boundary, not the UI or network boundary.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "When choosing between Special Case and explicit conditionals, what is the tradeoff?",
+      "options": {
+        "A": "Special Case adds indirection (a new class) to eliminate duplicated edge-case logic",
+        "B": "Conditionals are always better because they are more direct",
+        "C": "Special Case is faster at runtime",
+        "D": "There is no tradeoff — Special Case is always superior"
+      },
+      "correct": "A",
+      "explanation": "Special Case trades indirection (a new class or object) for elimination of scattered conditionals. If the edge case appears in one place, a conditional is simpler. If it appears in ten places, Special Case pays off.",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "special-case",
+        "edge-case-localization",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "A `placeOrder()` service method contains 80 lines of discount calculation logic. What has gone wrong?",
+      "options": {
+        "A": "The method is too long — it should be split into smaller methods",
+        "B": "Business logic is leaking into the Service Layer instead of living in the domain model",
+        "C": "The service needs more dependencies",
+        "D": "Nothing — Service Layers should contain business logic"
+      },
+      "correct": "B",
+      "explanation": "Discount calculation is business logic — it belongs in the domain model (e.g., Order.applyDiscounts()). Service Layer should orchestrate ('call order.applyDiscounts()'), not implement rules. This is the anemic domain model anti-pattern.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "analysis",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "anemic-domain-model"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "Which responsibility should NOT be in a Service Layer?",
+      "options": {
+        "A": "Starting and committing transactions",
+        "B": "Calling domain object methods in sequence",
+        "C": "Implementing business validation rules",
+        "D": "Coordinating persistence via Repository"
+      },
+      "correct": "C",
+      "explanation": "Business rules belong in domain objects, not Service Layer. Service Layer orchestrates (A, B, D), but domain objects implement the rules themselves. Putting rules in the service creates anemic domain objects.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "domain-model"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "How does Special Case relate to boundary mismatch pressure?",
+      "options": {
+        "A": "Special Case solves boundary mismatch by translating between models",
+        "B": "Special Case localizes edge-case handling at a boundary so the mismatch doesn't leak everywhere",
+        "C": "Special Case has no relation to boundary mismatch",
+        "D": "Boundary mismatch requires different patterns entirely"
+      },
+      "correct": "B",
+      "explanation": "Special Case confines awkward edge cases to a boundary object. For example, a NullUser handles the 'no user logged in' edge case so the rest of the system doesn't scatter null checks. Localization is a form of boundary management.",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "difficulty": "analysis",
+      "concepts": [
+        "special-case",
+        "boundary-mismatch",
+        "edge-case-localization"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "A team argues whether to add a Service Layer when the app has one simple CRUD endpoint. What is the pressure-first answer?",
+      "options": {
+        "A": "Always add Service Layer for consistency",
+        "B": "Is orchestration being duplicated across multiple handlers? If not, defer the layer.",
+        "C": "Never use Service Layer in small apps",
+        "D": "Service Layer is only for enterprise applications"
+      },
+      "correct": "B",
+      "explanation": "Service Layer earns its keep when orchestration logic would otherwise duplicate. If there's one simple handler with no duplication, adding a Service Layer is premature. Grow into the pattern when the pressure appears.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "analysis",
+      "concepts": [
+        "service-layer",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "What is the main signal that Special Case is justified?",
+      "options": {
+        "A": "The codebase uses object-oriented design",
+        "B": "The same null check or sentinel handling appears in many places",
+        "C": "The edge case is rare",
+        "D": "The language supports polymorphism"
+      },
+      "correct": "B",
+      "explanation": "Duplication of edge-case logic is the signal. If 'if x is null: do Y' appears in ten places, Special Case eliminates that duplication. If it appears once, a simple conditional is fine.",
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "special-case",
+        "edge-case-localization",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "A Service Layer method calls `repo.save(order); emailService.send(order); logger.log(order)`. What is it doing?",
+      "options": {
+        "A": "Implementing business logic",
+        "B": "Orchestrating domain and infrastructure components to complete a use case",
+        "C": "Violating separation of concerns",
+        "D": "Acting as a Facade pattern"
+      },
+      "correct": "B",
+      "explanation": "This is orchestration: the service coordinates domain (order), persistence (repo), infrastructure (email, logger) to complete a workflow. It's not implementing business rules — it's wiring components together.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "service-layer",
+        "application-orchestration",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "Which pattern pair addresses related but distinct pressures in boundary management?",
+      "options": {
+        "A": "Service Layer (orchestration duplication) and Special Case (edge-case duplication)",
+        "B": "Service Layer and Repository both handle orchestration",
+        "C": "Special Case and Singleton both handle single instances",
+        "D": "Service Layer and Factory both handle construction"
+      },
+      "correct": "A",
+      "explanation": "Service Layer centralizes workflow orchestration. Special Case centralizes edge-case handling. Both are boundary-management patterns for different duplication pressures — orchestration vs. edge cases.",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "service-layer",
+        "special-case",
+        "boundary-isolation",
+        "structural-pattern-selection"
+      ]
+    }
+  ]
+}

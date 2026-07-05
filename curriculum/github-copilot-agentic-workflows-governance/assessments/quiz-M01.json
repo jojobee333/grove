@@ -3,12 +3,15 @@
   "type": "module",
   "module": "M01",
   "title": "Assessment: The Agentic Stack",
-  "generated": "2026-04-15",
+  "generated": "2026-06-17",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
       "question": "Which artifact is the best fit for a short reusable command that starts a common workflow?",
       "options": {
         "A": "Always-on instruction file",
@@ -17,21 +20,46 @@
         "D": "Audit log"
       },
       "correct": "B",
-      "explanation": "Prompt files are the lightweight reusable entry points in the documented model. They are meant to start tasks quickly, not carry always-on standards or enforcement logic.",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "difficulty": "recall",
-      "concepts": [
-        "prompt-layer",
-        "instruction-layer",
-        "skill-layer",
-        "agent-layer",
-        "subagent-layer"
-      ]
+      "explanation": "Prompt files are the lightweight reusable entry points in the documented model. They are meant to start tasks quickly, not carry always-on standards or enforcement logic. (Traced to C1 and L01: 'Prompt files are manually invoked, task-scoped entry points')"
     },
     {
       "id": "Q02",
       "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "In VS Code, where do prompt files typically live?",
+      "options": {
+        "A": ".claude/prompts/",
+        "B": ".github/prompts/",
+        "C": ".vscode/agents/",
+        "D": "prompts/"
+      },
+      "correct": "B",
+      "explanation": "In VS Code they live in `.github/prompts/` as `.prompt.md` files and appear as slash commands in the chat input. This is the documented convention for VS Code, though other hosts like Claude use different paths. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What is the maximum recommended line count for always-on instruction files to manage context costs?",
+      "options": {
+        "A": "50 lines",
+        "B": "100 lines",
+        "C": "200 lines",
+        "D": "500 lines"
+      },
+      "correct": "C",
+      "explanation": "Anthropic recommends keeping `CLAUDE.md` under 200 lines for context budget management. Every line of an always-on instruction file is a context cost on every request it matches. (Traced to C1 and L01: 'Anthropic recommends keeping CLAUDE.md under 200 lines')"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
       "question": "A team wants project-wide coding standards to apply on every task. Which artifact should own that responsibility?",
       "options": {
         "A": "Prompt file, because it can be invoked manually when needed",
@@ -40,89 +68,135 @@
         "D": "Subagent, because subagents have isolated context"
       },
       "correct": "C",
-      "explanation": "Instructions are the documented home for durable standards and conventions. A skill is task-specific and on-demand; a prompt file is too manual for baseline guidance.",
-      "lesson_ref": "L02",
-      "claim_ref": "C1",
-      "difficulty": "comprehension",
-      "concepts": [
-        "artifact-selection",
-        "prompt-layer",
-        "instruction-layer",
-        "skill-layer",
-        "agent-layer",
-        "subagent-layer"
-      ]
+      "explanation": "Instructions are the documented home for durable standards and conventions. A skill is task-specific and on-demand; a prompt file is too manual for baseline guidance. Instructions are injected into every relevant request without user action. (Traced to C1 and L01)"
     },
     {
-      "id": "Q03",
+      "id": "Q05",
       "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "Why do skills use progressive loading rather than being fully loaded at session start?",
+      "options": {
+        "A": "To reduce file system I/O operations",
+        "B": "To minimize context cost when skills are not actively being used",
+        "C": "To prevent naming conflicts between skills",
+        "D": "To allow skills to be edited while sessions are running"
+      },
+      "correct": "B",
+      "explanation": "The Agent Skills specification formalizes three loading stages: discovery (cheap), loading SKILL.md when activated (bounded), and fetching resources only when needed (on demand). This means a large library imposes minimal context cost when no skill is active. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What distinguishes an agent from a skill?",
+      "options": {
+        "A": "Agents can use tools, skills cannot",
+        "B": "Agents define persistent role configurations, skills package reusable workflows",
+        "C": "Agents are VS Code only, skills work everywhere",
+        "D": "Agents must be written in YAML, skills use markdown"
+      },
+      "correct": "B",
+      "explanation": "Agents (custom agents in VS Code, `.agent.md` files) are persistent role configurations that define a persona, tool restrictions, model preferences, and handoff rules. Skills package reusable task-specific workflow capabilities with progressive loading. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What is the primary use case for subagents according to the documentation?",
+      "options": {
+        "A": "Storing durable project standards",
+        "B": "Defining specialist personas",
+        "C": "Isolating noisy side work in separate context to keep the main session focused",
+        "D": "Creating shareable workflow templates"
+      },
+      "correct": "C",
+      "explanation": "Anthropic frames the use case clearly: use a subagent when a side task would flood the main conversation with search results, log output, or large file dumps. The subagent handles noisy work and returns a clean summary. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L02",
+      "claim_ref": "C1,C3",
       "question": "When is a subagent more appropriate than a skill?",
       "options": {
         "A": "When you need baseline policy to apply across every task",
-        "B": "When you need isolated side work in a separate context",
+        "B": "When you need isolated side work in a separate context window",
         "C": "When you need an artifact format with strong portability",
         "D": "When you need a slash command visible to users"
       },
       "correct": "B",
-      "explanation": "A subagent is for focused side work with isolated context. Skills package reusable workflows and resources rather than performing isolated exploratory execution.",
-      "lesson_ref": "L02",
-      "claim_ref": "C3",
-      "difficulty": "application",
-      "concepts": [
-        "artifact-selection",
-        "prompt-layer",
-        "instruction-layer",
-        "skill-layer",
-        "agent-layer",
-        "subagent-layer"
-      ]
+      "explanation": "A subagent is for focused side work with isolated context. Skills package reusable workflows and resources rather than performing isolated exploratory execution in a separate context window. (Traced to C1, C3 and L02)"
     },
     {
-      "id": "Q04",
-      "type": "short_answer",
-      "question": "Explain the 'lightest artifact that still matches the responsibility' heuristic and give one concrete example.",
-      "answer_key": {
-        "required_points": [
-          "Choose the smallest control surface that can own the job cleanly",
-          "This reduces unnecessary context and maintenance overhead",
-          "Concrete example such as using instructions for baseline standards instead of embedding them in an agent, or using a prompt file instead of a full agent for a simple task entry point"
-        ],
-        "full_credit": "Defines the heuristic accurately and gives one example that matches the documented artifact roles",
-        "partial_credit": "Defines the heuristic but gives a vague or mismatched example"
-      },
-      "lesson_ref": "L02",
-      "claim_ref": "C3",
+      "id": "Q09",
+      "type": "mcq",
       "difficulty": "application",
-      "concepts": [
-        "artifact-selection",
-        "prompt-layer",
-        "instruction-layer",
-        "skill-layer",
-        "agent-layer",
-        "subagent-layer"
-      ]
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "A security review checklist with 30 detailed verification steps is currently in `.github/copilot-instructions.md`. What is the primary problem with this placement?",
+      "options": {
+        "A": "The checklist cannot be accessed by custom agents",
+        "B": "The checklist pays context cost on every session, including non-security tasks",
+        "C": "The checklist cannot be version controlled properly",
+        "D": "The checklist violates the 200-line instruction file limit"
+      },
+      "correct": "B",
+      "explanation": "Always-on instruction files are injected into every relevant request. A 30-step security checklist becomes context cost even when asking documentation questions or formatting README files. This should be a skill that loads only when security review is active. (Traced to C1 and L01 failure mode example)"
     },
     {
-      "id": "Q05",
-      "type": "essay",
-      "prompt": "Design a repeatable 'plan then implement' workflow for a software feature. Assign responsibilities across prompt file, instructions, skill, agent, and subagent, and justify why each artifact owns its specific job.",
-      "guidance": "Strong answers separate entry point, durable standards, reusable workflow steps, specialist role, and isolated side work instead of collapsing them into one artifact.",
-      "rubric": {
-        "A": "All five artifacts assigned correctly with clear responsibility boundaries and defensible justification",
-        "B": "Most artifacts assigned correctly but one boundary is blurred",
-        "C": "General description without clear artifact separation"
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "In VS Code's tool priority chain, which tools take highest priority when a prompt file is active?",
+      "options": {
+        "A": "Default agent tools",
+        "B": "Workspace-level tool settings",
+        "C": "Prompt file's declared tools",
+        "D": "Referenced custom agent's tools"
       },
-      "lesson_ref": "L01-L02",
-      "claim_ref": "C1/C3",
+      "correct": "C",
+      "explanation": "VS Code's tool resolution follows three-level priority: prompt file tools win first, then agent tools, then default tools. This enables least-privilege scoping at the individual invocation level by restricting tools in the prompt file frontmatter. (Traced to C1 and L01: tool priority chain section)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What is the documented maximum nesting depth for subagents in VS Code?",
+      "options": {
+        "A": "Unlimited — subagents can spawn recursively without limit",
+        "B": "2 levels deep",
+        "C": "5 levels deep",
+        "D": "Subagents cannot spawn other subagents at all"
+      },
+      "correct": "C",
+      "explanation": "VS Code documents that subagents are disabled from spawning further subagents by default, but nested delegation can be explicitly enabled and is capped at maximum depth of five. This is a governance control on orchestration complexity. (Traced to C1 and L01: subagent depth limits section)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "prompt-layer",
-        "instruction-layer",
-        "skill-layer",
-        "agent-layer",
-        "subagent-layer",
-        "artifact-selection"
-      ]
+      "lesson_ref": "L02",
+      "claim_ref": "C1,C3",
+      "question": "A developer creates one 500-line file called `all-in-one.md` containing role persona, security checklist, implementation procedures, and test rules. Which layer-separation principle is being violated, and what is the primary cost?",
+      "options": {
+        "A": "Mixing prompt and skill layers; cost is reduced portability",
+        "B": "Mixing all five layers; cost is paying context for specialization you're not using on most requests",
+        "C": "Violating the 200-line limit; cost is rejected by the language model",
+        "D": "Confusing agents with subagents; cost is recursion depth violations"
+      },
+      "correct": "B",
+      "explanation": "This is the documented failure mode called 'the bloated instruction file' that mixes role (agent), always-on standards (instructions), procedures (skills), and enforcement (governance). The cost is every line applies to every request, including irrelevant ones. A documentation question pays for the full security checklist. (Traced to C1, C3 and L01 failure mode examples)"
     }
   ]
 }

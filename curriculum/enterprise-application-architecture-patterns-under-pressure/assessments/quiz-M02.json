@@ -1,0 +1,368 @@
+{
+  "id": "quiz-M02",
+  "type": "module",
+  "module": "M02",
+  "title": "Assessment: Construction and Runtime Variation",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What does 'construction coupling' mean in the context of dependency injection?",
+      "options": {
+        "A": "Two classes are coupled because they share the same constructor signature",
+        "B": "An object reaches out and acquires its own dependencies instead of receiving them",
+        "C": "Constructor parameters are tightly bound to specific types",
+        "D": "Multiple objects are constructed at the same time"
+      },
+      "correct": "B",
+      "explanation": "Construction coupling occurs when an object constructs or acquires its own dependencies (e.g., creating a database connection internally). This makes the object untestable and tightly bound to concrete implementations. DI resolves this by pushing dependencies in from outside.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "recall",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "configuration-boundary"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What is the 'composition root' in a dependency injection system?",
+      "options": {
+        "A": "The base class all components inherit from",
+        "B": "The single place where concrete implementations are assembled and wired together",
+        "C": "The configuration file listing all dependencies",
+        "D": "The main() function that starts the application"
+      },
+      "correct": "B",
+      "explanation": "The composition root is the one place where all concrete implementations are instantiated and wired together. Scattering this logic across many classes reintroduces construction coupling even when using DI interfaces.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "recall",
+      "concepts": [
+        "dependency-injection",
+        "configuration-boundary"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "A `ReportService` creates its own database connection in `__init__`. What construction pressure exists, and what does DI resolve?",
+      "options": {
+        "A": "Volatility pressure; DI removes the need for a database",
+        "B": "Construction coupling; DI moves dependency acquisition to an external caller",
+        "C": "Coordination pressure; DI ensures all services share one connection",
+        "D": "Boundary mismatch; DI normalizes the database interface"
+      },
+      "correct": "B",
+      "explanation": "The service is acquiring its own dependency — construction coupling. DI resolves this by pushing the dependency in from outside. DI doesn't remove databases (A), fix coordination (C), or normalize interfaces (D).",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "How does the Plugin pattern differ from simple dependency injection?",
+      "options": {
+        "A": "Plugin removes the need for interfaces by using direct instantiation",
+        "B": "Plugin centralizes environment-based implementation selection that would otherwise scatter as conditionals",
+        "C": "Plugin eliminates the composition root by selecting dependencies automatically",
+        "D": "Plugin is thread-safe while DI is not"
+      },
+      "correct": "B",
+      "explanation": "Plugin's distinct value is confining 'which implementation for this environment' to one extension boundary. DI handles construction wiring but doesn't prevent environment selection logic from leaking across classes.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "What runtime pressure does Plugin address that Strategy does not?",
+      "options": {
+        "A": "Plugin handles deployment-time environment variation; Strategy handles runtime behavioral variation",
+        "B": "Plugin handles runtime behavioral variation; Strategy handles deployment-time configuration",
+        "C": "Plugin and Strategy are synonyms for the same pattern",
+        "D": "Plugin applies only to external libraries; Strategy applies to internal logic"
+      },
+      "correct": "A",
+      "explanation": "Plugin is deployment/startup-time variation (environment config determines which implementation loads). Strategy is runtime behavioral variation (application logic selects the algorithm). They solve different pressures.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "When does the Prototype pattern earn its keep over direct construction?",
+      "options": {
+        "A": "Always — cloning is always cleaner than constructors",
+        "B": "When object creation is expensive and variants share most state",
+        "C": "When you need exactly one instance of a class",
+        "D": "When objects have no internal state"
+      },
+      "correct": "B",
+      "explanation": "Prototype earns its cost when construction is expensive and you need many variants that differ only slightly. Modern languages often provide simpler alternatives (copy constructors, builder patterns), so Prototype's classic form is justified only when cloning truly saves cost.",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "prototype",
+        "cloning-tradeoff",
+        "runtime-variation"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "A payment system has separate implementations for test, sandbox, and production modes. Which pattern best addresses this?",
+      "options": {
+        "A": "Singleton — ensure only one payment processor exists",
+        "B": "Plugin — select implementation at deployment based on environment config",
+        "C": "Prototype — clone a payment processor template",
+        "D": "Observer — notify handlers when payment mode changes"
+      },
+      "correct": "B",
+      "explanation": "This is environment-based variation at deployment time — Plugin's core pressure. Singleton (A) addresses single-instance needs. Prototype (C) addresses cloning. Observer (D) addresses event notification.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "Why is constructor injection generally preferred over setter injection for required dependencies?",
+      "options": {
+        "A": "Constructors are faster to execute",
+        "B": "Constructor injection makes dependencies explicit and prevents incomplete object states",
+        "C": "Setter injection is deprecated in modern languages",
+        "D": "Constructors allow circular dependencies while setters do not"
+      },
+      "correct": "B",
+      "explanation": "Constructor injection forces all required dependencies to be provided at construction time, making it impossible to create an object in an incomplete or invalid state. Setter injection allows partial construction, which can lead to runtime errors.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "configuration-boundary"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "What is the main tradeoff introduced by dependency injection?",
+      "options": {
+        "A": "Performance overhead from reflection and dynamic dispatch",
+        "B": "Indirection cost and wiring complexity in exchange for substitutability and testability",
+        "C": "Loss of type safety in statically typed languages",
+        "D": "Inability to use concrete classes"
+      },
+      "correct": "B",
+      "explanation": "DI's main tradeoff is indirection: you add interfaces, composition roots, and wiring logic. The benefit is testability and substitutability. Performance (A), type safety (C), and concrete class usage (D) are not the primary tradeoffs.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "dependency-injection",
+        "construction-coupling",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "A codebase has 15 classes that each load plugins from a config file. What has gone wrong?",
+      "options": {
+        "A": "Plugin pattern is inherently flawed",
+        "B": "The composition root principle is violated — plugin loading should be centralized",
+        "C": "Too many plugins are being used",
+        "D": "The configuration file should be split into 15 separate files"
+      },
+      "correct": "B",
+      "explanation": "Plugin loading scattered across 15 classes reintroduces coupling and configuration complexity. The composition root principle says wiring should happen in one place, not scattered throughout the codebase.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "plugin-pattern",
+        "configuration-boundary",
+        "dependency-injection"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "According to the lesson, when does Prototype's cloning model become genuinely useful?",
+      "options": {
+        "A": "When you need thread-safe object creation",
+        "B": "When construction is expensive and you need many similar variants",
+        "C": "When objects have complex inheritance hierarchies",
+        "D": "When testing requires isolated object instances"
+      },
+      "correct": "B",
+      "explanation": "Prototype earns its keep when creating an object from scratch is expensive (complex initialization, loading resources) and you need many variants that differ only in a few fields. Modern languages often provide simpler alternatives.",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "difficulty": "recall",
+      "concepts": [
+        "prototype",
+        "cloning-tradeoff"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "How does Plugin help manage volatility pressure?",
+      "options": {
+        "A": "By eliminating environment-specific code entirely",
+        "B": "By centralizing environment selection at a single extension boundary",
+        "C": "By making all environment branches visible in one if-else chain",
+        "D": "By automatically detecting the runtime environment"
+      },
+      "correct": "B",
+      "explanation": "Plugin doesn't eliminate environment variation — it localizes the 'which implementation for which environment' decision at one boundary. Without Plugin, these conditionals scatter across the codebase as volatility pressure.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary",
+        "force-based-selection"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "Why might modern languages make Prototype less necessary than in classical GoF contexts?",
+      "options": {
+        "A": "Modern languages have faster constructors",
+        "B": "Modern languages provide copy constructors, spread operators, or builder patterns as simpler alternatives",
+        "C": "Prototype violates modern type systems",
+        "D": "Cloning is no longer a valid programming technique"
+      },
+      "correct": "B",
+      "explanation": "Modern languages often provide cleaner ways to copy or build variants (e.g., JavaScript spread, Python copy, builder patterns). Prototype's clone() method was more necessary when these alternatives didn't exist.",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "prototype",
+        "cloning-tradeoff",
+        "pattern-form-vs-problem"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "What is the key difference between runtime variation (Plugin) and runtime selection (Strategy)?",
+      "options": {
+        "A": "Plugin selects at startup from config; Strategy selects during execution based on logic",
+        "B": "Strategy selects at startup from config; Plugin selects during execution based on logic",
+        "C": "They are identical patterns with different names",
+        "D": "Plugin is for testing; Strategy is for production"
+      },
+      "correct": "A",
+      "explanation": "Plugin = deployment-time selection based on environment config (test vs prod). Strategy = runtime selection based on application logic (which algorithm to use). Both involve variation, but at different times for different reasons.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "plugin-pattern",
+        "runtime-variation",
+        "extension-boundary"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "A developer argues: 'We should add DI now to make future changes easier.' What is the pressure-first objection?",
+      "options": {
+        "A": "DI never helps with future changes",
+        "B": "Is construction coupling causing pain now, or are you adding indirection speculatively?",
+        "C": "DI should only be added after the project ships",
+        "D": "All projects should use DI from the start regardless of need"
+      },
+      "correct": "B",
+      "explanation": "Pressure-first asks: is there a real construction problem today? If objects can be constructed simply and tests work fine, DI adds wiring overhead with no present benefit. Premature abstraction is the failure mode.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "dependency-injection",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "When should you avoid using dependency injection?",
+      "options": {
+        "A": "Never — DI should always be used",
+        "B": "When construction is simple, tests work fine, and substitution is not needed",
+        "C": "When using object-oriented languages",
+        "D": "When the team is unfamiliar with the pattern"
+      },
+      "correct": "B",
+      "explanation": "If objects have simple construction, tests don't need fakes, and there's no environment variation, DI adds indirection without benefit. Pressure-first means deferring abstraction until it solves a real problem.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "dependency-injection",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "A system loads different payment processors in test, staging, and production environments. The selection logic appears in 8 different classes. What principle is being violated?",
+      "options": {
+        "A": "Single Responsibility Principle",
+        "B": "Composition root principle — environment selection should be centralized",
+        "C": "Open/Closed Principle",
+        "D": "Dependency Inversion Principle"
+      },
+      "correct": "B",
+      "explanation": "The composition root principle says environment/config-based wiring should happen in one place. Scattering this logic across 8 classes reintroduces volatility pressure even when using Plugin or DI interfaces.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "configuration-boundary",
+        "plugin-pattern",
+        "dependency-injection"
+      ]
+    }
+  ]
+}

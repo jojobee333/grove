@@ -1,132 +1,202 @@
 {
-  "course": "options-automation",
+  "id": "quiz-M01",
+  "type": "module",
   "module": "M01",
-  "title": "The Automation Foundation",
-  "type": "quiz",
+  "title": "The Automation Foundation — Module Quiz",
+  "generated": "2026-06-18",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q-A-M01-01",
+      "id": "Q01",
       "type": "mcq",
-      "question": "Which of the following best describes 'discretionary drift' in manual options trading?",
-      "options": [
-        "The natural widening of bid-ask spreads in low-volume markets",
-        "Gradual deviation from a strategy's rules due to emotion or recent results",
-        "The increase in option premium as expiration approaches",
-        "The difference between theoretical and actual fill prices"
-      ],
-      "answer": "Gradual deviation from a strategy's rules due to emotion or recent results",
-      "explanation": "Discretionary drift describes how traders gradually bend their own rules — holding losing positions too long, skipping valid entries, or moving stop levels. Automation eliminates this by executing coded rules without exception.",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "CA01",
+      "question": "What are the four core components of a minimum viable automated options system?",
+      "options": {
+        "A": "Signal generator, backtest engine, risk calculator, profit tracker",
+        "B": "Signal generator, order executor, position monitor, exit manager",
+        "C": "Data fetcher, strategy selector, trade placer, account monitor",
+        "D": "Entry signal, exit signal, position sizer, portfolio manager"
+      },
+      "correct": "B",
+      "explanation": "At its core, an automated options system has four components: signal generator (scans for trade opportunities), order executor (submits orders when signals trigger), position monitor (tracks open positions, P&L, Greeks), and exit manager (closes positions when targets/stops hit). (Traced to CA01 and L01)"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "CA01",
+      "question": "Which of the following is NOT a systematic failure mode of manual options trading?",
+      "options": {
+        "A": "Emotional override of stop loss rules",
+        "B": "Inconsistent rule application across trades",
+        "C": "Inability to backtest strategies",
+        "D": "Guaranteed losses from bad timing"
+      },
+      "correct": "D",
+      "explanation": "The four systematic failure modes are: emotional override, inconsistent rule application, missed timing, and cognitive fatigue. While manual trading can result in losses from timing issues, 'guaranteed losses' is not one of the documented failure modes. (Traced to CA01 and L01)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L02",
+      "claim_ref": "CA02",
+      "question": "What HTTP status code indicates a successful API request?",
+      "options": {
+        "A": "100",
+        "B": "200",
+        "C": "400",
+        "D": "500"
+      },
+      "correct": "B",
+      "explanation": "Status code 200 indicates success. Common other codes: 400 (malformed request), 401 (authentication failed), 429 (rate limit exceeded), 500 (server error). Understanding HTTP status codes is essential for error handling in automated systems. (Traced to CA02 and L02)"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
       "difficulty": "comprehension",
       "lesson_ref": "L01",
-      "concepts": [
-        "systematic-trading",
-        "automation-advantages",
-        "discretionary-vs-systematic"
-      ]
+      "claim_ref": "CA01",
+      "question": "What does automation NOT provide to an options trading strategy?",
+      "options": {
+        "A": "Consistent rule application across all trades",
+        "B": "Ability to backtest the strategy against historical data",
+        "C": "An inherent edge or guaranteed profitability",
+        "D": "Scalability to monitor more positions simultaneously"
+      },
+      "correct": "C",
+      "explanation": "Automation amplifies your existing strategy — if the strategy is bad, automation makes you lose consistently instead of inconsistently. It provides consistency, backtestability, scale, and transparency, but NOT guaranteed profits or an inherent edge. (Traced to CA01 and L01: 'automation does NOT give you an edge')"
     },
     {
-      "id": "Q-A-M01-02",
+      "id": "Q05",
       "type": "mcq",
-      "question": "A broker API returns HTTP 429 when your system makes a market data request. What should your system do?",
-      "options": [
-        "Retry immediately with the same request",
-        "Wait with exponential backoff and retry",
-        "Switch to a different broker API",
-        "Place the order using a market order instead"
-      ],
-      "answer": "Wait with exponential backoff and retry",
-      "explanation": "HTTP 429 = Too Many Requests (rate limit exceeded). The correct pattern is exponential backoff: wait, then retry with increasing delays (e.g. 1s, 2s, 4s). Retrying immediately will cause more 429s and may result in temporary IP bans.",
-      "difficulty": "application",
+      "difficulty": "comprehension",
       "lesson_ref": "L02",
-      "concepts": [
-        "broker-api",
-        "market-data-feed",
-        "rest-api",
-        "authentication",
-        "rate-limits",
-        "systematic-trading"
-      ]
+      "claim_ref": "CA02",
+      "question": "Why should API keys never be hardcoded directly in source code?",
+      "options": {
+        "A": "It makes the code run slower",
+        "B": "It prevents the code from compiling properly",
+        "C": "A leaked API key gives someone full control of your brokerage account",
+        "D": "Hardcoded keys expire faster than environment variables"
+      },
+      "correct": "C",
+      "explanation": "API keys are authentication credentials. If committed to version control or shared, anyone with the key can execute trades in your account. Always store keys in environment variables or secrets managers, never in source code. (Traced to CA02 and L02 security note)"
     },
     {
-      "id": "Q-A-M01-03",
+      "id": "Q06",
       "type": "mcq",
-      "question": "You are building an automated iron condor system. Which delta targets are appropriate for the two short strikes?",
-      "options": [
-        "0.50 delta (ATM) on both sides",
-        "0.01 delta (deep OTM) on both sides",
-        "0.15–0.20 delta on each short strike",
-        "Any delta — just pick the highest premium"
-      ],
-      "answer": "0.15–0.20 delta on each short strike",
-      "explanation": "A 0.15–0.20 delta corresponds to approximately 15–20% probability of expiring ITM, providing a wide profit zone. ATM options would create too narrow a profit zone; deep OTM options collect negligible premium. Delta targeting is the standard programmatic strike selection method.",
-      "difficulty": "application",
-      "lesson_ref": "L03",
-      "concepts": [
-        "option-chain-structure",
-        "chain-filtering",
-        "strike-selection",
-        "expiry-selection",
-        "broker-api",
-        "moneyness",
-        "delta"
-      ]
+      "difficulty": "comprehension",
+      "lesson_ref": "L02",
+      "claim_ref": "CA02",
+      "question": "What is the typical consequence of exceeding a broker API's rate limit?",
+      "options": {
+        "A": "Your account is permanently banned",
+        "B": "All open positions are automatically closed",
+        "C": "Your requests are temporarily rejected for a period",
+        "D": "Your API key is automatically rotated"
+      },
+      "correct": "C",
+      "explanation": "Exceeding rate limits results in temporary bans — your requests are rejected (typically HTTP 429) for a period. Always implement delays between requests and exponential backoff for retries. Typical limits are 60-120 requests/minute for data, 10-20 for orders. (Traced to CA02 and L02 rate limits section)"
     },
     {
-      "id": "Q-A-M01-04",
+      "id": "Q07",
       "type": "mcq",
-      "question": "When programmatically selecting an expiration for an automated options strategy, what is the preferred DTE window?",
-      "options": [
-        "0–7 DTE (weeklies only)",
-        "21–45 DTE",
-        "90–120 DTE",
-        "The furthest available expiration"
-      ],
-      "answer": "21–45 DTE",
-      "explanation": "The 21–45 DTE window balances theta decay rate (fast enough to collect premium efficiently) with time buffer (enough DTE to manage positions before expiration). Options under 21 DTE have gamma risk that's hard to manage; over 45 DTE collects premium too slowly.",
       "difficulty": "comprehension",
       "lesson_ref": "L03",
-      "concepts": [
-        "option-chain-structure",
-        "chain-filtering",
-        "strike-selection",
-        "expiry-selection",
-        "broker-api",
-        "moneyness",
-        "delta"
-      ]
+      "claim_ref": "CA03",
+      "question": "An option chain is structured data containing all tradeable contracts for a given underlying. What are the three primary dimensions used to organize contracts?",
+      "options": {
+        "A": "Bid, ask, and last price",
+        "B": "Expiration date, strike price, and type (call/put)",
+        "C": "Delta, gamma, and theta",
+        "D": "Volume, open interest, and implied volatility"
+      },
+      "correct": "B",
+      "explanation": "An option chain is organized by three dimensions: expiration date (e.g., 2026-06-20), strike price (e.g., $440, $445, $450), and type (call or put). For each contract at a specific expiration/strike/type, you get pricing, Greeks, and liquidity data. (Traced to CA03 and L03)"
     },
     {
-      "id": "Q-A-M01-05",
-      "type": "short_answer",
-      "question": "Describe the minimal set of steps a Python function `fetch_and_filter_chain(ticker, target_dte_min, target_dte_max, delta_target)` should perform to return a filtered option chain ready for strike selection.",
-      "answer_key": "1. Authenticate and call the broker API chain endpoint for the ticker. 2. Filter expirations to those within [target_dte_min, target_dte_max] days. 3. Select the expiration with the most OI (most liquid) within the window. 4. For each option in that expiration, keep only contracts where abs(delta) is within a range around delta_target (e.g. ±0.05). 5. Return the filtered list sorted by delta (descending for calls, ascending absolute value for puts).",
-      "difficulty": "synthesis",
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "CA01",
+      "question": "Why is it a mistake to try automating an options strategy before understanding it manually?",
+      "options": {
+        "A": "Manual trading is always more profitable than automated trading",
+        "B": "APIs don't support complex strategies",
+        "C": "If you can't explain entry and exit conditions clearly, you can't code them correctly",
+        "D": "Brokers require manual trading experience before granting API access"
+      },
+      "correct": "C",
+      "explanation": "'I'll figure out the rules as I code them' leads to buggy, undefinable systems. You must be able to describe every rule clearly in plain English before writing code. If you can't explain your conditions to a friend, you can't code them. (Traced to CA01 and L01 common mistakes)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
       "lesson_ref": "L03",
-      "concepts": [
-        "option-chain-structure",
-        "chain-filtering",
-        "strike-selection",
-        "expiry-selection",
-        "broker-api",
-        "moneyness",
-        "delta"
-      ]
+      "claim_ref": "CA03",
+      "question": "You want to sell a 16-delta call for an iron condor. An option chain returns 50 call contracts. Which filtering criteria should you apply FIRST before searching for delta?",
+      "options": {
+        "A": "Filter to contracts with open interest > 100 and bid > $0.05",
+        "B": "Filter to contracts with the lowest ask price",
+        "C": "Filter to contracts expiring in exactly 45 days",
+        "D": "Filter to contracts with the highest gamma"
+      },
+      "correct": "A",
+      "explanation": "Liquidity filtering comes first: contracts with meaningful open interest (>100) and non-zero bids (>$0.05) ensure you can enter and exit at reasonable prices. THEN search within liquid contracts for the one closest to your target delta. (Traced to CA03 and L03 filtering example)"
     },
     {
-      "id": "Q-M01-SR-06",
-      "type": "short_answer",
-      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "systematic-trading",
-        "automation-advantages",
-        "discretionary-vs-systematic",
-        "broker-api",
-        "market-data-feed",
-        "rest-api",
-        "authentication",
-        "rate-limits"
-      ]
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L02",
+      "claim_ref": "CA02",
+      "question": "Your automated system sends an order request and receives HTTP status code 429. What should the system do?",
+      "options": {
+        "A": "Immediately retry the same request",
+        "B": "Log the error and abandon the order permanently",
+        "C": "Wait (using exponential backoff) and then retry the request",
+        "D": "Switch to a different broker API"
+      },
+      "correct": "C",
+      "explanation": "Status 429 means rate limit exceeded. The correct response is to wait before retrying — typically using exponential backoff (wait 1s, then 2s, then 4s, etc.). Immediate retries worsen the problem; abandoning loses the trade opportunity. (Traced to CA02 and L02)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L01",
+      "claim_ref": "CA01",
+      "question": "A trader has a rule: 'sell puts when IV rank > 40'. On a slow trading day, they manually enter a trade at IV rank 35, thinking '35 is close enough'. What failure mode is this?",
+      "options": {
+        "A": "Emotional override",
+        "B": "Inconsistent rule application",
+        "C": "Missed timing",
+        "D": "Cognitive fatigue"
+      },
+      "correct": "B",
+      "explanation": "This is inconsistent rule application — the trader set a clear threshold (IV rank > 40) but manually overrode it with 'close enough' reasoning. Over hundreds of trades, these small exceptions compound into significant performance drag. Automation enforces the rule every time. (Traced to CA01 and L01)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L01",
+      "claim_ref": "CA01",
+      "question": "A beginner wants to build an automated system that simultaneously trades covered calls, iron condors, straddles, and earnings plays from day one. Why is this approach likely to fail?",
+      "options": {
+        "A": "Broker APIs don't support multi-strategy automation",
+        "B": "Complexity is the enemy of correctness — start with one strategy, get it working fully, then expand",
+        "C": "Automated systems can only handle one strategy type per API key",
+        "D": "Multiple strategies require separate brokerage accounts"
+      },
+      "correct": "B",
+      "explanation": "The lesson explicitly identifies this as 'the most common beginner mistake': trying to build complex multi-strategy systems from the start. Start with one strategy, get it fully working and backtested, then expand. Complexity makes debugging nearly impossible. (Traced to CA01 and L01 common mistakes)"
     }
   ]
 }

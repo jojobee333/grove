@@ -40,7 +40,7 @@ US equity options are American-style — they can be exercised at any time befor
 
 ## Worked example
 
-AAPL is trading at $175. You buy one call option with a strike price of $180, expiring in 30 days, for a premium of $2.00.
+AAPL is trading at $175. You buy one call option (a contract giving you the right to **buy** shares at a fixed price — the full call vs. put distinction is covered in L02) with a strike price of $180, expiring in 30 days, for a premium of $2.00.
 
 - You paid: $2.00 × 100 shares = **$200 total** (one contract = 100 shares)
 - Your right: to buy 100 AAPL shares at $180 anytime before expiration
@@ -69,7 +69,7 @@ Most retail traders never exercise their options. When an option is profitable, 
 An option quoted at $2.50 costs $250, not $2.50. Every calculation involving dollars must multiply by 100 — premium paid, profit, maximum loss. This is the most common arithmetic error beginners make.
 
 **Mistake 3 — Confusing risk for buyer vs. seller**  
-The buyer's maximum loss is always the premium paid — no more. The seller has theoretically unlimited risk on calls and large risk on puts. These are structurally different positions. Never confuse them.
+The buyer's maximum loss is always the premium paid — no more. The seller has theoretically unlimited risk on calls (contracts giving the right to buy shares — if the stock rises infinitely, the seller's loss is unlimited) and large risk on puts (contracts giving the right to sell shares — maximum loss if the stock goes to zero). These are structurally different positions. Never confuse them.
 
 ---
 

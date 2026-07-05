@@ -2,244 +2,201 @@
   "id": "quiz-M02",
   "type": "module",
   "module": "M02",
-  "title": "Assessment: Ownership & Borrowing",
-  "generated": "2026-04-19",
+  "title": "Ownership & Borrowing — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "What happens when you assign a `String` value to a new variable in Rust?\n\n```rust\nlet s1 = String::from(\"hello\");\nlet s2 = s1;\n```",
-      "options": {
-        "A": "Both s1 and s2 are valid String owners after the assignment",
-        "B": "s1 is copied; both variables are valid and independent",
-        "C": "s1 is moved into s2; s1 is no longer valid",
-        "D": "s2 borrows s1; s1 is still the owner"
-      },
-      "correct": "C",
-      "explanation": "String does not implement Copy, so assignment moves ownership to s2. After the move, s1 is no longer valid and using it is a compile error. This is the ownership rule: each value has exactly one owner.",
+      "difficulty": "recall",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "comprehension",
-      "concepts": [
-        "ownership-rules",
-        "move-semantics",
-        "copy-trait",
-        "clone",
-        "drop",
-        "raii",
-        "stack-heap"
-      ]
+      "question": "What are the three ownership rules in Rust?",
+      "options": {
+        "A": "No limits on references",
+        "B": "(1) Each value has exactly one owner, (2) Only one owner at a time, (3) When owner goes out of scope, value is dropped",
+        "C": "Manual memory management",
+        "D": "Garbage collection"
+      },
+      "correct": "B",
+      "explanation": "The three ownership rules: (1) Each value has exactly one owner. (2) There can only be one owner at a time. (3) When the owner goes out of scope, the value is dropped. No GC, no manual free(). (Traced to C2 and L04)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "Which of the following types implements the `Copy` trait?",
-      "options": {
-        "A": "String",
-        "B": "Vec<i32>",
-        "C": "i32",
-        "D": "Box<i32>"
-      },
-      "correct": "C",
-      "explanation": "i32 is a fixed-size scalar stored on the stack, so it implements Copy. String, Vec, and Box own heap data and implement Drop instead of Copy — these are always moved.",
+      "difficulty": "recall",
       "lesson_ref": "L04",
       "claim_ref": "C2",
-      "difficulty": "recall",
-      "concepts": [
-        "ownership-rules",
-        "move-semantics",
-        "copy-trait",
-        "clone",
-        "drop",
-        "raii",
-        "stack-heap"
-      ]
+      "question": "What does `s1.clone()` do for a String?",
+      "options": {
+        "A": "Nothing",
+        "B": "Performs an explicit deep copy of heap data — creates new String with duplicated buffer, both s1 and s2 are valid",
+        "C": "Moves ownership",
+        "D": "Deletes the string"
+      },
+      "correct": "B",
+      "explanation": "`s1.clone()` performs an explicit deep copy: allocates new heap memory, duplicates the String buffer. Both `s1` and the clone are valid. Signal: 'I'm paying the cost of a heap allocation here.' (Traced to C2 and L04)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "How many mutable references to the same value are allowed to exist simultaneously in Rust?",
-      "options": {
-        "A": "Unlimited, as long as they are in different threads",
-        "B": "Two — one reader, one writer",
-        "C": "One",
-        "D": "Unlimited, as long as they are in the same scope"
-      },
-      "correct": "C",
-      "explanation": "Rust's borrow rule: you may have EITHER one mutable reference OR any number of immutable references, but not both at the same time. This prevents data races at compile time.",
+      "difficulty": "recall",
       "lesson_ref": "L05",
       "claim_ref": "C2",
-      "difficulty": "recall",
-      "concepts": [
-        "reference",
-        "borrow",
-        "mutable-reference",
-        "borrow-rules",
-        "nll",
-        "dangling-reference",
-        "ownership-rules"
-      ]
+      "question": "What are the two borrowing rules enforced by the borrow checker?",
+      "options": {
+        "A": "No rules",
+        "B": "(1) At any time: either one &mut OR any number of &T (never both), (2) References must always point to valid data (no dangling)",
+        "C": "Unlimited borrows",
+        "D": "Only mutable references"
+      },
+      "correct": "B",
+      "explanation": "Two borrowing rules: (1) At any time, either one mutable reference (&mut T) OR any number of immutable references (&T), never both simultaneously. (2) References must always point to valid data (no dangling references). Checked at compile time. (Traced to C2 and L05)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "What does this code demonstrate?\n\n```rust\nfn first_word(s: &str) -> &str { ... }\n```\nWhy is `&str` preferred over `&String` as the parameter type?",
-      "options": {
-        "A": "&str is faster to pass than &String",
-        "B": "&String cannot be passed to functions",
-        "C": "&str accepts both string literals and &String via deref coercion, making the function more flexible",
-        "D": "&str owns the data; &String does not"
-      },
-      "correct": "C",
-      "explanation": "A function taking &str can be called with a string literal (&'static str) or with &my_string (Deref coercion converts &String to &str automatically). Taking &String restricts callers unnecessarily.",
+      "difficulty": "recall",
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "application",
-      "concepts": [
-        "string",
-        "str-slice",
-        "string-slice",
-        "deref-coercion",
-        "string-methods",
-        "borrow",
-        "reference",
-        "ownership-rules"
-      ]
+      "question": "What is the difference between String and &str?",
+      "options": {
+        "A": "No difference",
+        "B": "String is owned/heap-allocated/growable; &str is borrowed slice/immutable view/fixed — you can't grow &str because you don't own the data",
+        "C": "Both are the same",
+        "D": "String is immutable"
+      },
+      "correct": "B",
+      "explanation": "String: owned, heap-allocated, growable — owns its buffer. &str: borrowed slice, immutable view into UTF-8 sequence, fixed — you don't own the data, can't grow it. Prefer &str for function parameters when you only read. (Traced to C2 and L06)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "What bug does Rust's borrow checker prevent that C and C++ do not?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "question": "Why does `let s2 = s1;` move ownership for String but not for i32?",
       "options": {
-        "A": "Integer overflow",
-        "B": "Using a reference to data that has already been freed (use-after-free)",
-        "C": "Dividing by zero",
-        "D": "Stack overflow from infinite recursion"
+        "A": "Random behavior",
+        "B": "i32 implements Copy trait (stack-allocated, cheap to copy); String does not (heap-allocated, expensive to copy) — move makes cost explicit",
+        "C": "Strings are faster",
+        "D": "No reason"
       },
       "correct": "B",
-      "explanation": "The borrow checker tracks lifetimes and ensures references never outlive the data they point to. This eliminates use-after-free and dangling pointer bugs entirely at compile time.",
-      "lesson_ref": "L05",
-      "claim_ref": "C4",
-      "difficulty": "analysis",
-      "concepts": [
-        "reference",
-        "borrow",
-        "mutable-reference",
-        "borrow-rules",
-        "nll",
-        "dangling-reference",
-        "ownership-rules"
-      ]
+      "explanation": "i32 implements Copy: stack-allocated, fixed size, cheap to copy automatically. String does not implement Copy: heap-allocated, variable size, copying the buffer would be expensive and unexpected. Move makes the cost explicit — use `.clone()` for deep copy. (Traced to C2 and L04)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "When is RAII (Resource Acquisition Is Initialization) executed for a Rust value?",
-      "options": {
-        "A": "When the garbage collector runs",
-        "B": "When the programmer calls free() or delete",
-        "C": "When the value goes out of scope — the Drop trait is called automatically",
-        "D": "Only when the program exits"
-      },
-      "correct": "C",
-      "explanation": "Rust calls the Drop trait implementation (equivalent to a destructor) automatically when a value leaves its scope. There is no garbage collector and no manual free() — the compiler inserts the cleanup at the exact right point.",
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
       "difficulty": "comprehension",
-      "concepts": [
-        "ownership-rules",
-        "move-semantics",
-        "copy-trait",
-        "clone",
-        "drop",
-        "raii",
-        "stack-heap"
-      ]
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "question": "What is Non-Lexical Lifetimes (NLL)?",
+      "options": {
+        "A": "Borrows last forever",
+        "B": "The borrow ends at the last use of the reference, not at the end of the block — allows earlier release of borrows for more flexible code",
+        "C": "No lifetimes",
+        "D": "Manual lifetime management"
+      },
+      "correct": "B",
+      "explanation": "NLL: borrow ends at last use of the reference, not at end of block. Example: `let r1 = &s; println!(\"{r1}\"); s.push_str(\" world\");` — r1 borrow ends after println, so mutable operation on s compiles. More flexible. (Traced to C2 and L05)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "State Rust's three ownership rules and explain why they collectively prevent double-free errors.",
-      "answer_key": {
-        "required_points": [
-          "Rule 1: Each value in Rust has exactly one owner",
-          "Rule 2: There can only be one owner at a time",
-          "Rule 3: When the owner goes out of scope, the value is dropped",
-          "Double-free is prevented because only one owner can trigger Drop"
-        ],
-        "acceptable_variations": "Paraphrasing of the rules is acceptable as long as all three are present.",
-        "full_credit": "All three rules stated correctly with an explanation that single ownership means Drop is called exactly once.",
-        "partial_credit": "Two of three rules correctly stated, or all three without the double-free connection."
-      },
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
+      "type": "mcq",
       "difficulty": "comprehension",
-      "concepts": [
-        "ownership-rules",
-        "move-semantics",
-        "copy-trait",
-        "clone",
-        "drop",
-        "raii",
-        "stack-heap"
-      ]
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "question": "Why can't you index a String with `s[0]` in Rust?",
+      "options": {
+        "A": "Strings are too slow",
+        "B": "Rust strings are UTF-8 — characters can be multi-byte (e.g., é is 2 bytes); `s[0]` would return a byte, potentially middle of multi-byte char (meaningless/corrupted)",
+        "C": "No indexing allowed",
+        "D": "Use pointers"
+      },
+      "correct": "B",
+      "explanation": "Rust strings are UTF-8. Characters like é are 2 bytes. `s[0]` would return a byte, which might be the middle of a multi-byte character — meaningless/corrupted. Rust prevents this at compile time. Use `s.chars().nth(0)` for safe access. (Traced to C2 and L06)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "You write a function `fn count_chars(s: &String) -> usize`. A colleague suggests changing the parameter to `&str`. Explain the change and why it is an improvement.",
-      "answer_key": {
-        "required_points": [
-          "Deref coercion: &String automatically coerces to &str",
-          "&str is more general — accepts string literals, slices, and owned Strings",
-          "The function does not need ownership or a mutable reference, so &str is the most flexible borrow type"
-        ],
-        "acceptable_variations": "May phrase deref coercion differently; credit any mention of accepting literals.",
-        "full_credit": "Explains deref coercion and that &str is strictly more flexible with no performance cost.",
-        "partial_credit": "Says &str is 'better' or 'more idiomatic' without explaining why."
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L06",
       "claim_ref": "C2",
-      "difficulty": "application",
-      "concepts": [
-        "string",
-        "str-slice",
-        "string-slice",
-        "deref-coercion",
-        "string-methods",
-        "borrow",
-        "reference",
-        "ownership-rules"
-      ]
+      "question": "Why prefer &str over &String for function parameters?",
+      "options": {
+        "A": "&String is always better",
+        "B": "&str accepts both &String callers (via deref coercion) and &str callers — more flexible, idiomatic; &String is unnecessarily restrictive",
+        "C": "No difference",
+        "D": "Performance only"
+      },
+      "correct": "B",
+      "explanation": "Prefer &str for read-only function parameters: accepts both &String callers (via deref coercion) and &str callers. &String is unnecessarily restrictive — requires owned String. &str is more flexible and idiomatic. (Traced to C2 and L06)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "A Java developer says: 'Garbage collection handles memory automatically and safely — why would I want ownership rules that force me to think about memory?' Write a response explaining the trade-offs: what problems GC solves that Rust also solves, and what advantages Rust's ownership model has over GC.",
-      "guidance": "Strong response covers: (1) both GC and ownership prevent use-after-free; (2) GC has runtime overhead and pause times — ownership is zero-cost; (3) ownership prevents data races at compile time, which GC does not; (4) GC doesn't help with lifetimes in systems code (e.g., interrupt handlers, embedded).",
-      "rubric": {
-        "A": "Addresses runtime overhead, data race prevention, and at least one systems programming context with specific examples.",
-        "B": "Addresses overhead and data races but is vague about systems programming.",
-        "C": "Only mentions performance without addressing safety guarantees."
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "question": "Code: `let s1 = String::from(\"hello\"); let s2 = s1; println!(\"{s1}\");` — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: value borrowed after move; s1 was moved to s2, can't use s1 after move",
+        "C": "Runtime error",
+        "D": "Undefined behavior"
       },
-      "lesson_ref": "L04-L05",
+      "correct": "B",
+      "explanation": "Compile error: 'value borrowed after move'. `let s2 = s1;` moves ownership of String from s1 to s2. s1 is no longer valid. Can't use s1 after the move. Fix: use `s1.clone()` or use `&s1` reference. (Traced to C2 and L04)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "question": "Code: `let mut s = String::from(\"hi\"); let r1 = &s; let r2 = &mut s;` — will this compile?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: cannot borrow `s` as mutable while immutable borrow `r1` exists; violates borrowing rules",
+        "C": "Runtime error",
+        "D": "Undefined behavior"
+      },
+      "correct": "B",
+      "explanation": "Compile error: cannot mix &T and &mut T simultaneously. `let r1 = &s;` creates immutable borrow. `let r2 = &mut s;` tries mutable borrow while r1 is active — violates borrowing rules. Reader (r1) could see partial writes from r2. (Traced to C2 and L05)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "question": "What is the output of `\"  hello  \".trim()`?",
+      "options": {
+        "A": "\"  hello  \"",
+        "B": "\"hello\" — trim() returns &str with leading/trailing whitespace removed",
+        "C": "Runtime error",
+        "D": "Empty string"
+      },
+      "correct": "B",
+      "explanation": "`.trim()` returns &str with leading and trailing whitespace removed: `\"  hello  \".trim()` → `\"hello\"`. Non-mutating transformation (String operations return new String or &str, original unchanged). (Traced to C2 and L06)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "ownership-rules",
-        "move-semantics",
-        "copy-trait",
-        "clone",
-        "drop",
-        "raii",
-        "stack-heap",
-        "reference",
-        "borrow",
-        "mutable-reference",
-        "borrow-rules",
-        "nll",
-        "dangling-reference"
-      ]
+      "lesson_ref": "L05",
+      "claim_ref": "C4",
+      "question": "How does the borrow checker prevent data races at compile time?",
+      "options": {
+        "A": "Runtime checks",
+        "B": "By enforcing: either one &mut (single writer) OR any number of &T (multiple readers) — never both; prevents simultaneous read/write (data race)",
+        "C": "Locking",
+        "D": "No prevention"
+      },
+      "correct": "B",
+      "explanation": "Borrow checker prevents data races: enforces either one &mut (single writer, no contention) OR any number of &T (multiple readers, safe) at compile time. Never both simultaneously — prevents read during write (data race). Type system guarantees 'fearless concurrency'. (Traced to C4 and L05)"
     }
   ]
 }

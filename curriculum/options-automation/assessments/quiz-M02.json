@@ -1,135 +1,202 @@
 {
-  "course": "options-automation",
+  "id": "quiz-M02",
+  "type": "module",
   "module": "M02",
-  "title": "Signal Generation and Order Execution",
-  "type": "quiz",
+  "title": "Signal Generation and Order Execution — Module Quiz",
+  "generated": "2026-06-18",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q-A-M02-01",
+      "id": "Q01",
       "type": "mcq",
-      "question": "IV rank is 72 for SPY. What does this indicate about the current premium environment?",
-      "options": [
-        "IV is at the lowest point of the past year — options are cheap",
-        "IV is in the 72nd percentile of its 52-week range — options are expensive relative to history",
-        "The stock has moved 72% over the past year",
-        "72% of options expire worthless"
-      ],
-      "answer": "IV is in the 72nd percentile of its 52-week range — options are expensive relative to history",
-      "explanation": "IV rank = (current IV − 52w low) / (52w high − 52w low) × 100. A value of 72 means IV is currently in the top 28% of its year-long range. High IV rank = good environment for selling premium (collecting more credit than usual).",
+      "difficulty": "recall",
+      "lesson_ref": "L04",
+      "claim_ref": "CA04",
+      "question": "What does IV rank (IVR) measure?",
+      "options": {
+        "A": "The absolute value of current implied volatility",
+        "B": "Where current IV sits relative to its 52-week range, as a percentage",
+        "C": "The volatility of the stock price over the last year",
+        "D": "The correlation between IV and underlying price"
+      },
+      "correct": "B",
+      "explanation": "IV rank = ((Current IV - 52w Low IV) / (52w High IV - 52w Low IV)) × 100. An IVR of 0 means IV is at its yearly low; 100 means at yearly high. This measures whether options are relatively expensive or cheap. (Traced to CA04 and L04)"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L05",
+      "claim_ref": "CA05",
+      "question": "Why should you almost never use market orders for options?",
+      "options": {
+        "A": "Market orders are not supported by broker APIs",
+        "B": "Market orders require special permissions",
+        "C": "Options have wide bid-ask spreads, so market orders give up significant slippage",
+        "D": "Market orders can only be used during market hours"
+      },
+      "correct": "C",
+      "explanation": "For stock the spread is often $0.01; for options it can be $0.10-$0.50 or more. A market order fills at the ask (buying) or bid (selling), giving up the full spread as immediate loss. On 10 contracts with $0.30 spread, that is $300 slippage. Always use limit orders. (Traced to CA05 and L05)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L06",
+      "claim_ref": "CA06",
+      "question": "What is 'leg risk' in multi-leg options trading?",
+      "options": {
+        "A": "The risk that one leg of a spread fills but the other does not, leaving a partial position",
+        "B": "The risk that all legs fill at worse prices than expected",
+        "C": "The risk of assignment on the short leg",
+        "D": "The risk that the broker rejects the order"
+      },
+      "correct": "A",
+      "explanation": "Leg risk occurs when you submit legs separately and one fills while the other does not — leaving you with an unintended naked or partially-hedged position. Complex (combo) orders eliminate this by filling all legs together or none. (Traced to CA06 and L06)"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
       "difficulty": "comprehension",
       "lesson_ref": "L04",
-      "concepts": [
-        "signal-generation",
-        "iv-rank-signal",
-        "entry-conditions",
-        "screening",
-        "implied-volatility",
-        "option-chain-structure"
-      ]
+      "claim_ref": "CA04",
+      "question": "An IV rank of 75% suggests which market condition for premium selling strategies?",
+      "options": {
+        "A": "Very poor — IV is too low to collect meaningful premium",
+        "B": "Moderate — IV is in the mid-range",
+        "C": "Good — IV is elevated, options are relatively expensive",
+        "D": "Cannot determine without knowing the underlying price"
+      },
+      "correct": "C",
+      "explanation": "IVR of 75% means current IV is in the upper quartile of its 52-week range — options are relatively expensive. This is ideal for premium selling (covered calls, cash-secured puts, iron condors) where you want high time value to collect. (Traced to CA04 and L04)"
     },
     {
-      "id": "Q-A-M02-02",
+      "id": "Q05",
       "type": "mcq",
-      "question": "Your automated system places an iron condor as four separate limit orders (one per leg). The two put legs fill but the two call legs do not. What problem does this create?",
-      "options": [
-        "No problem — partial fills are standard and the puts will expire worthless",
-        "Leg risk: you now hold an open bull put spread without the complementary bear call spread",
-        "The order will automatically complete when the call legs fill the next day",
-        "The broker will cancel the unfilled legs automatically"
-      ],
-      "answer": "Leg risk: you now hold an open bull put spread without the complementary bear call spread",
-      "explanation": "Submitting each leg separately creates leg risk — a partially filled iron condor is just a bull put spread with unintended naked call exposure. The solution is a combo/complex order that submits all four legs atomically.",
-      "difficulty": "application",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "CA05",
+      "question": "When setting a limit price for an options order, where should you typically start?",
+      "options": {
+        "A": "At the bid price",
+        "B": "At the ask price",
+        "C": "At the midpoint between bid and ask",
+        "D": "At the last traded price"
+      },
+      "correct": "C",
+      "explanation": "The standard approach is to start at the midpoint ((bid + ask) / 2) and then 'work' the order by adjusting toward the unfavorable side every 30-60 seconds if it does not fill. This balances fill probability with minimizing slippage. (Traced to CA05 and L05)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L06",
-      "concepts": [
-        "multi-leg-order",
-        "combo-order-assembly",
-        "partial-fills",
-        "retry-logic",
-        "iron-condor",
-        "vertical-spreads",
-        "leg-risk"
-      ]
+      "claim_ref": "CA06",
+      "question": "What is the key advantage of a complex (combo) order over submitting each leg separately?",
+      "options": {
+        "A": "Combo orders have lower commission fees",
+        "B": "Combo orders fill faster",
+        "C": "All legs fill together or none fill, eliminating leg risk",
+        "D": "Combo orders do not require margin"
+      },
+      "correct": "C",
+      "explanation": "A combo order ensures all legs of a multi-contract strategy fill simultaneously. The broker only executes if all legs can be filled together — you never end up with half an iron condor by accident. (Traced to CA06 and L06)"
     },
     {
-      "id": "Q-A-M02-03",
+      "id": "Q07",
       "type": "mcq",
-      "question": "Your iron condor limit order at the mid-price has not filled after 30 seconds. What is the correct next action?",
-      "options": [
-        "Cancel and re-submit as a market order to guarantee a fill",
-        "Wait indefinitely — the order will eventually fill",
-        "Adjust the limit price slightly toward the market (e.g. by $0.02) and resubmit",
-        "Cancel the order and skip the trade for the day"
-      ],
-      "answer": "Adjust the limit price slightly toward the market (e.g. by $0.02) and resubmit",
-      "explanation": "The standard approach is a price-improvement retry loop: move the limit price incrementally toward the natural price (for buyers: toward the ask; for sellers: toward the bid), up to a maximum of 3–5 attempts. Never use market orders for options.",
+      "difficulty": "comprehension",
+      "lesson_ref": "L04",
+      "claim_ref": "CA04",
+      "question": "A good automated signal must be which of the following?",
+      "options": {
+        "A": "Specific, measurable, and automatable",
+        "B": "Based on intuition and market feel",
+        "C": "Flexible and interpretive",
+        "D": "Simple enough to fit in one line of code"
+      },
+      "correct": "A",
+      "explanation": "Good signals are specific (IV rank > 40), measurable (objective thresholds), and automatable (no human judgment required). 'It feels like a good time to sell a condor' is not a signal — it cannot be coded. (Traced to CA04 and L04)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "CA05",
+      "question": "What does 'working' a limit order mean?",
+      "options": {
+        "A": "Canceling and resubmitting the order repeatedly",
+        "B": "Starting at the midpoint, then gradually adjusting toward the unfavorable side if it does not fill",
+        "C": "Splitting the order into smaller pieces",
+        "D": "Increasing the order size until it fills"
+      },
+      "correct": "B",
+      "explanation": "Working an order means starting at the midpoint and adjusting every 30-60 seconds toward the ask (if buying) or bid (if selling) to increase fill probability while still trying to minimize slippage. (Traced to CA05 and L05)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L04",
+      "claim_ref": "CA04",
+      "question": "Current IV is 0.25, 52-week low is 0.15, 52-week high is 0.45. What is the IV rank?",
+      "options": {
+        "A": "25%",
+        "B": "33.3%",
+        "C": "50%",
+        "D": "66.7%"
+      },
+      "correct": "B",
+      "explanation": "IVR = ((0.25 - 0.15) / (0.45 - 0.15)) × 100 = (0.10 / 0.30) × 100 = 33.3%. This means current IV is in the lower-middle of its range — moderate conditions for premium selling. (Traced to CA04 and L04 formula)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
       "difficulty": "application",
       "lesson_ref": "L05",
-      "concepts": [
-        "market-order",
-        "limit-order",
-        "combo-order",
-        "midpoint-pricing",
-        "leg-risk",
-        "bid-ask-spread",
-        "option-chain-structure"
-      ]
+      "claim_ref": "CA05",
+      "question": "A call option has bid $1.20, ask $1.40. You want to buy it. What limit price should you start with?",
+      "options": {
+        "A": "$1.20 (the bid)",
+        "B": "$1.30 (the midpoint)",
+        "C": "$1.35 (slightly aggressive)",
+        "D": "$1.40 (the ask)"
+      },
+      "correct": "B",
+      "explanation": "Start at the midpoint: (1.20 + 1.40) / 2 = $1.30. If it does not fill, you can work it higher toward $1.35 or $1.40. Starting at the bid ($1.20) when buying is unlikely to fill since that is the sell side. (Traced to CA05 and L05 example)"
     },
     {
-      "id": "Q-A-M02-04",
+      "id": "Q11",
       "type": "mcq",
-      "question": "When should an automated signal generator fire an entry signal for a short iron condor?",
-      "options": [
-        "Any time during market hours regardless of IV",
-        "Only when IV is below its 52-week average",
-        "When IV rank is above a threshold, DTE is in the target window, and the underlying has no upcoming binary events",
-        "Immediately after any large intraday price move"
-      ],
-      "answer": "When IV rank is above a threshold, DTE is in the target window, and the underlying has no upcoming binary events",
-      "explanation": "Short premium strategies need all three conditions: elevated IV (ensures you collect enough premium), appropriate DTE (targets the theta decay sweet spot), and no upcoming catalysts (earnings, FOMC) that could cause the large move that would breach your wings.",
-      "difficulty": "comprehension",
-      "lesson_ref": "L04",
-      "concepts": [
-        "signal-generation",
-        "iv-rank-signal",
-        "entry-conditions",
-        "screening",
-        "implied-volatility",
-        "option-chain-structure"
-      ]
-    },
-    {
-      "id": "Q-A-M02-05",
-      "type": "short_answer",
-      "question": "Write the pseudocode (not Python syntax, just logic) for a complete `execute_iron_condor(ticker, chain)` function that: selects strikes, assembles the combo order, submits it, and handles an unfilled state.",
-      "answer_key": "select put_short = strike with delta closest to -0.16 in chain; select put_long = strike 5 points below put_short; select call_short = strike with delta closest to +0.16 in chain; select call_long = strike 5 points above call_short; net_credit = mid_price(call_short) + mid_price(put_short) - mid_price(call_long) - mid_price(put_long); submit combo order with limit = net_credit; for attempt in 1..5: wait 15 seconds; if filled: record position and return; adjust limit by -0.02 (accepting slightly less credit); resubmit; if still not filled after 5 attempts: cancel and log('missed trade', ticker). Never submit legs separately.",
-      "difficulty": "synthesis",
+      "difficulty": "application",
       "lesson_ref": "L06",
-      "concepts": [
-        "multi-leg-order",
-        "combo-order-assembly",
-        "partial-fills",
-        "retry-logic",
-        "iron-condor",
-        "vertical-spreads",
-        "leg-risk"
-      ]
+      "claim_ref": "CA06",
+      "question": "You submit an iron condor as a combo order with net credit $2.20. One leg has a better price available. What happens?",
+      "options": {
+        "A": "The broker fills that leg immediately and waits for the others",
+        "B": "The broker rejects the entire order",
+        "C": "The broker fills all legs together at prices that achieve the $2.20 net credit, or does not fill at all",
+        "D": "The broker fills the one leg and cancels the rest"
+      },
+      "correct": "C",
+      "explanation": "A combo order is atomic: all legs fill together at prices that meet your net credit/debit requirement, or the entire order does not fill. You never get partial fills with combo orders — that is their purpose. (Traced to CA06 and L06)"
     },
     {
-      "id": "Q-M02-SR-06",
-      "type": "short_answer",
-      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "systematic-trading",
-        "automation-advantages",
-        "discretionary-vs-systematic",
-        "broker-api",
-        "market-data-feed",
-        "rest-api",
-        "authentication",
-        "rate-limits"
-      ]
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L04",
+      "claim_ref": "CA04",
+      "question": "Your signal generator checks: IVR > 40, price within 2% of 20-day MA, no earnings in 14 days. IVR is 42%, price is 1.5% above MA, earnings in 10 days. Should it trigger?",
+      "options": {
+        "A": "Yes — two out of three conditions are met",
+        "B": "No — all conditions must be true simultaneously",
+        "C": "Yes — 10 days is close enough to 14 days",
+        "D": "Unclear — signal generator should use weighted voting"
+      },
+      "correct": "B",
+      "explanation": "A signal requires ALL conditions to be true simultaneously. Earnings in 10 days violates the 'no earnings within 14 days' rule. Automated systems enforce exact thresholds — no 'close enough' exceptions. This is the discipline that prevents inconsistent rule application. (Traced to CA04 and L04)"
     }
   ]
 }

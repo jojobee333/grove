@@ -2,123 +2,201 @@
   "id": "quiz-M03",
   "type": "module",
   "module": "M03",
-  "title": "Assessment: Choose the Right Python Testing Surface",
-  "generated": "2026-04-15",
+  "title": "Choose the Right Python Testing Surface — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "Why does the course recommend pytest as the daily default for modern Python TDD?",
-      "options": {
-        "A": "Because unittest is unsupported",
-        "B": "Because pytest reduces friction in the small-step feedback loop",
-        "C": "Because pytest removes the need for fixture design",
-        "D": "Because only pytest supports mocks"
-      },
-      "correct": "B",
-      "explanation": "Pytest is favored for its ergonomics around plain tests, fixtures, and parametrization, which keep feedback cycles lightweight.",
+      "difficulty": "recall",
       "lesson_ref": "L05",
       "claim_ref": "C3",
-      "difficulty": "recall",
-      "concepts": [
-        "pytest-default",
-        "parametrization",
-        "test-layout",
-        "fixture-scope",
-        "test-isolation"
-      ]
+      "question": "What is the pragmatic default testing framework for modern Python TDD?",
+      "options": {
+        "A": "unittest",
+        "B": "pytest — reduces friction most consistently across common TDD workflow",
+        "C": "nose",
+        "D": "doctest"
+      },
+      "correct": "B",
+      "explanation": "pytest is the pragmatic default for modern Python TDD. It reduces friction most consistently: plain test functions, fixture injection, parametrization, clear failure output for fast feedback. While unittest remains the baseline framework, pytest is more ergonomic for daily TDD work. (Traced to C3 and L05)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "What is the strongest reason parametrization matters to a TDD workflow?",
-      "options": {
-        "A": "It replaces all property-based testing",
-        "B": "It broadens one behavioral design into several executable cases without duplicating test bodies",
-        "C": "It forces use of classes",
-        "D": "It makes unittest obsolete"
-      },
-      "correct": "B",
-      "explanation": "The course treats parametrization as a clean way to broaden a single behavior into a case family.",
+      "difficulty": "recall",
       "lesson_ref": "L05",
       "claim_ref": "C3",
-      "difficulty": "comprehension",
-      "concepts": [
-        "pytest-default",
-        "parametrization",
-        "test-layout",
-        "fixture-scope",
-        "test-isolation"
-      ]
+      "question": "What is pytest.mark.parametrize used for?",
+      "options": {
+        "A": "Skipping tests",
+        "B": "Expressing a behavioral family of cases with one test body, avoiding duplication",
+        "C": "Debugging",
+        "D": "Performance optimization"
+      },
+      "correct": "B",
+      "explanation": "pytest.mark.parametrize expresses a whole family of cases with one test body. When a behavior applies to a family of inputs, parametrization keeps the family relationship explicit and the test file readable as the case list grows. (Traced to C3 and L05)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "What remains true when pytest runs an existing unittest suite?",
+      "difficulty": "recall",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "Can pytest run unittest.TestCase test files?",
       "options": {
-        "A": "Every `TestCase` method automatically gains pytest fixture arguments",
-        "B": "The suite can benefit from pytest execution ergonomics without a full structural rewrite",
-        "C": "All old assertions must be rewritten first",
-        "D": "unittest discovery stops working entirely"
+        "A": "No — completely incompatible",
+        "B": "Yes — pytest can run unittest.TestCase tests without modification, providing better error output",
+        "C": "Only with conversion",
+        "D": "Only in Python 2"
       },
       "correct": "B",
-      "explanation": "Pytest can improve selection and output even before a suite is migrated to pytest-native structure.",
-      "lesson_ref": "L06",
-      "claim_ref": "C3",
-      "difficulty": "application",
-      "concepts": [
-        "unittest-baseline",
-        "migration-strategy",
-        "pytest-default",
-        "test-layout"
-      ]
+      "explanation": "pytest can run unittest.TestCase test files without modification. Test discovery finds unittest tests and executes them, providing pytest's better error output and test selection. This makes adopting pytest as runner a zero-cost first step. (Traced to C3 and L05)"
     },
     {
       "id": "Q04",
-      "type": "short_answer",
-      "question": "Explain the course's rule 'migrate by pressure, not ideology' for unittest-heavy codebases.",
-      "answer_key": {
-        "required_points": [
-          "Do not rewrite stable tests just to chase a preferred brand",
-          "Adopt pytest-native style where fixtures, parametrization, or simpler tests materially reduce friction",
-          "Separate execution improvements from structural migration"
-        ],
-        "full_credit": "Explains incremental migration as a pragmatic response to testing pressure rather than a blanket rewrite campaign",
-        "partial_credit": "Mentions migration but not the pressure-based rationale"
-      },
-      "lesson_ref": "L06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
       "claim_ref": "C3",
-      "difficulty": "application",
-      "concepts": [
-        "unittest-baseline",
-        "migration-strategy",
-        "pytest-default",
-        "test-layout"
-      ]
+      "question": "Why does test framework ergonomics matter for TDD success?",
+      "options": {
+        "A": "It doesn't — any framework works",
+        "B": "TDD lives or dies at the moment when a developer decides whether to write the next test; the more expensive that decision is, the more often tests get skipped",
+        "C": "Only for beginners",
+        "D": "Only for performance"
+      },
+      "correct": "B",
+      "explanation": "TDD lives or dies when a developer decides whether to write a new test for an edge case. The more expensive that decision (syntactically, structurally, cognitively), the more often developers skip tests that would have driven better design. Ergonomics lower the cost of writing the next test. (Traced to C3 and L05)"
     },
     {
       "id": "Q05",
-      "type": "essay",
-      "prompt": "You inherit a mixed suite of `unittest.TestCase` files and some newer pytest tests. Use Module 3 to propose a migration strategy that preserves working coverage while improving TDD ergonomics over time.",
-      "guidance": "Strong answers keep legacy tests runnable, use pytest execution benefits early, and target rewrites where pytest-native features reduce real friction.",
-      "rubric": {
-        "A": "Presents a staged, low-churn migration plan grounded in actual testing pressure",
-        "B": "Suggests migration but without clear prioritization or interoperability awareness",
-        "C": "Calls for an indiscriminate rewrite or ignores the mixed-suite reality"
-      },
-      "lesson_ref": "L05-L06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
       "claim_ref": "C3",
+      "question": "What is the advantage of pytest's plain test functions over unittest's class-based tests?",
+      "options": {
+        "A": "Faster execution",
+        "B": "No required class hierarchy, no self. prefixes, less structural ceremony — lower cost to write the next test",
+        "C": "Better documentation",
+        "D": "More features"
+      },
+      "correct": "B",
+      "explanation": "pytest test is just a function — no required class, no import of assertion library, no ritual setup, no self. prefixes. This reduces structural ceremony and lowers the cost of writing the next test, which directly affects whether developers actually write it. (Traced to C3 and L05)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "What does the pytest src/ layout prevent?",
+      "options": {
+        "A": "Import errors",
+        "B": "Tests accidentally importing uninstalled package from project root instead of installed one, causing tests to pass locally but fail after packaging",
+        "C": "Slow tests",
+        "D": "Merge conflicts"
+      },
+      "correct": "B",
+      "explanation": "src/ layout separates installed source from test code. This prevents tests from accidentally importing the uninstalled package from the project root instead of the installed one, which can cause tests to pass locally but fail after packaging. (Traced to C3 and L05)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "What is the recommended pytest configuration for import mode?",
+      "options": {
+        "A": "prepend",
+        "B": "importlib — avoids confusing failures from sys.path manipulation or missing __init__.py files",
+        "C": "append",
+        "D": "No configuration needed"
+      },
+      "correct": "B",
+      "explanation": "addopts = '--import-mode=importlib' avoids a class of confusing failures where sys.path manipulation or missing __init__.py files cause test discovery to import the wrong version of a module. Makes test discovery more predictable. (Traced to C3 and L05)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "What is the pytest migration path for teams with existing unittest suites?",
+      "options": {
+        "A": "Rewrite everything immediately",
+        "B": "Adopt pytest as runner first (zero-cost, better output), then migrate structure incrementally as code is maintained",
+        "C": "Abandon unittest completely",
+        "D": "No migration path exists"
+      },
+      "correct": "B",
+      "explanation": "Adopting pytest as runner is typically a zero-cost first step — gains selection, filtering, and output improvements before rewriting a single test. Structural migration (TestCase → plain functions/fixtures) can happen incrementally as sections of the suite are maintained. (Traced to C3 and L05)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "You have 4 tests with identical structure but different inputs. What is the pytest approach?",
+      "options": {
+        "A": "Write 4 separate functions",
+        "B": "Use @pytest.mark.parametrize to express the family with one test body, making the relationship explicit",
+        "C": "Use a loop inside one test",
+        "D": "Use subtests"
+      },
+      "correct": "B",
+      "explanation": "When 3-4 tests have identical structure with different inputs, @pytest.mark.parametrize expresses the whole family with one test body. This makes the family relationship explicit and keeps the test file readable as the case list grows. (Traced to C3 and L05)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "Tests pass locally but fail in CI with import errors. The project has no src/ folder. What is likely happening?",
+      "options": {
+        "A": "CI is broken",
+        "B": "Tests are importing uninstalled package from project root locally; in CI (clean environment) the package doesn't exist in sys.path",
+        "C": "CI uses wrong Python version",
+        "D": "Network issues"
+      },
+      "correct": "B",
+      "explanation": "Without src/ layout, tests can accidentally import uninstalled package from project root (works locally because root is in sys.path). In CI with clean environment, package isn't in sys.path. src/ layout prevents this by separating installed source from test code. (Traced to C3 and L05)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "You run pytest and want to execute only one specific test function. What command?",
+      "options": {
+        "A": "pytest --single test_name",
+        "B": "pytest test_file.py::test_function_name",
+        "C": "pytest -k test_name",
+        "D": "pytest --only test_name"
+      },
+      "correct": "B",
+      "explanation": "pytest test_file.py::test_function_name runs a single specific test. The :: syntax selects specific tests within a file. This is one of pytest's test selection improvements mentioned in the research. (Traced to C3 and L05)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "pytest-default",
-        "parametrization",
-        "test-layout",
-        "fixture-scope",
-        "test-isolation",
-        "unittest-baseline",
-        "migration-strategy"
-      ]
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "question": "A team has a large unittest suite. Developers complain test output is hard to read and they avoid writing new tests because of setup boilerplate. What is the incremental improvement path?",
+      "options": {
+        "A": "Rewrite everything to pytest immediately",
+        "B": "Adopt pytest as runner for better output, then write new tests as pytest functions; migrate existing tests incrementally during maintenance",
+        "C": "Give up on testing",
+        "D": "Force developers to use unittest"
+      },
+      "correct": "B",
+      "explanation": "Zero-cost first step: adopt pytest as runner (runs unittest tests, provides better output). Write new tests as pytest functions (lower boilerplate). Migrate existing tests incrementally during maintenance. This respects existing investment while improving ergonomics. (Traced to C3 and L05)"
     }
   ]
 }

@@ -18,7 +18,7 @@ Meridian has three load-bearing constraints. Once you understand them, the entir
 
 ### Constraint 1: The Editor Must Run in the Browser
 
-Meridian uses **Lexical** as its rich-text editor. Lexical's DOM reconciler is a custom browser rendering engine — it requires `document`, `window`, and live DOM nodes to function. The collaborative layer, **Yjs**, binds to Lexical's editor state as a `Y.XmlFragment` — a CRDT data structure that requires a live browser environment for its real-time bindings.
+Meridian uses **Lexical** (Meta's extensible text editor framework) as its rich-text editor. Lexical's DOM reconciler is a custom browser rendering engine — it requires `document`, `window`, and live DOM nodes to function. The collaborative layer, **Yjs**, binds to Lexical's editor state as a `Y.XmlFragment` — a CRDT (Conflict-free Replicated Data Type, designed for collaborative editing) data structure that requires a live browser environment for its real-time bindings.
 
 **What this eliminates**: Any framework that runs React components on the server (Next.js App Router, Remix). These frameworks assume components can render in Node.js. Lexical cannot. You would have to mark the entire editor as `"use client"` in Next.js, which defeats the purpose of using Next.js and adds complexity with no benefit.
 
@@ -30,7 +30,7 @@ Meridian is multi-tenant. Every workspace's data must be isolated from every oth
 
 **What this eliminates**: Query-filter-only isolation. If tenant isolation is implemented by adding `WHERE workspace_id = $1` to every query, then a developer who writes one query without that filter creates a data leak. Application bugs happen. The isolation mechanism must not depend on every developer remembering to add the filter.
 
-**What it demands**: PostgreSQL **Row-Level Security (RLS)**. RLS is enforced at the database storage engine level. A query that omits the workspace filter still gets the correct result — because RLS adds the restriction automatically, below the application.
+**What it demands**: PostgreSQL **Row-Level Security (RLS)** — a database-level access control mechanism. RLS is enforced at the database storage engine level. A query that omits the workspace filter still gets the correct result — because RLS adds the restriction automatically, below the application.
 
 ### Constraint 3: AI Memory Must Be Semantically Searchable Within One Transactional Boundary
 

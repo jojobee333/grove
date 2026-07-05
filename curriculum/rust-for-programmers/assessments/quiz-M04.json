@@ -2,250 +2,201 @@
   "id": "quiz-M04",
   "type": "module",
   "module": "M04",
-  "title": "Assessment: Enums, Pattern Matching & Option",
-  "generated": "2026-04-19",
+  "title": "Enums, Pattern Matching & Option — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "What happens if a `match` expression in Rust does not cover all variants of an enum?",
-      "options": {
-        "A": "The unmatched variants are silently ignored",
-        "B": "The program panics at runtime when an unmatched variant is hit",
-        "C": "The code does not compile — match must be exhaustive",
-        "D": "The first arm acts as a default for unmatched variants"
-      },
-      "correct": "C",
-      "explanation": "Rust enforces exhaustive matching at compile time. If any variant is unhandled, the compiler reports an error listing the missing patterns. This is the key safety guarantee: forgotten cases cannot exist in shipped code.",
-      "lesson_ref": "L11",
+      "difficulty": "recall",
+      "lesson_ref": "L10",
       "claim_ref": "C3",
-      "difficulty": "comprehension",
-      "concepts": [
-        "match",
-        "exhaustive-match",
-        "pattern-binding",
-        "destructuring",
-        "if-let",
-        "while-let",
-        "catch-all",
-        "enum",
-        "struct"
-      ]
+      "question": "What makes Rust enums more powerful than C/Java enums?",
+      "options": {
+        "A": "Faster execution",
+        "B": "Each variant can carry different data types — replacing class hierarchies, tagged unions, type-safe heterogeneous collections",
+        "C": "Simpler syntax",
+        "D": "No difference"
+      },
+      "correct": "B",
+      "explanation": "Rust enums: each variant can carry different data (no data, named fields, tuple variants). Replaces class hierarchies (like Java abstract class + subclasses), tagged unions, and type-safe heterogeneous collections. More expressive than C/Java simple value enums. (Traced to C3 and L10)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "Given:\n```rust\nenum Message {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\n```\nHow do you access the `x` value from a `Message::Move` variant?",
-      "options": {
-        "A": "msg.x",
-        "B": "Message::Move.x",
-        "C": "if msg == Move { msg.x } else { 0 }",
-        "D": "match msg { Message::Move { x, y } => x, _ => 0 }"
-      },
-      "correct": "D",
-      "explanation": "Enum variant data must be accessed through pattern matching. The struct-like variant `Move { x, y }` is destructured inside the match arm. Options A and B are not valid Rust syntax for enums.",
-      "lesson_ref": "L10",
+      "difficulty": "recall",
+      "lesson_ref": "L11",
       "claim_ref": "C3",
-      "difficulty": "application",
-      "concepts": [
-        "enum",
-        "enum-variant",
-        "enum-data",
-        "enum-method",
-        "struct",
-        "impl"
-      ]
+      "question": "What does 'exhaustive' mean for Rust match expressions?",
+      "options": {
+        "A": "Optional coverage",
+        "B": "You must handle every case — if you add a new variant and forget to update match, compile error; turns missed cases from runtime bugs to compile errors",
+        "C": "Partial matching",
+        "D": "No checking"
+      },
+      "correct": "B",
+      "explanation": "match is exhaustive: you must handle every enum variant. If you add a new variant and forget to update the match, the compiler emits an error — not a runtime bug. Turns missed cases from runtime failures into compile-time errors. (Traced to C3 and L11)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "What does `Option::map(|v| v * 2)` return when called on `None`?",
-      "options": {
-        "A": "0",
-        "B": "None",
-        "C": "Some(0)",
-        "D": "A compile error — map requires a Some value"
-      },
-      "correct": "B",
-      "explanation": "Option::map applies the closure only if the value is Some(v), returning Some(closure(v)). If the Option is None, map short-circuits and returns None without invoking the closure.",
+      "difficulty": "recall",
       "lesson_ref": "L12",
       "claim_ref": "C3",
-      "difficulty": "comprehension",
-      "concepts": [
-        "option",
-        "some",
-        "none",
-        "option-unwrap",
-        "option-expect",
-        "option-map",
-        "option-and-then",
-        "match",
-        "if-let",
-        "enum"
-      ]
+      "question": "What is Option<T> in Rust?",
+      "options": {
+        "A": "A runtime optimization",
+        "B": "Rust's null alternative — enum with Some(T) (value present) or None (no value); type system forces you to handle absence before using the value",
+        "C": "A hash map",
+        "D": "A string type"
+      },
+      "correct": "B",
+      "explanation": "Option<T>: Rust's null alternative. Enum with `Some(T)` (value present) or `None` (no value). Type system forces you to handle the absence case before using the value. Eliminates null pointer exceptions. (Traced to C3 and L12)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "Which of the following is true about Rust's `Option<T>` compared to null in Java or JavaScript?",
+      "difficulty": "recall",
+      "lesson_ref": "L12",
+      "claim_ref": "C3",
+      "question": "What does `.unwrap()` do on an Option<T>?",
       "options": {
-        "A": "Option<T> is slower because it wraps the value in an enum",
-        "B": "The compiler forces you to handle the None case before accessing the inner value",
-        "C": "Option<T> can hold multiple None values simultaneously",
-        "D": "Option<T> is only available in the standard library, not user code"
+        "A": "Returns None safely",
+        "B": "Returns the inner value if Some; panics (crashes) if None — use only in tests/prototyping, never in production",
+        "C": "Always succeeds",
+        "D": "Returns a default value"
       },
       "correct": "B",
-      "explanation": "The key advantage is compile-time enforcement. To access the inner T, you must handle the None case through match, if let, unwrap_or, map, etc. This eliminates null pointer exceptions entirely.",
-      "lesson_ref": "L12",
-      "claim_ref": "C4",
-      "difficulty": "comprehension",
-      "concepts": [
-        "option",
-        "some",
-        "none",
-        "option-unwrap",
-        "option-expect",
-        "option-map",
-        "option-and-then",
-        "match",
-        "if-let",
-        "enum"
-      ]
+      "explanation": "`.unwrap()` returns the inner value if Some; panics (crashes) if None. Use only in tests or prototyping when you know None is impossible. Never use in production — use `unwrap_or`, `match`, or `if let` instead for safe handling. (Traced to C3 and L12)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "When is `if let` preferred over `match`?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "question": "How does Rust enum `Message::Write(String)` compare to Java class hierarchies?",
       "options": {
-        "A": "When you need to handle all variants of an enum",
-        "B": "When you only care about one specific pattern and want to ignore the rest",
-        "C": "When matching integers but not enums",
-        "D": "When the enum has more than 5 variants"
+        "A": "Java is better",
+        "B": "Rust enum variants replace `abstract class Message {}` + `class Write extends Message { String content; }` — more concise, exhaustive checking at compile time",
+        "C": "No comparison",
+        "D": "Same thing"
       },
       "correct": "B",
-      "explanation": "`if let` is syntactic sugar for a match with exactly one handled arm and a `_ => ()` catch-all. Use it when you only need to act on one case — it's more concise than match. If you need all cases, use match.",
-      "lesson_ref": "L11",
-      "claim_ref": "C3",
-      "difficulty": "application",
-      "concepts": [
-        "match",
-        "exhaustive-match",
-        "pattern-binding",
-        "destructuring",
-        "if-let",
-        "while-let",
-        "catch-all",
-        "enum",
-        "struct"
-      ]
+      "explanation": "Rust enum with data variants replaces Java class hierarchies. Example: `Message::Write(String)` in Rust vs. `abstract class Message; class Write extends Message { String content; }` in Java. Rust version is more concise, pattern matching is exhaustive. (Traced to C3 and L10)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "What does the `@` binding operator do in a match pattern?",
-      "options": {
-        "A": "It marks a match arm as unreachable",
-        "B": "It tests the value against a range AND binds it to a variable simultaneously",
-        "C": "It calls a function on the matched value",
-        "D": "It is the syntax for matching string patterns"
-      },
-      "correct": "B",
-      "explanation": "The `@` operator lets you test a value against a pattern (e.g., a range) and bind the value to a name in the same arm: `n @ 1..=5 => println!(\"got {n}\")`. Without @, you could test OR bind, but not both.",
+      "difficulty": "comprehension",
       "lesson_ref": "L11",
       "claim_ref": "C3",
-      "difficulty": "comprehension",
-      "concepts": [
-        "match",
-        "exhaustive-match",
-        "pattern-binding",
-        "destructuring",
-        "if-let",
-        "while-let",
-        "catch-all",
-        "enum",
-        "struct"
-      ]
+      "question": "What is the `_` wildcard pattern in match?",
+      "options": {
+        "A": "Error placeholder",
+        "B": "Matches anything — catch-all for any variant not explicitly handled; used to make match exhaustive when you don't care about other cases",
+        "C": "Invalid syntax",
+        "D": "Only for numbers"
+      },
+      "correct": "B",
+      "explanation": "The `_` wildcard matches anything — catch-all for any variant/value not explicitly handled. Used to make match exhaustive when you don't care about other cases. Example: `1 | 2 => ..., _ => println!(\"something else\");`. (Traced to C3 and L11)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Explain how Rust enums with data-carrying variants eliminate the need for certain class hierarchies in object-oriented languages. Give a concrete example.",
-      "answer_key": {
-        "required_points": [
-          "Enum variants can hold different types and amounts of data",
-          "A single type captures all variants; no subclassing needed",
-          "match enforces handling all variants — unlike virtual dispatch where cases can be missed"
-        ],
-        "acceptable_variations": "Any example of replacing an OOP hierarchy with a Rust enum is valid (e.g., Shape, Event, Message).",
-        "full_credit": "Concrete enum example with 2+ variants holding data, explanation of exhaustive match, contrast with inheritance.",
-        "partial_credit": "Describes the concept correctly but without a concrete example."
-      },
-      "lesson_ref": "L10",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
       "claim_ref": "C3",
-      "difficulty": "analysis",
-      "concepts": [
-        "enum",
-        "enum-variant",
-        "enum-data",
-        "enum-method",
-        "struct",
-        "impl"
-      ]
+      "question": "How does Option<T> eliminate null pointer exceptions?",
+      "options": {
+        "A": "Runtime checks",
+        "B": "Type system forces you to handle None before accessing value — can't use Option<T> as T directly; compiler requires explicit match/unwrap_or/if let",
+        "C": "No elimination",
+        "D": "Automatic unwrap"
+      },
+      "correct": "B",
+      "explanation": "Option<T> eliminates null pointer exceptions: type system forces you to handle None before accessing the value. Can't use `Option<T>` as `T` directly — compiler error. Must use `match`, `unwrap_or`, `if let`, or `?` to extract value safely. (Traced to C3 and L12)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "What is `Option::and_then` and how does it differ from `Option::map`? Show a one-line example.",
-      "answer_key": {
-        "required_points": [
-          "map applies a closure that returns T, wrapping the result in Some",
-          "and_then applies a closure that itself returns Option<T>, avoiding double-wrapping (Some(Some(x)))",
-          "and_then is used for chaining fallible operations"
-        ],
-        "acceptable_variations": "Example: `Some(5).and_then(|v| if v > 3 { Some(v) } else { None })`",
-        "full_credit": "Correct contrast of return types (T vs Option<T>) with a valid example.",
-        "partial_credit": "Describes one correctly but confuses the other."
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L12",
       "claim_ref": "C3",
-      "difficulty": "application",
-      "concepts": [
-        "option",
-        "some",
-        "none",
-        "option-unwrap",
-        "option-expect",
-        "option-map",
-        "option-and-then",
-        "match",
-        "if-let",
-        "enum"
-      ]
+      "question": "What does `.map()` do on an Option<T>?",
+      "options": {
+        "A": "Always returns None",
+        "B": "Transforms the inner value if Some, returns None if None — applies function to inner value, returns Option<U>",
+        "C": "Panics",
+        "D": "Returns the original"
+      },
+      "correct": "B",
+      "explanation": "`.map()` on Option<T>: if Some, applies function to inner value and returns Option<U>; if None, returns None. Example: `Some(\"hello\").map(|s| s.len())` → `Some(5)`. `None.map(|x| x + 1)` → `None`. (Traced to C3 and L12)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "Compare Rust's `match` expression with `switch` statements in C or Java. What categories of bugs does Rust's approach prevent? Use at least one concrete code example to illustrate.",
-      "guidance": "Strong responses cover: (1) exhaustiveness — Rust requires all arms; switch falls through or uses default; (2) structural pattern matching — Rust can destructure enums, structs, tuples; switch can only compare primitives; (3) no fallthrough — each arm is isolated; (4) concrete bug example such as an unhandled enum variant in Java/C causing a silent incorrect default.",
-      "rubric": {
-        "A": "Addresses exhaustiveness, structural matching, and no-fallthrough with concrete code examples for at least two points.",
-        "B": "Correctly addresses exhaustiveness and one other point with an example.",
-        "C": "Describes exhaustiveness only without code examples."
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L10",
+      "claim_ref": "C3",
+      "question": "Define an enum Coin with variants Penny, Nickel, Dime, Quarter. How do you instantiate Quarter?",
+      "options": {
+        "A": "Quarter",
+        "B": "`Coin::Quarter` — use enum name prefix",
+        "C": "new Coin(Quarter)",
+        "D": "Coin.Quarter"
       },
+      "correct": "B",
+      "explanation": "Instantiate enum variant: `Coin::Quarter` — use enum name as namespace prefix. Example: `enum Coin { Penny, Nickel, Dime, Quarter }; let c = Coin::Quarter;`. (Traced to C3 and L10)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
       "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "question": "Code: `match coin { Coin::Penny => 1, Coin::Nickel => 5 }` — will this compile for a 4-variant Coin enum?",
+      "options": {
+        "A": "Yes",
+        "B": "No — compile error: non-exhaustive patterns; missing Dime and Quarter variants; must handle all cases or add `_` wildcard",
+        "C": "Runtime error",
+        "D": "Warning only"
+      },
+      "correct": "B",
+      "explanation": "Compile error: non-exhaustive patterns. match must handle all variants of Coin (Penny, Nickel, Dime, Quarter). Missing Dime and Quarter. Fix: add missing cases or use `_ => ...` wildcard for catch-all. (Traced to C3 and L11)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L12",
+      "claim_ref": "C3",
+      "question": "What is the safe way to get a value from Option<String> or provide a default \"Guest\"?",
+      "options": {
+        "A": ".unwrap()",
+        "B": "`.unwrap_or(String::from(\"Guest\"))` — returns inner value if Some, default if None",
+        "C": ".expect()",
+        "D": "Direct access"
+      },
+      "correct": "B",
+      "explanation": "Use `.unwrap_or(default)` to safely get value or provide default: `opt.unwrap_or(String::from(\"Guest\"))`. Returns inner value if Some, default if None. No panic. Prefer over `.unwrap()` in production. (Traced to C3 and L12)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "match",
-        "exhaustive-match",
-        "pattern-binding",
-        "destructuring",
-        "if-let",
-        "while-let",
-        "catch-all",
-        "enum",
-        "struct"
-      ]
+      "lesson_ref": "L11",
+      "claim_ref": "C3",
+      "question": "What is the key advantage of exhaustive pattern matching for long-term code maintenance?",
+      "options": {
+        "A": "Faster execution",
+        "B": "When you add a new enum variant, every match expression that doesn't handle it becomes a compile error — forces you to update all handling sites, preventing forgot-to-update bugs",
+        "C": "Shorter code",
+        "D": "No advantage"
+      },
+      "correct": "B",
+      "explanation": "Exhaustive matching: when you add a new enum variant, every match expression that doesn't handle it becomes a compile error. Forces you to update all handling sites across the codebase. Prevents 'forgot to update' runtime bugs — caught at compile time. (Traced to C3 and L11)"
     }
   ]
 }

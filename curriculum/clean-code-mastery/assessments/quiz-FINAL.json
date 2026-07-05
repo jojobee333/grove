@@ -1,319 +1,394 @@
 {
-  "id": "quiz-FINAL",
+  "id": "quiz-final",
   "type": "final",
-  "module": "FINAL",
-  "title": "Final Assessment: Clean Code Mastery",
-  "generated": "2026-05-20",
+  "module": "final",
+  "title": "Clean Code Mastery — Final Assessment",
+  "generated": "2026-06-18",
   "passing_score": 75,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "Which combination best captures the course's core framing of clean code?",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "CL-01",
+      "question": "What are code smells vs root causes?",
       "options": {
-        "A": "Style consistency + naming quality",
-        "B": "Structural change economics + pressure-first design",
-        "C": "Pattern catalog completion",
-        "D": "Framework-specific best practices"
+        "A": "They are the same",
+        "B": "Code smells: surface symptoms (long functions, duplication); Root causes: structural defects (hidden coupling, weak boundaries, unclear contracts)",
+        "C": "Smells are root causes",
+        "D": "No difference"
       },
       "correct": "B",
-      "explanation": "The synthesis centers structural economics and pressure-aware decisions.",
-      "lesson_ref": "L01",
-      "claim_ref": "CL-01, CL-02",
-      "difficulty": "analysis",
-      "concepts": [
-        "structural-debt",
-        "debt-interest",
-        "smell-vs-root-cause"
-      ]
+      "explanation": "Code smells are surface symptoms (long functions, duplicated logic). Root causes are structural: hidden coupling, weak boundaries, unclear behavior contracts. Fix the root cause, not just the symptom. (Traced to CL-01 and L01)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "What is the most defensible stance on SOLID vs CUPID after this course?",
+      "difficulty": "recall",
+      "lesson_ref": "L02",
+      "claim_ref": "CL-02",
+      "question": "When is the design payoff line typically crossed?",
       "options": {
-        "A": "SOLID fully replaces CUPID",
-        "B": "CUPID fully replaces SOLID",
-        "C": "Use both as contextual lenses for maintainability decisions",
-        "D": "Avoid both and rely on intuition"
+        "A": "Years",
+        "B": "Weeks, not years — design investment pays back quickly when change frequency is sustained",
+        "C": "Never",
+        "D": "Months"
       },
-      "correct": "C",
-      "explanation": "CL-14 and C003 support contextual lens integration.",
-      "lesson_ref": "L04",
-      "claim_ref": "CL-14",
-      "difficulty": "analysis",
-      "concepts": [
-        "solid-cupid-lens",
-        "constraint-vs-property",
-        "contextual-principle-use",
-        "solid-change-control",
-        "behavioral-contracts"
-      ]
+      "correct": "B",
+      "explanation": "The design payoff line is typically crossed in weeks, not years. Above that line, skipping design is slower overall. When change frequency is sustained, maintainability work is throughput protection. (Traced to CL-02 and L02)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "How should pattern use be justified?",
+      "difficulty": "recall",
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "What does SRP group by?",
       "options": {
-        "A": "By historical popularity",
-        "B": "By explicit recurring structural pressure and expected benefit",
-        "C": "By interview familiarity",
-        "D": "By architecture style guide"
+        "A": "Class size",
+        "B": "Reason-to-change — group behavior that changes together, separate behavior that changes for different reasons",
+        "C": "Lines of code",
+        "D": "Number of methods"
       },
       "correct": "B",
-      "explanation": "CL-08 and CL-09 require pressure-fit justification.",
-      "lesson_ref": "L06",
-      "claim_ref": "CL-08, CL-09",
-      "difficulty": "application",
-      "concepts": [
-        "pattern-pressure-fit",
-        "pattern-overuse-cost",
-        "no-use-conditions",
-        "composition-default",
-        "change-economics"
-      ]
+      "explanation": "SRP (Single Responsibility Principle) groups by reason-to-change, not class size. Group behavior that changes together for the same reason. Separate behavior that changes for different reasons. Reduces blast radius. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "What is the most accurate cross-language pattern guidance?",
+      "difficulty": "recall",
+      "lesson_ref": "L05",
+      "claim_ref": "CL-05",
+      "question": "When should you use composition vs inheritance?",
       "options": {
-        "A": "Use identical class structures in every language",
-        "B": "Pattern intent is portable, implementation form is language-dependent",
-        "C": "Only Java supports true patterns",
-        "D": "Dynamic languages do not need design patterns"
+        "A": "Always inherit",
+        "B": "Composition for capability ('can do'); Inheritance only for true substitutable identity where LSP holds ('is-a' with behavioral contract)",
+        "C": "Always compose",
+        "D": "No rule"
       },
       "correct": "B",
-      "explanation": "CL-07 and CL-12 emphasize intent portability over shape parity.",
-      "lesson_ref": "L08",
-      "claim_ref": "CL-07, CL-12",
-      "difficulty": "analysis",
-      "concepts": [
-        "pattern-intent-vs-shape",
-        "language-idiomatic-patterning",
-        "nominal-vs-structural",
-        "composition-default"
-      ]
+      "explanation": "Composition first for capability extension ('can do'). Inheritance by exception: only when you have true substitutable identity where LSP holds ('is-a' relationship with behavioral contract). (Traced to CL-05 and L05)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "Which statement is most evidence-honest about TDD outcomes?",
+      "difficulty": "recall",
+      "lesson_ref": "L07",
+      "claim_ref": "CL-06",
+      "question": "What is nominal vs structural typing?",
       "options": {
-        "A": "Strict TDD always improves design",
-        "B": "Strict TDD always harms design",
-        "C": "Benefits and harms both appear; context and discipline matter",
-        "D": "No evidence exists either way"
+        "A": "No difference",
+        "B": "Nominal: types declared by name, explicit relationships (Java); Structural: compatibility by shape/methods (TypeScript, Python protocols)",
+        "C": "Structural requires declarations",
+        "D": "Nominal is structural"
       },
-      "correct": "C",
-      "explanation": "C001 and G003 require calibrated claims.",
-      "lesson_ref": "L10",
-      "claim_ref": "CL-11, G003",
-      "difficulty": "analysis",
-      "concepts": [
-        "test-induced-design-damage",
-        "discipline-vs-method",
-        "context-sensitive-tdd",
-        "tdd-design-pressure",
-        "interface-first-thinking"
-      ]
+      "correct": "B",
+      "explanation": "Nominal typing: types must be explicitly declared by name, compatibility requires declared relationship (Java 'implements'). Structural typing: compatibility based on structure/shape (TypeScript default, Python protocols). (Traced to CL-06 and L07)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "When is abstraction most justified under CL-13?",
+      "difficulty": "recall",
+      "lesson_ref": "L09",
+      "claim_ref": "CL-10",
+      "question": "What is TDD's strongest value?",
       "options": {
-        "A": "At first duplicate line",
-        "B": "After stable variation pressure appears",
-        "C": "During initial brainstorming",
-        "D": "Only during rewrites"
+        "A": "Test count",
+        "B": "Boundary and interface clarification — forces interface-first thinking, reveals design issues early",
+        "C": "Coverage metrics",
+        "D": "Speed"
       },
       "correct": "B",
-      "explanation": "Pressure-first abstraction is the anti-overengineering policy.",
-      "lesson_ref": "L11",
-      "claim_ref": "CL-13",
-      "difficulty": "application",
-      "concepts": [
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication",
-        "speculative-generality",
-        "pattern-overuse-cost",
-        "change-economics"
-      ]
+      "explanation": "TDD's strongest value is boundary and interface clarification. Forces interface-first design thinking. Reveals design issues earlier than post-hoc testing. Evaluate by design outcome, not test count. (Traced to CL-10 and L09)"
     },
     {
       "id": "Q07",
       "type": "mcq",
-      "question": "Why is the gap lesson (L13) essential for production practice?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "CL-01",
+      "question": "How does technical debt compound like financial interest?",
       "options": {
-        "A": "It removes contradiction from planning",
-        "B": "It teaches claim calibration and evidence boundary handling",
-        "C": "It replaces all other modules",
-        "D": "It focuses on language syntax"
+        "A": "It doesn't",
+        "B": "Every future change becomes slower and riskier as structural defects accumulate — cost compounds over time",
+        "C": "It stays constant",
+        "D": "It reduces"
       },
       "correct": "B",
-      "explanation": "L13 operationalizes uncertainty management.",
-      "lesson_ref": "L13",
-      "claim_ref": "G003",
-      "difficulty": "application",
-      "concepts": [
-        "evidence-limit-awareness",
-        "practitioner-vs-controlled-evidence",
-        "claim-calibration",
-        "context-sensitive-tdd",
-        "discipline-vs-method"
-      ]
+      "explanation": "Technical debt acts like financial interest: every future change becomes slower and riskier as structural defects (coupling, weak boundaries) accumulate. The cost compounds over time. Early paydown is more economical. (Traced to CL-01 and L01)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "Summarize a decision policy that integrates structural debt economics, pattern pressure-fit, and abstraction timing.",
-      "answer_key": {
-        "required_points": [
-          "Start from change-economics risk",
-          "Require explicit pressure before patterns/abstractions",
-          "Use refactor-on-pressure with context checks"
-        ],
-        "full_credit": "Integrated policy with sequencing and practical gates",
-        "partial_credit": "Mentions ideas without decision flow"
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "How do OCP and DIP protect domain logic?",
+      "options": {
+        "A": "They don't",
+        "B": "Manage dependency direction — dependencies point inward (domain ← infrastructure); infrastructure changes don't force domain changes",
+        "C": "Add more classes",
+        "D": "Use inheritance"
       },
-      "lesson_ref": "L02-L06-L12",
-      "claim_ref": "CL-02, CL-08, CL-13",
-      "difficulty": "analysis",
-      "concepts": [
-        "design-payoff-line",
-        "change-economics",
-        "structural-debt",
-        "debt-interest",
-        "pattern-pressure-fit",
-        "pattern-overuse-cost",
-        "no-use-conditions",
-        "composition-default",
-        "duplication-threshold",
-        "refactor-on-pressure",
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication"
-      ]
+      "correct": "B",
+      "explanation": "OCP and DIP manage dependency direction: dependencies point inward (domain ← infrastructure). Infrastructure changes (database swap, framework update) don't force domain logic changes. Business rules stay stable. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q09",
-      "type": "short_answer",
-      "question": "Provide one teach-back paragraph that includes an unresolved contradiction and an evidence limit.",
-      "answer_key": {
-        "required_points": [
-          "References C001 or C003",
-          "References G003 or evidence boundary",
-          "Maintains actionable recommendation"
-        ],
-        "full_credit": "Balanced and actionable teach-back with explicit uncertainty",
-        "partial_credit": "Includes uncertainty but no practical recommendation"
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L04",
+      "claim_ref": "CL-14",
+      "question": "What is the SOLID vs CUPID lens conflict?",
+      "options": {
+        "A": "One is wrong",
+        "B": "SOLID is constraint-first (rules, limits); CUPID is property-first (qualities to aspire to) — both valid lenses for different contexts",
+        "C": "CUPID replaces SOLID",
+        "D": "No conflict"
       },
-      "lesson_ref": "L13-L14",
-      "claim_ref": "CL-14, G003",
-      "difficulty": "analysis",
-      "concepts": [
-        "evidence-limit-awareness",
-        "practitioner-vs-controlled-evidence",
-        "claim-calibration",
-        "context-sensitive-tdd",
-        "discipline-vs-method",
-        "teachable-clean-code-model",
-        "lens-integration",
-        "solid-cupid-lens",
-        "pressure-first-abstraction",
-        "pattern-pressure-fit"
-      ]
+      "correct": "B",
+      "explanation": "Unresolved lens conflict: SOLID constraint-first (rules, what not to violate), CUPID property-first (qualities, what to aspire to). Both valid lenses for different contexts. Not a dichotomy. (Traced to CL-14 and L04)"
     },
     {
       "id": "Q10",
-      "type": "essay",
-      "prompt": "A team asks for one universal clean-code rulebook. Write a response using this course's model that preserves rigor while acknowledging unresolved contradictions and empirical limits.",
-      "guidance": "Top answers synthesize pressure-first design, contextual lenses, language-shape adaptation, and calibrated confidence.",
-      "rubric": {
-        "A": "Strong synthesis with clear operational policy, contradiction handling, and evidence calibration",
-        "B": "Good synthesis with limited uncertainty handling",
-        "C": "Generic clean-code advice without model integration"
-      },
-      "lesson_ref": "L14",
-      "claim_ref": "CL-14",
-      "difficulty": "evaluation",
-      "concepts": [
-        "teachable-clean-code-model",
-        "lens-integration",
-        "claim-calibration",
-        "solid-cupid-lens",
-        "pressure-first-abstraction",
-        "pattern-pressure-fit"
-      ]
-    },
-    {
       "type": "mcq",
-      "question": "A team asks for one universal refactoring sequence for every codebase. What is the best course-aligned response?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L06",
+      "claim_ref": "CL-08",
+      "question": "What is pattern-pressure fit?",
       "options": {
-        "A": "Publish one strict sequence and enforce it globally",
-        "B": "Use pressure-first sequencing tied to local change economics and evidence limits",
-        "C": "Skip refactoring policy entirely",
-        "D": "Refactor only when style lint fails"
+        "A": "Always use patterns",
+        "B": "Match pattern to recurring structural pressure it addresses — Strategy when algorithm varies, Decorator when layering, Observer when many subscribers; no pressure → no pattern",
+        "C": "Never use patterns",
+        "D": "Patterns are automatic"
       },
       "correct": "B",
-      "explanation": "The course model is contextual and economics-driven, not universalist.",
-      "lesson_ref": "L14",
-      "claim_ref": "CL-14",
-      "difficulty": "analysis",
+      "explanation": "Pattern-pressure fit: match pattern to the recurring structural pressure it addresses. Strategy when algorithm varies, Decorator when layering concerns, Observer when many subscribers. No pressure → no pattern. Targeted responses, not defaults. (Traced to CL-08 and L06)"
+    },
+    {
       "id": "Q11",
-      "concepts": [
-        "teachable-clean-code-model",
-        "lens-integration",
-        "claim-calibration",
-        "solid-cupid-lens",
-        "pressure-first-abstraction",
-        "pattern-pressure-fit"
-      ]
-    },
-    {
       "type": "mcq",
-      "question": "Which practice best protects teach-others guidance from overclaiming under G003?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L08",
+      "claim_ref": "CL-07",
+      "question": "What is pattern intent vs pattern shape?",
       "options": {
-        "A": "Suppress uncertainty to keep learners confident",
-        "B": "Pair recommendations with confidence level and explicit evidence boundary",
-        "C": "Avoid recommendations when evidence is mixed",
-        "D": "Use only anecdotal success stories"
+        "A": "Same thing",
+        "B": "Intent: design problem being solved; Shape: implementation form (hierarchy, functions, composition); same intent can have different shapes across languages",
+        "C": "Intent is irrelevant",
+        "D": "Shape is irrelevant"
       },
       "correct": "B",
-      "explanation": "Calibrated confidence preserves rigor and actionability under uncertainty.",
+      "explanation": "Pattern intent: design problem being solved (e.g., Strategy = varying algorithms). Pattern shape: implementation form (Java: interface + classes; Python: function parameter). Same intent, different shapes. Translate intent, not shape. (Traced to CL-07 and L08)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L10",
+      "claim_ref": "CL-11",
+      "question": "What is the unresolved TDD contradiction (C001)?",
+      "options": {
+        "A": "TDD is always good",
+        "B": "Design aid (improves boundaries) vs design damage (forces artificial seams) — discipline failure vs method limitation framing unresolved",
+        "C": "TDD is always bad",
+        "D": "No contradiction"
+      },
+      "correct": "B",
+      "explanation": "Unresolved TDD contradiction C001: design aid (improves boundaries, feedback) vs test-induced design damage (artificial seams, over-mocking). Discipline failure vs method limitation framing unresolved. Context-sensitive practice required. (Traced to CL-11 and L10)"
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "question": "What is the unifying rule for YAGNI, WET, and speculative generality?",
+      "options": {
+        "A": "Abstract immediately",
+        "B": "Defer abstraction until real variation appears, then consolidate intentionally — wait for pressure, refactor on evidence",
+        "C": "Never abstract",
+        "D": "Always duplicate"
+      },
+      "correct": "B",
+      "explanation": "Unifying rule: defer abstraction until real variation appears (pressure exists), then consolidate intentionally. Wait for evidence of stable pattern, then refactor. Pressure-first abstraction. (Traced to CL-13 and L11)"
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L13",
       "claim_ref": "G003",
-      "difficulty": "application",
-      "id": "Q12",
-      "concepts": [
-        "evidence-limit-awareness",
-        "practitioner-vs-controlled-evidence",
-        "claim-calibration",
-        "context-sensitive-tdd",
-        "discipline-vs-method"
-      ]
+      "question": "What is the open empirical gap G003?",
+      "options": {
+        "A": "Everything is proven",
+        "B": "Controlled empirical evidence for TDD design-quality outcomes is limited — strong practitioner consensus, but controlled studies mixed",
+        "C": "No gap",
+        "D": "TDD disproven"
+      },
+      "correct": "B",
+      "explanation": "Gap G003: controlled empirical evidence for TDD design-quality outcomes is limited. Strong practitioner consensus exists, but controlled studies show mixed results. Open gap requiring claim calibration. (Traced to G003 and L13)"
     },
     {
-      "type": "essay",
-      "prompt": "A platform team wants a teach-others handbook for clean code across three languages and four product squads. Write the governance model using pressure-first design and contradiction-aware communication.",
-      "guidance": "Top answers specify decision gates, cross-language adaptation rules, confidence labeling, and review cadences.",
-      "rubric": {
-        "A": "Comprehensive, operational governance with contradiction and evidence calibration built in",
-        "B": "Strong framework with partial governance mechanics",
-        "C": "Generic principles without execution model"
-      },
+      "id": "Q15",
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L14",
-      "claim_ref": "CL-14, G003",
-      "difficulty": "evaluation",
-      "id": "Q13",
-      "concepts": [
-        "teachable-clean-code-model",
-        "lens-integration",
-        "claim-calibration",
-        "solid-cupid-lens",
-        "pressure-first-abstraction",
-        "pattern-pressure-fit"
-      ]
+      "claim_ref": "CL-14",
+      "question": "Why preserve unresolved contradictions when teaching clean code?",
+      "options": {
+        "A": "Contradictions are failures",
+        "B": "Maintains intellectual honesty — oversimplifying harms learner ability to handle real complexity; teach context-sensitive judgment",
+        "C": "Hide complexity",
+        "D": "Learners can't handle it"
+      },
+      "correct": "B",
+      "explanation": "Preserve unresolved contradictions (SOLID vs CUPID, TDD aid vs damage) to maintain intellectual honesty. Oversimplifying harms learner ability to handle real complexity. Teaching context-sensitive judgment requires acknowledging genuine debates. (Traced to CL-14 and L14)"
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L13",
+      "claim_ref": "G003",
+      "question": "What should adoption policy include when literature is mixed?",
+      "options": {
+        "A": "Follow blindly",
+        "B": "Local validation loops — measure outcomes in your context, track metrics over time, adapt based on your evidence",
+        "C": "Ignore research",
+        "D": "Wait forever"
+      },
+      "correct": "B",
+      "explanation": "When literature is mixed, include local validation loops: measure outcomes in your context (defect rates, change frequency), track over time, adapt based on your evidence. Don't rely solely on mixed external studies. (Traced to G003 and L13)"
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L02",
+      "claim_ref": "CL-02",
+      "question": "Feature stream changes weekly. Team debates 3 days refactoring vs pushing forward. What is the economic argument?",
+      "options": {
+        "A": "Refactoring is polish",
+        "B": "With weekly changes, payoff line crossed quickly — without refactoring, each week gets slower; 3 days now saves compounding weeks later",
+        "C": "Skip refactoring",
+        "D": "Refactoring is aesthetic"
+      },
+      "correct": "B",
+      "explanation": "With weekly changes (sustained frequency), payoff line is crossed quickly. Without refactoring, each week gets slower (compounding cost). 3 days refactoring now saves weeks later. Maintainability work is throughput protection, not polish. (Traced to CL-02 and L02)"
+    },
+    {
+      "id": "Q18",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "Business logic directly imports database library. Database is replaced. What SOLID principle would have prevented this?",
+      "options": {
+        "A": "SRP",
+        "B": "DIP — business logic should depend on abstractions, not concrete database; dependency points inward (domain ← infrastructure)",
+        "C": "LSP",
+        "D": "None"
+      },
+      "correct": "B",
+      "explanation": "DIP (Dependency Inversion): business logic should depend on abstractions (interfaces), not concrete implementations (specific database). Dependency direction inward: domain ← infrastructure. Database replacement becomes localized change. (Traced to CL-03 and L03)"
+    },
+    {
+      "id": "Q19",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L05",
+      "claim_ref": "CL-05",
+      "question": "Class Bird has fly(). Penguin extends Bird but can't fly. Problem and solution?",
+      "options": {
+        "A": "No problem",
+        "B": "LSP violation — Penguin can't substitute for Bird; Solution: composition (FlyingCapability separate) or split hierarchy (FlyingBird/FlightlessBird)",
+        "C": "Penguin should fly",
+        "D": "Bird is wrong"
+      },
+      "correct": "B",
+      "explanation": "LSP violation: Penguin can't substitute for Bird (breaks fly() contract). Inheritance for code reuse, not substitutability. Solution: composition (FlyingCapability separate from Bird identity) or split hierarchy (FlyingBird/FlightlessBird). (Traced to CL-05 and L05)"
+    },
+    {
+      "id": "Q20",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L08",
+      "claim_ref": "CL-07",
+      "question": "Strategy pattern in Java: interface + 3 classes. Python idiomatic equivalent?",
+      "options": {
+        "A": "Copy Java shape",
+        "B": "Pass functions directly as strategy — def process(data, strategy_fn); same intent (varying algorithm), lighter shape (first-class functions, no hierarchy)",
+        "C": "Python can't do Strategy",
+        "D": "Need inheritance"
+      },
+      "correct": "B",
+      "explanation": "Java: Strategy = interface + concrete classes (nominal typing). Python idiomatic: pass functions directly (def process(data, strategy_fn)). Same intent (varying algorithm), lighter shape (first-class functions, no hierarchy). Pattern shape collapse. (Traced to CL-07 and L08)"
+    },
+    {
+      "id": "Q21",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L09",
+      "claim_ref": "CL-10",
+      "question": "Test for UserService requires mocking 5 dependencies. Is TDD revealing a design issue?",
+      "options": {
+        "A": "No — mocking is normal",
+        "B": "Yes — test pressure reveals high coupling; UserService depends on too many collaborators; boundary unclear; refactor to reduce coupling",
+        "C": "Add more mocks",
+        "D": "Skip test"
+      },
+      "correct": "B",
+      "explanation": "Yes: test pressure reveals high coupling. UserService depends on too many collaborators — boundary likely unclear. TDD feedback loop: difficult test → design smell → refactor to reduce coupling. Early design issue detection. (Traced to CL-10 and L09)"
+    },
+    {
+      "id": "Q22",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "question": "Code has abstraction for 'future payment providers' — only one exists, no plan to add more. What smell?",
+      "options": {
+        "A": "Good design",
+        "B": "Speculative generality — premature abstraction for imagined future needs; adds complexity without solving present problem; YAGNI violation",
+        "C": "Required flexibility",
+        "D": "Best practice"
+      },
+      "correct": "B",
+      "explanation": "Speculative generality smell: premature abstraction for imagined future needs (multiple providers). Only one exists, no real plan. Adds complexity without solving present problem. YAGNI: remove until actually needed. (Traced to CL-13 and L11)"
+    },
+    {
+      "id": "Q23",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L06",
+      "claim_ref": "CL-09",
+      "question": "Team applies Decorator, Strategy, Observer to every module as 'best practice'. Codebase hard to change. What went wrong?",
+      "options": {
+        "A": "Patterns are bad",
+        "B": "Pattern overuse without pressure-fit — patterns applied as defaults, not conditional responses to real pressure; ceremony added without solving problems",
+        "C": "Need more patterns",
+        "D": "Team is wrong"
+      },
+      "correct": "B",
+      "explanation": "Pattern overuse without pressure-fit: patterns applied as defaults, not conditional responses to real structural pressure. Ceremony and indirection added without solving real problems. Makes code harder to change, not easier. Apply patterns only when pressure exists. (Traced to CL-09 and L06)"
+    },
+    {
+      "id": "Q24",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L14",
+      "claim_ref": "CL-14",
+      "question": "How to integrate: debt economics, SOLID, composition-first, pressure-first abstraction, TDD, evidence limits into teachable model?",
+      "options": {
+        "A": "Choose one",
+        "B": "Pressure-first clean code: debt compounds → SOLID/CUPID lenses (change management) → composition default → defer abstraction until pressure → TDD for interface clarity → calibrate claims (evidence limits) — all connected, context-sensitive",
+        "C": "Separate topics",
+        "D": "Ignore some"
+      },
+      "correct": "B",
+      "explanation": "Integrated teachable model (pressure-first clean code): debt compounds (economics) → SOLID/CUPID lenses (change management) → composition default (extension) → defer abstraction until pressure (YAGNI/WET) → TDD for interface clarity (feedback) → calibrate claims (evidence limits). All connected, context-sensitive, preserves contradictions. (Traced to CL-14 and L14)"
     }
   ]
 }

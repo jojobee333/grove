@@ -2,212 +2,201 @@
   "id": "quiz-M06",
   "type": "module",
   "module": "M06",
-  "title": "Assessment: Pressure-First Abstraction Decisions",
-  "generated": "2026-05-20",
+  "title": "Pressure-First Abstraction Decisions — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "CL-13 recommends abstraction primarily when:",
-      "options": {
-        "A": "You can imagine future needs",
-        "B": "Real variation pressure is visible",
-        "C": "A style guide suggests DRY",
-        "D": "Two files look similar once"
-      },
-      "correct": "B",
-      "explanation": "Pressure-first design defers abstraction until variation is real.",
+      "difficulty": "recall",
       "lesson_ref": "L11",
       "claim_ref": "CL-13",
-      "difficulty": "application",
-      "concepts": [
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication",
-        "speculative-generality",
-        "pattern-overuse-cost",
-        "change-economics"
-      ]
+      "question": "What does YAGNI identify?",
+      "options": {
+        "A": "Required abstractions",
+        "B": "YAGNI (You Aren't Gonna Need It) identifies costs of unused abstraction — premature generalization that adds complexity without addressing real needs",
+        "C": "Missing features",
+        "D": "Performance issues"
+      },
+      "correct": "B",
+      "explanation": "YAGNI (You Aren't Gonna Need It) identifies costs of unused abstraction. Premature generalization adds complexity without addressing real needs. Wait for actual variation before abstracting. (Traced to CL-13 and L11)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "YAGNI's warning is mainly about:",
-      "options": {
-        "A": "No design before release",
-        "B": "Costs of implementing speculative features or abstractions",
-        "C": "Avoiding tests",
-        "D": "Avoiding refactor"
-      },
-      "correct": "B",
-      "explanation": "YAGNI emphasizes upfront and carry costs of unused structure.",
+      "difficulty": "recall",
       "lesson_ref": "L11",
       "claim_ref": "CL-13",
-      "difficulty": "analysis",
-      "concepts": [
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication",
-        "speculative-generality",
-        "pattern-overuse-cost",
-        "change-economics"
-      ]
+      "question": "What does WET warn against?",
+      "options": {
+        "A": "All duplication",
+        "B": "WET (Write Everything Twice) warns against early unification that blocks divergence — premature abstraction can be harder to change than duplication",
+        "C": "Never repeat",
+        "D": "Copy-paste is good"
+      },
+      "correct": "B",
+      "explanation": "WET (Write Everything Twice) warns against early unification that blocks divergence. Premature abstraction can be harder to change than duplication when needs diverge. Allow duplication briefly until pattern is clear. (Traced to CL-13 and L11)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "In contradiction C002 resolution, essential duplication should be:",
+      "difficulty": "recall",
+      "lesson_ref": "L12",
+      "claim_ref": "CL-13",
+      "question": "What is the unifying rule for YAGNI, WET, and speculative generality?",
       "options": {
-        "A": "Kept forever",
-        "B": "Consolidated when concept stability is clear",
-        "C": "Removed immediately regardless of context",
-        "D": "Ignored"
+        "A": "Abstract immediately",
+        "B": "Defer abstraction until real variation appears, then consolidate intentionally — wait for pressure, then refactor on evidence",
+        "C": "Never abstract",
+        "D": "Always duplicate"
       },
       "correct": "B",
-      "explanation": "Essential duplication is a candidate for consolidation once pressure validates it.",
-      "lesson_ref": "L11",
-      "claim_ref": "CL-13",
-      "difficulty": "application",
-      "concepts": [
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication",
-        "speculative-generality",
-        "pattern-overuse-cost",
-        "change-economics"
-      ]
+      "explanation": "Unifying rule: defer abstraction until real variation appears, then consolidate intentionally. Wait for pressure (actual need, real variation), then refactor on evidence. Pressure-first abstraction. (Traced to CL-13 and L12)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "The key risk of premature consolidation is:",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "question": "What is speculative generality as a smell?",
       "options": {
-        "A": "Higher test speed",
-        "B": "Artificial coupling that blocks later divergence",
-        "C": "Lower maintainability",
-        "D": "More compile errors only"
+        "A": "Good design",
+        "B": "Speculative generality: premature abstraction added for imagined future needs, not present requirements; adds complexity and change cost without solving real problems",
+        "C": "Required practice",
+        "D": "Performance optimization"
       },
       "correct": "B",
-      "explanation": "WET and speculative generality warnings target this coupling trap.",
-      "lesson_ref": "L12",
-      "claim_ref": "CL-13",
-      "difficulty": "application",
-      "concepts": [
-        "duplication-threshold",
-        "refactor-on-pressure",
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication"
-      ]
+      "explanation": "Speculative generality smell: premature abstraction added for imagined future needs, not present requirements. Adds complexity and change cost without solving real problems. YAGNI antidote: wait for actual need. (Traced to CL-13 and L11)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "Which workflow aligns with pressure-first refactoring?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "question": "What is essential vs accidental duplication?",
       "options": {
-        "A": "Abstract before first implementation",
-        "B": "Observe divergence, name stable concept, then consolidate",
-        "C": "Duplicate until system rewrite",
-        "D": "Never refactor"
+        "A": "All duplication is bad",
+        "B": "Essential duplication: concepts genuinely independent, will diverge; Accidental duplication: temporary similarity, stable shared concept underneath — one needs abstraction, other doesn't",
+        "C": "No difference",
+        "D": "Always remove duplication"
       },
       "correct": "B",
-      "explanation": "This is the sequence taught in L12.",
-      "lesson_ref": "L12",
-      "claim_ref": "CL-13",
-      "difficulty": "analysis",
-      "concepts": [
-        "duplication-threshold",
-        "refactor-on-pressure",
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication"
-      ]
+      "explanation": "Essential duplication: concepts genuinely independent, will diverge (leave separate). Accidental duplication: temporary similarity, stable shared concept underneath (abstract when clear). Distinguish before refactoring. (Traced to CL-13 and L11)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "How should DRY be used under this module's model?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
+      "claim_ref": "CL-13",
+      "question": "What is the duplication threshold decision?",
       "options": {
-        "A": "As an always-on rule",
-        "B": "As a consolidation move after variation evidence",
-        "C": "As anti-pattern",
-        "D": "Only in UI code"
+        "A": "Remove on sight",
+        "B": "Duplication threshold: is this temporary signal (will diverge) or stable concept (will converge)? Wait for evidence of stability before abstracting",
+        "C": "Never remove",
+        "D": "Abstract immediately"
       },
       "correct": "B",
-      "explanation": "DRY is conditional on stable shared concept pressure.",
-      "lesson_ref": "L11",
-      "claim_ref": "CL-13",
-      "difficulty": "analysis",
-      "concepts": [
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication",
-        "speculative-generality",
-        "pattern-overuse-cost",
-        "change-economics"
-      ]
+      "explanation": "Duplication threshold: is this temporary signal (will diverge, leave separate) or stable concept (will converge, abstract)? Wait for evidence of stability before abstracting. Refactor on pressure, not speculation. (Traced to CL-13 and L12)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Give one concrete criterion for deciding accidental vs essential duplication.",
-      "answer_key": {
-        "required_points": [
-          "Criterion tied to expected divergence/stability",
-          "Not purely stylistic similarity",
-          "Decision linked to future change path"
-        ],
-        "full_credit": "Operational criterion with change forecast rationale",
-        "partial_credit": "Heuristic without decision boundary"
-      },
-      "lesson_ref": "L11",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
       "claim_ref": "CL-13",
-      "difficulty": "application",
-      "concepts": [
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication",
-        "speculative-generality",
-        "pattern-overuse-cost",
-        "change-economics"
-      ]
+      "question": "What does refactor-on-pressure mean?",
+      "options": {
+        "A": "Never refactor",
+        "B": "Refactor-on-pressure: refactor toward composable boundaries only when variation is real (pressure exists); don't abstract on speculation about future needs",
+        "C": "Always refactor",
+        "D": "Ignore pressure"
+      },
+      "correct": "B",
+      "explanation": "Refactor-on-pressure: refactor toward composable boundaries only when variation is real (pressure exists — actual need, third instance, divergence pain). Don't abstract on speculation about imagined future needs. Wait, then consolidate. (Traced to CL-13 and L12)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "Describe a refactor-on-pressure plan using the L12 sequence.",
-      "answer_key": {
-        "required_points": [
-          "Observe repeated variation",
-          "Define stable abstraction boundary",
-          "Consolidate with minimal coupling increase"
-        ],
-        "full_credit": "Clear sequence with pressure checkpoints",
-        "partial_credit": "General refactor advice"
-      },
-      "lesson_ref": "L12",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
       "claim_ref": "CL-13",
-      "difficulty": "application",
-      "concepts": [
-        "duplication-threshold",
-        "refactor-on-pressure",
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication"
-      ]
+      "question": "Why can DRY be correct and still misused?",
+      "options": {
+        "A": "DRY is wrong",
+        "B": "DRY principle (Don't Repeat Yourself) is correct for stable abstractions, but misused when applied to accidental/temporary duplication before pattern is clear — premature unification blocks divergence",
+        "C": "DRY is always right",
+        "D": "Never apply DRY"
+      },
+      "correct": "B",
+      "explanation": "DRY is correct for stable, shared abstractions. Misused when applied to accidental/temporary duplication before pattern is clear. Premature unification blocks divergence. Wait for stability signal, then apply DRY. Timing matters. (Traced to CL-13 and L11)"
     },
     {
-      "type": "essay",
-      "prompt": "Your team debates DRY enforcement versus deliberate duplication. Propose a timing policy that avoids speculative generality while preserving convergence.",
-      "guidance": "Top responses include variation-stability criteria, convergence triggers, and rollback strategy if abstraction proves premature.",
-      "rubric": {
-        "A": "Operational timing policy with clear triggers and anti-coupling safeguards",
-        "B": "Balanced policy but weak trigger specificity",
-        "C": "Always-DRY or always-WET absolutism"
+      "id": "Q09",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "question": "Two functions have similar code. One formats user data, one formats product data. Essential or accidental duplication?",
+      "options": {
+        "A": "Accidental — abstract immediately",
+        "B": "Essential — user and product are independent concepts that will likely diverge; allow duplication, don't force premature shared abstraction",
+        "C": "Always merge",
+        "D": "No duplication"
       },
+      "correct": "B",
+      "explanation": "Essential duplication: user and product are independent domain concepts that will likely diverge (different validation, fields, business rules). Allow duplication. Don't force premature shared abstraction that will constrain future divergence. (Traced to CL-13 and L11)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L11",
+      "claim_ref": "CL-13",
+      "question": "Code has abstraction for 'future payment providers' — only one provider exists and no plan to add more. What smell?",
+      "options": {
+        "A": "Good design",
+        "B": "Speculative generality — premature abstraction for imagined future needs; adds complexity without solving present problem; YAGNI violation",
+        "C": "Required flexibility",
+        "D": "Best practice"
+      },
+      "correct": "B",
+      "explanation": "Speculative generality smell: premature abstraction for imagined future needs (multiple payment providers). Only one provider exists, no real plan for more. Adds complexity without solving present problem. YAGNI: remove until actually needed. (Traced to CL-13 and L11)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
       "lesson_ref": "L12",
       "claim_ref": "CL-13",
+      "question": "Same email validation logic in 3 places. All 3 stable for 6 months. Essential or accidental? Action?",
+      "options": {
+        "A": "Essential — leave separate",
+        "B": "Accidental — stable shared concept (email validation rule); 3 instances + stability signal → pressure to abstract; refactor to shared utility now",
+        "C": "Wait longer",
+        "D": "Delete two copies"
+      },
+      "correct": "B",
+      "explanation": "Accidental duplication: stable shared concept (email validation rule). 3 instances + 6-month stability = pressure to abstract. Evidence of stable pattern. Refactor to shared utility now. Defer until pressure exists, then consolidate intentionally. (Traced to CL-13 and L12)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "id": "Q09",
-      "concepts": [
-        "duplication-threshold",
-        "refactor-on-pressure",
-        "pressure-first-abstraction",
-        "essential-vs-accidental-duplication"
-      ]
+      "lesson_ref": "L12",
+      "claim_ref": "CL-13",
+      "question": "Codebase has deep abstraction hierarchies added 'for flexibility'. Changing one feature requires touching 5 layers. What went wrong?",
+      "options": {
+        "A": "Need more layers",
+        "B": "Premature abstraction (speculative generality, YAGNI violation) — abstraction added without pressure; now blocks change instead of enabling it; refactor: remove unused abstractions, wait for real variation",
+        "C": "Design is perfect",
+        "D": "Need more abstraction"
+      },
+      "correct": "B",
+      "explanation": "Premature abstraction: deep hierarchies added 'for flexibility' without real pressure (speculative generality, YAGNI violation). Now blocks change instead of enabling it. Abstraction cost without benefit. Solution: remove unused abstractions, wait for real variation, then abstract intentionally. (Traced to CL-13 and L12)"
     }
   ]
 }

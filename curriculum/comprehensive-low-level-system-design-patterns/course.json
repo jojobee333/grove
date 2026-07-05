@@ -1,0 +1,1818 @@
+{
+  "topic": "Comprehensive Low-Level System Design Patterns",
+  "slug": "comprehensive-low-level-system-design-patterns",
+  "strata_source": "vault/research/design-patterns-under-pressure-low-level-system-design/",
+  "generated": "2026-06-23",
+  "learner": {
+    "goal": "apply_practically",
+    "background": "complete_beginner",
+    "session_time_min": 45
+  },
+  "summary": "Master 32+ design patterns by learning the pressures they solve and when their cost is justified",
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Patterns as Pressure-Responses",
+      "strata_theme": "Theme 1: Patterns are pressure-responses, not catalog trivia",
+      "description": "Understand patterns as recurring responses to design pressures rather than a catalog to memorize",
+      "objectives": [
+        "Identify the five recurring design pressures that justify pattern use",
+        "Explain why patterns matter only when their cost is justified by present pressure",
+        "Distinguish between pattern recall and pressure-aware design judgment"
+      ],
+      "lessons": [
+        {
+          "id": "L01",
+          "title": "What Are Design Patterns Really?",
+          "strata_claim": "C1",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Patterns are recurring solutions to recurring pressures, not templates to copy",
+          "difficulty": 1,
+          "prerequisites": [],
+          "teaches_concepts": [
+            "design-pressure",
+            "pattern-language",
+            "force-response"
+          ],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "none",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L02",
+          "title": "The Five Design Pressures",
+          "strata_claim": "C1",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Volatility, coupling, runtime variation, coordination, and boundary mismatch drive pattern need",
+          "difficulty": 2,
+          "prerequisites": [
+            "L01"
+          ],
+          "teaches_concepts": [
+            "volatility-pressure",
+            "coupling-pressure",
+            "runtime-variation",
+            "coordination-pressure",
+            "boundary-mismatch"
+          ],
+          "reinforces_concepts": [
+            "design-pressure"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L03",
+          "title": "When Simple Code Starts to Fail",
+          "strata_claim": "C1",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Recognize the tipping points where naive directness stops scaling",
+          "difficulty": 2,
+          "prerequisites": [
+            "L02"
+          ],
+          "teaches_concepts": [
+            "tipping-point",
+            "naive-directness",
+            "justified-indirection"
+          ],
+          "reinforces_concepts": [
+            "design-pressure",
+            "volatility-pressure"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L04",
+          "title": "Pattern Languages vs Pattern Catalogs",
+          "strata_claim": "C1",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Patterns work as a language of composed solutions, not isolated templates",
+          "difficulty": 2,
+          "prerequisites": [
+            "L01"
+          ],
+          "teaches_concepts": [
+            "pattern-composition",
+            "pattern-catalog"
+          ],
+          "reinforces_concepts": [
+            "pattern-language"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M02",
+      "title": "Creational Patterns: When Construction Becomes Complex",
+      "strata_theme": "Theme 2: Creational patterns earn their keep when construction or runtime variation becomes a real source of coupling",
+      "description": "Apply creational patterns when object construction, lifecycle, and configuration create coupling",
+      "objectives": [
+        "Demonstrate when Factory Method, Abstract Factory, and Builder reduce construction coupling",
+        "Apply Prototype and Singleton appropriately without over-using them",
+        "Explain the construction pressure threshold that justifies each creational pattern"
+      ],
+      "lessons": [
+        {
+          "id": "L05",
+          "title": "Construction Coupling: The Core Problem",
+          "strata_claim": "C2",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Direct instantiation couples code to concrete types and configuration details",
+          "difficulty": 2,
+          "prerequisites": [
+            "L02"
+          ],
+          "teaches_concepts": [
+            "construction-coupling",
+            "configuration-pressure",
+            "wiring-complexity"
+          ],
+          "reinforces_concepts": [
+            "coupling-pressure"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L06",
+          "title": "Factory Method: Deferring Concrete Type Selection",
+          "strata_claim": "C2",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Factory Method when subclasses must decide which concrete class to instantiate",
+          "difficulty": 3,
+          "prerequisites": [
+            "L05"
+          ],
+          "teaches_concepts": [
+            "factory-method",
+            "type-deferral",
+            "creation-delegation"
+          ],
+          "reinforces_concepts": [
+            "construction-coupling",
+            "volatility-pressure"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L07",
+          "title": "Abstract Factory: Families of Related Objects",
+          "strata_claim": "C2",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Abstract Factory when you must create families of compatible objects",
+          "difficulty": 3,
+          "prerequisites": [
+            "L06"
+          ],
+          "teaches_concepts": [
+            "abstract-factory",
+            "object-family",
+            "platform-variation"
+          ],
+          "reinforces_concepts": [
+            "factory-method",
+            "runtime-variation"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L08",
+          "title": "Builder: Separating Construction from Representation",
+          "strata_claim": "C2",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Builder when object construction is complex with many optional parameters",
+          "difficulty": 3,
+          "prerequisites": [
+            "L05"
+          ],
+          "teaches_concepts": [
+            "builder-pattern",
+            "construction-steps",
+            "telescoping-constructor"
+          ],
+          "reinforces_concepts": [
+            "construction-coupling",
+            "configuration-pressure"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L09",
+          "title": "Prototype: Cloning Stateful Variants",
+          "strata_claim": "C2",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Prototype when creating new instances by cloning existing ones is cheaper than construction",
+          "difficulty": 3,
+          "prerequisites": [
+            "L05"
+          ],
+          "teaches_concepts": [
+            "prototype-pattern",
+            "cloning",
+            "stateful-variant"
+          ],
+          "reinforces_concepts": [
+            "construction-coupling"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L10",
+          "title": "Singleton and Dependency Injection",
+          "strata_claim": "C2",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Apply Singleton and DI for controlled instance management, but avoid misuse as global access",
+          "difficulty": 3,
+          "prerequisites": [
+            "L05"
+          ],
+          "teaches_concepts": [
+            "singleton-pattern",
+            "dependency-injection",
+            "ambient-access",
+            "instance-control"
+          ],
+          "reinforces_concepts": [
+            "construction-coupling",
+            "wiring-complexity"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L11",
+          "title": "Plugin Architecture: Runtime Extensibility",
+          "strata_claim": "C2",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Plugin when deployment-time variability must not require recompilation",
+          "difficulty": 4,
+          "prerequisites": [
+            "L06",
+            "L07"
+          ],
+          "teaches_concepts": [
+            "plugin-pattern",
+            "deployment-variability",
+            "discovery-mechanism"
+          ],
+          "reinforces_concepts": [
+            "runtime-variation",
+            "type-deferral"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M03",
+      "title": "Structural Patterns: Managing Boundaries and Coupling",
+      "strata_theme": "Theme 3: Structural patterns are boundary-management tools whose main value is selective decoupling",
+      "description": "Apply structural patterns to isolate unstable boundaries and manage coupling at semantic mismatches",
+      "objectives": [
+        "Demonstrate when Adapter, Bridge, Facade, and Proxy reduce boundary coupling",
+        "Apply Decorator and Composite to extend behavior without modifying existing code",
+        "Explain when structural patterns become over-engineering"
+      ],
+      "lessons": [
+        {
+          "id": "L12",
+          "title": "Boundary Coupling: Isolating Unstable Interfaces",
+          "strata_claim": "C3",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Structural patterns are most useful at unstable or mismatched boundaries",
+          "difficulty": 2,
+          "prerequisites": [
+            "L02"
+          ],
+          "teaches_concepts": [
+            "boundary-coupling",
+            "interface-mismatch",
+            "selective-decoupling"
+          ],
+          "reinforces_concepts": [
+            "coupling-pressure",
+            "boundary-mismatch"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L13",
+          "title": "Adapter: Making Incompatible Interfaces Work Together",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Adapter when you must integrate with an interface you cannot change",
+          "difficulty": 3,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "adapter-pattern",
+            "interface-translation",
+            "legacy-integration"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling",
+            "interface-mismatch"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L14",
+          "title": "Bridge: Separating Abstraction from Implementation",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Bridge when both abstractions and implementations vary independently",
+          "difficulty": 4,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "bridge-pattern",
+            "abstraction-implementation-split",
+            "independent-variation"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling",
+            "volatility-pressure"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L15",
+          "title": "Facade: Simplifying Complex Subsystems",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Facade when a subsystem's interface is too complex or unstable",
+          "difficulty": 2,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "facade-pattern",
+            "subsystem-simplification",
+            "interface-stability"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling",
+            "selective-decoupling"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L16",
+          "title": "Decorator: Extending Behavior Without Modification",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Decorator when you must add responsibilities to objects dynamically",
+          "difficulty": 3,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "decorator-pattern",
+            "dynamic-extension",
+            "open-closed-principle"
+          ],
+          "reinforces_concepts": [
+            "volatility-pressure"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L17",
+          "title": "Composite: Treating Part-Whole Hierarchies Uniformly",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Composite when clients should treat individual objects and compositions uniformly",
+          "difficulty": 3,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "composite-pattern",
+            "part-whole-hierarchy",
+            "recursive-composition"
+          ],
+          "reinforces_concepts": [
+            "pattern-composition"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L18",
+          "title": "Proxy: Controlling Access and Deferring Work",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Proxy for lazy loading, access control, or remote object representation",
+          "difficulty": 3,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "proxy-pattern",
+            "lazy-loading",
+            "access-control",
+            "remote-proxy"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L19",
+          "title": "Flyweight: Sharing Fine-Grained Objects Efficiently",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Flyweight when many objects share most of their state and memory matters",
+          "difficulty": 4,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "flyweight-pattern",
+            "intrinsic-extrinsic-state",
+            "sharing-optimization"
+          ],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L20",
+          "title": "Service Locator: Ambient Service Access",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Service Locator for controlled ambient access, but beware of hidden dependencies",
+          "difficulty": 3,
+          "prerequisites": [
+            "L10",
+            "L12"
+          ],
+          "teaches_concepts": [
+            "service-locator",
+            "ambient-service",
+            "dependency-hiding"
+          ],
+          "reinforces_concepts": [
+            "ambient-access",
+            "boundary-coupling"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M04",
+      "title": "Behavioral Patterns: Coordinating Time, State, and Collaboration",
+      "strata_theme": "Theme 4: Behavioral patterns manage time, coordination, and changing roles, but they trade directness for control",
+      "description": "Apply behavioral patterns when coordination, deferred work, or state changes must be explicit",
+      "objectives": [
+        "Demonstrate when Command, Observer, and Mediator solve coordination problems",
+        "Apply State, Strategy, and Template Method to manage behavioral variation",
+        "Explain when behavioral patterns reduce directness and how to preserve clarity"
+      ],
+      "lessons": [
+        {
+          "id": "L21",
+          "title": "Coordination Pressure: Making Time and Collaboration Explicit",
+          "strata_claim": "C4",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Behavioral patterns help when time, workflow, and state changes become hard to reason about",
+          "difficulty": 2,
+          "prerequisites": [
+            "L02"
+          ],
+          "teaches_concepts": [
+            "coordination-complexity",
+            "temporal-coupling",
+            "behavioral-variation"
+          ],
+          "reinforces_concepts": [
+            "coordination-pressure"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L22",
+          "title": "Command: Encapsulating Requests as Objects",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Command for undo/redo, delayed execution, logging, and request queuing",
+          "difficulty": 3,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "command-pattern",
+            "request-encapsulation",
+            "undo-redo",
+            "deferred-execution"
+          ],
+          "reinforces_concepts": [
+            "coordination-complexity"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L23",
+          "title": "Observer: Notifying Dependents of State Changes",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Observer when multiple objects must stay synchronized with a changing subject",
+          "difficulty": 3,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "observer-pattern",
+            "publish-subscribe",
+            "event-notification",
+            "coupling-via-notification"
+          ],
+          "reinforces_concepts": [
+            "coordination-complexity"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L24",
+          "title": "State: Making Behavior Changes Explicit",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use State when an object's behavior changes based on its internal state",
+          "difficulty": 3,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "state-pattern",
+            "finite-state-machine",
+            "state-explosion"
+          ],
+          "reinforces_concepts": [
+            "behavioral-variation",
+            "coordination-complexity"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L25",
+          "title": "Strategy: Encapsulating Algorithms",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Strategy when you must choose between interchangeable algorithms at runtime",
+          "difficulty": 2,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "strategy-pattern",
+            "algorithm-family",
+            "runtime-algorithm-selection"
+          ],
+          "reinforces_concepts": [
+            "behavioral-variation",
+            "runtime-variation"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L26",
+          "title": "Template Method: Defining Algorithm Skeletons",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Template Method when an algorithm's structure is fixed but steps vary",
+          "difficulty": 2,
+          "prerequisites": [
+            "L25"
+          ],
+          "teaches_concepts": [
+            "template-method",
+            "algorithm-skeleton",
+            "hook-methods"
+          ],
+          "reinforces_concepts": [
+            "behavioral-variation"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L27",
+          "title": "Chain of Responsibility: Passing Requests Along a Chain",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Chain of Responsibility when multiple handlers may process a request",
+          "difficulty": 3,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "chain-of-responsibility",
+            "handler-chain",
+            "request-propagation"
+          ],
+          "reinforces_concepts": [
+            "coordination-complexity"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L28",
+          "title": "Mediator: Centralizing Complex Communications",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Mediator when many objects communicate in complex ways and you need to centralize control",
+          "difficulty": 3,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "mediator-pattern",
+            "centralized-control",
+            "many-to-many-coupling"
+          ],
+          "reinforces_concepts": [
+            "coordination-complexity",
+            "coupling-pressure"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L29",
+          "title": "Iterator: Accessing Elements Sequentially",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Iterator when you must access collection elements without exposing internal structure",
+          "difficulty": 2,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "iterator-pattern",
+            "sequential-access",
+            "collection-abstraction"
+          ],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L30",
+          "title": "Memento: Capturing and Restoring State",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Memento when you must save and restore object state without exposing internals",
+          "difficulty": 3,
+          "prerequisites": [
+            "L22"
+          ],
+          "teaches_concepts": [
+            "memento-pattern",
+            "state-capture",
+            "encapsulation-preservation"
+          ],
+          "reinforces_concepts": [
+            "undo-redo",
+            "state-pattern"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L31",
+          "title": "Visitor: Separating Operations from Object Structure",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Visitor when you must add new operations to an object structure without changing it",
+          "difficulty": 4,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "visitor-pattern",
+            "double-dispatch",
+            "operation-extensibility"
+          ],
+          "reinforces_concepts": [
+            "behavioral-variation"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L32",
+          "title": "Interpreter: Building Domain-Specific Languages",
+          "strata_claim": "C4",
+          "type": "frontier",
+          "estimated_minutes": 60,
+          "description": "Use Interpreter when you must represent and evaluate grammar rules in code",
+          "difficulty": 4,
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "interpreter-pattern",
+            "grammar-representation",
+            "dsl-implementation"
+          ],
+          "reinforces_concepts": [
+            "pattern-composition"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M05",
+      "title": "Enterprise and Domain Patterns",
+      "strata_theme": "Theme 3 (extension): Enterprise structural patterns for data and domain logic",
+      "description": "Apply enterprise patterns to manage persistence, domain logic, and application boundaries",
+      "objectives": [
+        "Demonstrate when Service Layer, Repository, and Data Mapper reduce coupling at persistence boundaries",
+        "Apply Domain Model and Transaction Script appropriately based on domain complexity",
+        "Explain when Unit of Work and Special Case solve coordination and edge-case problems"
+      ],
+      "lessons": [
+        {
+          "id": "L33",
+          "title": "Domain Logic Organization: Service vs Domain",
+          "strata_claim": "C3",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Choose between Transaction Script and Domain Model based on domain complexity",
+          "difficulty": 3,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "domain-logic",
+            "transaction-script",
+            "domain-model",
+            "anemic-model"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L34",
+          "title": "Service Layer: Application Boundary and Orchestration",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Service Layer to define application boundaries and coordinate use cases",
+          "difficulty": 3,
+          "prerequisites": [
+            "L33"
+          ],
+          "teaches_concepts": [
+            "service-layer",
+            "application-boundary",
+            "use-case-coordination"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling",
+            "coordination-complexity"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L35",
+          "title": "Repository: Query Access and Persistence Abstraction",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Repository to centralize query logic and abstract persistence mechanisms",
+          "difficulty": 3,
+          "prerequisites": [
+            "L33"
+          ],
+          "teaches_concepts": [
+            "repository-pattern",
+            "query-abstraction",
+            "persistence-ignorance"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling",
+            "selective-decoupling"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L36",
+          "title": "Data Mapper: Isolating Domain from Database Schema",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Data Mapper to keep domain models independent of relational schema",
+          "difficulty": 3,
+          "prerequisites": [
+            "L35"
+          ],
+          "teaches_concepts": [
+            "data-mapper",
+            "schema-independence",
+            "impedance-mismatch"
+          ],
+          "reinforces_concepts": [
+            "repository-pattern",
+            "boundary-mismatch"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L37",
+          "title": "Unit of Work: Coordinating Transactional Writes",
+          "strata_claim": "C4",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Unit of Work to batch database writes and maintain transaction consistency",
+          "difficulty": 3,
+          "prerequisites": [
+            "L35",
+            "L36"
+          ],
+          "teaches_concepts": [
+            "unit-of-work",
+            "transaction-coordination",
+            "change-tracking"
+          ],
+          "reinforces_concepts": [
+            "coordination-complexity",
+            "use-case-coordination"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L38",
+          "title": "Special Case: Localizing Edge-Case Handling",
+          "strata_claim": "C3",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Use Special Case (Null Object) to remove duplicated null checks and edge-case handling",
+          "difficulty": 2,
+          "prerequisites": [
+            "L12"
+          ],
+          "teaches_concepts": [
+            "special-case",
+            "null-object",
+            "edge-case-isolation"
+          ],
+          "reinforces_concepts": [
+            "boundary-coupling"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M06",
+      "title": "Cost Awareness and Anti-Patterns",
+      "strata_theme": "Theme 5: The central failure mode is not 'using patterns' but paying their indirection cost before the pressure is real",
+      "description": "Recognize when patterns become premature abstraction and how to avoid common misuse",
+      "objectives": [
+        "Identify the five most common pattern anti-patterns",
+        "Explain why premature indirection is more dangerous than premature optimization",
+        "Demonstrate when to keep code simple and when to introduce pattern structure"
+      ],
+      "lessons": [
+        {
+          "id": "L39",
+          "title": "The Cost of Indirection",
+          "strata_claim": "C5",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Every pattern trades directness for flexibility — the trade must be justified",
+          "difficulty": 2,
+          "prerequisites": [
+            "L03"
+          ],
+          "teaches_concepts": [
+            "indirection-cost",
+            "abstraction-penalty",
+            "premature-abstraction"
+          ],
+          "reinforces_concepts": [
+            "justified-indirection"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L40",
+          "title": "Premature Pattern Application",
+          "strata_claim": "C5",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Recognize and avoid applying patterns before pressure justifies them",
+          "difficulty": 3,
+          "prerequisites": [
+            "L39"
+          ],
+          "teaches_concepts": [
+            "premature-pattern",
+            "speculative-flexibility",
+            "yagni"
+          ],
+          "reinforces_concepts": [
+            "premature-abstraction",
+            "tipping-point"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L41",
+          "title": "The Anemic Domain Model Anti-Pattern",
+          "strata_claim": "C5",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Avoid domain models that preserve ceremony while losing behavioral value",
+          "difficulty": 3,
+          "prerequisites": [
+            "L33",
+            "L39"
+          ],
+          "teaches_concepts": [
+            "anemic-domain-anti-pattern",
+            "behavioral-hollowness"
+          ],
+          "reinforces_concepts": [
+            "anemic-model",
+            "domain-logic"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L42",
+          "title": "Singleton and Global Access Misuse",
+          "strata_claim": "C5",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Recognize when Singleton and Service Locator become hidden coupling mechanisms",
+          "difficulty": 3,
+          "prerequisites": [
+            "L10",
+            "L20",
+            "L39"
+          ],
+          "teaches_concepts": [
+            "singleton-misuse",
+            "global-state-hazard"
+          ],
+          "reinforces_concepts": [
+            "ambient-access",
+            "dependency-hiding"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L43",
+          "title": "Language Evolution and Pattern Obsolescence",
+          "strata_claim": "C5",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Recognize when modern language features render classic pattern forms unnecessary",
+          "difficulty": 3,
+          "prerequisites": [
+            "L39"
+          ],
+          "teaches_concepts": [
+            "pattern-obsolescence",
+            "language-workaround",
+            "first-class-functions"
+          ],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L44",
+          "title": "When to Choose Simplicity Over Patterns",
+          "strata_claim": "C5",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Apply the heuristic: patterns pay rent by solving present pressure, not future possibilities",
+          "difficulty": 2,
+          "prerequisites": [
+            "L39",
+            "L40"
+          ],
+          "teaches_concepts": [
+            "simplicity-threshold",
+            "pattern-justification-heuristic"
+          ],
+          "reinforces_concepts": [
+            "yagni",
+            "tipping-point",
+            "justified-indirection"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M07",
+      "title": "Composing Patterns Coherently",
+      "strata_theme": "Theme 6: Coherent composition comes from layering small, force-specific patterns around a problem, not from stacking abstractions indiscriminately",
+      "description": "Compose multiple patterns in a single system by assigning different patterns to different pressures",
+      "objectives": [
+        "Demonstrate coherent multi-pattern composition in enterprise and workflow systems",
+        "Explain the heuristic for combining patterns by distinct responsibility",
+        "Identify when pattern composition becomes accidental complexity"
+      ],
+      "lessons": [
+        {
+          "id": "L45",
+          "title": "Composition by Distinct Responsibility",
+          "strata_claim": "C6",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Good composition assigns each pattern to a different design pressure",
+          "difficulty": 3,
+          "prerequisites": [
+            "L04"
+          ],
+          "teaches_concepts": [
+            "pattern-responsibility",
+            "composition-coherence",
+            "accidental-complexity"
+          ],
+          "reinforces_concepts": [
+            "pattern-composition",
+            "pattern-language"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L46",
+          "title": "Enterprise Stack: Service Layer + Domain + Persistence",
+          "strata_claim": "C6",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Compose Service Layer, Domain Model, Repository, Data Mapper, and Unit of Work",
+          "difficulty": 4,
+          "prerequisites": [
+            "L34",
+            "L35",
+            "L36",
+            "L37",
+            "L45"
+          ],
+          "teaches_concepts": [
+            "enterprise-pattern-stack",
+            "layered-architecture"
+          ],
+          "reinforces_concepts": [
+            "service-layer",
+            "repository-pattern",
+            "data-mapper",
+            "unit-of-work",
+            "composition-coherence"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L47",
+          "title": "Workflow Systems: Command + State + Observer",
+          "strata_claim": "C6",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Compose Command, State, and Observer for editors and workflow engines",
+          "difficulty": 4,
+          "prerequisites": [
+            "L22",
+            "L23",
+            "L24",
+            "L45"
+          ],
+          "teaches_concepts": [
+            "workflow-pattern-stack",
+            "event-driven-architecture"
+          ],
+          "reinforces_concepts": [
+            "command-pattern",
+            "state-pattern",
+            "observer-pattern",
+            "composition-coherence"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L48",
+          "title": "Plugin Systems: Factory + Strategy + Registry",
+          "strata_claim": "C6",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Compose Factory, Strategy, and Service Locator for extensible plugin architectures",
+          "difficulty": 4,
+          "prerequisites": [
+            "L11",
+            "L20",
+            "L25",
+            "L45"
+          ],
+          "teaches_concepts": [
+            "plugin-pattern-stack",
+            "extensibility-architecture"
+          ],
+          "reinforces_concepts": [
+            "plugin-pattern",
+            "service-locator",
+            "strategy-pattern",
+            "composition-coherence"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L49",
+          "title": "When Composition Becomes Over-Engineering",
+          "strata_claim": "C6",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Recognize when multiple patterns compete instead of complement",
+          "difficulty": 3,
+          "prerequisites": [
+            "L45"
+          ],
+          "teaches_concepts": [
+            "composition-anti-pattern",
+            "competing-abstractions"
+          ],
+          "reinforces_concepts": [
+            "accidental-complexity",
+            "premature-abstraction"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M08",
+      "title": "Debated Topics and Unresolved Contradictions",
+      "strata_theme": "Contradictions from 02-analysis/contradictions.md",
+      "description": "Explore unresolved debates in pattern use and develop judgment for context-dependent choices",
+      "objectives": [
+        "Evaluate the DI vs Service Locator debate and choose based on visibility needs",
+        "Explain why the Transaction Script vs Domain Model choice depends on complexity scale",
+        "Develop heuristics for context-dependent pattern decisions"
+      ],
+      "lessons": [
+        {
+          "id": "L50",
+          "title": "Dependency Injection vs Service Locator vs Explicit Passing",
+          "strata_claim": "Contradiction 1",
+          "type": "debate",
+          "estimated_minutes": 60,
+          "description": "Evaluate the unresolved trade-offs between ambient access and explicit dependencies",
+          "difficulty": 4,
+          "prerequisites": [
+            "L10",
+            "L20"
+          ],
+          "teaches_concepts": [
+            "di-vs-locator",
+            "dependency-visibility",
+            "wiring-tradeoff"
+          ],
+          "reinforces_concepts": [
+            "dependency-injection",
+            "service-locator",
+            "ambient-access"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L51",
+          "title": "Are Patterns Enduring or Language Workarounds?",
+          "strata_claim": "Contradiction 2",
+          "type": "debate",
+          "estimated_minutes": 60,
+          "description": "Distinguish between enduring design problems and obsolete implementation forms",
+          "difficulty": 3,
+          "prerequisites": [
+            "L43"
+          ],
+          "teaches_concepts": [
+            "pattern-endurance",
+            "implementation-form-vs-problem"
+          ],
+          "reinforces_concepts": [
+            "pattern-obsolescence",
+            "language-workaround"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M09",
+      "title": "Knowledge Gaps and Limitations",
+      "strata_theme": "Gaps from 02-analysis/gaps.md",
+      "description": "Acknowledge the limits of current pattern knowledge and areas requiring further judgment",
+      "objectives": [
+        "Identify the context-dependent nature of indirection thresholds",
+        "Explain what we don't know about when patterns start paying for themselves",
+        "Develop awareness of intellectual humility in pattern application"
+      ],
+      "lessons": [
+        {
+          "id": "L52",
+          "title": "The Missing Threshold: When Does Indirection Pay?",
+          "strata_claim": "Gap G006",
+          "type": "gap",
+          "estimated_minutes": 60,
+          "description": "We have heuristics but no universal rule for when abstraction cost is justified",
+          "difficulty": 3,
+          "prerequisites": [
+            "L39",
+            "L40"
+          ],
+          "teaches_concepts": [
+            "threshold-uncertainty",
+            "context-dependent-justification"
+          ],
+          "reinforces_concepts": [
+            "indirection-cost",
+            "pattern-justification-heuristic"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L53",
+          "title": "What We Don't Know About Pattern Composition",
+          "strata_claim": "Gap G007",
+          "type": "gap",
+          "estimated_minutes": 60,
+          "description": "Editor-specific case studies remain thinner than enterprise examples",
+          "difficulty": 3,
+          "prerequisites": [
+            "L45"
+          ],
+          "teaches_concepts": [
+            "domain-coverage-gap",
+            "case-study-limits"
+          ],
+          "reinforces_concepts": [
+            "composition-coherence"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    },
+    {
+      "id": "M10",
+      "title": "Pressure-First Design in Practice",
+      "strata_theme": "Synthesis capstone",
+      "description": "Apply the complete pressure-first framework to real system design problems",
+      "objectives": [
+        "Analyze a system design scenario to identify design pressures",
+        "Select appropriate patterns based on present pressure rather than future speculation",
+        "Compose multiple patterns coherently by distinct responsibility"
+      ],
+      "lessons": [
+        {
+          "id": "L54",
+          "title": "The Pressure-First Decision Framework",
+          "strata_claim": "C1-C6 synthesis",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "A systematic approach to pattern selection based on present design pressure",
+          "difficulty": 3,
+          "prerequisites": [
+            "L02",
+            "L39",
+            "L45"
+          ],
+          "teaches_concepts": [
+            "pressure-first-framework",
+            "pattern-selection-process"
+          ],
+          "reinforces_concepts": [
+            "design-pressure",
+            "pattern-justification-heuristic",
+            "composition-coherence"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L55",
+          "title": "Case Study: E-Commerce Order System",
+          "strata_claim": "C6",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Design an order processing system using pressure-first pattern selection",
+          "difficulty": 4,
+          "prerequisites": [
+            "L54",
+            "L46"
+          ],
+          "teaches_concepts": [
+            "case-study-ecommerce"
+          ],
+          "reinforces_concepts": [
+            "pressure-first-framework",
+            "enterprise-pattern-stack",
+            "composition-coherence"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L56",
+          "title": "Case Study: Collaborative Text Editor",
+          "strata_claim": "C6",
+          "type": "applied",
+          "estimated_minutes": 60,
+          "description": "Design a collaborative editor using Command, State, and Observer",
+          "difficulty": 4,
+          "prerequisites": [
+            "L54",
+            "L47"
+          ],
+          "teaches_concepts": [
+            "case-study-editor"
+          ],
+          "reinforces_concepts": [
+            "pressure-first-framework",
+            "workflow-pattern-stack",
+            "composition-coherence"
+          ],
+          "mastery_threshold": 0.75,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L57",
+          "title": "From Patterns to Design Judgment",
+          "strata_claim": "C1",
+          "type": "core",
+          "estimated_minutes": 60,
+          "description": "Synthesize pattern knowledge into pressure-aware design judgment",
+          "difficulty": 2,
+          "prerequisites": [
+            "L54",
+            "L55",
+            "L56"
+          ],
+          "teaches_concepts": [
+            "design-judgment",
+            "pattern-mastery"
+          ],
+          "reinforces_concepts": [
+            "pressure-first-framework",
+            "force-response"
+          ],
+          "mastery_threshold": 0.7,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      ],
+      "has_assessment": true
+    }
+  ],
+  "total_lessons": 57,
+  "total_estimated_hours": 18,
+  "learning_plan": {
+    "sessions_to_complete": 24,
+    "suggested_schedule": "3 sessions per week (8 weeks total)",
+    "milestone_lessons": [
+      "L03",
+      "L11",
+      "L20",
+      "L32",
+      "L38",
+      "L44",
+      "L49",
+      "L57"
+    ]
+  }
+}

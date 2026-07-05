@@ -2,212 +2,201 @@
   "id": "quiz-M02",
   "type": "module",
   "module": "M02",
-  "title": "Assessment: SOLID as Constraint and CUPID as Lens",
-  "generated": "2026-05-20",
+  "title": "SOLID as Constraint and CUPID as Lens — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "How does this course frame SOLID most directly?",
-      "options": {
-        "A": "As Java-only class decomposition rules",
-        "B": "As change-management constraints on dependencies and behavior",
-        "C": "As mandatory pattern usage",
-        "D": "As a test strategy"
-      },
-      "correct": "B",
-      "explanation": "CL-03 reframes SOLID toward managing reasons-to-change and dependency direction.",
+      "difficulty": "recall",
       "lesson_ref": "L03",
       "claim_ref": "CL-03",
-      "difficulty": "application",
-      "concepts": [
-        "solid-change-control",
-        "dependency-direction",
-        "behavioral-contracts",
-        "change-economics"
-      ]
+      "question": "What does SRP (Single Responsibility Principle) group by?",
+      "options": {
+        "A": "Class size",
+        "B": "Reason-to-change — group behavior that changes together, separate behavior that changes for different reasons",
+        "C": "Number of methods",
+        "D": "Lines of code"
+      },
+      "correct": "B",
+      "explanation": "SRP groups by reason-to-change, not class size. Group behavior that changes together for the same reason. Separate behavior that changes for different reasons. This reduces blast radius when requirements change. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "Which SRP interpretation aligns with the research?",
-      "options": {
-        "A": "One method per class",
-        "B": "One reason-to-change per cohesive unit",
-        "C": "One file per feature",
-        "D": "One dependency per module"
-      },
-      "correct": "B",
-      "explanation": "SRP is framed by change cohesion, not object-count rules.",
+      "difficulty": "recall",
       "lesson_ref": "L03",
       "claim_ref": "CL-03",
-      "difficulty": "analysis",
-      "concepts": [
-        "solid-change-control",
-        "dependency-direction",
-        "behavioral-contracts",
-        "change-economics"
-      ]
+      "question": "What is LSP (Liskov Substitution Principle) about?",
+      "options": {
+        "A": "Inheritance hierarchy depth",
+        "B": "Behavioral substitutability — subtypes must honor the behavioral contract of the base type, not just inherit for code reuse",
+        "C": "Class naming",
+        "D": "Performance optimization"
+      },
+      "correct": "B",
+      "explanation": "LSP is about behavioral substitutability, not inheritance ceremony. Subtypes must honor the behavioral contract of the base type. Inheritance for code reuse without substitutability violates LSP. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "Contradiction C003 is best described as:",
+      "difficulty": "recall",
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "What do OCP and DIP manage in SOLID?",
       "options": {
-        "A": "A factual dispute on whether interfaces exist",
-        "B": "A lens conflict between constraint-first and property-first framing",
-        "C": "A contradiction about type systems",
-        "D": "A contradiction about test coverage"
+        "A": "Code length",
+        "B": "Dependency direction — protect business rules from infrastructure churn by making dependencies point inward",
+        "C": "Variable names",
+        "D": "Performance"
       },
       "correct": "B",
-      "explanation": "The contradiction is methodological framing, not a basic factual disagreement.",
-      "lesson_ref": "L04",
-      "claim_ref": "CL-14",
-      "difficulty": "analysis",
-      "concepts": [
-        "solid-cupid-lens",
-        "constraint-vs-property",
-        "contextual-principle-use",
-        "solid-change-control",
-        "behavioral-contracts"
-      ]
+      "explanation": "OCP (Open-Closed Principle) and DIP (Dependency Inversion Principle) manage dependency direction to protect business rules from infrastructure churn. Dependencies should point inward toward stable abstractions. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "What is the practical risk of applying SOLID as a rigid checklist?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "What is the practical framing for SOLID principles?",
       "options": {
-        "A": "Cleaner docs",
-        "B": "Ceremony and seams without proportional value",
-        "C": "Fewer tests",
-        "D": "Higher runtime memory only"
+        "A": "Does this follow the rules?",
+        "B": "Does this design reduce blast radius when requirements change? SOLID is a change-management tool, not a class-diagram ritual",
+        "C": "Does this look clean?",
+        "D": "Does this use inheritance?"
       },
       "correct": "B",
-      "explanation": "CL-04 highlights misuse as over-ceremonial architecture.",
-      "lesson_ref": "L04",
-      "claim_ref": "CL-04",
-      "difficulty": "application",
-      "concepts": [
-        "solid-cupid-lens",
-        "constraint-vs-property",
-        "contextual-principle-use",
-        "solid-change-control",
-        "behavioral-contracts"
-      ]
+      "explanation": "Practical framing: Does this design reduce blast radius when requirements change? SOLID is a change-management tool, not a class-diagram ritual. Use SOLID to control what changes together and what changes separately. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "How should teams operationalize CL-14?",
-      "options": {
-        "A": "Pick one lens forever",
-        "B": "Use both lenses contextually to reduce change friction",
-        "C": "Ignore contradictions in planning",
-        "D": "Replace principles with no design language"
-      },
-      "correct": "B",
-      "explanation": "CL-14 supports overlap and context-sensitive use.",
+      "difficulty": "comprehension",
       "lesson_ref": "L04",
       "claim_ref": "CL-14",
-      "difficulty": "application",
-      "concepts": [
-        "solid-cupid-lens",
-        "constraint-vs-property",
-        "contextual-principle-use",
-        "solid-change-control",
-        "behavioral-contracts"
-      ]
+      "question": "What is the unresolved lens conflict between SOLID and CUPID?",
+      "options": {
+        "A": "One is wrong",
+        "B": "SOLID is constraint-first (rules, limits); CUPID is property-first (qualities to aspire to) — both are valid lenses for different contexts",
+        "C": "CUPID replaces SOLID",
+        "D": "No conflict exists"
+      },
+      "correct": "B",
+      "explanation": "Unresolved lens conflict: SOLID is constraint-first (rules, limits, what not to violate). CUPID is property-first (qualities to aspire to, positive attributes). Both are valid lenses for different contexts. This is a design lens decision, not a dichotomy. (Traced to CL-14 and L04)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "Which question best checks whether SOLID usage is effective?",
-      "options": {
-        "A": "Did we add enough interfaces?",
-        "B": "Did we reduce blast radius of likely changes?",
-        "C": "Did we follow every principle equally?",
-        "D": "Did we reduce line count?"
-      },
-      "correct": "B",
-      "explanation": "Effectiveness is measured by change-risk reduction.",
+      "difficulty": "comprehension",
       "lesson_ref": "L03",
       "claim_ref": "CL-03",
-      "difficulty": "analysis",
-      "concepts": [
-        "solid-change-control",
-        "dependency-direction",
-        "behavioral-contracts",
-        "change-economics"
-      ]
+      "question": "How does dependency direction protect domain logic?",
+      "options": {
+        "A": "It doesn't",
+        "B": "Making dependencies point inward (domain ← infrastructure) means infrastructure changes (database, framework) don't force domain logic changes",
+        "C": "Domain logic is always protected",
+        "D": "Infrastructure is more important"
+      },
+      "correct": "B",
+      "explanation": "Dependency direction protection: make dependencies point inward (domain ← infrastructure). Infrastructure changes (database swap, framework update) don't force domain logic changes. Business rules stay stable when infrastructure churns. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Compare SOLID and CUPID in one design decision and state what each lens emphasizes.",
-      "answer_key": {
-        "required_points": [
-          "Identifies SOLID emphasis on constraints/contracts",
-          "Identifies CUPID emphasis on properties/usability",
-          "States context-based tradeoff"
-        ],
-        "full_credit": "Balanced comparison with explicit decision criterion",
-        "partial_credit": "Mentions both lenses without operational tradeoff"
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L04",
       "claim_ref": "CL-14",
-      "difficulty": "analysis",
-      "concepts": [
-        "solid-cupid-lens",
-        "constraint-vs-property",
-        "contextual-principle-use",
-        "solid-change-control",
-        "behavioral-contracts"
-      ]
+      "question": "When might you prefer SOLID's constraint-first lens over CUPID's property-first lens?",
+      "options": {
+        "A": "Never — one is always better",
+        "B": "When you need hard rules to prevent specific architectural risks (e.g., protecting domain from infrastructure leakage with DIP)",
+        "C": "Only for Java",
+        "D": "Only for small projects"
+      },
+      "correct": "B",
+      "explanation": "Prefer SOLID's constraint-first lens when you need hard rules to prevent specific architectural risks (e.g., using DIP to protect domain from infrastructure leakage). Prefer CUPID's property-first lens when cultivating qualities (composability, predictability). Context-sensitive. (Traced to CL-14 and L04)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "Explain how dependency direction supports maintainability under CL-03.",
-      "answer_key": {
-        "required_points": [
-          "Dependencies point away from core business rules",
-          "Infrastructure changes have reduced impact on domain logic",
-          "Design remains adaptable under change"
-        ],
-        "full_credit": "Clearly links dependency direction to change isolation",
-        "partial_credit": "Mentions DIP/OCP without mechanism"
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L03",
       "claim_ref": "CL-03",
-      "difficulty": "application",
-      "concepts": [
-        "solid-change-control",
-        "dependency-direction",
-        "behavioral-contracts",
-        "change-economics"
-      ]
+      "question": "What does 'blast radius' mean in SOLID context?",
+      "options": {
+        "A": "Code size",
+        "B": "Blast radius = scope of code that must change when a requirement changes; SOLID reduces blast radius by grouping related changes and separating unrelated changes",
+        "C": "Performance impact",
+        "D": "Number of classes"
+      },
+      "correct": "B",
+      "explanation": "Blast radius = scope of code that must change when a requirement changes. SOLID reduces blast radius: SRP groups behavior that changes together, OCP/DIP control dependency direction, LSP ensures substitutability. Smaller blast radius → faster, safer changes. (Traced to CL-03 and L03)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "Your team is split between strict SOLID checklists and pure CUPID language. Propose a merged operating policy that handles C003 without forcing one winner.",
-      "guidance": "Strong responses include context triggers, decision checkpoints, and measures tied to change friction.",
-      "rubric": {
-        "A": "Integrated policy with clear context-driven criteria and contradiction-aware governance",
-        "B": "Reasonable compromise but weak measurement criteria",
-        "C": "Chooses one side without handling unresolved contradiction"
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "A class handles logging, validation, and persistence. Requirements change: new persistence backend. What SOLID principle is violated?",
+      "options": {
+        "A": "None",
+        "B": "SRP — class has multiple reasons to change (logging format, validation rules, persistence backend); persistence change affects class that also owns logging and validation",
+        "C": "LSP only",
+        "D": "OCP only"
       },
+      "correct": "B",
+      "explanation": "SRP violation: class has multiple reasons to change (logging format, validation rules, persistence backend). Persistence change forces changes to class that also owns logging and validation. Large blast radius. Solution: separate concerns — each gets one reason to change. (Traced to CL-03 and L03)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "Business logic directly imports database library. Database is replaced. What SOLID principle would have prevented this pain?",
+      "options": {
+        "A": "SRP",
+        "B": "DIP — Dependency Inversion: business logic should depend on abstractions, not concrete database; dependency points inward (domain ← infrastructure)",
+        "C": "LSP",
+        "D": "None"
+      },
+      "correct": "B",
+      "explanation": "DIP (Dependency Inversion Principle): business logic should depend on abstractions (interfaces), not concrete implementations (specific database library). Dependency direction should point inward: domain ← infrastructure. Database replacement becomes localized change. (Traced to CL-03 and L03)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
       "lesson_ref": "L04",
       "claim_ref": "CL-14",
+      "question": "Team debates SOLID SRP ('one reason to change') vs CUPID Composable ('build from simple pieces'). Are these contradictory?",
+      "options": {
+        "A": "Yes — choose one",
+        "B": "No — different lenses; SRP is constraint-first (limit reasons), Composable is property-first (aspire to simple pieces); both can guide toward small, focused components",
+        "C": "SOLID is obsolete",
+        "D": "CUPID is obsolete"
+      },
+      "correct": "B",
+      "explanation": "Not contradictory — different lenses. SRP is constraint-first (limit reasons to change). CUPID Composable is property-first (aspire to simple pieces). Both guide toward small, focused components. Use the lens that fits your context and risk profile. (Traced to CL-14 and L04)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "solid-cupid-lens",
-        "constraint-vs-property",
-        "contextual-principle-use",
-        "solid-change-control",
-        "behavioral-contracts"
-      ]
+      "lesson_ref": "L03",
+      "claim_ref": "CL-03",
+      "question": "System has domain logic, UI, database all tightly coupled. New feature requires change in all three layers. What is the root SOLID failure?",
+      "options": {
+        "A": "Too many classes",
+        "B": "DIP failure — dependencies not inverted; infrastructure (DB, UI) should depend on domain abstractions, not the reverse; blast radius is entire system",
+        "C": "Need more layers",
+        "D": "Need fewer classes"
+      },
+      "correct": "B",
+      "explanation": "DIP failure: dependencies not inverted. Infrastructure (database, UI) should depend on domain abstractions, not the reverse. Current design: domain depends on infrastructure → tight coupling → large blast radius. Fix: invert dependencies (domain ← infrastructure) to protect business rules. (Traced to CL-03 and L03)"
     }
   ]
 }

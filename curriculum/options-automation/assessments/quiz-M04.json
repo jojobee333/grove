@@ -1,138 +1,202 @@
 {
-  "course": "options-automation",
+  "id": "quiz-M04",
+  "type": "module",
   "module": "M04",
-  "title": "Automation in Practice",
-  "type": "quiz",
+  "title": "Automation in Practice — Module Quiz",
+  "generated": "2026-06-18",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q-A-M04-01",
+      "id": "Q01",
       "type": "mcq",
-      "question": "Your automated system checks a short covered call for rolling eligibility. The check returns: DTE=8, delta=0.35, net_roll_credit=−$0.15. What should the system do?",
-      "options": [
-        "Roll immediately — DTE is below 10 and delta is high",
-        "Do NOT roll — the net roll credit is negative (a debit would be paid to roll)",
-        "Roll only the delta condition triggers",
-        "Close the position entirely and open a new covered call"
-      ],
-      "answer": "Do NOT roll — the net roll credit is negative (a debit would be paid to roll)",
-      "explanation": "All three roll conditions must be met: DTE <= 10 ✓, delta >= 0.30 ✓, BUT net credit must be positive. A negative credit means you pay to extend the position — this compounds the loss. The system should NOT roll; it should either hold or close.",
+      "difficulty": "recall",
+      "lesson_ref": "L10",
+      "claim_ref": "CA10",
+      "question": "What does rolling a position mean?",
+      "options": {
+        "A": "Closing the position early for profit",
+        "B": "Doubling the position size",
+        "C": "Simultaneously closing the current position and opening a new one in the next expiration cycle",
+        "D": "Waiting until expiration and then reopening"
+      },
+      "correct": "C",
+      "explanation": "Rolling means simultaneously: (1) closing the existing position (buy to close all legs), and (2) opening a new position with the same strategy in the next expiration cycle. Critical rule: only roll for a net credit. (Traced to CA10 and L10)"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L11",
+      "claim_ref": "CA11",
+      "question": "What are the three rules of honest backtesting?",
+      "options": {
+        "A": "Use daily data, optimize parameters, maximize win rate",
+        "B": "No forward bias, realistic fills, don't overfit",
+        "C": "Test on all available data, use market orders, maximize profit factor",
+        "D": "Start with small capital, compound gains, use leverage"
+      },
+      "correct": "B",
+      "explanation": "The three rules: (1) No forward bias — on date D, only use data available on date D, (2) Realistic fills — use midpoint with slippage assumption, (3) Don't overfit — test on a holdout period you never optimized against. A bad simulator teaches bad habits. (Traced to CA11 and L11)"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "difficulty": "recall",
+      "lesson_ref": "L12",
+      "claim_ref": "CA12",
+      "question": "What are the five layers of a complete automated options system?",
+      "options": {
+        "A": "API, database, frontend, backend, monitoring",
+        "B": "Signal check, entry execution, position management, risk enforcement, roll management",
+        "C": "Authentication, data fetching, signal generation, order placement, logging",
+        "D": "Broker connection, option chain parsing, Greek calculation, order submission, P&L tracking"
+      },
+      "correct": "B",
+      "explanation": "The five layers running in a coordinated loop: (1) signal check (L04), (2) entry execution (L03/L05/L06), (3) position management (L07), (4) risk enforcement (L08/L09), (5) roll management (L10). Each layer is independent and testable. (Traced to CA12 and L12)"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L10",
+      "claim_ref": "CA10",
+      "question": "Why should you only roll a position for a net credit?",
+      "options": {
+        "A": "Broker APIs do not support rolling for a debit",
+        "B": "Rolling for a net debit extends a losing trade and accumulates losses",
+        "C": "Net credits provide better tax treatment",
+        "D": "Net debits require additional margin"
+      },
+      "correct": "B",
+      "explanation": "Rolling for a net debit means you pay to extend a losing position. This accumulates losses rather than realizing them. If you can't collect a meaningful credit to roll, accept the close and move on. Rolling is not therapy for losing trades. (Traced to CA10 and L10 critical rule)"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "CA11",
+      "question": "What is forward bias in backtesting?",
+      "options": {
+        "A": "Using future data not available at the time of the simulated trade decision",
+        "B": "Testing only on uptrending market periods",
+        "C": "Assuming orders fill at the best available price",
+        "D": "Running the backtest in chronological order"
+      },
+      "correct": "A",
+      "explanation": "Forward bias (or look-ahead bias) means accidentally using data from the future when making a past decision. On date D, you can only use data available on date D. Never look at tomorrow's price. This is a fatal backtest flaw. (Traced to CA11 and L11)"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L11",
+      "claim_ref": "CA11",
+      "question": "Why should you test on a holdout period that was never used during optimization?",
+      "options": {
+        "A": "To save computation time",
+        "B": "To prevent overfitting the strategy to historical data",
+        "C": "Because brokers require it before granting API access",
+        "D": "To comply with trading regulations"
+      },
+      "correct": "B",
+      "explanation": "If you tune parameters to perfectly match historical data, the strategy will fail on unseen data (overfitting). A holdout period — data you never optimize against — reveals whether the strategy has real predictive power or just memorized the past. (Traced to CA11 and L11)"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
+      "claim_ref": "CA12",
+      "question": "When should the main trading system event loop run each day?",
+      "options": {
+        "A": "Exactly at market open (9:30 AM EST)",
+        "B": "5 minutes after market open (9:35 AM EST) to let opening prints settle",
+        "C": "At market close (4:00 PM EST)",
+        "D": "Continuously throughout the trading day"
+      },
+      "correct": "B",
+      "explanation": "The main loop runs once per trading day at 9:35 AM EST — 5 minutes after open to let opening volatility settle. In production this is scheduled via cron. Running at exactly 9:30 may encounter unstable quotes. (Traced to CA12 and L12)"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "difficulty": "comprehension",
+      "lesson_ref": "L12",
+      "claim_ref": "CA12",
+      "question": "What is the purpose of a hard stop check before the trading loop runs?",
+      "options": {
+        "A": "To warm up the API connection",
+        "B": "To halt the system if the account has lost more than a predefined threshold",
+        "C": "To check market hours",
+        "D": "To validate API credentials"
+      },
+      "correct": "B",
+      "explanation": "Hard stops check if the account has lost more than a threshold (e.g., 10% from starting weekly value). If triggered, the system halts all trading and sends an alert. This prevents runaway losses during adverse conditions. (Traced to CA12 and L12 safety checks)"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
       "difficulty": "application",
       "lesson_ref": "L10",
-      "concepts": [
-        "automated-rolling",
-        "roll-credit-check",
-        "roll-triggers",
-        "roll-execution",
-        "rolling",
-        "covered-call",
-        "cash-secured-put",
-        "position-register"
-      ]
+      "claim_ref": "CA10",
+      "question": "A position has 6 DTE, unrealized P&L is +$110, entry credit was $220. Your roll criteria: DTE ≤ 7 AND P&L < 50% of credit. Should it roll?",
+      "options": {
+        "A": "Yes — DTE threshold met",
+        "B": "No — P&L is at 50%, meets profit target, should close instead",
+        "C": "Yes — P&L threshold met",
+        "D": "Cannot determine without knowing current market price"
+      },
+      "correct": "B",
+      "explanation": "P&L = $110 / $220 = 50%. The rule says roll when P&L < 50%. At exactly 50%, the position has hit the profit target — close for profit, don't roll. Rolling extends exposure when you've already captured the target gain. (Traced to CA10 and L10)"
     },
     {
-      "id": "Q-A-M04-02",
+      "id": "Q10",
       "type": "mcq",
-      "question": "In a backtest of a short iron condor strategy, you notice the backtest P&L is extremely high — far better than the live results later. What is the most likely cause?",
-      "options": [
-        "The strategy is genuinely better in theory than in practice",
-        "The backtest used mid-price fills instead of modeling bid-ask slippage",
-        "The backtest period was too short",
-        "Iron condors are only profitable in backtests"
-      ],
-      "answer": "The backtest used mid-price fills instead of modeling bid-ask slippage",
-      "explanation": "The most common backtest inflation is assuming mid-price fills. In live trading, you fill closer to the bid (selling) or ask (buying). For a spread with a $0.30 wide market, mid-price is $0.15 away from the real fill. Across many trades this materially overstates profitability.",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
-      "concepts": [
-        "backtesting",
-        "historical-option-data",
-        "backtest-loop",
-        "slippage",
-        "forward-bias",
-        "iron-condor",
-        "entry-conditions",
-        "stop-conditions"
-      ]
-    },
-    {
-      "id": "Q-A-M04-03",
-      "type": "mcq",
-      "question": "What is the purpose of running an automated options system in paper trading mode before live deployment?",
-      "options": [
-        "Paper trading generates the same profits as live trading with no risk",
-        "Paper trading validates the system's code and API integration without risking real capital",
-        "Paper trading is required by brokers for all automated strategies",
-        "Paper trading generates a backtest report automatically"
-      ],
-      "answer": "Paper trading validates the system's code and API integration without risking real capital",
-      "explanation": "Backtesting validates the strategy logic on historical data. Paper trading validates the system: order assembly, API calls, error handling, position tracker, risk manager — all running in real-time. Bugs that don't show up in backtesting appear in paper trading before they cost real money.",
-      "difficulty": "comprehension",
-      "lesson_ref": "L12",
-      "concepts": [
-        "system-integration",
-        "main-loop",
-        "monitoring",
-        "paper-trading",
-        "deployment-checklist",
-        "all-prior-automation-concepts"
-      ]
-    },
-    {
-      "id": "Q-A-M04-04",
-      "type": "mcq",
-      "question": "An automated iron condor backtest shows a max drawdown of 35% during a volatile period. What does this tell you about deploying the live system?",
-      "options": [
-        "Nothing — backtests are unreliable and should be ignored",
-        "The system will have exactly 35% drawdown in live trading",
-        "You need to set your real risk limits and position sizing to survive a drawdown exceeding 35%",
-        "The strategy is too risky to deploy and should be abandoned"
-      ],
-      "answer": "You need to set your real risk limits and position sizing to survive a drawdown exceeding 35%",
-      "explanation": "Historical drawdown is a lower bound, not a ceiling. Live conditions may produce worse drawdowns than the backtest period. Size positions such that a drawdown exceeding the historical maximum (e.g. 50%+) does not wipe the account or force premature strategy abandonment.",
       "difficulty": "application",
       "lesson_ref": "L11",
-      "concepts": [
-        "backtesting",
-        "historical-option-data",
-        "backtest-loop",
-        "slippage",
-        "forward-bias",
-        "iron-condor",
-        "entry-conditions",
-        "stop-conditions"
-      ]
+      "claim_ref": "CA11",
+      "question": "Your backtest shows a strategy with 90% win rate and 4.0 profit factor over 3 years. What should you suspect?",
+      "options": {
+        "A": "The strategy is extremely robust",
+        "B": "Possible overfitting or forward bias — results are too good to be realistic",
+        "C": "The strategy is ready for live trading immediately",
+        "D": "The commission assumptions were too low"
+      },
+      "correct": "B",
+      "explanation": "Real options strategies typically have 50-70% win rates and profit factors of 1.2-2.0. A 90% win rate with 4.0 profit factor suggests overfitting (parameters tuned to history) or forward bias (using future data). Always be skeptical of unrealistic backtest results. (Traced to CA11 and L11)"
     },
     {
-      "id": "Q-A-M04-05",
-      "type": "short_answer",
-      "question": "Describe the main_loop() of a complete automated options system. List the steps executed in each iteration, the conditions that trigger each module, and any safeguards against runaway execution.",
-      "answer_key": "Steps per iteration: (1) Check market hours — skip if market closed. (2) Poll position tracker — fetch current quotes, update MTM and Greeks for all open positions. (3) Run risk manager — check exit conditions (profit target, stop loss, DTE exit, Greek limits) and close positions if triggered. (4) Run signal generator — check entry conditions for each watch-list ticker. (5) Run order executor for any new signals — verify no duplicate positions exist first. (6) Log all decisions and state. (7) Sleep for polling_interval (e.g. 5 minutes). Safeguards: max_trades_per_day counter, max_open_positions limit, circuit-breaker that halts new entries if daily drawdown exceeds threshold, all errors caught and logged rather than crashing the loop.",
-      "difficulty": "synthesis",
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
       "lesson_ref": "L12",
-      "concepts": [
-        "system-integration",
-        "main-loop",
-        "monitoring",
-        "paper-trading",
-        "deployment-checklist",
-        "all-prior-automation-concepts"
-      ]
+      "claim_ref": "CA12",
+      "question": "Your system refreshes the position register and finds portfolio delta = +450. Your delta limit is ±300. What should the system do?",
+      "options": {
+        "A": "Ignore it — delta limits are guidelines only",
+        "B": "Halt new entries and alert for manual review of existing positions",
+        "C": "Automatically close all positions",
+        "D": "Double the delta limit to accommodate the current exposure"
+      },
+      "correct": "B",
+      "explanation": "Portfolio delta +450 exceeds the ±300 limit — the system has too much directional exposure. The correct response: halt new entries (don't add more risk) and send an alert for human review. Don't auto-close (that could lock in losses), but don't ignore limits either. (Traced to CA12 and L12)"
     },
     {
-      "id": "Q-M04-SR-06",
-      "type": "short_answer",
-      "question": "In 3-5 sentences, explain one trade-off in this module and describe how you would validate your decision under an edge case.",
-      "answer_key": "Full-credit responses should name a concrete trade-off, justify the chosen approach, and include a realistic edge-case validation step.",
-      "concepts": [
-        "systematic-trading",
-        "automation-advantages",
-        "discretionary-vs-systematic",
-        "broker-api",
-        "market-data-feed",
-        "rest-api",
-        "authentication",
-        "rate-limits"
-      ]
+      "id": "Q12",
+      "type": "mcq",
+      "difficulty": "analysis",
+      "lesson_ref": "L12",
+      "claim_ref": "CA12",
+      "question": "You deploy a fully automated system in paper trading mode for 3 months. Win rate matches backtest (65%), but actual P&L is 40% lower than expected. What is the most likely cause?",
+      "options": {
+        "A": "Paper trading does not reflect real market conditions",
+        "B": "Slippage and realistic fill assumptions were underestimated in the backtest",
+        "C": "The strategy stopped working after deployment",
+        "D": "API latency is causing missed signals"
+      },
+      "correct": "B",
+      "explanation": "Win rate matching backtest means the strategy logic is correct, but lower P&L suggests fill quality is worse than modeled. Most likely: backtest assumed fills at midpoint with minimal slippage, but real fills (even paper) include wider spreads and less favorable prices. This is a common gap. (Traced to CA12 and L12)"
     }
   ]
 }

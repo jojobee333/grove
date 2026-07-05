@@ -2,203 +2,201 @@
   "id": "quiz-M01",
   "type": "module",
   "module": "M01",
-  "title": "Assessment: The Python Quality Toolchain",
-  "generated": "2026-04-12",
+  "title": "The Python Quality Toolchain — Module Quiz",
+  "generated": "2026-06-18",
   "passing_score": 70,
   "questions": [
     {
       "id": "Q01",
       "type": "mcq",
-      "question": "A colleague proposes adding separate .flake8, mypy.ini, and pytest.ini files to a new Python project. What is the strongest counter-argument?",
+      "difficulty": "recall",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What are the three tools that form the quality foundation for production Python scripts?",
       "options": {
-        "A": "Those file formats are deprecated and no longer supported by the tools",
-        "B": "All three tools support [tool.*] sections in pyproject.toml, so the project can use a single authoritative config file",
-        "C": "It is impossible to run ruff, mypy, and pytest from the same project without conflicts",
-        "D": "pyproject.toml is only for packaging and cannot configure dev tools"
+        "A": "black, flake8, and isort",
+        "B": "ruff, mypy, and pytest",
+        "C": "pylint, bandit, and coverage",
+        "D": "autopep8, pydocstyle, and unittest"
       },
       "correct": "B",
-      "explanation": "ruff, mypy, and pytest all support pyproject.toml configuration under [tool.ruff], [tool.mypy], and [tool.pytest.ini_options] respectively. Separate config files still work but add unnecessary fragmentation. A, C, and D are factually incorrect.",
-      "lesson_ref": "L02",
-      "claim_ref": "C2",
-      "difficulty": "comprehension",
-      "concepts": [
-        "pyproject-config",
-        "quality-toolchain"
-      ]
+      "explanation": "The three-tool quality stack is ruff (style, lint, formatting), mypy (static type checking), and pytest (behaviour verification). Each occupies a distinct failure domain. Ruff alone replaced five tools including flake8, black, and isort. (Traced to C1 and L01)"
     },
     {
       "id": "Q02",
       "type": "mcq",
-      "question": "A script codebase has ruff configured but not mypy. A function that returns str | None is called later in the same file with .upper() called on the result without a None check. What does ruff catch that mypy would catch, and vice versa?",
-      "options": {
-        "A": "Ruff would catch the missing None check; mypy would catch the style issue",
-        "B": "Ruff would catch style and formatting issues; mypy would catch the missing None check as a type error",
-        "C": "Both tools would flag the missing None check equally",
-        "D": "Neither tool would flag the missing None check — it would only be caught at runtime"
-      },
-      "correct": "B",
-      "explanation": "Ruff is a linter/formatter — it checks style, formatting, and some static code issues but does not perform type inference. Mypy is a static type checker — it would flag `result.upper()` as a potential AttributeError because result could be None. This illustrates why both tools are necessary.",
+      "difficulty": "recall",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "analysis",
-      "concepts": [
-        "quality-toolchain",
-        "ruff",
-        "mypy",
-        "pytest"
-      ]
+      "question": "Which five tools did ruff replace?",
+      "options": {
+        "A": "pylint, autopep8, bandit, coverage, unittest",
+        "B": "flake8, black, isort, pydocstyle, pyupgrade",
+        "C": "mypy, pytest, tox, pip, virtualenv",
+        "D": "nose, doctest, setuptools, wheel, twine"
+      },
+      "correct": "B",
+      "explanation": "Ruff replaced five previously separate tools: flake8 (linting), black (formatting), isort (import sorting), pydocstyle (docstring checks), and pyupgrade (syntax modernization). It runs 10–100× faster because it is implemented in Rust. (Traced to C1 and L01)"
     },
     {
       "id": "Q03",
       "type": "mcq",
-      "question": "You are starting a new project and decide to enable mypy --strict from the first commit rather than adding it later. What is the primary benefit of this timing?",
+      "difficulty": "recall",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "question": "What is the canonical configuration file for Python dev tools since PEP 517/518?",
       "options": {
-        "A": "mypy --strict is only compatible with projects under 1000 lines of code",
-        "B": "Enabling --strict at the start means every new function is checked immediately; retrofitting it to a large codebase requires annotating hundreds of existing functions at once",
-        "C": "mypy --strict automatically generates type annotations for unannotated code",
-        "D": "CI pipelines reject projects that add mypy --strict after the initial commit"
+        "A": "setup.cfg",
+        "B": "tox.ini",
+        "C": "pyproject.toml",
+        "D": "requirements.txt"
       },
-      "correct": "B",
-      "explanation": "The cost of adopting mypy --strict scales with codebase size. Starting from the first commit means the 'annotation debt' is always zero — every added function must be annotated before the check passes. A, C, and D are incorrect.",
-      "lesson_ref": "L01",
-      "claim_ref": "C11",
-      "difficulty": "application",
-      "concepts": [
-        "quality-toolchain",
-        "ruff",
-        "mypy",
-        "pytest"
-      ]
+      "correct": "C",
+      "explanation": "pyproject.toml is the single configuration file for Python dev tools (ruff, mypy, pytest) and runtime config. PEP 517/518 (2016–2018) ended the proliferation of incompatible config formats (setup.cfg, mypy.ini, .flake8, etc.). (Traced to C2 and L02)"
     },
     {
       "id": "Q04",
       "type": "mcq",
-      "question": "A Python script needs to read its own pyproject.toml at runtime to display the project version. Which approach is correct?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "Why is enforcement by toolchain more reliable than enforcement by discipline?",
       "options": {
-        "A": "Use json.load() after renaming the file to .json",
-        "B": "Open the file in text mode and use tomllib.load()",
-        "C": "Open the file in binary mode ('rb') and use tomllib.load()",
-        "D": "tomllib cannot read pyproject.toml at runtime — use configparser instead"
+        "A": "Tools are free and discipline costs money",
+        "B": "A rule in a config file never gets tired, never feels awkward, and never makes deadline exceptions",
+        "C": "Toolchains prevent all bugs",
+        "D": "Discipline requires meetings"
       },
-      "correct": "C",
-      "explanation": "tomllib.load() requires a binary file object — it validates UTF-8 encoding at the binary level. Opening in text mode ('r') raises a TypeError. D is wrong because tomllib is specifically designed for TOML files. A is incorrect because TOML and JSON are different formats.",
-      "lesson_ref": "L02",
-      "claim_ref": "C2",
-      "difficulty": "application",
-      "concepts": [
-        "pyproject-config",
-        "quality-toolchain"
-      ]
+      "correct": "B",
+      "explanation": "Automated enforcement via toolchain is categorically more reliable than manual discipline. A config file rule is consistent, never fatigued, never makes exceptions for deadlines, and catches issues before code review. This is the meta-point of the quality stack. (Traced to C1 and L01)"
     },
     {
       "id": "Q05",
       "type": "mcq",
-      "question": "Your team is releasing a Python library that will be imported into other applications. You want users to be able to silence all logging from your library. What should your library's __init__.py do?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "What category of failure does mypy catch that ruff and pytest cannot?",
       "options": {
-        "A": "Call logging.basicConfig(level=logging.WARNING) to set a default quiet level",
-        "B": "Add a NullHandler to the package logger: logging.getLogger(__name__).addHandler(logging.NullHandler())",
-        "C": "Set logging.disable(logging.CRITICAL) to suppress all messages by default",
-        "D": "Configure a FileHandler so library logs go to a separate file"
+        "A": "Style inconsistencies",
+        "B": "Type mismatches (e.g., passing str where int is expected) at development time",
+        "C": "Failing test cases",
+        "D": "Missing docstrings"
       },
       "correct": "B",
-      "explanation": "The NullHandler pattern is the correct library pattern — it discards records by default but allows the importing application to configure its own handlers for the library's logger. A, C, and D all configure logging from within the library, which overrides the importing application's logging setup.",
-      "lesson_ref": "L01",
-      "claim_ref": "C4",
-      "difficulty": "application",
-      "concepts": [
-        "quality-toolchain",
-        "ruff",
-        "mypy",
-        "pytest"
-      ]
+      "explanation": "Mypy performs static type analysis — it finds type mismatches (function called with wrong argument type) at development time, before tests run. Ruff catches style/lint issues. Pytest verifies behavioral correctness. Each tool occupies a distinct failure domain. (Traced to C1 and L01)"
     },
     {
       "id": "Q06",
       "type": "mcq",
-      "question": "A team member argues that because ruff replaces five tools, adding mypy is redundant. How would you respond?",
+      "difficulty": "comprehension",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "question": "What is the dual role of pyproject.toml in modern Python projects?",
       "options": {
-        "A": "Agree — ruff's type-checking rules cover the same ground as mypy",
-        "B": "Disagree — ruff's 'T' rules check type annotation syntax, but ruff does not perform cross-file type inference; mypy verifies that annotations are semantically correct",
-        "C": "Disagree — ruff is only a formatter and has no lint functionality",
-        "D": "Agree — running both tools causes configuration conflicts in pyproject.toml"
+        "A": "It configures dev tools only",
+        "B": "It configures dev tools AND serves as runtime config source via tomllib (Python 3.11+)",
+        "C": "It replaces requirements.txt only",
+        "D": "It is only for packaging metadata"
       },
       "correct": "B",
-      "explanation": "Ruff can check annotation syntax and flag missing annotations, but it does not perform type inference — it cannot verify that a function receiving str | None is called safely. Mypy performs full static type checking including cross-file inference. They serve different purposes.",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "difficulty": "analysis",
-      "concepts": [
-        "quality-toolchain",
-        "ruff",
-        "mypy",
-        "pytest"
-      ]
+      "explanation": "pyproject.toml configures dev tools (ruff, mypy, pytest) AND can serve as runtime application config via tomllib (stdlib since Python 3.11). This eliminates the 'what format for config?' decision. Developers use TOML for both tool and application config. (Traced to C2 and L02)"
     },
     {
       "id": "Q07",
-      "type": "short_answer",
-      "question": "Explain the dual role of pyproject.toml in a Python project and describe one limitation of tomllib that is relevant to its runtime use.",
-      "answer_key": {
-        "required_points": [
-          "Must identify pyproject.toml as dev tool config hub (replaces separate mypy.ini, .flake8, etc.)",
-          "Must identify pyproject.toml as readable at runtime via tomllib for project metadata/config",
-          "Must note that tomllib is read-only (cannot write/serialize TOML)"
-        ],
-        "acceptable_variations": "May phrase the dual role as 'build configuration' and 'tool configuration'. May mention tomli backport for pre-3.11.",
-        "full_credit": "Identifies both roles clearly and notes tomllib's read-only limitation with an explanation of why it matters.",
-        "partial_credit": "Identifies only one role, or mentions the limitation without explaining the consequence."
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "difficulty": "comprehension",
-      "concepts": [
-        "pyproject-config",
-        "quality-toolchain"
-      ]
+      "question": "How does TOML differ from configparser (INI format) in terms of type handling?",
+      "options": {
+        "A": "No difference — both store everything as strings",
+        "B": "TOML natively represents integers, floats, booleans, dates, and arrays with direct Python type mapping",
+        "C": "TOML is slower to parse",
+        "D": "TOML does not support nested structures"
+      },
+      "correct": "B",
+      "explanation": "configparser stores everything as strings — you must call .getint(), .getboolean() explicitly. TOML natively represents typed values (int, float, bool, date, array) and tomllib maps them directly to Python types with no manual conversion. (Traced to C2 and L02)"
     },
     {
       "id": "Q08",
-      "type": "short_answer",
-      "question": "Describe a scenario where running ruff without mypy would fail to catch a critical bug, and explain why mypy would catch it.",
-      "answer_key": {
-        "required_points": [
-          "Must describe a type-related scenario: e.g., calling a method on a potentially-None value, passing wrong type to a function, returning wrong type",
-          "Must explain that ruff does not perform type inference across the codebase",
-          "Must explain that mypy traces the type through the call chain and flags the mismatch"
-        ],
-        "acceptable_variations": "Any valid type error scenario is acceptable — None dereference, wrong argument type, unchecked union type.",
-        "full_credit": "Concrete scenario with an explanation of why type inference is required to catch it.",
-        "partial_credit": "Vague description without a specific scenario, or incorrect attribution of bug type."
-      },
+      "type": "mcq",
+      "difficulty": "comprehension",
       "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "difficulty": "application",
-      "concepts": [
-        "quality-toolchain",
-        "ruff",
-        "mypy",
-        "pytest"
-      ]
+      "claim_ref": "C11",
+      "question": "What is the mypy documentation's recommendation for new projects regarding strictness?",
+      "options": {
+        "A": "Do not use strict mode — too burdensome",
+        "B": "Use strict = true for new projects; use incremental flags for existing codebases",
+        "C": "Only use strict mode after 100% test coverage",
+        "D": "Strict mode is deprecated"
+      },
+      "correct": "B",
+      "explanation": "The mypy documentation recommends strict = true for all new projects. For existing codebases with unannotated functions, phase in strictness incrementally (check_untyped_defs, then disallow_untyped_defs, then full strict). Major projects like Pandas used this approach. (Traced to C11 and L01)"
     },
     {
       "id": "Q09",
-      "type": "essay",
-      "prompt": "A new Python team is debating whether to use the full quality triad (ruff + mypy + pytest) or just pytest, arguing that type annotations slow down development and ruff is 'just style'. Write a response that explains the distinct value of each tool, anticipates the team's objections, and makes the case for all three.",
-      "guidance": "A strong response distinguishes the failure modes each tool catches, uses a concrete example where only one tool catches a specific bug, and addresses the 'slow development' objection with the argument about early vs. late defect detection.",
-      "rubric": {
-        "A": "Distinguishes all three tools by failure mode, provides a concrete multi-tool example, addresses the development speed objection with a defensible argument, cites at least one lesson concept by name",
-        "B": "Distinguishes tools and addresses objections but without concrete examples or only partially",
-        "C": "Lists tools with descriptions but does not distinguish failure modes or address objections"
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "A developer writes a function that accepts `path: str` but calls it with a `pathlib.Path` object. The script runs weekly and has not hit that branch yet. Which tool would catch this before the first test runs?",
+      "options": {
+        "A": "ruff",
+        "B": "mypy",
+        "C": "pytest",
+        "D": "None — requires manual code review"
       },
-      "lesson_ref": "L01-L02",
+      "correct": "B",
+      "explanation": "Mypy performs static type analysis. It would catch the type mismatch (Path passed where str expected) at development time, before any tests run. Ruff catches style/lint issues. Pytest verifies behavior but only on paths executed. (Traced to C1 and L01)"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "question": "What file mode must be used when opening a TOML file for tomllib.load()?",
+      "options": {
+        "A": "Text mode 'r'",
+        "B": "Binary mode 'rb'",
+        "C": "Append mode 'a'",
+        "D": "Any mode — tomllib handles both"
+      },
+      "correct": "B",
+      "explanation": "tomllib.load() REQUIRES binary mode 'rb'. The standard pattern: `with config_path.open('rb') as f: data = tomllib.load(f)`. This is documented in the tomllib standard library reference. (Traced to C2 and L02 code example)"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "difficulty": "application",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "A team has a legacy codebase with thousands of unannotated functions. They want to adopt mypy. What is the recommended approach?",
+      "options": {
+        "A": "Turn on strict = true immediately and fix all errors",
+        "B": "Use incremental flags: start with check_untyped_defs, then disallow_untyped_defs, then strict",
+        "C": "Do not use mypy on legacy code",
+        "D": "Rewrite the entire codebase first"
+      },
+      "correct": "B",
+      "explanation": "The mypy documentation explicitly supports gradual adoption. Phase in strictness: check_untyped_defs (catch common issues without requiring annotations), then disallow_untyped_defs (require annotations on new code), then strict. Major projects like Pandas used this path. (Traced to C1 and L01 'Incremental adoption' section)"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
       "difficulty": "analysis",
-      "concepts": [
-        "quality-toolchain",
-        "ruff",
-        "mypy",
-        "pytest",
-        "pyproject-config"
-      ]
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "question": "A developer argues: 'We have code review, so we don't need ruff or mypy — reviewers will catch style and type issues.' What is the correct counter-argument from the lesson's perspective?",
+      "options": {
+        "A": "Code review is always better than automated tools",
+        "B": "Enforcement by toolchain is categorically more reliable — tools are consistent, never fatigued, and catch issues before review consumes human time",
+        "C": "Tools are too expensive to run",
+        "D": "Code review and tools are exactly equivalent"
+      },
+      "correct": "B",
+      "explanation": "The core teaching point: enforcement by toolchain is categorically more reliable than discipline-based enforcement (including code review). Tools never get tired, never make exceptions, catch issues instantly. Code review should focus on logic, not style or type issues that tools catch automatically. (Traced to C1 and L01)"
     }
   ]
 }

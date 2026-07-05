@@ -1,0 +1,368 @@
+{
+  "id": "quiz-M05",
+  "type": "module",
+  "module": "M05",
+  "title": "Assessment: Persistence Boundaries in Depth",
+  "generated": "2026-06-20",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What does Data Mapper solve?",
+      "options": {
+        "A": "Query performance optimization",
+        "B": "The boundary mismatch between object structure and relational structure",
+        "C": "Transaction management",
+        "D": "Caching strategies"
+      },
+      "correct": "B",
+      "explanation": "Data Mapper handles the impedance mismatch — objects have references and inheritance, tables have foreign keys and joins. Data Mapper translates between the two models.",
+      "lesson_ref": "L13",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "data-mapper",
+        "boundary-mismatch",
+        "object-relational-impedance"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "What is 'object-relational impedance mismatch'?",
+      "options": {
+        "A": "Performance difference between objects and databases",
+        "B": "The structural conflict between object graphs (references, inheritance) and relational tables (foreign keys, joins)",
+        "C": "The difficulty of using ORM frameworks",
+        "D": "Network latency between application and database"
+      },
+      "correct": "B",
+      "explanation": "Objects and tables represent data differently. Objects use references and inheritance; tables use foreign keys and joins. Data Mapper bridges this structural gap.",
+      "lesson_ref": "L13",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "object-relational-impedance",
+        "boundary-mismatch"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "What does Repository hide from the rest of the application?",
+      "options": {
+        "A": "The domain model structure",
+        "B": "Query details and persistence mechanics — presenting a collection-like interface",
+        "C": "Transaction boundaries",
+        "D": "Business validation rules"
+      },
+      "correct": "B",
+      "explanation": "Repository presents a clean 'collection of objects' interface (add, remove, find), hiding SQL, ORM, query optimization, caching. The domain layer doesn't see persistence mechanics.",
+      "lesson_ref": "L14",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "repository",
+        "boundary-isolation",
+        "persistence-abstraction"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "What does Unit of Work track?",
+      "options": {
+        "A": "The list of all objects in memory",
+        "B": "Which objects have been changed during a transaction so they can be persisted together",
+        "C": "The number of database connections",
+        "D": "The sequence of SQL queries"
+      },
+      "correct": "B",
+      "explanation": "Unit of Work maintains a registry of objects modified during a business transaction. When commit() is called, it writes all changes to the database in one batch, coordinating persistence operations.",
+      "lesson_ref": "L15",
+      "claim_ref": "C4",
+      "difficulty": "recall",
+      "concepts": [
+        "unit-of-work",
+        "coordination-pressure",
+        "transactional-boundary"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "Why does Data Mapper separate persistence logic from domain objects?",
+      "options": {
+        "A": "To improve query performance",
+        "B": "To keep domain objects free of persistence concerns, preserving testability and focus on business logic",
+        "C": "To enforce database normalization",
+        "D": "To enable multi-database support"
+      },
+      "correct": "B",
+      "explanation": "Data Mapper keeps domain objects persistence-ignorant. They don't know about SQL, ORM, or database structure. This makes them easier to test and keeps business logic clean.",
+      "lesson_ref": "L13",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "data-mapper",
+        "persistence-ignorance",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "A domain object `Order` has a list of `LineItem` objects. The database has `orders` and `line_items` tables with a foreign key. What pattern handles the translation?",
+      "options": {
+        "A": "Service Layer — orchestrates the query",
+        "B": "Data Mapper — translates object graph to/from relational structure",
+        "C": "Unit of Work — tracks changes",
+        "D": "Repository — provides query interface"
+      },
+      "correct": "B",
+      "explanation": "Data Mapper handles the structural translation: Order.line_items (list of objects) to/from line_items table rows with order_id foreign key. Repository uses Data Mapper to perform this work.",
+      "lesson_ref": "L13",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "data-mapper",
+        "object-relational-impedance",
+        "boundary-mismatch"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "What problem does Unit of Work solve that individual save() calls do not?",
+      "options": {
+        "A": "Query optimization",
+        "B": "Coordinating multiple related changes into a consistent atomic transaction",
+        "C": "Preventing SQL injection",
+        "D": "Caching objects"
+      },
+      "correct": "B",
+      "explanation": "Unit of Work ensures all changes in a business transaction commit together or roll back together. Without it, you might save an Order but fail to save its LineItems, creating inconsistent state.",
+      "lesson_ref": "L15",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "unit-of-work",
+        "coordination-pressure",
+        "transactional-boundary"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "How does Repository relate to Data Mapper?",
+      "options": {
+        "A": "They are the same pattern",
+        "B": "Repository provides a query interface; Data Mapper handles the object-relational translation underneath",
+        "C": "Data Mapper is deprecated in favor of Repository",
+        "D": "Repository handles queries; Data Mapper handles updates"
+      },
+      "correct": "B",
+      "explanation": "Repository is the public interface ('give me orders for customer X'). Data Mapper is the translation mechanism that Repository uses internally to map rows to/from objects.",
+      "lesson_ref": "L14",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "repository",
+        "data-mapper",
+        "persistence-abstraction"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "A simple CRUD app has basic read/write needs with no complex domain logic. What is the pressure-first guidance?",
+      "options": {
+        "A": "Always implement Repository and Data Mapper for consistency",
+        "B": "If there's no boundary mismatch or testability pressure, defer the abstraction — use direct queries",
+        "C": "Always use ORM frameworks regardless of complexity",
+        "D": "Repository is required in all applications"
+      },
+      "correct": "B",
+      "explanation": "If the object structure mirrors the database structure and there's no complex domain logic, Data Mapper and Repository add indirection without solving a problem. Defer the pattern until mismatch pressure appears.",
+      "lesson_ref": "L13",
+      "claim_ref": "C3",
+      "difficulty": "analysis",
+      "concepts": [
+        "data-mapper",
+        "repository",
+        "pressure-diagnosis",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "What is the main tradeoff of Unit of Work?",
+      "options": {
+        "A": "Performance overhead from tracking object state",
+        "B": "Complexity of change tracking in exchange for coordinated, consistent commits",
+        "C": "Loss of type safety",
+        "D": "Inability to use plain SQL"
+      },
+      "correct": "B",
+      "explanation": "Unit of Work adds complexity — tracking dirty objects, managing a registry, batching changes. The benefit is transactional consistency. The tradeoff is justified when multi-object consistency is critical.",
+      "lesson_ref": "L15",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "unit-of-work",
+        "coordination-pressure",
+        "tradeoff-triage"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "A `CustomerRepository` method is `findActiveCustomersWithRecentOrders()`. Is this good Repository design?",
+      "options": {
+        "A": "Yes — repositories should provide all needed queries",
+        "B": "Maybe — it depends on whether this is a real domain query or a one-off reporting need",
+        "C": "No — repositories should only have add/remove/find by ID",
+        "D": "Yes — specific query methods are always better than generic ones"
+      },
+      "correct": "B",
+      "explanation": "If this query reflects a genuine domain concept, it belongs in the repository. If it's a one-off report, adding it bloats the interface. Pressure-first asks: is this a recurring domain query or speculative convenience?",
+      "lesson_ref": "L14",
+      "claim_ref": "C3",
+      "difficulty": "analysis",
+      "concepts": [
+        "repository",
+        "persistence-abstraction",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "What does 'persistence ignorance' mean?",
+      "options": {
+        "A": "The application ignores database errors",
+        "B": "Domain objects have no knowledge of how they are persisted",
+        "C": "The database schema is not documented",
+        "D": "Persistence is handled automatically without configuration"
+      },
+      "correct": "B",
+      "explanation": "Persistence-ignorant domain objects don't contain SQL, ORM annotations, or database logic. They express business concepts. Data Mapper and Repository keep persistence separate.",
+      "lesson_ref": "L13",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "persistence-ignorance",
+        "data-mapper",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "mcq",
+      "question": "A Unit of Work tracks 5 changed objects. One save fails midway. What should happen?",
+      "options": {
+        "A": "The 4 successful saves are kept; only the failed one is retried",
+        "B": "All 5 changes roll back to maintain transactional consistency",
+        "C": "The Unit of Work logs the error and continues",
+        "D": "The failed object is removed from the registry"
+      },
+      "correct": "B",
+      "explanation": "Unit of Work coordinates transactional consistency. If any object fails to save, all changes roll back. This prevents partial commits that leave the database in an inconsistent state.",
+      "lesson_ref": "L15",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "unit-of-work",
+        "coordination-pressure",
+        "transactional-boundary"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "mcq",
+      "question": "How do Data Mapper and Repository together shape the persistence boundary?",
+      "options": {
+        "A": "Data Mapper handles queries; Repository handles updates",
+        "B": "Repository provides a clean domain-facing interface; Data Mapper handles internal translation",
+        "C": "They both do the same thing in different layers",
+        "D": "Data Mapper is public; Repository is internal"
+      },
+      "correct": "B",
+      "explanation": "Repository is the domain-facing boundary (clean collection interface). Data Mapper is the internal mechanism (object to row translation). Together they isolate persistence complexity from the domain.",
+      "lesson_ref": "L14",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "repository",
+        "data-mapper",
+        "boundary-isolation",
+        "persistence-abstraction"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "mcq",
+      "question": "When might you skip Unit of Work even if using Repository?",
+      "options": {
+        "A": "Never — they always go together",
+        "B": "When each operation modifies only one object and there's no multi-object consistency need",
+        "C": "When using NoSQL databases",
+        "D": "When the framework provides it automatically"
+      },
+      "correct": "B",
+      "explanation": "If business transactions only touch one object at a time, Unit of Work's coordination is unnecessary. The pattern earns its complexity when you need to commit multiple related changes atomically.",
+      "lesson_ref": "L15",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "unit-of-work",
+        "coordination-pressure",
+        "pressure-diagnosis"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "mcq",
+      "question": "A domain object has a `save()` method that builds SQL. What principle is violated?",
+      "options": {
+        "A": "Single Responsibility Principle",
+        "B": "Persistence ignorance — the domain object should not know how it's persisted",
+        "C": "Open/Closed Principle",
+        "D": "Dependency Inversion Principle"
+      },
+      "correct": "B",
+      "explanation": "Domain objects should focus on business behavior, not persistence mechanics. Data Mapper separates these concerns. A domain object with SQL violates persistence ignorance and mixes responsibilities.",
+      "lesson_ref": "L13",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "persistence-ignorance",
+        "data-mapper",
+        "boundary-isolation"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "mcq",
+      "question": "Which pattern addresses coordination pressure at the persistence boundary?",
+      "options": {
+        "A": "Data Mapper — translates structure",
+        "B": "Repository — provides query interface",
+        "C": "Unit of Work — coordinates multi-object transactional commits",
+        "D": "Service Layer — orchestrates workflows"
+      },
+      "correct": "C",
+      "explanation": "Coordination pressure = 'how do I ensure multiple changes commit together?' Unit of Work solves this. Data Mapper (A) handles structural mismatch. Repository (B) handles query abstraction. Service Layer (D) orchestrates use cases.",
+      "lesson_ref": "L15",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "unit-of-work",
+        "coordination-pressure",
+        "force-based-selection"
+      ]
+    }
+  ]
+}
