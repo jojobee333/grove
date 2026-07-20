@@ -23,6 +23,24 @@ export function renderProgressHTML(bundle, progress, _concepts) {
   const doneLessons = Object.keys(progress.lessons || {});
   const completedSet = new Set(doneLessons);
 
+  // Academic mode: compute current week banner
+  const isAcademic = (bundle.learner?.course_mode === 'academic');
+  let academicBanner = '';
+  if (isAcademic) {
+    const termWeeks = course.term_weeks;
+    const courseLevel = course.course_level ?? '';
+    const creditHours = course.credit_hours != null ? `${course.credit_hours} credits` : '';
+    academicBanner = `
+      <div class="card" style="margin-bottom:1.5rem;background:var(--surface-2,var(--surface));border-left:3px solid var(--accent)">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+          ${courseLevel ? `<span class="badge badge-gray">${courseLevel}</span>` : ''}
+          ${creditHours ? `<span class="badge badge-gray">${creditHours}</span>` : ''}
+          ${termWeeks ? `<span class="badge badge-gray">${termWeeks}-week term</span>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
   const conceptList = (concepts.concepts || []).map(c => ({
     ...c,
     mastery: mastery[c.id] ?? 0,
@@ -62,6 +80,7 @@ export function renderProgressHTML(bundle, progress, _concepts) {
 
   return `
     <h1>My progress</h1>
+    ${academicBanner}
     <div class="flex gap-8 items-center mb-4" style="flex-wrap:wrap">
       <span class="badge badge-green">${doneLessons.length}/${allLessons.length} lessons</span>
       <span class="badge badge-amber">${avgMastery}% avg mastery</span>
