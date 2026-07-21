@@ -1,0 +1,156 @@
+{
+  "id": "quiz-M04",
+  "type": "module",
+  "module": "M04",
+  "title": "Assessment: Scalability and Network Patterns",
+  "generated": "2026-07-07",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What is the fundamental difference between horizontal and vertical scaling?",
+      "options": {
+        "A": "Horizontal adds more servers; vertical makes existing servers more powerful",
+        "B": "Horizontal is for databases only; vertical is for application servers",
+        "C": "Horizontal uses cloud infrastructure; vertical uses on-premises hardware",
+        "D": "Horizontal is always cheaper than vertical scaling"
+      },
+      "correct": "A",
+      "explanation": "Horizontal scaling adds more machines (scale out); vertical scaling adds more resources to existing machines (scale up) (Claim C3). Options B and C are false constraints. Option D is oversimplified—costs depend on specific context (cloud vs. on-premises, licensing models, utilization).",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "recall"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "A monolithic application handles all business logic in a single process with a shared PostgreSQL database. Load has increased 10x and response times are degrading. What is the constraint on horizontal scaling for this architecture?",
+      "options": {
+        "A": "Monolithic applications cannot be replicated—only one instance can run",
+        "B": "The shared database becomes a bottleneck—adding more app servers doesn't help if DB is saturated",
+        "C": "Monolithic applications must use vertical scaling only; horizontal scaling requires microservices",
+        "D": "Network bandwidth limits prevent distributing requests across multiple servers"
+      },
+      "correct": "B",
+      "explanation": "Monolithic applications CAN replicate horizontally (add more app server instances), but the shared database often becomes the bottleneck (Claim C3). All instances hit the same database, so adding app servers doesn't improve throughput if the database is saturated. Option A is false, C misses that monoliths CAN horizontally scale (but hit DB bottleneck), D is not the fundamental constraint.",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "Your application has three components with different load characteristics: Authentication (10x traffic), Product Catalog (2x traffic), and Order Processing (1x traffic). Which architecture enables independent scaling of each component?",
+      "options": {
+        "A": "Monolithic—replicate entire app 10x to match authentication load",
+        "B": "Layered—scale presentation layer 10x, keep business logic and data access at 1x",
+        "C": "Microservices—scale Authentication Service 10x, Product Catalog 2x, Order Processing 1x",
+        "D": "Client-server—scale client 10x, keep server at 1x"
+      },
+      "correct": "C",
+      "explanation": "Microservices enable component-level independent scaling because each service is a separate deployment unit (Claim C3). Authentication Service can scale to 10 instances, Product Catalog to 2, Order Processing to 1. Monolithic and layered architectures scale all components together (waste resources), client-server doesn't address component granularity.",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "An event-driven architecture processes user actions asynchronously via message queues. Peak traffic is 10,000 events/second, average is 100 events/second. What scaling characteristic does this architecture leverage?",
+      "options": {
+        "A": "Temporal decoupling—buffer events in queue during peak, process at steady rate with fewer workers",
+        "B": "Spatial decoupling—distribute events geographically across data centers",
+        "C": "Vertical scaling—handle peaks by upgrading server CPU/RAM capacity",
+        "D": "Database sharding—partition events by user ID across multiple databases"
+      },
+      "correct": "A",
+      "explanation": "Event-driven architectures decouple producers and consumers temporally (Claim C3). Message queue buffers events during peak load, workers process at sustainable rate. This allows smaller worker pool (sized for average load, not peak) saving resources. Option B addresses geography not temporal buffering, C misses asynchronous benefit, D is a data strategy not event handling.",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "In a client-server architecture, what is the primary scalability limitation introduced by centralized control?",
+      "options": {
+        "A": "Clients cannot handle more than 100 concurrent users",
+        "B": "Server becomes bottleneck—all requests must go through it, creating single point of scalability constraint",
+        "C": "Client-server cannot use horizontal scaling; only vertical scaling is possible",
+        "D": "Network latency between client and server prevents scaling beyond 1000 requests/second"
+      },
+      "correct": "B",
+      "explanation": "Client-server centralizes control at the server, creating a scalability bottleneck (Claim C7). All client requests must go through the server, so server capacity limits total throughput. While you can replicate servers (load balancer + multiple servers), centralization still creates a funnel. Option A is false constraint, C misses that servers CAN horizontally scale (but centralized architecture still bottlenecks), D is not fundamental limit.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "Compared to client-server, how does peer-to-peer architecture achieve better scalability for certain workloads (like file sharing)?",
+      "options": {
+        "A": "P2P uses faster network protocols than client-server",
+        "B": "P2P distributes the load—each peer contributes capacity, so total capacity grows with peers",
+        "C": "P2P requires less bandwidth per connection than client-server",
+        "D": "P2P eliminates the need for authentication, reducing overhead"
+      },
+      "correct": "B",
+      "explanation": "P2P distributes both requests and capacity (Claim C7). Each new peer adds capacity (can serve files) as well as load (downloads files), so total system capacity scales with participant count. Client-server centralizes serving (only server provides capacity), so adding clients just increases load without adding capacity. Options A, C, D are false or not fundamental differentiators.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q07",
+      "type": "short_answer",
+      "question": "A monolithic application with a shared PostgreSQL database experiences performance degradation under increased load. The team replicates the application server horizontally (from 1 to 10 instances) but performance barely improves. Explain why horizontal scaling failed here and what would need to change.",
+      "answer_key": {
+        "required_points": [
+          "Shared database is the bottleneck—10 app servers all query the same database, saturating DB capacity",
+          "Horizontal scaling of app servers doesn't help when database is the constraint",
+          "Solutions: scale database (read replicas, connection pooling, caching layer like Redis) OR move to microservices where each service owns its database (eliminates shared bottleneck)"
+        ],
+        "acceptable_variations": "Can mention specific database scaling techniques (sharding, partitioning) or caching strategies",
+        "full_credit": "Identifies shared database bottleneck, explains why more app servers don't help, proposes database scaling solution OR microservices with database-per-service",
+        "partial_credit": "Identifies database bottleneck but doesn't propose solution OR proposes solution without explaining bottleneck"
+      },
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q08",
+      "type": "short_answer",
+      "question": "Explain the tradeoff between client-server architecture's centralized control and peer-to-peer architecture's distributed capacity. Give one scenario where client-server is preferable and one where P2P is preferable.",
+      "answer_key": {
+        "required_points": [
+          "Client-server: centralized control enables consistent state, security enforcement, simple client logic BUT creates scalability bottleneck",
+          "P2P: distributed capacity scales with participants BUT hard to enforce consistency/security, complex coordination",
+          "Client-server preferable: banking (need ACID consistency, centralized security), SaaS apps (need access control)",
+          "P2P preferable: file sharing (load distributes across peers), blockchain (decentralization is goal)"
+        ],
+        "acceptable_variations": "Scenarios can vary as long as they match the architecture strengths",
+        "full_credit": "Explains both tradeoffs (control vs. scalability), provides appropriate scenarios for each architecture",
+        "partial_credit": "Explains tradeoffs but scenarios are weak/inappropriate OR provides scenarios without clear tradeoff explanation"
+      },
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q09",
+      "type": "essay",
+      "prompt": "You are designing a video streaming platform. The platform has two distinct workloads: (1) User authentication and personalization (consistent across all users, needs strong consistency), (2) Video content delivery (highly variable load, users download large files). Design an architecture that handles both workloads appropriately. Explain what architecture you'd use for each workload, why component-level independent scaling matters, and what tradeoffs you're making.",
+      "guidance": "A strong response treats the two workloads differently (client-server for auth, CDN/P2P for content delivery), explains why each is appropriate, and addresses independent scaling for variable load components.",
+      "rubric": {
+        "A": "Recommends hybrid: client-server for authentication (centralized control, strong consistency), CDN or edge distribution for video delivery (horizontal scaling for content). Explains that video delivery needs to scale independently from authentication (variable load patterns). Discusses tradeoffs: centralized auth enables consistency but limits auth throughput; distributed content delivery scales well but requires eventual consistency for catalog updates.",
+        "B": "Recommends appropriate architectures for each workload but doesn't fully explain independent scaling rationale OR tradeoffs are superficial",
+        "C": "Uses single architecture for both workloads without justification OR inappropriate architecture choices (e.g., P2P for authentication)"
+      },
+      "lesson_ref": "L05-L06",
+      "difficulty": "analysis"
+    }
+  ]
+}

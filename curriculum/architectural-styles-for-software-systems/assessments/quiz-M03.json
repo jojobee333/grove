@@ -1,0 +1,157 @@
+{
+  "id": "quiz-M03",
+  "type": "module",
+  "module": "M03",
+  "title": "Assessment: Distributed Architectures - Microservices",
+  "generated": "2026-07-07",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "According to Microsoft Azure's architecture guidance, microservices are described as 'more suitable for organizations with advanced technical capabilities.' Which of the following is NOT one of the prerequisite organizational capabilities required for successful microservices adoption?",
+      "options": {
+        "A": "Automated CI/CD pipelines enabling independent service deployment",
+        "B": "Distributed tracing infrastructure to debug cross-service requests",
+        "C": "Large development team (minimum 50+ developers required)",
+        "D": "Understanding of distributed systems patterns (circuit breakers, Saga pattern, eventual consistency)"
+      },
+      "correct": "C",
+      "explanation": "Organizational maturity is NOT about team size—it's about capabilities (Claim C2). Prerequisites include: DevOps maturity (automated pipelines, infrastructure as code), monitoring/observability (distributed tracing, centralized logging), and distributed systems expertise (CAP theorem, circuit breakers, Saga). Option C is false: microservices can work for smaller teams IF maturity exists, and can fail for large teams WITHOUT maturity.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "recall"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "A 15-person development team with manual deployments (developers SSH into servers and run scripts), minimal automated testing, and no distributed tracing wants to adopt microservices because their product manager read about Netflix's success. What should they do?",
+      "options": {
+        "A": "Proceed with microservices migration immediately to avoid falling behind industry trends",
+        "B": "Say 'not yet' to microservices; invest in DevOps automation first, then migrate when infrastructure supports it",
+        "C": "Adopt microservices but start with just 2-3 services to minimize complexity",
+        "D": "Hire more developers to reach the minimum team size needed for microservices"
+      },
+      "correct": "B",
+      "explanation": "Organizations lacking operational maturity should NOT adopt microservices despite industry hype (Claim C2). Premature adoption leads to distributed monolith. Correct path: establish DevOps maturity (automated pipelines, distributed tracing, centralized logging) first, then migrate. Option A ignores maturity prerequisites, C still lacks infrastructure, D misunderstands that maturity ≠ team size.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "What is the difference between a successful microservices transformation (like Netflix) and a failed one where teams end up with a 'distributed monolith'?",
+      "options": {
+        "A": "Successful teams use containerization (Docker/Kubernetes); failed teams use VMs",
+        "B": "Successful teams established operational maturity first and migrated incrementally; failed teams adopted prematurely without infrastructure",
+        "C": "Successful teams have larger development teams (100+ developers); failed teams are too small",
+        "D": "Successful teams use microservices for all new features; failed teams mix monolithic and microservices"
+      },
+      "correct": "B",
+      "explanation": "Success vs. failure hinges on organizational maturity timing (Claim C2). Successful transformations: established automated pipelines, distributed tracing, and monitoring FIRST, then migrated incrementally over 18+ months. Failed transformations: adopted prematurely without DevOps infrastructure, ended up with services that are still coupled (distributed monolith) but now with distributed complexity. Options A (technology choice), C (team size), D (feature strategy) are not the fundamental differentiator.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "A team successfully deploys 8 microservices. A customer reports a checkout bug. The team spends 3 days manually SSH'ing into servers and grepping logs across services to find the root cause. What organizational capability is missing?",
+      "options": {
+        "A": "Automated deployment pipelines (CI/CD)",
+        "B": "Distributed tracing and centralized logging (observability)",
+        "C": "Circuit breaker pattern implementation",
+        "D": "Service mesh for network policy enforcement"
+      },
+      "correct": "B",
+      "explanation": "The symptom (manually grepping logs across services) indicates missing observability infrastructure (Claim C2). Distributed tracing (Jaeger, Zipkin) allows tracing requests across service boundaries. Centralized logging (ELK) allows correlating logs from multiple services. Without these, debugging distributed failures is impossible. Option A addresses deployment not debugging, C and D are patterns not observability.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "Which statement accurately describes the relationship between microservices and organizational maturity according to the research?",
+      "options": {
+        "A": "Microservices create organizational maturity—adopt them to force your team to learn DevOps",
+        "B": "Organizational maturity is a prerequisite for microservices success—establish it before migrating",
+        "C": "Microservices and organizational maturity are independent—you can succeed with either alone",
+        "D": "Only organizations with dedicated platform teams can adopt microservices successfully"
+      },
+      "correct": "B",
+      "explanation": "Organizational maturity is a prerequisite, not a consequence (Claim C2). Netflix, Amazon, eBay all established operational capabilities FIRST, then migrated to microservices. Adopting microservices doesn't magically create maturity—it exposes its absence painfully. Option A reverses causality, C ignores the prerequisite relationship, D adds unnecessary constraint (platform teams help but aren't strictly required).",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "What concrete signs indicate an organization is ready for microservices?",
+      "options": {
+        "A": "Product manager has read three books on microservices and is excited about the benefits",
+        "B": "Team has automated deployment pipelines per service, distributed tracing in production, and successful circuit breaker implementations",
+        "C": "Development team has grown from 10 to 25 people",
+        "D": "Application handles 1000 requests/second and needs to scale"
+      },
+      "correct": "B",
+      "explanation": "Maturity indicators (Claim C2): automated deployment per service with rollback capability, distributed tracing for debugging cross-service requests, distributed systems patterns proven (circuit breakers, retry policies), infrastructure as code, 24/7 incident response. Option B describes these capabilities. Options A (enthusiasm), C (team growth), D (scale) are not sufficient readiness indicators.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q07",
+      "type": "short_answer",
+      "question": "Name the three prerequisite organizational capability areas for successful microservices adoption. For each area, explain why it's critical and give one concrete example of what 'mature' looks like.",
+      "answer_key": {
+        "required_points": [
+          "Mature DevOps: automated CI/CD per service (example: each service deploys independently via Jenkins/ArgoCD)",
+          "Monitoring/Observability: distributed tracing, centralized logging (example: Jaeger traces requests across services, ELK aggregates logs)",
+          "Distributed Systems Expertise: CAP theorem, eventual consistency, circuit breakers (example: team has implemented Saga pattern for distributed transactions)",
+          "Each area's criticality explained (DevOps enables independent deployment, observability enables debugging, expertise prevents distributed system failures)"
+        ],
+        "acceptable_variations": "Specific technology examples can vary (Zipkin vs. Jaeger, Splunk vs. ELK)",
+        "full_credit": "Names all three areas, explains criticality for each, provides concrete maturity example for each",
+        "partial_credit": "Names all three areas and explains criticality but examples are vague OR missing one area"
+      },
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "recall"
+    },
+    {
+      "id": "Q08",
+      "type": "short_answer",
+      "question": "Explain why 'starting monolithic and migrating to microservices when team coordination becomes painful' is often the correct engineering path. What specific organizational changes typically trigger this migration?",
+      "answer_key": {
+        "required_points": [
+          "Start monolithic: simpler operational model, ACID transactions, lower complexity when team is small/coordination is easy",
+          "Trigger for migration: team coordination becomes expensive at scale (e.g., 8+ teams blocked on each other for deployments)",
+          "Migration happens AFTER organizational maturity established (automated pipelines, distributed tracing built during monolithic phase)",
+          "Microservices justified when benefits (team autonomy, independent deployment) outweigh complexity cost"
+        ],
+        "acceptable_variations": "Specific team size thresholds can vary; can mention Conway's Law (organizational structure mirrors architecture)",
+        "full_credit": "Explains monolithic start rationale, identifies team coordination as trigger, notes maturity must exist before migration",
+        "partial_credit": "Explains start monolithic but doesn't identify specific trigger OR missing maturity prerequisite"
+      },
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q09",
+      "type": "essay",
+      "prompt": "You are a technical advisor to a 15-person development team. They have manual deployments, minimal automated testing, and no distributed tracing. Their product manager wants to adopt microservices because 'Netflix does it and they're successful.' Write a recommendation memo explaining: (1) Why the team is not ready for microservices, (2) What specific capabilities they need to build first, (3) A concrete 6-month roadmap for establishing operational maturity before considering microservices migration.",
+      "guidance": "A strong response addresses all three parts: readiness assessment (missing DevOps/observability/expertise), capability gaps (specific infrastructure needed), and actionable roadmap (prioritized steps with timeframes).",
+      "rubric": {
+        "A": "Clearly explains why team lacks maturity (identifies missing DevOps automation, distributed tracing, distributed systems expertise). Lists specific capabilities to build (CI/CD pipelines, monitoring infrastructure, training). Provides realistic 6-month roadmap with prioritized phases (e.g., Month 1-2: automated testing + CI/CD, Month 3-4: distributed tracing + centralized logging, Month 5-6: circuit breakers + Saga pattern training).",
+        "B": "Addresses all three parts but roadmap is vague (no timeframes) OR missing one capability area OR doesn't defend against 'Netflix argument' using context-dependent selection",
+        "C": "Recommends proceeding with microservices OR identifies capability gaps but no roadmap OR recommendation lacks clear reasoning"
+      },
+      "lesson_ref": "L04",
+      "difficulty": "analysis"
+    }
+  ]
+}

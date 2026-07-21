@@ -1,0 +1,157 @@
+{
+  "id": "quiz-M05",
+  "type": "module",
+  "module": "M05",
+  "title": "Assessment: Data Consistency and Distributed Transactions",
+  "generated": "2026-07-07",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "What is the fundamental difference between ACID and BASE consistency models?",
+      "options": {
+        "A": "ACID is for relational databases, BASE is for NoSQL databases only",
+        "B": "ACID guarantees immediate consistency, BASE accepts temporary inconsistency (eventual consistency)",
+        "C": "ACID is faster than BASE for all operations",
+        "D": "ACID works for single servers, BASE requires distributed systems"
+      },
+      "correct": "B",
+      "explanation": "ACID guarantees strong consistency (all nodes see same data immediately), BASE accepts eventual consistency (temporarily inconsistent views okay, converges eventually) (Claim C4). Option A conflates consistency models with database technology, C is false (ACID trades performance for consistency), D misses that both can apply to distributed systems.",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "recall"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "A banking application handles account transfers: debit $100 from Account A, credit $100 to Account B. Both operations must complete or neither should. Which consistency model is required and why?",
+      "options": {
+        "A": "BASE—eventual consistency is acceptable because money will eventually appear in Account B",
+        "B": "ACID—must guarantee atomicity (both operations succeed or both fail) to prevent lost money",
+        "C": "Either ACID or BASE work equally well for financial transactions",
+        "D": "ACID for debits, BASE for credits (asymmetric consistency)"
+      },
+      "correct": "B",
+      "explanation": "Banking requires ACID atomicity (Claim C4): if debit succeeds but credit fails, money disappears. ACID transaction guarantees both-or-neither semantics. BASE eventual consistency is unacceptable—temporary inconsistency means money could be temporarily lost. Option A ignores atomicity requirement, C misses financial constraints, D is nonsensical.",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "Why is ACID consistency difficult to achieve in microservices architectures where each service owns its own database?",
+      "options": {
+        "A": "Microservices can't use relational databases, only NoSQL",
+        "B": "Distributed transactions across network boundaries are complex, slow, and often not supported",
+        "C": "ACID is only possible with a single database instance; replication breaks it",
+        "D": "Microservices require eventual consistency by definition"
+      },
+      "correct": "B",
+      "explanation": "ACID transactions across network-separated databases require distributed transaction protocols (2PC, 3PC) which are complex, slow, and often unsupported by modern databases (Claim C4). Each microservice's database is independent—no shared transaction manager. Option A is false, C misunderstands replication, D is false (microservices CAN use ACID within service boundaries).",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "The Saga pattern is a distributed transaction alternative that breaks a long transaction into multiple local transactions with compensating actions. What is the primary tradeoff this pattern introduces?",
+      "options": {
+        "A": "Sagas are slower than ACID transactions in all cases",
+        "B": "Sagas accept temporary inconsistency and require complex compensation logic if failures occur partway through",
+        "C": "Sagas require more network bandwidth than traditional transactions",
+        "D": "Sagas only work for read operations, not writes"
+      },
+      "correct": "B",
+      "explanation": "Sagas trade ACID atomicity for availability/performance (Claim C4). Steps execute independently (eventual consistency), and failures mid-saga require running compensating transactions to undo completed steps (complex error handling). Example: if step 3 of 5 fails, must compensate steps 1-2. Option A is false (Sagas can be faster), C is not fundamental tradeoff, D is false.",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "An e-commerce site handles thousands of orders/second. Order processing involves: reserve inventory, charge credit card, send confirmation email. The team debates ACID vs. Saga pattern. What factor most strongly favors Saga over ACID?",
+      "options": {
+        "A": "Email sending is slow—holding ACID transaction open would lock database rows for seconds",
+        "B": "Credit card charging is always successful so atomicity isn't needed",
+        "C": "Inventory reservation doesn't need consistency",
+        "D": "Saga pattern is always better than ACID for e-commerce"
+      },
+      "correct": "A",
+      "explanation": "ACID transactions hold locks for their entire duration (Claim C4). If email sending takes seconds, locks are held too long, blocking other transactions. Saga allows: (1) reserve inventory, (2) charge card, (3) send email—each as local transaction. If email fails, compensate (refund card, release inventory). Option B is false assumption, C ignores consistency needs, D is overgeneralized.",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "Which scenario is MOST appropriate for accepting BASE eventual consistency over ACID strong consistency?",
+      "options": {
+        "A": "Processing financial wire transfers between banks",
+        "B": "Updating a user's profile picture across multiple services",
+        "C": "Inventory management for limited-quantity flash sale items",
+        "D": "Recording medical prescription orders"
+      },
+      "correct": "B",
+      "explanation": "Profile picture updates tolerate temporary inconsistency (Claim C4)—if Service A sees new picture but Service B sees old picture for a few seconds, no harm. Options A (financial transfers require atomicity), C (flash sale requires strong consistency to prevent overselling), and D (medical data requires accuracy) all need ACID.",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q07",
+      "type": "short_answer",
+      "question": "Explain the Saga pattern for distributed transactions. Describe how it handles failures partway through the workflow and why this is more complex than ACID rollback.",
+      "answer_key": {
+        "required_points": [
+          "Saga breaks long transaction into sequence of local transactions (T1, T2, T3...), each commits independently",
+          "If failure occurs at step N, must run compensating transactions (C1, C2...C_{N-1}) to undo completed steps",
+          "More complex than ACID because: compensating logic must be written explicitly for each step, system is temporarily inconsistent during execution and during compensation",
+          "Example: Order saga (reserve inventory → charge card → ship) fails at shipping; must compensate (refund card, release inventory)"
+        ],
+        "acceptable_variations": "Different workflow examples are acceptable (not just e-commerce)",
+        "full_credit": "Explains Saga local transaction sequence, describes compensation on failure, explains why compensation is more complex than ACID automatic rollback, provides concrete example",
+        "partial_credit": "Explains Saga pattern but doesn't address compensation complexity OR missing concrete example"
+      },
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q08",
+      "type": "short_answer",
+      "question": "A microservices architecture has 8 services, each with its own database. A business operation requires updating data in 3 different services atomically (all updates succeed or all fail). What are the two main approaches to solve this distributed transaction problem, and what is the fundamental tradeoff between them?",
+      "answer_key": {
+        "required_points": [
+          "Approach 1: Distributed ACID transaction (2PC/3PC)—strong consistency but slow, complex, often unsupported",
+          "Approach 2: Saga pattern—eventual consistency with compensating transactions—faster, more available but temporarily inconsistent and complex compensation logic",
+          "Fundamental tradeoff: consistency vs. availability/performance (CAP theorem trade-space)",
+          "Many teams choose Saga because 2PC is often not feasible in modern cloud environments"
+        ],
+        "acceptable_variations": "Can mention specific distributed transaction protocols or Saga orchestration patterns",
+        "full_credit": "Names both approaches (distributed ACID and Saga), explains tradeoff (strong consistency vs. performance/availability), notes practical preference for Saga",
+        "partial_credit": "Names both approaches but doesn't clearly explain tradeoff OR missing practical context"
+      },
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q09",
+      "type": "essay",
+      "prompt": "You are designing a hotel reservation system that handles bookings, payments, and room inventory. The system must prevent overbooking (two guests reserving the same room for overlapping dates) while handling thousands of bookings per hour across a microservices architecture (Booking Service, Payment Service, Inventory Service—each with its own database). Recommend a consistency approach (ACID or Saga), justify your choice, explain what tradeoffs you are making, and describe the detailed workflow showing how consistency is maintained or compensated.",
+      "guidance": "A strong response chooses an appropriate consistency model based on the overbooking constraint (suggests strong consistency for inventory), provides detailed workflow with failure handling, and explains tradeoffs explicitly.",
+      "rubric": {
+        "A": "Recommends Saga with inventory reservation step FIRST (strong consistency at inventory lock), followed by payment and booking creation. Explains compensation workflow: if payment fails, release inventory lock; if booking creation fails, refund payment + release inventory. Discusses tradeoff: eventual consistency for booking records (acceptable) but prevents overbooking via pessimistic inventory lock (critical constraint). May suggest hybrid: ACID within Inventory Service for room allocation, Saga across services.",
+        "B": "Recommends appropriate approach (Saga or hybrid) but workflow is incomplete (missing compensation steps) OR tradeoffs are not fully explained OR doesn't address overbooking prevention explicitly",
+        "C": "Recommends inappropriate approach (full ACID across all services without addressing feasibility, or BASE with no overbooking prevention) OR no detailed workflow provided"
+      },
+      "lesson_ref": "L07",
+      "difficulty": "analysis"
+    }
+  ]
+}

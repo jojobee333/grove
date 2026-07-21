@@ -4,8 +4,9 @@ export default defineConfig({
   testDir: './tests',
   testMatch: ['**/*.spec.js'],
   use: { 
-    baseURL: 'http://localhost:8080',
+    baseURL: 'http://localhost:8080/app',
     screenshot: 'only-on-failure',
+    permissions: ['clipboard-read', 'clipboard-write'],
   },
   timeout: 30000,
   webServer: {

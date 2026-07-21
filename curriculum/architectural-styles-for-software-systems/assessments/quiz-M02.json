@@ -1,0 +1,156 @@
+{
+  "id": "quiz-M02",
+  "type": "module",
+  "module": "M02",
+  "title": "Assessment: Monolithic and Layered Architectures",
+  "generated": "2026-07-07",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "In a strict layered architecture following the discipline that dependencies flow downward only, which interaction is PROHIBITED?",
+      "options": {
+        "A": "Presentation layer calls business logic layer",
+        "B": "Business logic layer calls data access layer",
+        "C": "Data access layer calls business logic layer to enforce business rules",
+        "D": "Business logic layer calls multiple data access layer methods in sequence"
+      },
+      "correct": "C",
+      "explanation": "Strict layering means dependencies flow downward: presentation → business logic → data access. Data access layer calling business logic layer violates this (upward dependency) (Claim C6). Options A, B, D are all allowed downward flows. The data access layer should not contain business rules; it only handles database interactions.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "A development team is organized with specialized frontend developers, backend developers, and DBAs. They want to enable each specialty to work in their domain without crossing boundaries. Which architecture best supports this team structure?",
+      "options": {
+        "A": "Microservices, to give each specialty team ownership of services",
+        "B": "Layered architecture, to separate technical concerns by layer (presentation, logic, data)",
+        "C": "Event-driven, to decouple teams via asynchronous messaging",
+        "D": "Client-server, to separate client presentation from server logic"
+      },
+      "correct": "B",
+      "explanation": "Layered architecture slices horizontally by technical responsibility, perfectly matching teams organized by technical specialty (Claim C6). Frontend devs own presentation layer, backend devs own business logic, DBAs own data access. Microservices would require cross-functional teams (each service needs UI+logic+data). C and D don't address team specialization.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "Compared to microservices which slice vertically by business capability, what is the main disadvantage of layered architecture's horizontal slicing?",
+      "options": {
+        "A": "Layered architecture cannot use databases, only in-memory data",
+        "B": "Layered architecture forces all layers to deploy together, preventing independent deployment",
+        "C": "Layered architecture requires more servers to run than microservices",
+        "D": "Layered architecture cannot handle more than 100 users concurrently"
+      },
+      "correct": "B",
+      "explanation": "Layered architecture's horizontal slicing means all layers are coupled in deployment (Claim C6)—you cannot deploy presentation layer independently from business logic or data access. Microservices' vertical slicing (each service owns its UI+logic+data) enables independent deployment. Options A, C, D are false technical claims.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "Your layered architecture has strict discipline: presentation depends on business logic, business logic depends on data access, no upward dependencies. A new junior developer writes presentation layer code that directly queries the database (bypassing business logic layer). What architectural principle is violated and why does it matter?",
+      "options": {
+        "A": "Strict layering discipline; matters because business rules won't be enforced (data access layer has no business logic)",
+        "B": "Horizontal scalability; matters because presentation layer can't scale independently",
+        "C": "Event-driven communication; matters because synchronous calls create coupling",
+        "D": "Microservices boundaries; matters because services should own their own data"
+      },
+      "correct": "A",
+      "explanation": "Strict layering discipline requires downward-only dependencies. Presentation bypassing business logic violates this (Claim C6). It matters because business logic layer enforces business rules (validation, constraints, calculations)—bypassing it means inconsistent data can enter the database. Options B, C, D reference wrong architectural styles.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "When is layered architecture MOST appropriate as the right architectural choice?",
+      "options": {
+        "A": "High-frequency independent deployment of business capabilities is critical",
+        "B": "Information-rich application with clear UI/logic/data separation and teams organized by technical specialty",
+        "C": "Millions of events per second need parallel processing",
+        "D": "Independent component scaling is required (some components need 10x scale, others don't)"
+      },
+      "correct": "B",
+      "explanation": "Layered architecture fits when: information-rich applications have clear technical layer separation AND teams are organized by technical specialty (Claim C6). Option A favors microservices (independent deployment), C favors event-driven (high throughput), D favors microservices (component scaling).",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "In a layered architecture, the business logic layer implements a rule: 'salary increases are limited to 20% of current salary.' Where should this validation occur to maintain proper layering discipline?",
+      "options": {
+        "A": "Only in the presentation layer (UI validation before submission)",
+        "B": "Only in the data access layer (database constraint)",
+        "C": "In the business logic layer, with presentation layer also validating for better UX",
+        "D": "Distributed evenly across all three layers for redundancy"
+      },
+      "correct": "C",
+      "explanation": "Business rules belong in the business logic layer (Claim C6). However, presentation layer can duplicate validation for user experience (immediate feedback). Data access layer should not contain business logic—it only handles persistence. Option A misses server-side validation (security risk), B puts business logic in wrong layer, D violates separation of concerns.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q07",
+      "type": "short_answer",
+      "question": "Explain the vertical ripple effect in layered architecture using a concrete example. Then explain why, despite this drawback, layered architecture might still be the correct choice for some teams.",
+      "answer_key": {
+        "required_points": [
+          "Vertical ripple: business capability changes touch all technical layers (presentation, business logic, data access)",
+          "Concrete example provided (e.g., adding bonus calculation touches UI form + calculation method + database column)",
+          "Despite ripple, layered is correct when: specialist teams prefer working in their technical domain OR technical concerns change at different rates OR deployment independence not critical"
+        ],
+        "acceptable_variations": "Any business capability example that shows all three layers changing (not just employee bonus)",
+        "full_credit": "Explains vertical ripple with concrete example, identifies why layered is still sometimes appropriate (team structure or technical change rates)",
+        "partial_credit": "Explains vertical ripple and gives example but doesn't explain when/why acceptable"
+      },
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q08",
+      "type": "short_answer",
+      "question": "A monolithic application with layered architecture is experiencing performance bottlenecks. The authentication component needs 10x scaling but the product catalog doesn't. Why does layered architecture make this challenging, and what would you need to change about the architecture to enable independent component scaling?",
+      "answer_key": {
+        "required_points": [
+          "Layered architecture couples all layers in deployment—must scale entire application together",
+          "Cannot scale authentication independently because it's part of the monolithic deployment unit",
+          "To enable independent component scaling, would need to move to microservices (vertical slicing by business capability)",
+          "Authentication Service would own its UI/logic/data and scale independently"
+        ],
+        "acceptable_variations": "Can mention that monolithic can replicate entire app but wastes resources scaling components that don't need it",
+        "full_credit": "Explains deployment coupling prevents independent scaling, recommends microservices vertical slicing for component-level scaling",
+        "partial_credit": "Identifies deployment coupling problem but doesn't recommend architectural change"
+      },
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q09",
+      "type": "essay",
+      "prompt": "You are designing a traditional business application with clear separation between user interface (React web app), business logic (order processing, inventory management, customer rules), and data persistence (PostgreSQL database). Your team is organized into three specialist groups: frontend developers, backend developers, and DBAs. Recommend an appropriate architecture and defend your choice. Explain what tradeoffs you are making and when this architecture would become inappropriate (requiring evolution to a different style).",
+      "guidance": "A strong response recommends layered architecture with clear reasoning based on team structure and application characteristics, explains the vertical ripple tradeoff, and identifies conditions that would invalidate the choice (team growth, deployment frequency, scaling needs).",
+      "rubric": {
+        "A": "Recommends layered architecture with solid reasoning (specialist teams, clear technical separation). Explains vertical ripple tradeoff explicitly. Identifies specific conditions requiring evolution (e.g., need independent deployment as teams grow, component scaling needs become variable)",
+        "B": "Recommends layered architecture with some reasoning but doesn't fully explain tradeoffs OR evolution conditions are vague",
+        "C": "Recommends inappropriate architecture (e.g., microservices without justification for specialist teams) OR no clear tradeoff analysis"
+      },
+      "lesson_ref": "L03",
+      "difficulty": "analysis"
+    }
+  ]
+}

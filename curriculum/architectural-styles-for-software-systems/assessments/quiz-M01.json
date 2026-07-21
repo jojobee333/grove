@@ -1,0 +1,156 @@
+{
+  "id": "quiz-M01",
+  "type": "module",
+  "module": "M01",
+  "title": "Assessment: Foundations - Architectural Thinking",
+  "generated": "2026-07-07",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "Two architectural styles differ primarily in how components are deployed and how they communicate. Style A deploys all components in a single process with shared database access. Style B deploys components as independent services communicating via network APIs. What is the fundamental tradeoff this choice represents?",
+      "options": {
+        "A": "Style A is faster to develop, Style B is faster to deploy",
+        "B": "Style A has high coupling/simple deployment, Style B has low coupling/complex deployment",
+        "C": "Style A scales better vertically, Style B scales better horizontally",
+        "D": "Style A requires more experienced developers, Style B requires more hardware"
+      },
+      "correct": "B",
+      "explanation": "The coupling/cohesion tradeoff is the fundamental differentiator (Claim C1). Style A (monolithic) accepts high coupling for operational simplicity (single deployment, shared database). Style B (microservices) accepts distributed complexity for low coupling (independent deployment). Option A is secondary (both can be fast to develop depending on team), C addresses scalability not coupling, D is not fundamental.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "A 5-person startup with uncertain product-market fit is choosing between monolithic and microservices architecture. They have manual deployments and no distributed tracing. Using Chris Richardson's forces framework, what should they choose?",
+      "options": {
+        "A": "Microservices, to prepare for future scale and avoid costly migration later",
+        "B": "Monolithic, because dark matter forces (ACID, operational simplicity) dominate their context",
+        "C": "Event-driven, to handle uncertain scaling requirements asynchronously",
+        "D": "Layered architecture, to separate presentation from business logic"
+      },
+      "correct": "B",
+      "explanation": "Dark matter forces (prefer ACID over BASE, simple interactions, low runtime coupling, operational simplicity) are HIGH for this context (Claim C5). Dark energy forces (team autonomy, fast deployment, independent scaling) are LOW (5 people can coordinate easily, scale is unknown). Monolithic is correct choice. Option A is premature optimization, C addresses different problem, D doesn't address deployment complexity.",
+      "lesson_ref": "L02",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "Your enterprise has 50 developers across 8 product teams. Teams want to deploy independently multiple times per day. You have mature DevOps (automated CI/CD, distributed tracing, monitoring). Using the forces framework, what architecture is most appropriate?",
+      "options": {
+        "A": "Monolithic, to maintain ACID consistency across all teams",
+        "B": "Layered, to separate technical concerns and enable specialist teams",
+        "C": "Microservices, because dark energy forces (team autonomy, fast deployment) dominate",
+        "D": "Client-server, to centralize control and simplify deployment coordination"
+      },
+      "correct": "C",
+      "explanation": "Dark energy forces (team autonomy, independent deployment, technology diversity) are HIGH: 8 teams need deployment independence, coordination is expensive at this scale (Claim C5). Organizational maturity exists (DevOps, monitoring) to handle distributed complexity (Claim C2). Options A and D fight against team autonomy, B doesn't address deployment independence.",
+      "lesson_ref": "L02",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "You need to add employee bonus calculation to an existing 3-tier layered architecture system. Which layers will this business capability change touch?",
+      "options": {
+        "A": "Only the business logic layer (bonus calculation logic belongs there)",
+        "B": "Business logic and data access layers (logic + database)",
+        "C": "All three layers: presentation (UI), business logic (calculation), data access (persistence)",
+        "D": "Presentation and business logic only (data access layer handles all entities generically)"
+      },
+      "correct": "C",
+      "explanation": "Layered architecture's vertical ripple effect means business capability changes touch all layers (Claim C6): presentation (new UI form for bonus), business logic (CalculateBonus() method), data access (new Bonus column in database). This is the core tradeoff of horizontal slicing by technical responsibility. Options A, B, D miss layers required for complete functionality.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "What is the primary difference between layered architecture's horizontal slicing and microservices' vertical slicing?",
+      "options": {
+        "A": "Layered slices by business capability, microservices slices by technical responsibility",
+        "B": "Layered slices by technical responsibility (UI/logic/data), microservices slices by business capability",
+        "C": "Layered requires three tiers, microservices can have any number of services",
+        "D": "Layered uses synchronous calls, microservices uses asynchronous events"
+      },
+      "correct": "B",
+      "explanation": "Layered architecture slices horizontally by technical responsibility (presentation layer, business logic layer, data access layer). Microservices slices vertically by business capability (Employee Service owns all employee-related UI/logic/data) (Claim C6). Option A reverses them, C addresses tier count not slicing approach, D conflates slicing with communication patterns.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "Which of the following statements accurately describes coupling in the context of architectural styles?",
+      "options": {
+        "A": "Coupling is always bad and should be minimized in every system regardless of context",
+        "B": "High coupling via shared database enables ACID transactions but makes components harder to change independently",
+        "C": "Low coupling is only achievable in microservices; monolithic systems cannot have low coupling",
+        "D": "Coupling refers to how many lines of code are in each component"
+      },
+      "correct": "B",
+      "explanation": "Coupling represents a tradeoff (Claim C1): high coupling (shared database) enables ACID consistency but couples components in deployment and change propagation. Low coupling (network boundaries) enables independent change but requires distributed transaction patterns. Option A misses that coupling is a tradeoff not absolute bad, C is false (monoliths can have low coupling via modularity), D confuses coupling with component size.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q07",
+      "type": "short_answer",
+      "question": "A company's product manager says: 'Netflix uses microservices and they're successful, so we should too.' Using the context-dependent selection framework from the research, explain why this reasoning is flawed and what factors the company should actually consider.",
+      "answer_key": {
+        "required_points": [
+          "No universally 'best' architecture exists (Claim C5)",
+          "Must match architecture to YOUR context (team size, maturity, scale)",
+          "Netflix operates at 1B+ API calls/day with hundreds of services and massive operational sophistication—different scale than most organizations",
+          "Should weigh dark energy vs. dark matter forces for their specific situation"
+        ],
+        "acceptable_variations": "Can reference forces framework generally or give specific examples of their context vs. Netflix context",
+        "full_credit": "Explains Claim C5 (no best architecture), identifies Netflix scale as different context, recommends context-dependent analysis (forces or similar framework) rather than trend-following",
+        "partial_credit": "Identifies that Netflix context is different (team size or scale) but doesn't explain context-dependent selection principle"
+      },
+      "lesson_ref": "L02",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q08",
+      "type": "short_answer",
+      "question": "Explain the vertical ripple effect in layered architecture and why this tradeoff is sometimes acceptable despite adding complexity to business capability changes.",
+      "answer_key": {
+        "required_points": [
+          "Vertical ripple: business capability changes touch multiple technical layers (presentation, business logic, data access)",
+          "Tradeoff: enables technical separation and specialist teams but couples layers in business changes",
+          "Acceptable when: technical concerns change at different rates OR teams organized by technical specialty OR operational simplicity valued over deployment independence"
+        ],
+        "acceptable_variations": "Can give concrete example of a change rippling across layers OR explain when layered is NOT acceptable (frequent business changes, need deployment independence)",
+        "full_credit": "Explains vertical ripple effect, identifies the tradeoff (technical separation vs. business coupling), states when acceptable",
+        "partial_credit": "Explains vertical ripple but doesn't explain when/why the tradeoff is acceptable"
+      },
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q09",
+      "type": "essay",
+      "prompt": "You are advising two different companies on architecture selection. Company A: 15-person startup, manual deployments, simple CRUD application, uncertain scale. Company B: 50-developer enterprise, mature DevOps, variable component load patterns (authentication needs 10x scaling but catalog doesn't), proven scale. For each company, recommend an architecture and defend your choice using coupling/cohesion tradeoffs and the forces framework. Explain what each company would gain and what complexity they would avoid or accept.",
+      "guidance": "A strong response analyzes both companies separately, applies both coupling/cohesion and forces frameworks, recommends appropriate architectures with clear reasoning, and explains tradeoffs (what's gained vs. what complexity is accepted).",
+      "rubric": {
+        "A": "Recommends monolithic for A (operational simplicity, high dark matter forces) and microservices for B (component scaling independence, high dark energy forces). Explicitly references coupling/cohesion tradeoffs and forces analysis. Identifies specific gains and complexity for each.",
+        "B": "Recommends appropriate architectures for both but reasoning is incomplete (missing forces framework OR coupling/cohesion tradeoffs) OR tradeoff analysis is superficial",
+        "C": "Recommends architectures without clear reasoning from frameworks OR makes inappropriate recommendations (e.g., microservices for startup without justification)"
+      },
+      "lesson_ref": "L01-L02",
+      "difficulty": "analysis"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import { compileSessionPlan }                                    from './modules
 import { saveFeynmanEntry, getFeynmanEntry }                    from './modules/feynman.js';
 import { selectSpeedRoundCards, recordSprintResult, computeSprintStats, SPRINT_DURATION_MS } from './modules/speed-round.js';
 import { reorderByStruggle }                                    from './modules/adaptive-sequencer.js';
+import { renderProjectView, saveProjectState, loadProjectState, addProjectFile, deleteProjectFile, runProjectTests } from './modules/projects.js';
 import { saveHighlight, removeHighlight, getHighlights }        from './modules/highlights.js';
 import { lookup as glossaryLookup, searchTerms as glossarySearch, listAll as glossaryListAll } from './modules/glossary.js';
 import { insertNoteFormat, noteToolbarHTML, renderMarkdownNote } from './modules/note-formatting.js';
@@ -28,6 +29,7 @@ import { renderGlossaryHTML, renderApplicationsHTML, renderNotesHTML, renderMist
 import { renderModuleCardHTML, renderModuleHTML }               from './modules/views/lesson-views.js';
 import { renderPlanHTML }                                       from './modules/views/plan-view.js';
 import { initTheme, setTheme }                                  from './modules/theme-manager.js';
+import { renderSandboxView, saveVersion, loadVersion, listVersions, exportCode, importCode, clearSandbox } from './modules/sandbox.js';
 import {
   renderConfidenceOptions,
   renderCardView,
@@ -349,6 +351,241 @@ function renderGlossaryView(query) {
   });
 }
 
+// ── SANDBOX ────────────────────────────────────────────────
+function renderSandbox() {
+  const main = document.getElementById('main');
+  main.innerHTML = renderSandboxView();
+  initSandboxInteractivity();
+}
+
+function initSandboxInteractivity() {
+  const editor = document.getElementById('sandbox-editor');
+  const languageSelector = document.getElementById('sandbox-language-selector');
+  const versionHistory = document.getElementById('sandbox-version-history');
+  const exportBtn = document.getElementById('sandbox-export-btn');
+  const importBtn = document.getElementById('sandbox-import-btn');
+  const importInput = document.getElementById('sandbox-import-input');
+  const promptBuilderBtn = document.getElementById('sandbox-prompt-builder-btn');
+  const clearBtn = document.getElementById('sandbox-clear-btn');
+  const previewPanel = document.getElementById('sandbox-preview-panel');
+  const runPreviewBtn = document.getElementById('sandbox-run-preview-btn');
+  const previewIframe = document.getElementById('sandbox-preview');
+  const promptDialog = document.getElementById('sandbox-prompt-dialog');
+  const problemDescription = document.getElementById('sandbox-problem-description');
+  const copyPromptBtn = document.getElementById('sandbox-copy-prompt-btn');
+  const closePromptDialogBtn = document.getElementById('sandbox-close-prompt-dialog-btn');
+
+  let currentLanguage = 'javascript';
+  let currentCode = '';
+  
+  // Load saved state
+  const savedState = JSON.parse(localStorage.getItem('grove:sandbox_current') || '{}');
+  if (savedState.code) {
+    editor.value = savedState.code;
+    currentCode = savedState.code;
+  }
+  if (savedState.language) {
+    languageSelector.value = savedState.language;
+    currentLanguage = savedState.language;
+  }
+
+  // Update preview panel visibility
+  function updatePreviewVisibility() {
+    previewPanel.style.display = currentLanguage === 'html' ? 'block' : 'none';
+  }
+  updatePreviewVisibility();
+
+  // Load version history
+  function refreshVersionHistory() {
+    const versions = listVersions();
+    versionHistory.innerHTML = '<option value="">Current (unsaved)</option>';
+    versions.forEach(v => {
+      const date = new Date(v.timestamp);
+      const label = `${date.toLocaleDateString()} ${date.toLocaleTimeString()} - ${v.language}`;
+      const option = document.createElement('option');
+      option.value = v.id;
+      option.textContent = label;
+      versionHistory.appendChild(option);
+    });
+  }
+  refreshVersionHistory();
+
+  // Language selector change
+  languageSelector.addEventListener('change', () => {
+    currentLanguage = languageSelector.value;
+    updatePreviewVisibility();
+    saveCurrent();
+  });
+
+  // Code editor change
+  editor.addEventListener('input', () => {
+    currentCode = editor.value;
+  });
+
+  // Version history selection
+  versionHistory.addEventListener('change', () => {
+    const versionId = versionHistory.value;
+    if (!versionId) return;
+    
+    const version = loadVersion(versionId);
+    if (version) {
+      editor.value = version.code;
+      currentCode = version.code;
+      languageSelector.value = version.language;
+      currentLanguage = version.language;
+      updatePreviewVisibility();
+    }
+  });
+
+  // Save current state
+  function saveCurrent() {
+    localStorage.setItem('grove:sandbox_current', JSON.stringify({
+      code: currentCode,
+      language: currentLanguage,
+      timestamp: Date.now()
+    }));
+  }
+
+  // Keyboard shortcuts
+  editor.addEventListener('keydown', (e) => {
+    // Ctrl+S or Cmd+S: Save version
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      const versionId = saveVersion(currentCode, currentLanguage);
+      refreshVersionHistory();
+      saveCurrent();
+      
+      // Show brief confirmation
+      const msg = document.createElement('div');
+      msg.textContent = 'Version saved!';
+      msg.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--accent);color:white;padding:8px 16px;border-radius:4px;z-index:9999';
+      document.body.appendChild(msg);
+      setTimeout(() => msg.remove(), 2000);
+    }
+    
+    // Ctrl+Enter: Run code (for HTML mode)
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      if (currentLanguage === 'html') {
+        runPreview();
+      }
+    }
+  });
+
+  // Export button
+  exportBtn.addEventListener('click', () => {
+    const code = editor.value || '';
+    const extensions = { javascript: 'js', python: 'py', html: 'html' };
+    const ext = extensions[currentLanguage] || 'txt';
+    const filename = `sandbox-${Date.now()}.${ext}`;
+    
+    const blob = new Blob([code], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Import button
+  importBtn.addEventListener('click', () => {
+    importInput.click();
+  });
+
+  importInput.addEventListener('change', () => {
+    const file = importInput.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const content = e.target.result;
+      editor.value = content;
+      currentCode = content;
+      saveCurrent();
+      
+      // Try to detect language from file extension
+      const ext = file.name.split('.').pop().toLowerCase();
+      const langMap = { js: 'javascript', py: 'python', html: 'html', htm: 'html' };
+      if (langMap[ext]) {
+        languageSelector.value = langMap[ext];
+        currentLanguage = langMap[ext];
+        updatePreviewVisibility();
+      }
+    };
+    reader.readAsText(file);
+    importInput.value = ''; // Reset for next import
+  });
+
+  // Prompt builder button
+  promptBuilderBtn.addEventListener('click', () => {
+    promptDialog.style.display = 'flex';
+    problemDescription.focus();
+  });
+
+  // Copy prompt button
+  copyPromptBtn.addEventListener('click', async () => {
+    const problem = problemDescription.value.trim();
+    if (!problem) {
+      problemDescription.focus();
+      return;
+    }
+    
+    const code = editor.value || '';
+    const prompt = `I'm working on ${problem}. Here's my current ${currentLanguage} code:\n\n${code}\n\nCan you help me with this?`;
+    
+    try {
+      await navigator.clipboard.writeText(prompt);
+      
+      // Show confirmation
+      copyPromptBtn.textContent = 'Copied!';
+      setTimeout(() => {
+        copyPromptBtn.textContent = 'Copy Prompt';
+        promptDialog.style.display = 'none';
+        problemDescription.value = '';
+      }, 1000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+      alert('Failed to copy to clipboard. Please copy manually.');
+    }
+  });
+
+  // Close prompt dialog button
+  closePromptDialogBtn.addEventListener('click', () => {
+    promptDialog.style.display = 'none';
+    problemDescription.value = '';
+  });
+
+  // Run preview button (HTML mode only)
+  function runPreview() {
+    const code = editor.value || '';
+    previewIframe.srcdoc = code;
+  }
+  
+  if (runPreviewBtn) {
+    runPreviewBtn.addEventListener('click', runPreview);
+  }
+
+  // Clear button
+  clearBtn.addEventListener('click', () => {
+    if (!confirm('Are you sure you want to clear all saved versions? This cannot be undone.')) {
+      return;
+    }
+    clearSandbox();
+    refreshVersionHistory();
+    
+    // Show confirmation
+    const msg = document.createElement('div');
+    msg.textContent = 'All versions cleared!';
+    msg.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--danger);color:white;padding:8px 16px;border-radius:4px;z-index:9999';
+    document.body.appendChild(msg);
+    setTimeout(() => msg.remove(), 2000);
+  });
+
+  // Auto-save on blur
+  editor.addEventListener('blur', saveCurrent);
+}
+
 // ── ASSESSMENTS ────────────────────────────────────────────
 function renderAssessments() {
   const main = document.getElementById('main');
@@ -479,7 +716,7 @@ function updateOverallProgress() {
 
 // ── VIEWS ──────────────────────────────────────────────────
 function showView(view) {
-  ['plan','cards','code','applications','notes','mistakes','progress','paths','glossary','syllabus','reflections'].forEach(v => {
+  ['plan','cards','code','applications','notes','mistakes','progress','paths','glossary','syllabus','reflections','sandbox','projects'].forEach(v => {
     const el = document.getElementById('nav-' + v);
     if (el) el.classList.toggle('active', v === view);
   });
@@ -500,6 +737,8 @@ function showView(view) {
   if (view === 'assessments') renderAssessments();
   if (view === 'syllabus')    renderSyllabus();
   if (view === 'reflections') renderReflectionsView();
+  if (view === 'sandbox')  renderSandbox();
+  if (view === 'projects') renderProjectsView();
 }
 
 function showModule(moduleId) {
@@ -508,6 +747,195 @@ function showModule(moduleId) {
   if (el) el.classList.add('active');
   renderModule(moduleId);
 }
+
+// ── GUIDED PROJECTS ────────────────────────────────────────
+let currentProject = null;
+
+function renderProjectsView() {
+  const main = document.getElementById('main');
+  const projects = bundle.projects || [];
+  
+  if (projects.length === 0) {
+    main.innerHTML = `
+      <div class="empty-state">
+        <h2>No Projects Available</h2>
+        <p>Projects will appear here once added to the course bundle.</p>
+      </div>
+    `;
+    return;
+  }
+  
+  main.innerHTML = `
+    <div class="projects-list-container">
+      <h1>Guided Projects</h1>
+      <p class="projects-intro">Build real-world applications step-by-step with AI-powered guidance.</p>
+      
+      <div class="projects-grid">
+        ${projects.map(p => {
+          const savedState = loadProjectState(p.id);
+          const completedMilestones = savedState?.milestones?.filter(m => m.completed).length || 0;
+          const totalMilestones = p.milestones.length;
+          const progress = totalMilestones > 0 ? Math.round((completedMilestones / totalMilestones) * 100) : 0;
+          const isStarted = !!savedState;
+          
+          return `
+            <div class="project-card" onclick="renderProject('${p.id}')">
+              <h3>${p.title}</h3>
+              <p class="project-card-description">${p.description || ''}</p>
+              <div class="project-card-meta">
+                <span>${totalMilestones} milestones</span>
+                ${isStarted ? `<span class="project-progress-badge">${progress}% complete</span>` : ''}
+              </div>
+              <button class="btn-primary">
+                ${isStarted ? 'Continue' : 'Start'} Project →
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderProject(projectId) {
+  const main = document.getElementById('main');
+  const project = loadProjectState(projectId) || bundle.projects?.find(p => p.id === projectId);
+  
+  if (!project) {
+    main.innerHTML = '<p>Project not found</p>';
+    return;
+  }
+  
+  currentProject = project;
+  main.innerHTML = renderProjectView(project);
+  initProjectInteractivity();
+}
+
+function initProjectInteractivity() {
+  if (!currentProject) return;
+  
+  const editor = document.getElementById('project-editor');
+  if (!editor) return;
+  
+  // Auto-save on edit
+  let saveTimeout;
+  editor.addEventListener('input', () => {
+    const activeFile = currentProject.files.find(f => f.name === currentProject.activeFile) 
+      || currentProject.files[0];
+    if (activeFile) {
+      activeFile.content = editor.value;
+    }
+    
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      saveProjectState(currentProject);
+    }, 1000);
+  });
+  
+  // Auto-save on blur
+  editor.addEventListener('blur', () => {
+    saveProjectState(currentProject);
+  });
+}
+
+// Project global functions (called from HTML onclick)
+window.toggleMilestone = function(projectId, milestoneId) {
+  if (!currentProject || currentProject.id !== projectId) return;
+  
+  const milestone = currentProject.milestones.find(m => m.id === milestoneId);
+  if (milestone) {
+    milestone.completed = !milestone.completed;
+    saveProjectState(currentProject);
+    renderProject(projectId);
+  }
+};
+
+window.switchProjectFile = function(projectId, fileName) {
+  if (!currentProject || currentProject.id !== projectId) return;
+  
+  currentProject.activeFile = fileName;
+  saveProjectState(currentProject);
+  renderProject(projectId);
+};
+
+window.promptAddFile = function(projectId) {
+  if (!currentProject || currentProject.id !== projectId) return;
+  
+  const fileName = prompt('Enter file name (e.g., utils.js, styles.css):');
+  if (!fileName) return;
+  
+  const ext = fileName.split('.').pop();
+  const languageMap = {
+    'js': 'javascript',
+    'ts': 'typescript',
+    'py': 'python',
+    'html': 'html',
+    'css': 'css',
+    'json': 'json'
+  };
+  const language = languageMap[ext] || 'javascript';
+  
+  addProjectFile(currentProject, fileName, language);
+  currentProject.activeFile = fileName;
+  saveProjectState(currentProject);
+  renderProject(projectId);
+};
+
+window.runProjectCode = function(projectId) {
+  // Placeholder - integrate with code-execution.js
+  const output = document.getElementById('project-output');
+  if (output) {
+    output.innerHTML = '<p>Code execution coming soon...</p>';
+  }
+};
+
+window.runProjectTests = function(projectId) {
+  if (!currentProject || currentProject.id !== projectId) return;
+  
+  const results = runProjectTests(currentProject);
+  const output = document.getElementById('project-output');
+  if (output) {
+    output.innerHTML = `
+      <div class="test-results">
+        <p><strong>Tests Complete:</strong></p>
+        <p>✓ Passed: ${results.passed}</p>
+        <p>✗ Failed: ${results.failed}</p>
+      </div>
+    `;
+  }
+};
+
+window.showAIGuidance = function(projectId) {
+  if (!currentProject || currentProject.id !== projectId) return;
+  
+  const nextMilestone = currentProject.milestones.find(m => !m.completed);
+  const prompt = `I'm working on: ${currentProject.title}
+
+Current milestone: ${nextMilestone ? nextMilestone.title : 'All milestones complete!'}
+
+${currentProject.description}
+
+Can you help me with the next step?`;
+  
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(prompt);
+    alert('AI guidance prompt copied to clipboard! Paste it into your AI assistant.');
+  } else {
+    alert(prompt);
+  }
+};
+
+window.exportProject = function(projectId) {
+  if (!currentProject || currentProject.id !== projectId) return;
+  
+  const blob = new Blob([JSON.stringify(currentProject, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${projectId}-export.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
 
 // ── LEARNING PLAN ──────────────────────────────────────────
 function renderPlan() {
