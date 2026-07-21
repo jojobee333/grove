@@ -12,6 +12,10 @@
     "summary":                 { "type": "string" },
     "total_lessons":           { "type": "integer", "minimum": 1 },
     "total_estimated_hours":   { "type": "number",  "minimum": 0 },
+    "course_mode":             { "type": ["string", "null"], "enum": ["self-paced", "academic", null] },
+    "course_level":            { "type": ["string", "null"] },
+    "credit_hours":            { "type": ["number", "null"], "minimum": 1 },
+    "term_weeks":              { "type": ["integer", "null"], "minimum": 1 },
     "learning_plan": {
       "type": "object",
       "required": ["milestone_lessons", "suggested_schedule"],
@@ -32,6 +36,8 @@
           "title":        { "type": "string" },
           "description":  { "type": "string" },
           "strata_theme": { "type": "string" },
+          "week_start":   { "type": ["integer", "null"], "minimum": 1 },
+          "week_end":     { "type": ["integer", "null"], "minimum": 1 },
           "objectives":   { "type": "array", "items": { "type": "string" } },
           "has_assessment": { "type": "boolean" },
           "lessons": {

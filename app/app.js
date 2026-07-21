@@ -190,6 +190,16 @@ function initFromBundle(data) {
   const nassessments = document.getElementById('nav-assessments');
   const hasAssessments = (course.modules || []).some(m => m.has_assessment);
   if (nassessments) nassessments.style.display = hasAssessments ? '' : 'none';
+
+  // Academic mode nav
+  const isAcademic = (data.learner?.course_mode === 'academic');
+  const nsyllabus = document.getElementById('nav-syllabus');
+  const nreflections = document.getElementById('nav-reflections');
+  const hasSyllabus = !!data.syllabus;
+  const hasReflections = Object.keys(data.reflections || {}).length > 0 || !!data.finalEssay;
+  if (nsyllabus) nsyllabus.style.display = (isAcademic && hasSyllabus) ? '' : 'none';
+  if (nreflections) nreflections.style.display = hasReflections ? '' : 'none';
+
   updateAdaptiveNavDots();
 }
 
@@ -608,6 +618,78 @@ function renderAssessments() {
 }
 
 
+// ── SYLLABUS (academic mode) ───────────────────────────────
+function renderSyllabus() {
+  const main = document.getElementById('main');
+  if (!bundle?.syllabus) {
+    main.innerHTML = '<div class="card"><h1>Syllabus</h1><p class="text-muted">No syllabus file found in this bundle.</p></div>';
+    return;
+  }
+  main.innerHTML = `
+    <div class="lesson-body card" style="max-width:800px;margin:0 auto">
+      ${simpleMarkdown(bundle.syllabus)}
+    </div>
+  `;
+}
+
+// ── REFLECTIONS & FINAL ESSAY (all modes) ─────────────────
+function renderReflectionsView(moduleId = null) {
+  const main = document.getElementById('main');
+  const reflections = bundle?.reflections ?? {};
+  const finalEssay  = bundle?.finalEssay ?? null;
+  const modules = course?.modules ?? [];
+
+  let html = '<h1>Reflections &amp; synthesis essay</h1>';
+  html += '<p class="text-muted" style="margin-bottom:1.5rem">Short-answer reflections and the synthesis essay deepen retention by requiring you to generate answers from memory — more effective than re-reading.</p>';
+
+  // Module reflections
+  const modulesWithReflections = modules.filter(m => reflections[m.id]);
+  if (modulesWithReflections.length) {
+    html += '<h2>Module reflections</h2>';
+    modulesWithReflections.forEach(m => {
+      const isOpen = moduleId === m.id;
+      html += `
+        <div class="card" style="margin-bottom:1rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer"
+               onclick="toggleReflection('${m.id}')">
+            <div>
+              <div style="font-weight:500">${m.id} · ${m.title}</div>
+              <div class="text-muted" style="font-size:12px">Short-answer reflection</div>
+            </div>
+            <span id="rf-chevron-${m.id}" style="font-size:18px">${isOpen ? '▲' : '▼'}</span>
+          </div>
+          <div id="rf-body-${m.id}" style="display:${isOpen ? 'block' : 'none'};margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+            <div class="lesson-body">${simpleMarkdown(reflections[m.id])}</div>
+          </div>
+        </div>
+      `;
+    });
+  } else {
+    html += '<p class="text-muted">No module reflections found in this bundle.</p>';
+  }
+
+  // Final synthesis essay
+  if (finalEssay) {
+    html += `
+      <h2 style="margin-top:2rem">Final synthesis essay</h2>
+      <div class="card">
+        <div class="lesson-body">${simpleMarkdown(finalEssay)}</div>
+      </div>
+    `;
+  }
+
+  main.innerHTML = html;
+}
+
+function toggleReflection(moduleId) {
+  const body = document.getElementById('rf-body-' + moduleId);
+  const chevron = document.getElementById('rf-chevron-' + moduleId);
+  if (!body) return;
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  if (chevron) chevron.textContent = isOpen ? '▼' : '▲';
+}
+
 // ── SIDEBAR ────────────────────────────────────────────────
 function buildSidebar() {
   const nav = document.getElementById('module-nav');
@@ -634,7 +716,7 @@ function updateOverallProgress() {
 
 // ── VIEWS ──────────────────────────────────────────────────
 function showView(view) {
-  ['plan','cards','code','applications','notes','mistakes','progress','paths','glossary','sandbox','projects'].forEach(v => {
+  ['plan','cards','code','applications','notes','mistakes','progress','paths','glossary','syllabus','reflections','sandbox','projects'].forEach(v => {
     const el = document.getElementById('nav-' + v);
     if (el) el.classList.toggle('active', v === view);
   });
@@ -643,16 +725,18 @@ function showView(view) {
   if (trigger) trigger.style.display = 'none';
   const panel = document.getElementById('notes-panel');
   if (panel) panel.classList.remove('notes-panel-open');
-  if (view === 'plan')     renderPlan();
-  if (view === 'cards')    renderCards();
-  if (view === 'code')     renderCodeView();
+  if (view === 'plan')        renderPlan();
+  if (view === 'cards')       renderCards();
+  if (view === 'code')        renderCodeView();
   if (view === 'applications') renderApplicationsView();
-  if (view === 'notes')    renderNotesView();
-  if (view === 'mistakes') renderMistakesView();
-  if (view === 'progress') renderProgress();
-  if (view === 'paths')    renderPaths();
-  if (view === 'glossary') renderGlossaryView();
+  if (view === 'notes')       renderNotesView();
+  if (view === 'mistakes')    renderMistakesView();
+  if (view === 'progress')    renderProgress();
+  if (view === 'paths')       renderPaths();
+  if (view === 'glossary')    renderGlossaryView();
   if (view === 'assessments') renderAssessments();
+  if (view === 'syllabus')    renderSyllabus();
+  if (view === 'reflections') renderReflectionsView();
   if (view === 'sandbox')  renderSandbox();
   if (view === 'projects') renderProjectsView();
 }

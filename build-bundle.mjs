@@ -50,6 +50,12 @@ function defaultWeight(cardType) {
 
 /** Map quiz question difficulty field to cognitive level. */
 function quizCognitiveLevel(difficulty) {
+  // Support numeric difficulty (1=recall, 2=comprehension, 3=application)
+  if (typeof difficulty === 'number') {
+    if (difficulty === 1) return 'recall';
+    if (difficulty === 3) return 'application';
+    return 'comprehension';
+  }
   const d = (difficulty ?? '').toLowerCase();
   if (d === 'knowledge' || d === 'recall') return 'recall';
   if (d === 'application' || d === 'synthesis' || d === 'evaluation') return 'application';
@@ -225,6 +231,24 @@ if (glossary.length)
 else
   console.log(`  ⚠ glossary.json not found — glossary disabled for this course`);
 
+// ── Reflections, Final Essay & Syllabus ──────────────────────────────────────
+const reflections = {};
+if (existsSync(base)) {
+  const reflFiles = readdirSync(base).filter(f => /^reflect-[A-Z0-9]+\.md$/i.test(f));
+  for (const file of reflFiles) {
+    const match = file.match(/^reflect-([A-Z0-9]+)\.md$/i);
+    if (match) reflections[match[1]] = readText(join(base, file)) ?? '';
+  }
+  if (Object.keys(reflections).length)
+    console.log(`  ✓ reflections: ${Object.keys(reflections).length} modules`);
+  else
+    console.log('  ⚠ No reflect-M*.md files found — reflections disabled');
+}
+const finalEssay = readText(join(base, 'final-essay.md')) ?? null;
+if (finalEssay) console.log('  ✓ final-essay.md loaded');
+const syllabus = readText(join(base, 'syllabus.md')) ?? null;
+if (syllabus) console.log('  ✓ syllabus.md loaded');
+
 // ── Practical applications ─────────────────────────────────────────────────
 const practicalApplications = {};
 for (const application of applicationsData.applications ?? []) {
@@ -361,13 +385,17 @@ for (const application of applicationsData.applications ?? []) {
 
 // ── Auto-enrich cards with derived v3 fields (if not already explicit) ────────
 const lessonConceptMap = {};
+const lessonToModule = {};   // lesson-id → module-id (also maps module-id → module-id)
 for (const m of course.modules) {
+  lessonToModule[m.id] = m.id;   // allow cards that use module ID directly as their lesson value
   for (const l of m.lessons ?? []) {
     lessonConceptMap[l.id] = l.teaches_concepts ?? [];
+    lessonToModule[l.id]   = m.id;
   }
 }
 const enrichedCards = cards.map(card => ({
   ...card,
+  module:          card.module          ?? lessonToModule[card.lesson] ?? card.lesson,
   concepts:        card.concepts        ?? lessonConceptMap[card.lesson] ?? [],
   cognitive_level: card.cognitive_level ?? cognitiveLevel(card.type),
   weight:          card.weight          ?? defaultWeight(card.type),
@@ -450,6 +478,9 @@ const bundle = {
   quizzes: enrichedQuizzes,
   modchecks,
   codeChallenges: enrichedCodeChallenges,
+  reflections,
+  finalEssay,
+  syllabus,
   practicalApplications: enrichedPracticalApplications,
   concepts:      conceptsData,
   adaptiveRules,
@@ -464,6 +495,9 @@ console.log(`  Modules:   ${course.modules?.length ?? 0}`);
 console.log(`  Lessons:   ${allLessonIds.length} (${Object.values(lessons).filter(Boolean).length} with content)`);
 console.log(`  Cards:      ${enrichedCards.length}`);
 console.log(`  Quizzes:    ${Object.keys(enrichedQuizzes).length}`);
+console.log(`  Reflections: ${Object.keys(reflections).length}`);
+console.log(`  Final essay: ${finalEssay ? 'yes' : 'no'}`);
+console.log(`  Syllabus:   ${syllabus ? 'yes' : 'no'}`);
 console.log(`  Mod checks: ${Object.keys(modchecks).length}`);
 console.log(`  Code challenges: ${Object.keys(enrichedCodeChallenges).length}`);
 console.log(`  Practical application modules: ${Object.keys(enrichedPracticalApplications).length}`);
@@ -487,6 +521,7 @@ const entry = {
   total_practical_applications: Object.values(enrichedPracticalApplications).reduce((n, set) => n + (set.applications?.length ?? 0), 0),
   generated: course.generated ?? new Date().toISOString().slice(0, 10),
   adaptive:       (conceptsData.concepts?.length ?? 0) > 0,
+  course_mode:    learner?.course_mode ?? 'self-paced',
   bundle_version: '3.0',
 };
 

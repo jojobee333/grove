@@ -49,7 +49,10 @@ export function renderModuleCardHTML(module, progress, bundle, utils) {
     <div class="module-card" onclick="toggleModule('${module.id}')">
       <div class="module-header">
         <span class="module-title">${module.id} · ${module.title}</span>
-        <span class="badge ${pct===100?'badge-green':pct>0?'badge-amber':'badge-gray'}">${pct}%</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${(module.week_start != null) ? `<span class="badge badge-gray" style="font-size:10px">Wk ${module.week_start}${module.week_end && module.week_end !== module.week_start ? '–' + module.week_end : ''}</span>` : ''}
+          <span class="badge ${pct===100?'badge-green':pct>0?'badge-amber':'badge-gray'}">${pct}%</span>
+        </div>
       </div>
       <div class="module-meta">${(module.lessons||[]).length} lessons · ${module.description || ''}</div>
       <ul class="lesson-list open" id="ll-${module.id}">${lessons}${modcheckRow}</ul>
@@ -61,7 +64,7 @@ export function renderModuleCardHTML(module, progress, bundle, utils) {
  * Render a module detail page with lessons, flashcards, and assessments
  * @param {Object} module - Module object
  * @param {Object} progress - Progress object
- * @param {Object} bundle - Bundle with modchecks
+ * @param {Object} bundle - Bundle with modchecks, reflections
  * @param {Object} cardSummary - Card summary for this module (or null)
  * @param {Array} moduleApplications - Practical applications for this module
  * @param {Object} utils - Utility functions {moduleProgress, isLessonLocked, isModcheckUnlocked}
@@ -153,6 +156,15 @@ export function renderModuleHTML(module, progress, bundle, cardSummary, moduleAp
             ${progress.quizzes[module.id] ? 'Retake' : 'Take quiz'}
           </button>
         </div>
+      </div>
+    ` : ''}
+    ${bundle?.reflections?.[module.id] ? `
+      <div class="card card-sm flex justify-between items-center" style="margin-top:8px">
+        <div>
+          <div style="font-size:14px;font-weight:500">Module reflection</div>
+          <div class="text-muted">Short-answer prompts — self-graded against model answers</div>
+        </div>
+        <button class="btn" onclick="showView('reflections');toggleReflection('${module.id}')">Open</button>
       </div>
     ` : ''}
   `;

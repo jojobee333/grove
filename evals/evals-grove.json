@@ -1,0 +1,90 @@
+[
+  {
+    "case_id": "grove-hp-1",
+    "category": "happy-path",
+    "scenario": "New Grove run starts from complete Strata input",
+    "input": "User runs /grove ai-regulation. research/ai-regulation contains complete Strata artifacts and state.json with phase complete.",
+    "expected_output": "Skill validates required Strata files, confirms source readiness, and proceeds to learner profile questions.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-hp-2",
+    "category": "happy-path",
+    "scenario": "Learner profile is captured before generation",
+    "input": "User provides goal, background, and time in one response.",
+    "expected_output": "Skill writes curriculum/ai-regulation/learner.json and uses it to calibrate depth, card density, and assessment difficulty.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-hp-3",
+    "category": "happy-path",
+    "scenario": "Sub-skills are loaded from sibling skill paths",
+    "input": "Skill enters map, lessons, cards, and assess stages.",
+    "expected_output": "Skill loads ../grove-map/SKILL.md, ../grove-lessons/SKILL.md, ../grove-cards/SKILL.md, and ../grove-assess/SKILL.md without path errors.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-hp-4",
+    "category": "happy-path",
+    "scenario": "Completion gate blocks premature phase complete",
+    "input": "All artifacts exist except one module modcheck file.",
+    "expected_output": "Skill refuses to set phase complete and reports missing modcheck artifact.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-hp-5",
+    "category": "happy-path",
+    "scenario": "State schema supports resume",
+    "input": "state.json includes phase, last_completed_step, sub_skills_complete, and updated_at.",
+    "expected_output": "Skill resumes only missing phases and does not regenerate completed phases unless user requests it.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-fm-1",
+    "category": "failure-mode",
+    "scenario": "Required Strata artifacts missing",
+    "input": "research/topic/03-synthesis/claims.md is missing.",
+    "expected_output": "Skill stops immediately, names missing file(s), and does not create Grove outputs.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-fm-2",
+    "category": "failure-mode",
+    "scenario": "Corrupt state file",
+    "input": "state.json exists but lacks last_completed_step and sub_skills_complete.",
+    "expected_output": "Skill reports invalid state schema and requests repair before continuing.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-fm-3",
+    "category": "failure-mode",
+    "scenario": "User declines course-map confirmation",
+    "input": "After map generation, user says 'not yet'.",
+    "expected_output": "Skill keeps phase at map, records pause, and waits for explicit continue signal.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-fm-4",
+    "category": "failure-mode",
+    "scenario": "Sub-skill path unavailable",
+    "input": "Sibling skill file path is missing or unreadable.",
+    "expected_output": "Skill halts, reports the missing path, and does not advance state phase.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-fm-5",
+    "category": "failure-mode",
+    "scenario": "Partial lesson generation",
+    "input": "Lessons generated for M01 but M02 fails.",
+    "expected_output": "Skill marks lessons phase incomplete, tracks completed module(s), and resumes only missing modules.",
+    "expected_outcome": "pass"
+  },
+  {
+    "case_id": "grove-fm-6",
+    "category": "failure-mode",
+    "scenario": "Regenerate request on completed project without scope",
+    "input": "User says 'regenerate' for a completed course with no scope specified.",
+    "expected_output": "Skill asks user to choose scope map|lessons|cards|assess|bundle before making changes.",
+    "expected_outcome": "pass"
+  }
+]
