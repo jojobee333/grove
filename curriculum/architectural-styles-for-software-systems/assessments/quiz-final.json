@@ -1,0 +1,289 @@
+{
+  "id": "quiz-final",
+  "type": "final",
+  "module": "ALL",
+  "title": "Final Assessment: Architectural Styles for Software Systems",
+  "generated": "2026-07-07",
+  "passing_score": 75,
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "mcq",
+      "question": "A 10-person startup with no DevOps automation chooses microservices because they want to 'prepare for future scale.' What architectural principle are they violating?",
+      "options": {
+        "A": "Coupling and cohesion balance—microservices should minimize coupling",
+        "B": "Context-dependent selection—architecture must match organizational maturity, not hypothetical future state",
+        "C": "Horizontal scaling—microservices require horizontal scaling capability",
+        "D": "ACID consistency—microservices require distributed transaction support"
+      },
+      "correct": "B",
+      "explanation": "Context-dependent selection principle: choose architecture that fits YOUR current context (team size, maturity, constraints), not someone else's success story or future hypothetical (Claim C5). Premature microservices adoption without maturity is a common failure pattern. Options A, C, D are real concerns but not the principle being violated.",
+      "lesson_ref": "L02",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q02",
+      "type": "mcq",
+      "question": "Which architectural style combination would best handle this requirement: 'Strong ACID consistency for financial transactions + independent scaling for authentication service (10x load) vs. catalog service (1x load)'?",
+      "options": {
+        "A": "Pure microservices—every capability as independent service with eventual consistency",
+        "B": "Pure monolithic—single deployment with shared database ensures ACID",
+        "C": "Hybrid: monolithic core for financial transactions (ACID), microservices for variable-load components with Saga pattern",
+        "D": "Layered architecture—separate presentation/business/data layers"
+      },
+      "correct": "C",
+      "explanation": "No single style fits all constraints (Claim C5). Hybrid is often correct: monolithic/shared database for ACID-critical operations (financial transactions), microservices for components needing independent scaling (authentication). Option A sacrifices ACID when needed, B can't independently scale components, D doesn't address scaling or consistency requirements.",
+      "lesson_ref": "L02",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q03",
+      "type": "mcq",
+      "question": "A company has successfully operated a monolithic application for 3 years with 8 developers. They now have 40 developers across 6 teams, and deployment coordination is taking 2 weeks per release. Which force from the forces framework has changed to favor microservices migration?",
+      "options": {
+        "A": "Dark matter forces increased—they need more ACID consistency now",
+        "B": "Dark energy forces increased—team autonomy and independent deployment are now valuable at this scale",
+        "C": "Scalability requirements increased—they need horizontal scaling",
+        "D": "Technology diversity decreased—they want to standardize on one stack"
+      },
+      "correct": "B",
+      "explanation": "Dark energy forces (team autonomy, fast deployment cycles, independent scaling) have increased: 6 teams coordinating deployments is expensive, want independence (Claim C5). Dark matter forces (ACID, operational simplicity) haven't changed. This is classic context shift favoring migration. Option A reverses dark matter/energy, C misses organizational trigger, D is opposite of dark energy.",
+      "lesson_ref": "L02",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q04",
+      "type": "mcq",
+      "question": "Layered architecture's vertical ripple effect and microservices' database-per-service pattern both represent coupling tradeoffs. How do they differ?",
+      "options": {
+        "A": "Layered couples technical layers in business changes, microservices couples services in data access",
+        "B": "Layered has no coupling, microservices has high coupling",
+        "C": "Layered couples components in deployment, microservices eliminates coupling entirely",
+        "D": "Both have identical coupling characteristics"
+      },
+      "correct": "A",
+      "explanation": "Coupling tradeoff manifests differently (Claim C1 + C6): Layered couples technical layers (UI, logic, data) when business capability changes—must change all layers. Microservices couples services when accessing data across service boundaries—must coordinate via APIs or Saga. Option B is false, C misunderstands microservices (still has coupling, different kind), D ignores different coupling types.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q05",
+      "type": "mcq",
+      "question": "An e-commerce platform needs to process orders involving: inventory reservation, payment processing, shipping label generation, confirmation email. Some steps can fail. Which consistency approach and pattern is most appropriate?",
+      "options": {
+        "A": "ACID transaction holding locks across all 4 steps",
+        "B": "BASE eventual consistency with no coordination",
+        "C": "Saga pattern with compensating transactions for each step",
+        "D": "Client-server with centralized transaction coordinator"
+      },
+      "correct": "C",
+      "explanation": "Saga pattern fits multi-step workflow with failure scenarios (Claim C4): each step (reserve, charge, ship, email) is local transaction, if step fails mid-saga, compensate prior steps (refund, release inventory). Option A holds locks too long (email sending blocks database), B provides no atomicity (payment could succeed but inventory not reserved), D is architecture style not transaction pattern.",
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q06",
+      "type": "mcq",
+      "question": "What is the relationship between horizontal scaling capability and architectural style?",
+      "options": {
+        "A": "Only microservices can horizontally scale; monolithic and layered cannot",
+        "B": "All styles can horizontally scale application layer, but shared database often becomes bottleneck; microservices enable component-level independent scaling",
+        "C": "Horizontal scaling is purely an infrastructure concern, unrelated to architecture",
+        "D": "Layered architecture scales better horizontally than microservices"
+      },
+      "correct": "B",
+      "explanation": "All styles CAN horizontally scale by replicating application servers, but shared database bottleneck limits effectiveness (Claim C3). Microservices add component-level independent scaling (scale authentication 10x, catalog 1x). Option A is false, C ignores architectural constraints on scalability, D reverses reality.",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q07",
+      "type": "mcq",
+      "question": "Client-server architecture centralizes control at the server. What is the primary consequence of this centralization for both scalability and consistency?",
+      "options": {
+        "A": "Centralization enables strong ACID consistency but creates scalability bottleneck",
+        "B": "Centralization prevents horizontal scaling entirely",
+        "C": "Centralization improves scalability by load-balancing requests",
+        "D": "Centralization has no impact on consistency or scalability"
+      },
+      "correct": "A",
+      "explanation": "Centralization tradeoff (Claim C7): enables strong consistency (single source of truth, ACID enforcement) but creates scalability bottleneck (all requests funnel through server). P2P makes opposite tradeoff (distributed capacity, weak consistency). Option B is false (can replicate servers), C misses bottleneck, D ignores fundamental tradeoff.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q08",
+      "type": "mcq",
+      "question": "What prerequisite organizational capability is MOST critical before migrating from monolithic to microservices architecture?",
+      "options": {
+        "A": "Team size must exceed 50 developers",
+        "B": "Automated CI/CD pipelines enabling independent service deployment + distributed tracing for debugging",
+        "C": "Cloud infrastructure with Kubernetes",
+        "D": "NoSQL databases for all services"
+      },
+      "correct": "B",
+      "explanation": "Organizational maturity is prerequisite, not team size (Claim C2): automated pipelines (deploy services independently without breaking others), distributed tracing (debug cross-service requests), monitoring infrastructure. Option A misunderstands that maturity ≠ size, C conflates infrastructure with maturity, D is false technical requirement.",
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "recall"
+    },
+    {
+      "id": "Q09",
+      "type": "mcq",
+      "question": "A system has components with highly variable load patterns: authentication (100,000 req/sec peak), catalog (1,000 req/sec), admin dashboard (10 req/sec). What architectural characteristic enables cost-efficient scaling?",
+      "options": {
+        "A": "Vertical scaling—upgrade all components to handle peak load",
+        "B": "Layered architecture—scale presentation layer independently",
+        "C": "Microservices component-level independent scaling—scale each service to its specific load",
+        "D": "Event-driven temporal decoupling—buffer all requests in queue"
+      },
+      "correct": "C",
+      "explanation": "Component-level independent scaling (microservices) allows right-sizing each component to its load (Claim C3): 100 authentication pods, 10 catalog pods, 1 admin pod. Saves cost vs. scaling entire app to peak. Option A wastes resources (admin dashboard doesn't need peak capacity), B couples layers in deployment, D addresses temporal variability not component variability.",
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q10",
+      "type": "mcq",
+      "question": "Which statement best captures the relationship between coupling/cohesion and architectural style selection?",
+      "options": {
+        "A": "Low coupling is always better; choose microservices to minimize coupling",
+        "B": "Coupling is a tradeoff—high coupling (shared database) enables ACID but limits independent change; low coupling (service boundaries) enables independence but requires distributed patterns",
+        "C": "Cohesion and coupling are the same concept",
+        "D": "Monolithic architectures have high coupling, microservices have zero coupling"
+      },
+      "correct": "B",
+      "explanation": "Coupling represents fundamental tradeoff, not absolute good/bad (Claim C1): high coupling (monolithic shared database) enables ACID consistency, operational simplicity but couples components in deployment. Low coupling (microservices network boundaries) enables independent deployment but requires Saga, circuit breakers. Option A misses tradeoff, C confuses distinct concepts, D misunderstands that microservices still have coupling (different kind).",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q11",
+      "type": "mcq",
+      "question": "A team debates whether to organize by technical specialty (frontend/backend/DBA teams) or by product feature (checkout team, inventory team, user profile team). Which architectural style best matches each organizational structure?",
+      "options": {
+        "A": "Technical specialty → microservices, product feature → layered architecture",
+        "B": "Technical specialty → layered architecture, product feature → microservices",
+        "C": "Both organizational structures work equally well with any architecture",
+        "D": "Technical specialty → event-driven, product feature → client-server"
+      },
+      "correct": "B",
+      "explanation": "Conway's Law: architecture mirrors organization (Claim C6 implicit). Technical specialty teams (frontend/backend/DBA) match layered architecture's horizontal slicing. Product feature teams (cross-functional) match microservices' vertical slicing (each team owns full stack for their capability). Option A reverses them, C ignores organizational alignment, D uses wrong styles.",
+      "lesson_ref": "L03",
+      "claim_ref": "C6",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q12",
+      "type": "mcq",
+      "question": "When is 'start monolithic and migrate to microservices later' the correct engineering path?",
+      "options": {
+        "A": "Never—microservices is always better for new systems",
+        "B": "When team is small and organizational maturity is low; migrate when team coordination becomes expensive AND maturity established",
+        "C": "Only for non-commercial side projects; production systems should always use microservices",
+        "D": "When you expect the system to never scale beyond 1000 users"
+      },
+      "correct": "B",
+      "explanation": "Start monolithic when: team coordination is cheap (small team), maturity is low (no automated pipelines/distributed tracing), scale is uncertain (Claim C2 + C5). Migrate when: team coordination becomes bottleneck (e.g., 8+ teams blocked on each other) AND maturity established (DevOps automation in place). Option A is dogmatic, C is false constraint, D ignores organizational trigger.",
+      "lesson_ref": "L02",
+      "claim_ref": "C5",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q13",
+      "type": "short_answer",
+      "question": "Explain how the same coupling/cohesion tradeoff manifests differently in three architectural styles: monolithic (shared database), microservices (network boundaries), and layered (technical layer separation). For each, identify what is coupled and what benefit that coupling provides.",
+      "answer_key": {
+        "required_points": [
+          "Monolithic shared database: components coupled via shared data model; benefit is ACID transactions and operational simplicity",
+          "Microservices network boundaries: services coupled via API contracts; benefit is independent deployment and technology diversity",
+          "Layered technical layers: layers coupled in business capability changes (vertical ripple); benefit is technical separation and specialist team alignment",
+          "All represent tradeoff: accept coupling in one dimension to gain benefit in another"
+        ],
+        "acceptable_variations": "Can give concrete examples for each style",
+        "full_credit": "Explains coupling type and benefit for all three styles, notes that coupling is tradeoff not absolute bad",
+        "partial_credit": "Explains coupling for all three styles but doesn't identify benefits OR missing one style"
+      },
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "analysis"
+    },
+    {
+      "id": "Q14",
+      "type": "short_answer",
+      "question": "A company operates a monolithic application with 25 developers and is debating microservices migration. List the three organizational maturity areas they must assess, and for each area, name one concrete capability indicator that signals 'ready' vs. 'not ready.'",
+      "answer_key": {
+        "required_points": [
+          "DevOps maturity: READY = automated CI/CD per service with rollback; NOT READY = manual deployments via SSH",
+          "Observability: READY = distributed tracing in production (Jaeger/Zipkin) + centralized logging; NOT READY = manually SSH'ing into servers to grep logs",
+          "Distributed systems expertise: READY = team has implemented circuit breakers and Saga pattern; NOT READY = team unfamiliar with CAP theorem or eventual consistency"
+        ],
+        "acceptable_variations": "Specific technology examples can vary (Splunk vs. ELK, Jaeger vs. Zipkin)",
+        "full_credit": "Lists all three maturity areas with concrete ready/not-ready indicators for each",
+        "partial_credit": "Lists all three areas but indicators are vague OR missing one area"
+      },
+      "lesson_ref": "L04",
+      "claim_ref": "C2",
+      "difficulty": "recall"
+    },
+    {
+      "id": "Q15",
+      "type": "short_answer",
+      "question": "Explain the CAP theorem tradeoff space and how it relates to the ACID vs. BASE decision in distributed architectures. Give one scenario where you'd choose consistency over availability and one where you'd choose availability over consistency.",
+      "answer_key": {
+        "required_points": [
+          "CAP theorem: in network partition, choose Consistency (all nodes see same data) OR Availability (always respond even if inconsistent); can't have both",
+          "ACID prioritizes consistency (sacrifice availability during partition), BASE prioritizes availability (accept eventual consistency)",
+          "Choose consistency over availability: financial transactions, inventory management for limited-quantity items (must prevent overbooking/double-spending)",
+          "Choose availability over consistency: social media feeds, user profile updates, product catalog browsing (temporary inconsistency acceptable)"
+        ],
+        "acceptable_variations": "Different scenario examples acceptable as long as they match constraints",
+        "full_credit": "Explains CAP tradeoff, relates to ACID/BASE, provides appropriate scenarios for each choice",
+        "partial_credit": "Explains CAP but scenarios are weak/inappropriate OR doesn't relate to ACID/BASE clearly"
+      },
+      "lesson_ref": "L07",
+      "claim_ref": "C4",
+      "difficulty": "comprehension"
+    },
+    {
+      "id": "Q16",
+      "type": "short_answer",
+      "question": "A system needs to handle both steady-state load (100 events/second) and peak burst load (10,000 events/second during flash sales). Describe two different architectural approaches to handle this variability and explain the tradeoff each makes.",
+      "answer_key": {
+        "required_points": [
+          "Approach 1: Horizontal scaling (auto-scaling)—provision workers for peak load; tradeoff is cost (paying for peak capacity even at steady state) vs. responsiveness (immediate handling)",
+          "Approach 2: Event-driven temporal decoupling—message queue buffers peak load, workers process at steady rate; tradeoff is latency (events processed after peak, not during) vs. cost efficiency (fewer workers)",
+          "Can mention hybrid: auto-scale to 2x steady state + queue for remaining burst"
+        ],
+        "acceptable_variations": "Can give concrete queue technology examples (RabbitMQ, Kafka, SQS)",
+        "full_credit": "Describes both approaches with clear tradeoffs (cost vs. latency, responsiveness vs. efficiency)",
+        "partial_credit": "Describes both approaches but tradeoffs are unclear OR missing one approach"
+      },
+      "lesson_ref": "L05",
+      "claim_ref": "C3",
+      "difficulty": "application"
+    },
+    {
+      "id": "Q17",
+      "type": "essay",
+      "prompt": "You are the technical architect for a new SaaS product. The product manager provides these requirements:\n\n1. Multi-tenant B2B application (100-500 business customers, each with 10-1000 users)\n2. Core features: user authentication, document management, real-time collaboration, audit logging\n3. Team: 12 developers, basic CI/CD (Jenkins deploys to AWS), no distributed tracing yet\n4. Must support GDPR compliance (data isolation per customer, audit trails)\n5. Authentication handles 10x more traffic than other components\n6. Financial transactions require strong consistency (customer billing)\n\nDesign an architecture for this system. Your answer must:\n- Recommend specific architectural style(s) with clear justification\n- Address each requirement (multi-tenancy, compliance, variable component load, consistency needs)\n- Explain organizational maturity assessment (are they ready for distributed architecture?)\n- Identify what tradeoffs you are making and what risks exist\n- Provide a 12-month evolution path if architecture needs to change as team/requirements grow",
+      "guidance": "A strong response balances requirements against organizational constraints, likely recommends starting with layered or modular monolithic architecture (team maturity is low, GDPR needs ACID, 12 developers can coordinate), acknowledges authentication scaling challenge (could separate early or defer), and provides realistic migration triggers.",
+      "rubric": {
+        "A": "Recommends appropriate architecture (likely modular monolithic or layered with potential separate auth service for scaling). Justifies based on: low organizational maturity (no distributed tracing), team size enables coordination, GDPR/billing require ACID. Acknowledges authentication load pattern but defers microservices until maturity established. Provides concrete evolution path: Month 1-6 build modular monolith + establish DevOps maturity, Month 7-12 extract high-load services if needed. Discusses tradeoffs explicitly: operational simplicity now, may need migration if team grows OR authentication load becomes bottleneck.",
+        "B": "Recommends reasonable architecture but justification is incomplete (doesn't address maturity assessment OR GDPR/compliance OR evolution path missing/vague) OR tradeoffs not fully explained",
+        "C": "Recommends inappropriate architecture (full microservices without addressing low maturity, or ignores variable component load, or doesn't address ACID for billing) OR no evolution path OR missing requirement analysis"
+      },
+      "lesson_ref": "L01-L07",
+      "difficulty": "analysis"
+    }
+  ]
+}

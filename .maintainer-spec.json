@@ -1,0 +1,288 @@
+{
+  "$schema": "../.copilot/docs/app-maintainer-spec.schema.json",
+  "app_name": "Grove",
+  "version": "1.0.0",
+  "description": "Self-paced learning application with spaced repetition, assessments, and offline coding challenges",
+  "structure": {
+    "app_root": "grove/",
+    "module_path": "app/modules/",
+    "test_path": "tests/",
+    "ui_patterns": [
+      "app/index.html",
+      "app/app.css",
+      "app/app.js"
+    ],
+    "skill_folder": ".github/skills/",
+    "gap_log_path": ".github/skill-gap-log.md",
+    "monolith_watch_patterns": [
+      "app/app.js",
+      "app/modules/*.js"
+    ],
+    "monolith_threshold_loc": 2000,
+    "extraction_concerns": [
+      "view rendering",
+      "note utilities",
+      "challenge runtime",
+      "highlight system"
+    ]
+  },
+  "testing": {
+    "unit": {
+      "framework": "node:test + assert/strict",
+      "run_command": "node grove/tests/<module>.test.mjs",
+      "test_path_pattern": "tests/<module>.test.mjs",
+      "test_file_template": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { {{module}} } from '../app/modules/{{module}}.js';\n\ntest('{{module}} - initial test', () => {\n  // TODO: write test\n});"
+    },
+    "ui": {
+      "framework": "playwright",
+      "run_command": "npx playwright test",
+      "test_dir": "tests/ui/",
+      "bootstrap_steps": [
+        {
+          "action": "confirm",
+          "message": "Playwright config missing. Create grove/playwright.config.js?"
+        },
+        {
+          "action": "create_file",
+          "path": "grove/playwright.config.js",
+          "content": "import { defineConfig } from '@playwright/test';\nexport default defineConfig({\n  testDir: './tests/ui',\n  use: { baseURL: 'http://localhost:3000' },\n});"
+        },
+        {
+          "action": "run_command",
+          "command": "npx playwright install --with-deps chromium"
+        }
+      ],
+      "test_file_template": "import { test, expect } from '@playwright/test';\n\ntest('{{feature}} - visible behaviour', async ({ page }) => {\n  await page.goto('/');\n  // TODO: write test\n});"
+    }
+  },
+  "debug": {
+    "max_passes": 3
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Unit tests",
+      "command": "node grove/tests/<module>.test.mjs (for each test file)",
+      "pass_condition": "Exit 0, zero failures",
+      "description": "Run all unit test files excluding tests/ui/"
+    },
+    {
+      "id": "G2",
+      "name": "Curriculum validation",
+      "command": "node grove/scripts/validate-curriculum.mjs",
+      "pass_condition": "Exit 0, no errors"
+    },
+    {
+      "id": "G3",
+      "name": "Bundle (python course)",
+      "command": "node grove/build-bundle.mjs python-scripting-best-practices",
+      "pass_condition": "Exit 0, bundle.json written"
+    },
+    {
+      "id": "G4",
+      "name": "Bundle (meridian course)",
+      "command": "node grove/build-bundle.mjs meridian-tech-stack-mastery",
+      "pass_condition": "Exit 0, bundle.json written"
+    },
+    {
+      "id": "G5",
+      "name": "Go-deeper links",
+      "command": "node grove/tests/validate-go-deeper-links.mjs",
+      "pass_condition": "Exit 0, no broken links"
+    },
+    {
+      "id": "G6",
+      "name": "Playwright UI tests",
+      "command": "npx playwright test",
+      "pass_condition": "Exit 0, zero failures",
+      "when": "ui_change == true",
+      "description": "Required when UI change present; skipped otherwise"
+    },
+    {
+      "id": "G7",
+      "name": "Learning engine invariants",
+      "command": "Manual assertion check",
+      "pass_condition": "All present invariants hold",
+      "when": "feature_class in ['scheduling', 'habit', 'mastery', 'calibration', 'progress', 'card-design']",
+      "description": "Confirm code + tests respect research-grounded defaults"
+    }
+  ],
+  "domain": {
+    "feature_classes": [
+      {
+        "name": "scheduling",
+        "keywords": [
+          "schedule",
+          "interval",
+          "FSRS",
+          "SM-2",
+          "due date",
+          "retention"
+        ],
+        "description": "Card scheduling, intervals, retention targets"
+      },
+      {
+        "name": "habit",
+        "keywords": [
+          "onboarding",
+          "new card limit",
+          "streak",
+          "daily habit",
+          "session cue"
+        ],
+        "description": "Habit formation, onboarding defaults, streaks"
+      },
+      {
+        "name": "mastery",
+        "keywords": [
+          "mastery gate",
+          "BKT",
+          "topic progression",
+          "unlock"
+        ],
+        "description": "Topic-level mastery gating and progression"
+      },
+      {
+        "name": "calibration",
+        "keywords": [
+          "rating",
+          "JOL",
+          "difficulty",
+          "calibration",
+          "predicted vs actual"
+        ],
+        "description": "Metacognitive calibration, rating timing"
+      },
+      {
+        "name": "progress",
+        "keywords": [
+          "progress",
+          "session summary",
+          "accuracy",
+          "cards retired",
+          "proximal goal"
+        ],
+        "description": "Progress UI, session summaries, self-efficacy"
+      },
+      {
+        "name": "card-design",
+        "keywords": [
+          "card format",
+          "free recall",
+          "MCQ",
+          "cloze",
+          "one idea"
+        ],
+        "description": "Card format, atomic design, recall vs recognition"
+      }
+    ],
+    "invariants": [
+      {
+        "feature_class": "scheduling",
+        "invariant": "Target algorithm",
+        "default_value": "FSRS (JS port: open-spaced-repetition/fsrs.js)",
+        "source": "A2",
+        "test_requirement": "Tests must import and use FSRS, not SM-2"
+      },
+      {
+        "feature_class": "scheduling",
+        "invariant": "Default target retention",
+        "default_value": 0.85,
+        "source": "A3",
+        "test_requirement": "Tests must assert 85% (range 80-90%)"
+      },
+      {
+        "feature_class": "scheduling",
+        "invariant": "Scheduling model",
+        "default_value": "Per-card DSR state (Difficulty, Stability, Retrievability)",
+        "source": "A2",
+        "test_requirement": "Tests must track D/S/R per card"
+      },
+      {
+        "feature_class": "habit",
+        "invariant": "Default new-card cap",
+        "default_value": 5,
+        "source": "C2",
+        "test_requirement": "Tests must assert 5 cards/day with explicit escalation path"
+      },
+      {
+        "feature_class": "habit",
+        "invariant": "Primary adoption failure",
+        "default_value": "99.5% of users never form a habit; onboarding defaults are adoption-critical",
+        "source": "C1",
+        "test_requirement": "Onboarding tests must cover defaults critical to habit formation"
+      },
+      {
+        "feature_class": "mastery",
+        "invariant": "Gating model",
+        "default_value": "BKT-inspired mastery threshold at topic/cluster level (p > 0.90); FSRS governs per-card",
+        "source": "D2",
+        "test_requirement": "Tests must assert p(mastery) > 0.90 for topic unlock"
+      },
+      {
+        "feature_class": "calibration",
+        "invariant": "Rating timing",
+        "default_value": "Delayed — brief pause after answer reveal before rating prompt",
+        "source": "E1",
+        "test_requirement": "Tests must assert rating prompt appears after delay, not immediately"
+      },
+      {
+        "feature_class": "progress",
+        "invariant": "Session summary required fields",
+        "default_value": [
+          "cards_reviewed",
+          "session_accuracy_pct",
+          "cards_retired",
+          "streak_count"
+        ],
+        "source": "F1",
+        "test_requirement": "Tests must assert all 4 fields present in session summary"
+      },
+      {
+        "feature_class": "progress",
+        "invariant": "Goal type",
+        "default_value": "Proximal (today's target) builds self-efficacy faster than distal (total count)",
+        "source": "F2",
+        "test_requirement": "Tests must assert proximal goal is displayed, not just total count"
+      },
+      {
+        "feature_class": "card-design",
+        "invariant": "Cards per concept",
+        "default_value": 1,
+        "source": "B2",
+        "test_requirement": "Tests must assert one atomic idea per card"
+      },
+      {
+        "feature_class": "card-design",
+        "invariant": "Primary format",
+        "default_value": "Free recall / short answer first-class; MCQ is scaffolding for novices only",
+        "source": "B1",
+        "test_requirement": "Tests must assert free-recall format is default; MCQ is opt-in"
+      }
+    ],
+    "reference_table": "See Learning Engine Reference in grove/.github/grove-learning-engine-reference.md"
+  },
+  "maintenance": {
+    "report_template": "## Grove Maintenance Report\n\n### Coverage gaps (modules without tests)\n{{coverage_gaps}}\n\n### UI test coverage gaps\n{{ui_coverage_gaps}}\n\n### Skill health issues\n{{skill_health}}\n\n### Monolith hotspot status\n- app/app.js LOC: {{app_js_loc}}\n- Largest module files: {{top_modules}}\n- Hotspot verdict: {{hotspot_verdict}}\n- Recommended extraction wave: {{extraction_wave}}\n\n### Gate status\n{{gate_status}}"
+  },
+  "constraints": {
+    "forbidden_dependencies": [
+      "npm packages",
+      "build frameworks",
+      "require() calls"
+    ],
+    "allowed_runtimes": [
+      "Node.js 18+",
+      "Playwright via npx (no package.json)"
+    ]
+  },
+  "rules": {
+    "additional": [
+      {
+        "id": 13,
+        "rule": "Learning engine behavioral defaults must be asserted, not guessed",
+        "rationale": "Tests asserting arbitrary values for research-grounded invariants are equivalent to writing untested code"
+      }
+    ]
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "topic": "Architectural Styles for Software Systems",
+  "slug": "architectural-styles-for-software-systems",
+  "generated": "2026-07-07",
+  "total_cards": 41,
+  "cards": [
+    {
+      "id": "CARD-001",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What is coupling in software architecture?",
+      "back": "Coupling is the degree of interdependence between architectural components. High coupling means components depend heavily on each other's internal structure, making changes ripple across the system. Low coupling means components interact through stable interfaces, enabling independent changes.",
+      "source_ref": "S001",
+      "confidence_required": "low",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-002",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What is cohesion in software architecture?",
+      "back": "Cohesion is the degree to which elements within a component belong together. High cohesion means a component has a single, well-defined purpose with related responsibilities. Low cohesion means a component handles unrelated concerns, making it harder to understand and maintain.",
+      "source_ref": "S001",
+      "confidence_required": "low",
+      "tags": ["module-M01", "claim-C1", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-003",
+      "type": "claim",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What does the research say about coupling and cohesion as differentiators between architectural styles?",
+      "back": "Coupling and cohesion are the fundamental differentiators between architectural styles. Each style makes explicit tradeoffs: monolithic architectures accept high coupling for operational simplicity, microservices accept distributed complexity for low coupling and deployment independence. Confidence: HIGH. Source: Chris Richardson's microservices pattern analysis.",
+      "source_ref": "S001",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-004",
+      "type": "application",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "When designing an e-commerce checkout flow, how would coupling/cohesion guide your choice between monolithic and microservices?",
+      "back": "If the flow requires strong ACID transactions across inventory, orders, and payments (tight coupling needed for consistency), favor monolithic with shared database. If different teams own these components and need independent deployment (prioritize low coupling), favor microservices but accept distributed transaction complexity (Saga pattern).",
+      "source_ref": "L01",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-005",
+      "type": "distinction",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "What is the key difference between monolithic coupling and microservices coupling?",
+      "back": "Monolithic: high coupling via shared database and in-process method calls; changes ripple across components but deployment is simple. Microservices: low coupling via network API boundaries; components deploy independently but distributed operations are complex (network failures, eventual consistency).",
+      "source_ref": "L01",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C1", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-006",
+      "type": "application",
+      "module": "M01",
+      "lesson": "L01",
+      "front": "Your team is debating microservices for a new internal tool with 5 developers and uncertain requirements. What coupling/cohesion argument would you make?",
+      "back": "Argue for starting monolithic: with 5 developers, the team can understand the whole system (high cohesion at system level is manageable). Microservices' low coupling benefits (independent deployment) aren't needed when the whole team can coordinate easily. Avoid distributed complexity until team coordination becomes a real bottleneck.",
+      "source_ref": "L01",
+      "confidence_required": "high",
+      "tags": ["module-M01", "claim-C1", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-007",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What are 'dark energy forces' in Chris Richardson's architecture decision framework?",
+      "back": "Dark energy forces favor distributed architectures (microservices, event-driven). They include: team autonomy needs, fast independent deployment, technology diversity, and independent service scaling. When these forces dominate your context, distributed architectures become justified despite their complexity.",
+      "source_ref": "S001",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C5", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-008",
+      "type": "definition",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What are 'dark matter forces' in Chris Richardson's architecture decision framework?",
+      "back": "Dark matter forces favor monolithic architectures. They include: simple in-process interactions, ACID transaction support, low runtime coupling, operational simplicity. When these forces dominate your context, monolithic architectures are simpler and more appropriate than distributed alternatives.",
+      "source_ref": "S001",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C5", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-009",
+      "type": "claim",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "What does the research say about whether there is a universally 'best' architecture?",
+      "back": "No architectural style is universally best. Each style optimizes for different operational characteristics (scalability, consistency, deployment independence) and organizational contexts (team size, maturity). The 'best' architecture depends on matching style tradeoffs to specific requirements, not industry trends. Confidence: HIGH. Source: Chris Richardson forces framework + Microsoft Azure architecture guidance.",
+      "source_ref": "S001",
+      "confidence_required": "medium",
+      "tags": ["module-M01", "claim-C5", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-010",
+      "type": "application",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "A 5-person startup with uncertain product-market fit asks whether to build with microservices. How do you apply the forces framework?",
+      "back": "Dark energy forces (team autonomy, independent scaling) are LOW: 5 people can coordinate easily, scaling needs are unknown. Dark matter forces (ACID transactions, operational simplicity) are HIGH: startup needs to move fast without distributed complexity. Recommendation: Start monolithic, add service boundaries later if team coordination becomes painful.",
+      "source_ref": "L02",
+      "confidence_required": "high",
+      "tags": ["module-M01", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-011",
+      "type": "application",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "An enterprise with 50 developers across 8 product teams wants to deploy independently multiple times per day. How do you apply the forces framework?",
+      "back": "Dark energy forces (team autonomy, fast deployment) are HIGH: 8 teams need deployment independence, coordination is expensive at this scale. Dark matter forces are LOW: willing to accept distributed complexity for autonomy. Recommendation: Microservices architecture if organizational maturity exists (DevOps, monitoring, distributed systems expertise).",
+      "source_ref": "L02",
+      "confidence_required": "high",
+      "tags": ["module-M01", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-012",
+      "type": "application",
+      "module": "M01",
+      "lesson": "L02",
+      "front": "An IoT platform processing millions of sensor events per second asks for architecture advice. How do you apply the forces framework?",
+      "back": "Neither pure dark energy nor dark matter—event-driven characteristics dominate. High-throughput parallel processing is primary requirement, asynchronous event processing natural fit for sensor data. Recommendation: Event-driven architecture, even though team size is moderate (15 developers), because scalability requirements (streaming throughput) are the primary force.",
+      "source_ref": "L02",
+      "confidence_required": "high",
+      "tags": ["module-M01", "claim-C5", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-013",
+      "type": "definition",
+      "module": "M02",
+      "lesson": "L03",
+      "front": "What is the defining characteristic of layered (n-tier) architecture?",
+      "back": "Layered architecture organizes systems horizontally by technical responsibility (presentation, business logic, data access) rather than vertically by business capability. Each layer has a specific technical concern and depends only on layers below it (strict layering discipline).",
+      "source_ref": "S003",
+      "confidence_required": "low",
+      "tags": ["module-M02", "claim-C6", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-014",
+      "type": "claim",
+      "module": "M02",
+      "lesson": "L03",
+      "front": "What tradeoff does layered architecture make according to the research?",
+      "back": "Layered architecture trades deployment independence for simpler technical separation. Technical concerns are separated (UI, logic, data), enabling specialist teams, but business capability changes ripple vertically across all layers (vertical ripple effect). Confidence: HIGH. Source: Martin Fowler architecture patterns.",
+      "source_ref": "S003",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C6", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-015",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L03",
+      "front": "When is layered architecture most appropriate?",
+      "back": "When you have: (1) specialized teams organized by technical role (frontend, backend, DBA), (2) technical concerns changing at different rates (UI frameworks evolve faster than business rules), (3) information-rich applications with clear UI/logic/data separation, and (4) less frequent business capability changes where vertical ripple is acceptable.",
+      "source_ref": "L03",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C6", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-016",
+      "type": "application",
+      "module": "M02",
+      "lesson": "L03",
+      "front": "You need to add employee bonus calculation to an existing layered architecture system. What layers will this change touch?",
+      "back": "All three layers: (1) Presentation layer: new UI form field for bonus and view to display it, (2) Business logic layer: new CalculateBonus() method with calculation rules, (3) Data access layer: new Bonus column in database and repository update. This vertical ripple is layered architecture's core tradeoff.",
+      "source_ref": "L03",
+      "confidence_required": "medium",
+      "tags": ["module-M02", "claim-C6", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-017",
+      "type": "distinction",
+      "module": "M02",
+      "lesson": "L03",
+      "front": "What is the key difference between layered architecture's horizontal slicing and microservices' vertical slicing?",
+      "back": "Layered (horizontal): slices by technical responsibility (UI, logic, data); business changes touch multiple layers. Microservices (vertical): slices by business capability (Employee Service owns all employee-related UI/logic/data); business changes touch one service only.",
+      "source_ref": "L03",
+      "confidence_required": "high",
+      "tags": ["module-M02", "claim-C6", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-018",
+      "type": "definition",
+      "module": "M03",
+      "lesson": "L04",
+      "front": "What organizational capabilities are prerequisites for successful microservices adoption?",
+      "back": "Three prerequisite areas: (1) Mature DevOps: automated CI/CD per service, infrastructure as code, automated testing, blue-green/canary deployments. (2) Monitoring/Observability: distributed tracing, centralized logging, service health monitoring, alerting. (3) Distributed Systems Expertise: CAP theorem understanding, eventual consistency, circuit breakers, Saga pattern implementation.",
+      "source_ref": "S001",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C2", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-019",
+      "type": "claim",
+      "module": "M03",
+      "lesson": "L04",
+      "front": "What does the research say about organizational maturity and microservices success?",
+      "back": "Microservices require organizational maturity—mature DevOps, monitoring infrastructure, and distributed systems expertise. Organizations lacking these capabilities should not adopt microservices despite industry hype. Microsoft explicitly states microservices are 'more suitable for organizations with advanced technical capabilities.' Confidence: HIGH. Source: Microsoft Azure guidance + Netflix/Amazon case studies.",
+      "source_ref": "S002",
+      "confidence_required": "high",
+      "tags": ["module-M03", "claim-C2", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-020",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L04",
+      "front": "Your team of 15 developers with manual deployments and no distributed tracing wants to adopt microservices. What should you do?",
+      "back": "Say 'not yet' to microservices. First establish operational maturity: (1) Build automated CI/CD pipelines, (2) Implement distributed tracing and centralized logging, (3) Train team on distributed systems patterns. Start monolithic, invest in DevOps automation, then migrate to microservices when infrastructure supports it. Premature adoption leads to distributed monolith with complexity but no benefits.",
+      "source_ref": "L04",
+      "confidence_required": "high",
+      "tags": ["module-M03", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-021",
+      "type": "application",
+      "module": "M03",
+      "lesson": "L04",
+      "front": "What concrete signs indicate your organization is ready for microservices?",
+      "back": "Maturity indicators: (1) Automated deployment pipelines per service with rollback capability, (2) Distributed tracing in production (can trace requests across services), (3) Team has successfully implemented circuit breakers and retry policies, (4) Infrastructure as code for reproducible environments, (5) 24/7 incident response procedures. If missing any, you're not ready.",
+      "source_ref": "L04",
+      "confidence_required": "medium",
+      "tags": ["module-M03", "claim-C2", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-022",
+      "type": "distinction",
+      "module": "M03",
+      "lesson": "L04",
+      "front": "What is the difference between a successful microservices transformation (like Netflix) and a failed one?",
+      "back": "Success: Established operational maturity first (automated pipelines, distributed tracing, monitoring), then migrated incrementally from monolith over 18+ months. Failure: Adopted microservices prematurely without DevOps infrastructure, ended up with distributed monolith (services still coupled but now with distributed complexity), rolled back to monolith.",
+      "source_ref": "L04",
+      "confidence_required": "high",
+      "tags": ["module-M03", "claim-C2", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-023",
+      "type": "definition",
+      "module": "M04",
+      "lesson": "L05",
+      "front": "How does monolithic architecture scale differently from microservices?",
+      "back": "Monolithic: vertical scaling (bigger machines) or full-application replication behind load balancer. All components scale together—cannot scale components independently. Microservices: horizontal scaling at component level—each service scales independently based on its load pattern (authentication service can have 50 instances while catalog service has 10).",
+      "source_ref": "S002",
+      "confidence_required": "low",
+      "tags": ["module-M04", "claim-C3", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-024",
+      "type": "claim",
+      "module": "M04",
+      "lesson": "L05",
+      "front": "What does the research say about scalability requirements driving architecture selection?",
+      "back": "Scalability requirements should be a primary driver of architecture selection because different styles enable qualitatively different scaling approaches (vertical vs. horizontal, component-level vs. system-level). Matching actual scalability needs to architectural capabilities prevents both premature optimization and scalability ceilings. Confidence: HIGH. Source: Netflix case study (1B+ API calls/day), Microsoft Azure scalability guidance.",
+      "source_ref": "S001",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C3", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-025",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L05",
+      "front": "Your e-commerce authentication service needs 10x scaling but product catalog doesn't. What architecture supports this?",
+      "back": "Microservices. Only microservices allow component-level scaling independence—authentication service scales to 50 instances during peak while catalog stays at 5 instances. Monolithic would force you to scale entire application (wasteful), event-driven doesn't fit synchronous request-response pattern.",
+      "source_ref": "L05",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-026",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L05",
+      "front": "An IoT platform needs to process millions of sensor events per second with parallel processing. What architecture fits?",
+      "back": "Event-driven architecture. Excels at high-throughput streaming via asynchronous parallel event processing—broker (Kafka) distributes events across 100+ consumer instances, throughput scales linearly with consumer count. Microservices and monolithic don't handle streaming throughput at this scale.",
+      "source_ref": "L05",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-027",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L05",
+      "front": "Your startup has moderate traffic and unknown scaling needs (product unproven). What architecture should you choose?",
+      "back": "Monolithic. Premature optimization warning: don't choose microservices for scalability you don't yet need. Monolithic is simpler (shared database, single deployment, ACID transactions) and you can evolve architecture later when scaling patterns become clear. Start simple, add complexity when justified by real scaling requirements.",
+      "source_ref": "L05",
+      "confidence_required": "high",
+      "tags": ["module-M04", "claim-C3", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-028",
+      "type": "distinction",
+      "module": "M04",
+      "lesson": "L05",
+      "front": "What is the key scalability difference between event-driven and microservices architectures?",
+      "back": "Event-driven excels at high-throughput streaming (millions of events/second) via asynchronous parallel consumers—optimizes for throughput and batch processing. Microservices excels at independent component scaling (component A scales separately from B) via synchronous service boundaries—optimizes for deployment independence and resource efficiency.",
+      "source_ref": "L05",
+      "confidence_required": "high",
+      "tags": ["module-M04", "claim-C3", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-029",
+      "type": "definition",
+      "module": "M04",
+      "lesson": "L06",
+      "front": "What is the defining characteristic of client-server architecture?",
+      "back": "Client-server separates systems into client components (handle user interaction, send requests) and server components (provide services, manage data) with synchronous request-response communication. Clients are thin (lightweight apps), servers are thick (hold business logic, data, shared resources). Server is centralized authority.",
+      "source_ref": "S007",
+      "confidence_required": "low",
+      "tags": ["module-M04", "claim-C7", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-030",
+      "type": "claim",
+      "module": "M04",
+      "lesson": "L06",
+      "front": "What does the research say about client-server centralization tradeoffs?",
+      "back": "Client-server centralization enables easier updates, maintenance, and access control (one server to update, one place to enforce security) but creates server as bottleneck and single point of failure (all requests funnel through server, server capacity limits scale). Confidence: MEDIUM-HIGH. Source: Wikipedia client-server fundamentals, Microsoft n-tier patterns.",
+      "source_ref": "S007",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C7", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-031",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L06",
+      "front": "When is client-server architecture most appropriate despite its centralization bottleneck?",
+      "back": "When centralized control benefits outweigh scalability concerns: (1) resource sharing critical (centralized database), (2) access control must be centralized (server enforces security policies), (3) centralized updates preferred (update server once, all clients get fix), (4) thin clients required (mobile apps, browsers can't hold business logic), (5) scale needs moderate (server replication + load balancer sufficient).",
+      "source_ref": "L06",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C7", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-032",
+      "type": "application",
+      "module": "M04",
+      "lesson": "L06",
+      "front": "Your e-commerce site hits Black Friday traffic spike and server CPU is saturated. How do you address the client-server bottleneck?",
+      "back": "Server replication: Deploy multiple server instances behind load balancer (horizontal scaling). This addresses bottleneck (distributes load across servers) and single point of failure (server crash doesn't take down system). Adds operational complexity but is standard modern client-server pattern.",
+      "source_ref": "L06",
+      "confidence_required": "medium",
+      "tags": ["module-M04", "claim-C7", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-033",
+      "type": "distinction",
+      "module": "M04",
+      "lesson": "L06",
+      "front": "What is the key difference between client-server and peer-to-peer (P2P) architectures?",
+      "back": "Client-server: centralized server (single authority), clients add demand but not capacity, easier access control, server is bottleneck and single point of failure. P2P: decentralized (no central authority), each node adds both demand AND capacity, harder access control, no single point of failure, scales well for content distribution.",
+      "source_ref": "L06",
+      "confidence_required": "high",
+      "tags": ["module-M04", "claim-C7", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-034",
+      "type": "definition",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "What is ACID in database transactions?",
+      "back": "ACID guarantees: Atomicity (transaction either fully succeeds or fully fails, no partial state), Consistency (database remains in valid state, constraints enforced), Isolation (concurrent transactions don't interfere), Durability (committed data persists, survives crashes). Enabled by shared database in monolithic architectures.",
+      "source_ref": "S001",
+      "confidence_required": "low",
+      "tags": ["module-M05", "claim-C4", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-035",
+      "type": "definition",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "What is BASE in distributed systems?",
+      "back": "BASE characteristics: Basically Available (system remains available during partial failures), Soft state (state may change without input as async updates propagate), Eventual consistency (system eventually becomes consistent but may be temporarily inconsistent). Required by distributed architectures with data autonomy.",
+      "source_ref": "S001",
+      "confidence_required": "low",
+      "tags": ["module-M05", "claim-C4", "type-definition"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-036",
+      "type": "claim",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "What does the research say about data consistency models across architectural styles?",
+      "back": "Monolithic/layered architectures naturally support ACID via shared databases (simple programming model). Distributed architectures (microservices, event-driven) push toward BASE eventual consistency due to data autonomy—each service owns its data, preventing ACID across service boundaries, requiring Saga pattern or event sourcing (significantly harder). Confidence: HIGH. Source: Chris Richardson on dark matter forces ('prefer ACID over BASE' favors monolithic).",
+      "source_ref": "S001",
+      "confidence_required": "high",
+      "tags": ["module-M05", "claim-C4", "type-claim"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-037",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "Your e-commerce order placement flow spans inventory, orders, and payments. If you use microservices, what consistency challenges do you face?",
+      "back": "Cannot use ACID transaction across services (each owns its database). Must implement Saga pattern: (1) Reserve inventory → (2) Create order → (3) Charge payment, with compensating transactions if any step fails (cancel reservation, cancel order). Must handle: partial failures, idempotency (retry safety), eventual consistency window, harder debugging. ACID version: single BEGIN TRANSACTION ... COMMIT.",
+      "source_ref": "L07",
+      "confidence_required": "high",
+      "tags": ["module-M05", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-038",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "When should you accept the complexity of eventual consistency (BASE) over ACID?",
+      "back": "When: (1) Domain tolerates temporary inconsistency (social media feeds, analytics dashboards—not financial transactions), (2) Scale demands distributed architecture (Netflix 1B+ calls/day—ACID doesn't scale to this), (3) Availability more important than consistency (system must stay up during partial failures). Otherwise, ACID is simpler.",
+      "source_ref": "L07",
+      "confidence_required": "high",
+      "tags": ["module-M05", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-039",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "Your domain requires strong consistency (financial transactions, inventory management). What does this imply for architecture selection?",
+      "back": "Strong consistency requirement is a force favoring monolithic or shared database architectures with ACID support. Distributed architectures impose complexity tax (Saga pattern, compensating transactions, idempotency) without delivering proportional value. Unless scale absolutely demands distributed (Netflix-level traffic), choose monolithic with ACID—simpler and less error-prone.",
+      "source_ref": "L07",
+      "confidence_required": "high",
+      "tags": ["module-M05", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-040",
+      "type": "distinction",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "What is the key difference between handling transaction failures in ACID vs. Saga pattern?",
+      "back": "ACID: Database automatically rolls back entire transaction if any step fails—simple, atomic, no partial state. Saga: Must manually implement compensating transactions to undo committed steps (if payment fails, undo inventory reservation and order creation)—complex, requires idempotency, eventual consistency window during rollback.",
+      "source_ref": "L07",
+      "confidence_required": "high",
+      "tags": ["module-M05", "claim-C4", "type-distinction"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    },
+    {
+      "id": "CARD-041",
+      "type": "application",
+      "module": "M05",
+      "lesson": "L07",
+      "front": "What specific complexities does the Saga pattern introduce compared to ACID transactions?",
+      "back": "Saga adds: (1) Compensating transactions (undo logic for each step), (2) Partial failure handling (system temporarily inconsistent), (3) Idempotency required (retry-safe operations, detect duplicates), (4) Eventual consistency window (between start and completion), (5) Harder debugging (Saga spans multiple services over time vs. single ACID transaction).",
+      "source_ref": "L07",
+      "confidence_required": "high",
+      "tags": ["module-M05", "claim-C4", "type-application"],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-07-07",
+        "lapses": 0
+      }
+    }
+  ]
+}
