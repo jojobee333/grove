@@ -2555,6 +2555,7 @@ Object.assign(window, {
   startSpeedRound, renderSpeedRoundCard, rateSpeedCard, renderSpeedRoundResult,
   applyHighlight, removeHighlightClick, toggleNotesPanel, toggleNotesDock,
   insertNoteFormat,
+  toggleReflection,
   handleThemeChange: setTheme,  // Theme switcher
 });
 
@@ -2622,7 +2623,50 @@ initSidebarResize();
 (function autoLoad() {
   const params = new URLSearchParams(window.location.search);
   const slug   = params.get('course');
-  if (!slug) return;
+
+  if (!slug) {
+    // No course param — show an inline course picker from curriculum/index.json
+    const main = document.getElementById('main');
+    if (!main) return;
+    const indexUrl = new URL('../curriculum/index.json', window.location.href);
+    fetch(indexUrl)
+      .then(r => r.ok ? r.json() : null)
+      .then(index => {
+        if (!index || !index.courses || !index.courses.length) return; // no index, keep default screen
+        const cards = index.courses.map(c => {
+          const saved   = localStorage.getItem('grove_progress_' + c.slug);
+          const prog    = saved ? (() => { try { return JSON.parse(saved); } catch { return null; } })() : null;
+          const done    = prog ? Object.keys(prog.lessons || {}).length : 0;
+          const pct     = c.total_lessons ? Math.round(done / c.total_lessons * 100) : 0;
+          const hasProgress = done > 0;
+          const progressHtml = hasProgress
+            ? `<div style="display:flex;align-items:center;gap:8px;margin:0.5rem 0 0">
+                <div style="flex:1;height:5px;background:var(--border);border-radius:99px;overflow:hidden">
+                  <div style="width:${pct}%;height:100%;background:var(--accent);border-radius:99px"></div>
+                </div>
+                <span style="font-size:11px;color:var(--muted);min-width:30px;text-align:right">${pct}%</span>
+               </div>`
+            : '';
+          return `
+            <div class="card" style="display:flex;flex-direction:column;gap:0.4rem;cursor:pointer" onclick="window.location.search='?course=${encodeURIComponent(c.slug)}'">
+              <div style="font-size:14px;font-weight:600;line-height:1.3">${c.title}</div>
+              <div style="font-size:12px;color:var(--muted)">${c.description?.slice(0, 100)}${c.description?.length > 100 ? '…' : ''}</div>
+              <div style="font-size:11px;color:var(--muted)">${c.total_modules} modules · ${c.total_lessons} lessons · ${c.total_cards} cards</div>
+              ${progressHtml}
+            </div>`;
+        }).join('');
+        main.innerHTML = `
+          <div style="max-width:680px;margin:0 auto">
+            <h1 style="margin-bottom:1.25rem">Choose a course</h1>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem">${cards}</div>
+            <p style="margin-top:1.5rem;font-size:12px;color:var(--muted)">
+              Or <button class="btn" style="font-size:12px;padding:3px 10px" onclick="document.getElementById('file-input').click()">load a bundle.json</button> manually.
+            </p>
+          </div>`;
+      })
+      .catch(() => {}); // silently keep the default screen on failure
+    return;
+  }
 
   const pendingKey  = 'grove_pending_bundle_' + slug;
   const pendingJson = sessionStorage.getItem(pendingKey);
