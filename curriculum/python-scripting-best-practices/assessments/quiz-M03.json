@@ -2,201 +2,239 @@
   "id": "quiz-M03",
   "type": "module",
   "module": "M03",
-  "title": "Documentation and the Type System — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: The Command-Line Interface",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M03-Q1",
       "type": "mcq",
+      "question": "What does `type=int` do in `add_argument`?",
+      "options": {
+        "A": "Prints the integer",
+        "B": "Converts the argument to int and rejects non-integer text",
+        "C": "Makes the argument optional",
+        "D": "Stores the argument as a string"
+      },
+      "correct": "B",
+      "explanation": "argparse converts and validates before your code runs.",
+      "lesson_ref": "L05",
+      "claim_ref": "C6",
       "difficulty": "recall",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What three things must every public function have?",
-      "options": {
-        "A": "Comments, unit tests, and examples",
-        "B": "PEP 257 docstring, type annotations, and documented raised exceptions",
-        "C": "README entry, changelog note, and version tag",
-        "D": "Debug logging, error handling, and input validation"
+      "concepts": [
+        "argparse-cli"
+      ],
+      "bloom": "remember",
+      "atom": "A048",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on argparse cli (A048).",
+        "C": "Not correct: this contradicts the lesson on argparse cli (A048).",
+        "D": "Not correct: this contradicts the lesson on argparse cli (A048)."
       },
-      "correct": "B",
-      "explanation": "Every public function must have: (1) concise summary docstring following PEP 257, (2) type annotations on all parameters and return values, and (3) documented raised exceptions when non-obvious. Enforced by ruff's D and ANN rule sets. (Traced to C3 and L05)"
+      "outcome_ids": [
+        "O3"
+      ]
     },
     {
-      "id": "Q02",
+      "id": "M03-Q2",
       "type": "mcq",
+      "question": "Which is the best way to give users the list of valid values for an option?",
+      "options": {
+        "A": "Use `choices=` so invalid values are rejected",
+        "B": "Check manually after parsing and print",
+        "C": "Document it only in the README",
+        "D": "Accept any string"
+      },
+      "correct": "A",
+      "explanation": "choices validates and shows in help.",
+      "lesson_ref": "L05",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "argparse-cli"
+      ],
+      "bloom": "apply",
+      "atom": "A049",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on argparse cli (A049).",
+        "C": "Not correct: this contradicts the lesson on argparse cli (A049).",
+        "D": "Not correct: this contradicts the lesson on argparse cli (A049)."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q3",
+      "type": "mcq",
+      "question": "When do subcommands fit better than many flags?",
+      "options": {
+        "A": "When there is a single action",
+        "B": "When you want no help text",
+        "C": "Never",
+        "D": "When the tool performs distinct actions with different arguments"
+      },
+      "correct": "D",
+      "explanation": "Subcommands group distinct actions.",
+      "lesson_ref": "L05",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "argparse-cli"
+      ],
+      "bloom": "apply",
+      "atom": "A051",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on argparse cli (A051).",
+        "B": "Not correct: this contradicts the lesson on argparse cli (A051).",
+        "C": "Not correct: this contradicts the lesson on argparse cli (A051)."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q4",
+      "type": "mcq",
+      "question": "Where should diagnostics and error messages go?",
+      "options": {
+        "A": "stdout",
+        "B": "A log file only",
+        "C": "stderr",
+        "D": "The exit code"
+      },
+      "correct": "C",
+      "explanation": "stderr keeps stdout clean for results.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
       "difficulty": "recall",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What are the three sections in a Google-style docstring?",
-      "options": {
-        "A": "Summary, Details, Examples",
-        "B": "Args, Returns, Raises",
-        "C": "Input, Output, Errors",
-        "D": "Purpose, Usage, Notes"
+      "concepts": [
+        "streams-exit-codes"
+      ],
+      "bloom": "remember",
+      "atom": "A064",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on streams exit codes (A064).",
+        "B": "Not correct: this contradicts the lesson on streams exit codes (A064).",
+        "D": "Not correct: this contradicts the lesson on streams exit codes (A064)."
       },
-      "correct": "B",
-      "explanation": "Google-style docstrings use: Args (parameter meanings and constraints), Returns (happy-path value and empty case), Raises (exceptions caller must handle). PEP 257 specifies structure; Google Style Guide adds sectioned format. (Traced to C3 and L05)"
+      "outcome_ids": [
+        "O3"
+      ]
     },
     {
-      "id": "Q03",
+      "id": "M03-Q5",
       "type": "mcq",
+      "question": "What exit status signals success?",
+      "options": {
+        "A": "One",
+        "B": "Zero",
+        "C": "Minus one",
+        "D": "255"
+      },
+      "correct": "B",
+      "explanation": "Zero means success; non-zero indicates failure.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
       "difficulty": "recall",
-      "lesson_ref": "L05",
-      "claim_ref": "C10",
-      "question": "What is the Python 3.10+ syntax for optional types?",
-      "options": {
-        "A": "Optional[str]",
-        "B": "str | None",
-        "C": "Maybe[str]",
-        "D": "str?"
+      "concepts": [
+        "streams-exit-codes"
+      ],
+      "bloom": "remember",
+      "atom": "A065",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on streams exit codes (A065).",
+        "C": "Not correct: this contradicts the lesson on streams exit codes (A065).",
+        "D": "Not correct: this contradicts the lesson on streams exit codes (A065)."
       },
-      "correct": "B",
-      "explanation": "Python 3.10+ uses union syntax: str | None instead of Optional[str]. ruff's UP007 rule auto-upgrades old syntax. This is part of the modern type annotation vocabulary. (Traced to C10 and L05-L06 modern type syntax)"
+      "outcome_ids": [
+        "O3"
+      ]
     },
     {
-      "id": "Q04",
+      "id": "M03-Q6",
       "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "Why are type annotations not redundant with docstrings?",
+      "question": "A script prints a progress banner to stdout and its output is piped into another program. What goes wrong?",
       "options": {
-        "A": "They are redundant — one is sufficient",
-        "B": "Docstrings describe intent in prose; type annotations are machine-verifiable contracts that mypy can check",
-        "C": "Type annotations are faster to read",
-        "D": "Docstrings are optional but annotations are required"
+        "A": "The banner corrupts the data stream",
+        "B": "Nothing, pipes ignore banners",
+        "C": "The exit code becomes zero",
+        "D": "stderr closes"
       },
-      "correct": "B",
-      "explanation": "Docstrings describe intent in prose (human-readable). Type annotations are machine-verifiable contracts — mypy catches type mismatches at development time before code runs. No docstring can replace static type checking. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "When should you write a function's docstring?",
-      "options": {
-        "A": "After the function is stable and tested",
-        "B": "Before implementation — it forces you to clarify what the function should do",
-        "C": "Only if someone asks for documentation",
-        "D": "Never — code should be self-documenting"
-      },
-      "correct": "B",
-      "explanation": "Write the docstring FIRST, before implementation. This forces you to clarify what the function should do (and why edge cases work the way they do) before committing to how. Waiting until 'stable' accumulates documentation debt. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "How is the disagreement between PEP 484 ('never mandatory') and Google Style Guide ('annotate all functions') resolved?",
-      "options": {
-        "A": "There is no resolution — they are in conflict",
-        "B": "PEP 484 describes language policy (interpreter won't enforce); Google describes team practice (professional codebases should annotate new code)",
-        "C": "Google Style Guide is wrong",
-        "D": "PEP 484 is outdated and should be ignored"
-      },
-      "correct": "B",
-      "explanation": "PEP 484 (2015) describes language policy: Python will remain dynamically typed, interpreter won't enforce annotations. Google Style Guide describes engineering practice: professional codebases should annotate new code. Different levels, no conflict. (Traced to C3 and L05 'real disagreement' section)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What does the ruff 'D' rule set enforce?",
-      "options": {
-        "A": "Directory structure",
-        "B": "PEP 257 docstring compliance",
-        "C": "Database schema",
-        "D": "Deployment configuration"
-      },
-      "correct": "B",
-      "explanation": "Ruff's D rule set enforces PEP 257 docstring compliance. With convention = 'google', it enables D400-D418 for Google-style sections. A function missing docstring produces D100/D101/D103. Missing Returns: section produces D415. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What defines a 'public' function that requires full documentation?",
-      "options": {
-        "A": "Any function with more than 10 lines",
-        "B": "Any function that forms the external interface of a module — anything a caller might import and use",
-        "C": "Only functions with the @public decorator",
-        "D": "All functions including those starting with _"
-      },
-      "correct": "B",
-      "explanation": "Public functions form the external interface — anything a caller might import and use. Functions starting with _ are internal implementation details (documentation optional). Test: would a developer using your function as a black box understand it from signature and docstring alone? (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "A function has a raise ValueError statement but no Raises: section in its docstring. What happens when ruff runs?",
-      "options": {
-        "A": "Nothing — ruff does not check docstrings",
-        "B": "Ruff produces a D417 lint error (missing Raises: section)",
-        "C": "The code fails to run",
-        "D": "Mypy catches this, not ruff"
-      },
-      "correct": "B",
-      "explanation": "With ruff's D rule set and convention = 'google', a function with raise statements but no Raises: section produces D417 lint error. This makes exception documentation automatic rather than relying on code review. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q10",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "You write a function with type annotation `def process(data: str | None) -> int:` in Python 3.9. What error would mypy produce?",
-      "options": {
-        "A": "No error — this syntax is valid in 3.9",
-        "B": "Syntax error — union syntax (str | None) requires Python 3.10+",
-        "C": "Type mismatch error",
-        "D": "Missing return annotation"
-      },
-      "correct": "B",
-      "explanation": "Union syntax (str | None) requires Python 3.10+. In Python 3.9, must use typing.Optional[str] or typing.Union[str, None]. Ruff's UP007 rule auto-upgrades to union syntax when target-version is 3.10+. (Traced to C10 and L05-L06)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "A junior developer says: 'I'll add docstrings when the function is stable.' What is the correct teaching response?",
-      "options": {
-        "A": "Good plan — wait until stable",
-        "B": "Write the docstring FIRST — before implementation — to clarify what the function should do before committing to how",
-        "C": "Docstrings are optional for junior developers",
-        "D": "Only add docstrings if someone complains"
-      },
-      "correct": "B",
-      "explanation": "The most valuable moment to document is when you write it — before you forget the design rationale. Writing docstring first forces clarity on what the function should do before implementation. Waiting accumulates documentation debt. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "correct": "A",
+      "explanation": "Mixing messages with results breaks pipes.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
       "difficulty": "analysis",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "A codebase has detailed docstrings but no type annotations. Mypy is not used. A developer calls a function with the wrong argument type and the bug survives weeks in production before manifesting. What would have prevented this?",
-      "options": {
-        "A": "Better code review",
-        "B": "Type annotations + mypy would catch the type mismatch at development time before any code runs",
-        "C": "More unit tests",
-        "D": "Better documentation"
+      "concepts": [
+        "streams-exit-codes"
+      ],
+      "bloom": "analyze",
+      "atom": "A064",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on streams exit codes (A064).",
+        "C": "Not correct: this contradicts the lesson on streams exit codes (A064).",
+        "D": "Not correct: this contradicts the lesson on streams exit codes (A064)."
       },
-      "correct": "B",
-      "explanation": "Docstrings cannot be checked by a machine. Type annotations + mypy catch type mismatches statically at development time, before tests run. This is why annotations are not redundant with docstrings — they provide machine-verifiable correctness. (Traced to C3 and L05)"
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-S1",
+      "type": "short_answer",
+      "question": "Describe how argparse validates input and why that is better than checking manually.",
+      "lesson_ref": "L05",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "argparse-cli"
+      ],
+      "bloom": "apply",
+      "atom": "A051",
+      "answer_key": {
+        "required_points": [
+          "type and choices reject bad values before main logic runs",
+          "Errors give a usage message and a non-zero exit",
+          "Help text is generated from the definitions"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-S2",
+      "type": "short_answer",
+      "question": "Describe which stream carries results, which carries diagnostics, and what exit codes should signal.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
+      "difficulty": "application",
+      "concepts": [
+        "streams-exit-codes"
+      ],
+      "bloom": "apply",
+      "atom": "A064",
+      "answer_key": {
+        "required_points": [
+          "Results go to stdout",
+          "Diagnostics and errors go to stderr",
+          "Zero means success and non-zero means failure"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O3"
+      ]
     }
   ]
 }

@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M03",
+  "type": "module",
+  "module": "M03",
+  "title": "Coding Challenge: Hashing",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Simulate a hash table with linear probing. `spec` has `m` (the number of slots) and `hashes` (one hash value per key, inserted in order). A key starts at slot `hash % m` and moves to the next slot (wrapping around) until it finds an empty slot. Return the list of slots chosen for the keys. Assume the table never fills.\n\nExample: `probe_slots({'m': 8, 'hashes': [3, 3, 4]})` → `[3, 4, 5]`",
+      "starter_code": "def probe_slots(spec):\n    \"\"\"Simulate a hash table with linear probing. `spec` has `m` (the number of slots) and `hashes` (one ha\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Three keys",
+          "input": "{'m': 8, 'hashes': [3, 3, 4]}",
+          "expected_output": "[3, 4, 5]",
+          "visibility": "visible"
+        },
+        {
+          "name": "No collisions",
+          "input": "{'m': 5, 'hashes': [0, 1, 2]}",
+          "expected_output": "[0, 1, 2]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Wraps around",
+          "input": "{'m': 4, 'hashes': [3, 3, 3]}",
+          "expected_output": "[3, 0, 1]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Hash larger than m",
+          "input": "{'m': 4, 'hashes': [10, 6]}",
+          "expected_output": "[2, 3]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Empty",
+          "input": "{'m': 3, 'hashes': []}",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "hash-tables"
+      ],
+      "cognitive_level": "analysis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L06",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L06"
+      ],
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A046"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Lists cannot be dict keys or set members, but tuples of immutable items can. Write `count_distinct_rows(rows)` where `rows` is a list of lists of numbers. Return how many different rows there are (same values in the same order are the same row).\n\nExample: `count_distinct_rows([[1, 2], [3], [1, 2]])` → `2`",
+      "starter_code": "def count_distinct_rows(rows):\n    \"\"\"Lists cannot be dict keys or set members, but tuples of immutable items can. Write `count_distinct_r\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "One duplicate",
+          "input": "[[1, 2], [3], [1, 2]]",
+          "expected_output": "2",
+          "visibility": "visible"
+        },
+        {
+          "name": "All distinct",
+          "input": "[[1], [2], [3]]",
+          "expected_output": "3",
+          "visibility": "visible"
+        },
+        {
+          "name": "Order matters",
+          "input": "[[1, 2], [2, 1]]",
+          "expected_output": "2",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Empty rows",
+          "input": "[[], [], [0]]",
+          "expected_output": "2",
+          "visibility": "hidden"
+        },
+        {
+          "name": "No rows",
+          "input": "[]",
+          "expected_output": "0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "hashability"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L07",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L07"
+      ],
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A053"
+    }
+  ]
+}

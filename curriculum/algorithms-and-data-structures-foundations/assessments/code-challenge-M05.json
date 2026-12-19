@@ -1,0 +1,170 @@
+{
+  "id": "code-challenge-M05",
+  "type": "module",
+  "module": "M05",
+  "title": "Coding Challenge: Sorting, Searching and Recursion",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `lower_bound(spec)` where `spec` has `a` (a sorted list) and `x`. Without using the `bisect` module, return the index where `x` could be inserted to keep the list sorted, before any equal entries (this is what `bisect_left` returns). Compute the midpoint as `lo + (hi - lo) // 2`.\n\nExample: `lower_bound({'a': [1, 2, 4, 4, 7], 'x': 4})` → `2`",
+      "starter_code": "def lower_bound(spec):\n    \"\"\"Write `lower_bound(spec)` where `spec` has `a` (a sorted list) and `x`. Without using the `bisect` m\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Duplicates",
+          "input": "{'a': [1, 2, 4, 4, 7], 'x': 4}",
+          "expected_output": "2",
+          "visibility": "visible"
+        },
+        {
+          "name": "Between items",
+          "input": "{'a': [1, 3, 5], 'x': 4}",
+          "expected_output": "2",
+          "visibility": "visible"
+        },
+        {
+          "name": "Smaller than all",
+          "input": "{'a': [2, 3], 'x': 1}",
+          "expected_output": "0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Larger than all",
+          "input": "{'a': [2, 3], 'x': 9}",
+          "expected_output": "2",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Empty list",
+          "input": "{'a': [], 'x': 1}",
+          "expected_output": "0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "binary-search"
+      ],
+      "cognitive_level": "analysis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L13",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L13"
+      ],
+      "outcome_ids": [
+        "O7"
+      ],
+      "atom": "A102"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `sort_by_age_then_name(records)` where `records` is a list of `(name, age)` tuples. Return a new list ordered by age ascending, with ties ordered by name ascending. Do it with two stable sorts: sort by the secondary key first, then by the primary key.\n\nExample: `sort_by_age_then_name([('cy', 30), ('bob', 25), ('ann', 30)])` → `[('bob', 25), ('ann', 30), ('cy', 30)]`",
+      "starter_code": "def sort_by_age_then_name(records):\n    \"\"\"Write `sort_by_age_then_name(records)` where `records` is a list of `(name, age)` tuples. Return a n\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Tie on age",
+          "input": "[('cy', 30), ('bob', 25), ('ann', 30)]",
+          "expected_output": "[('bob', 25), ('ann', 30), ('cy', 30)]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Already ordered",
+          "input": "[('a', 1), ('b', 2)]",
+          "expected_output": "[('a', 1), ('b', 2)]",
+          "visibility": "visible"
+        },
+        {
+          "name": "All same age",
+          "input": "[('z', 5), ('m', 5), ('a', 5)]",
+          "expected_output": "[('a', 5), ('m', 5), ('z', 5)]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Empty",
+          "input": "[]",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Same name different age",
+          "input": "[('x', 9), ('x', 3)]",
+          "expected_output": "[('x', 3), ('x', 9)]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "comparison-sorting"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L11",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L11"
+      ],
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A084"
+    },
+    {
+      "id": "CC03",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `sum_nested(nested)` that returns the sum of all integers in an arbitrarily nested list of lists of integers. Use a loop with an explicit stack, not recursion, so that a list nested 3,000 levels deep does not raise `RecursionError`.\n\nExample: `sum_nested([1, [2, [3, [4]]]])` → `10`",
+      "starter_code": "def sum_nested(nested):\n    \"\"\"Write `sum_nested(nested)` that returns the sum of all integers in an arbitrarily nested list of lis\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Nested sum",
+          "input": "[1, [2, [3, [4]]]]",
+          "expected_output": "10",
+          "visibility": "visible"
+        },
+        {
+          "name": "Flat list",
+          "input": "[5, 6, 7]",
+          "expected_output": "18",
+          "visibility": "visible"
+        },
+        {
+          "name": "Empty lists",
+          "input": "[[], [[]], []]",
+          "expected_output": "0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Negative numbers",
+          "input": "[-1, [-2, [3]]]",
+          "expected_output": "0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Depth 3000",
+          "input": "__import__('functools').reduce(lambda acc, i: [i, acc], range(3000), [])",
+          "expected_output": "4498500",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "recursion-depth"
+      ],
+      "cognitive_level": "analysis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L14",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L14"
+      ],
+      "outcome_ids": [
+        "O7"
+      ],
+      "atom": "A108"
+    }
+  ]
+}

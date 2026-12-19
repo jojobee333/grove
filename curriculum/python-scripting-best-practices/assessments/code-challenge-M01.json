@@ -2,127 +2,103 @@
   "id": "code-challenge-M01",
   "type": "module",
   "module": "M01",
-  "title": "Coding Challenge: Python Quality Toolchain",
+  "title": "Coding Challenge: Structure of a Script",
   "challenges": [
     {
       "id": "CC01",
       "type": "code-challenge",
       "language": "python",
-      "prompt": "Write a function `validate_tool_config(config)` that validates a pyproject.toml tool configuration section.\n\n## Function Behavior\n\nReceives a dictionary representing tool configurations and returns True if it contains all three required quality tools, False otherwise.\n\n## Configuration Format\n\nThe config dict has keys like:\n- `'tool.ruff'`\n- `'tool.mypy'`\n- `'tool.pytest.ini_options'`\n\n## Validation Requirement\n\nAll three quality tools must be present in the config.",
-      "starter_code": "def validate_tool_config(config):\n    \"\"\"\n    Check if config dict contains all three required quality tools.\n    Args:\n        config: dict with keys like 'tool.ruff', 'tool.mypy', 'tool.pytest.ini_options'\n    Returns:\n        bool: True if all three tools present, False otherwise\n    \"\"\"\n    pass\n",
+      "prompt": "Write `module_role(name)` that takes the value of `__name__` and returns `\"script\"` when the file is being run directly (the name is `\"__main__\"`), otherwise `\"import\"`.\n\nExample: `module_role(\"__main__\")` -> `script`",
+      "starter_code": "def module_role(name):\n    \"\"\"Return \"script\" or \"import\".\"\"\"\n    pass\n",
       "test_cases": [
         {
-          "name": "All three tools present",
-          "input": "{'tool.ruff': {}, 'tool.mypy': {}, 'tool.pytest.ini_options': {}}",
-          "expected_output": "True",
+          "name": "Direct run",
+          "input": "'__main__'",
+          "expected_output": "script",
           "visibility": "visible"
         },
         {
-          "name": "Missing pytest",
-          "input": "{'tool.ruff': {}, 'tool.mypy': {}}",
-          "expected_output": "False",
+          "name": "Imported",
+          "input": "'tools.report'",
+          "expected_output": "import",
           "visibility": "visible"
         },
         {
-          "name": "Empty config",
-          "input": "{}",
-          "expected_output": "False",
+          "name": "Empty name",
+          "input": "''",
+          "expected_output": "import",
           "visibility": "hidden"
         },
         {
-          "name": "Only one tool",
-          "input": "{'tool.ruff': {}}",
-          "expected_output": "False",
+          "name": "Similar name",
+          "input": "'__main__.py'",
+          "expected_output": "import",
           "visibility": "hidden"
         }
       ],
-      "concepts": ["quality-toolchain", "ruff", "mypy", "pytest"],
+      "concepts": [
+        "entry-point-main-guard"
+      ],
       "cognitive_level": "application",
-      "weight": 1.0,
+      "weight": 1,
       "difficulty": 2,
       "lesson_ref": "L01",
       "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L01"]
+      "remediation_lesson_ids": [
+        "L01"
+      ],
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A001"
     },
     {
       "id": "CC02",
       "type": "code-challenge",
       "language": "python",
-      "prompt": "Write a function `count_mypy_violations(annotations)` that analyzes function signatures and counts those that would fail `mypy --strict`.\n\n## Mypy Strict Requirement\n\nA function fails `mypy --strict` if it lacks a return type annotation.\n\n## Detection Marker\n\nA return type annotation is marked by ` -> ` in the signature.\n\n## Examples\n\n- `'def foo():'` fails (no return type)\n- `'def foo() -> int:'` passes (has return type)\n- `'def bar() -> str:'` passes\n\n## Return Value\n\nReturn the count of signatures missing ` -> `",
-      "starter_code": "def count_mypy_violations(annotations):\n    \"\"\"\n    Count how many function signatures lack return type annotations.\n    Args:\n        annotations: list of function signature strings\n    Returns:\n        int: number of signatures missing ' -> '\n    \"\"\"\n    pass\n",
+      "prompt": "Python searches directories in order, so the first match wins. `search` is a tuple `(name, entries)` where `entries` is a list of `(directory, modules)` pairs in search order. Return the first directory whose modules include `name`, or `\"none\"`. This models how a flat-layout package in the working directory shadows an installed copy.\n\nExample: `first_on_path((\"pkg\", [(\"cwd\", [\"pkg\"]), (\"site\", [\"pkg\"])]))` -> `cwd`",
+      "starter_code": "def first_on_path(search):\n    \"\"\"Return the first directory providing the module.\"\"\"\n    pass\n",
       "test_cases": [
         {
-          "name": "Two violations",
-          "input": "['def foo():', 'def bar() -> int:', 'def baz():']",
-          "expected_output": "2",
+          "name": "Cwd shadows",
+          "input": "('pkg', [('cwd', ['pkg']), ('site', ['pkg'])])",
+          "expected_output": "cwd",
           "visibility": "visible"
         },
         {
-          "name": "All annotated",
-          "input": "['def foo() -> str:', 'def bar() -> int:']",
-          "expected_output": "0",
+          "name": "Installed only",
+          "input": "('pkg', [('src', []), ('site', ['pkg'])])",
+          "expected_output": "site",
           "visibility": "visible"
         },
         {
-          "name": "All missing",
-          "input": "['def foo():', 'def bar():', 'def baz():']",
-          "expected_output": "3",
+          "name": "Missing",
+          "input": "('x', [('cwd', ['pkg'])])",
+          "expected_output": "none",
           "visibility": "hidden"
         },
         {
-          "name": "Empty list",
-          "input": "[]",
-          "expected_output": "0",
+          "name": "Later match",
+          "input": "('b', [('cwd', ['a']), ('site', ['a', 'b'])])",
+          "expected_output": "site",
           "visibility": "hidden"
         }
       ],
-      "concepts": ["mypy", "type-annotations"],
-      "cognitive_level": "application",
-      "weight": 1.0,
-      "difficulty": 2,
-      "lesson_ref": "L01",
-      "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L01", "L05"]
-    },
-    {
-      "id": "CC03",
-      "type": "code-challenge",
-      "language": "python",
-      "prompt": "Write a function `select_modern_union_syntax(type_str)` that identifies if a type annotation uses modern Python 3.10+ syntax.\n\n## Modern Syntax\n\nPython 3.10+ uses the `|` operator for union types:\n- `'str | None'` is modern\n\n## Legacy Syntax (deprecated)\n\nOlder Python versions use `Optional` and `Union`:\n- `'Optional[str]'` is legacy\n- `'Union[str, int]'` is legacy\n\n## Return Value\n\nReturn `True` if the annotation uses modern `|` syntax, `False` if it uses `Optional` or `Union`.",
-      "starter_code": "def select_modern_union_syntax(type_str):\n    \"\"\"\n    Check if type annotation uses modern union syntax.\n    Args:\n        type_str: string representing a type annotation\n    Returns:\n        bool: True if uses |, False if uses Optional or Union\n    \"\"\"\n    pass\n",
-      "test_cases": [
-        {
-          "name": "Modern syntax with |",
-          "input": "'str | None'",
-          "expected_output": "True",
-          "visibility": "visible"
-        },
-        {
-          "name": "Old Optional syntax",
-          "input": "'Optional[str]'",
-          "expected_output": "False",
-          "visibility": "visible"
-        },
-        {
-          "name": "Old Union syntax",
-          "input": "'Union[str, int]'",
-          "expected_output": "False",
-          "visibility": "hidden"
-        },
-        {
-          "name": "Modern multi-union",
-          "input": "'str | int | None'",
-          "expected_output": "True",
-          "visibility": "hidden"
-        }
+      "concepts": [
+        "project-layout"
       ],
-      "concepts": ["ruff", "modern-type-syntax"],
-      "cognitive_level": "application",
-      "weight": 1.0,
-      "difficulty": 2,
-      "lesson_ref": "L01",
+      "cognitive_level": "synthesis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L02",
       "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L01", "L06"]
+      "remediation_lesson_ids": [
+        "L02"
+      ],
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A006"
     }
   ]
 }

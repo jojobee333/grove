@@ -1,0 +1,240 @@
+{
+  "id": "quiz-M07",
+  "type": "module",
+  "module": "M07",
+  "title": "Module 07 Quiz: Failure and Observability",
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "M07-Q1",
+      "type": "mcq",
+      "question": "Five layers each make three tries. How much load reaches the database?",
+      "options": {
+        "A": "15 times",
+        "B": "3 times",
+        "C": "125 times",
+        "D": "243 times a single request"
+      },
+      "correct": "D",
+      "explanation": "3 to the fifth is 243.",
+      "lesson_ref": "L16",
+      "claim_ref": "C14",
+      "difficulty": "application",
+      "concepts": [
+        "timeouts-and-retries"
+      ],
+      "bloom": "apply",
+      "atom": "A162",
+      "distractor_rationales": {
+        "A": "That adds instead of multiplying.",
+        "B": "Only the first layer retries.",
+        "C": "Wrong exponent base."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q2",
+      "type": "mcq",
+      "question": "What is jitter?",
+      "options": {
+        "A": "A random delay that spreads retries so clients do not retry in lockstep",
+        "B": "A cap on retries",
+        "C": "A circuit breaker state",
+        "D": "A latency percentile"
+      },
+      "correct": "A",
+      "explanation": "Jitter avoids synchronized bursts.",
+      "lesson_ref": "L16",
+      "claim_ref": "C14",
+      "difficulty": "recall",
+      "concepts": [
+        "timeouts-and-retries"
+      ],
+      "bloom": "remember",
+      "atom": "A160",
+      "distractor_rationales": {
+        "B": "A cap is separate.",
+        "C": "Not a state.",
+        "D": "Not a percentile."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q3",
+      "type": "mcq",
+      "question": "To choose a timeout for a 0.1 percent false-timeout rate you use which latency percentile?",
+      "options": {
+        "A": "p50",
+        "B": "p99.9",
+        "C": "p99",
+        "D": "The maximum observed"
+      },
+      "correct": "B",
+      "explanation": "Match the percentile to the accepted rate.",
+      "lesson_ref": "L16",
+      "claim_ref": "C14",
+      "difficulty": "application",
+      "concepts": [
+        "timeouts-and-retries"
+      ],
+      "bloom": "apply",
+      "atom": "A164",
+      "distractor_rationales": {
+        "A": "Would time out half the calls.",
+        "C": "A 1 percent false-timeout rate.",
+        "D": "Not a rule for a stated rate."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q4",
+      "type": "mcq",
+      "question": "What does an open circuit breaker do after its reset timeout?",
+      "options": {
+        "A": "Closes at once",
+        "B": "Stays open forever",
+        "C": "Allows one trial call in the half-open state",
+        "D": "Retries every request"
+      },
+      "correct": "C",
+      "explanation": "Success closes it; failure opens it again.",
+      "lesson_ref": "L16",
+      "claim_ref": "C14",
+      "difficulty": "comprehension",
+      "concepts": [
+        "circuit-breakers"
+      ],
+      "bloom": "understand",
+      "atom": "A169",
+      "distractor_rationales": {
+        "A": "It tests first.",
+        "B": "It re-tests.",
+        "D": "Only one trial call."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q5",
+      "type": "mcq",
+      "question": "Why avoid paging humans for minor oddities?",
+      "options": {
+        "A": "Pages are cheap",
+        "B": "Tickets cannot be created",
+        "C": "Alerts are illegal",
+        "D": "Frequent pages teach people to ignore real ones"
+      },
+      "correct": "D",
+      "explanation": "Reserve pages for urgent issues.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "comprehension",
+      "concepts": [
+        "monitoring-and-alerting"
+      ],
+      "bloom": "understand",
+      "atom": "A176",
+      "distractor_rationales": {
+        "A": "They are expensive.",
+        "B": "They can.",
+        "C": "Nonsense."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q6",
+      "type": "mcq",
+      "question": "A good SLI measures from whose perspective?",
+      "options": {
+        "A": "The user's",
+        "B": "The database's",
+        "C": "The network vendor's",
+        "D": "The deployment tool's"
+      },
+      "correct": "A",
+      "explanation": "An SLO attaches SLIs to business value.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "recall",
+      "concepts": [
+        "observability-sli-and-slo"
+      ],
+      "bloom": "remember",
+      "atom": "A183",
+      "distractor_rationales": {
+        "B": "Internal views can miss user pain.",
+        "C": "Not the user.",
+        "D": "Not the user."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-S1",
+      "type": "short_answer",
+      "question": "Describe the three states of a circuit breaker.",
+      "lesson_ref": "L16",
+      "claim_ref": "C14",
+      "difficulty": "application",
+      "concepts": [
+        "circuit-breakers"
+      ],
+      "bloom": "apply",
+      "atom": "A167",
+      "outcome_ids": [
+        "O7"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Closed lets calls through",
+          "Open rejects calls",
+          "Half-open allows a trial call"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism"
+        ],
+        "full_credit": "Names and describes all three.",
+        "partial_credit": "Two of the three points."
+      }
+    },
+    {
+      "id": "M07-S2",
+      "type": "short_answer",
+      "question": "Distinguish monitoring from observability.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "observability-sli-and-slo"
+      ],
+      "bloom": "apply",
+      "atom": "A179",
+      "outcome_ids": [
+        "O7"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Monitoring answers known questions",
+          "Observability handles novel unknown unknowns",
+          "Observability answers why something happens"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism"
+        ],
+        "full_credit": "States the contrast with unknown unknowns.",
+        "partial_credit": "Two of the three points."
+      }
+    }
+  ]
+}

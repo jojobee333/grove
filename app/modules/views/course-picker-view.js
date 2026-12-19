@@ -70,7 +70,33 @@ export function prerequisitesHTML(unmet) {
   return `<ul class="course-prereqs" aria-label="Prerequisites">${items}</ul>`;
 }
 
-export function courseCardHTML(course, pct = 0, unmet = []) {
+export function scopeHTML(course, all = []) {
+  const s = course.scope;
+  if (!s) return '';
+  const titleOf = slug => all.find(c => c.slug === slug)?.title ?? slug;
+  const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+  const covers = (s.covers ?? []).map(escapeHtml);
+  const not = (s.does_not_cover ?? []).map(n => n.covered_in
+    ? `${escapeHtml(n.topic)} <span class="scope-ref">→ <a href="?course=${encodeURIComponent(n.covered_in)}">${escapeHtml(titleOf(n.covered_in))}</a></span>`
+    : `${escapeHtml(n.topic)} <span class="scope-ref scope-gap">(not covered in any course yet)</span>`);
+  const assumes = (s.assumes ?? []).map(escapeHtml);
+  const level = s.level ? String(s.level).charAt(0).toUpperCase() + String(s.level).slice(1) : '';
+  const summary = [level, s.estimated_hours ? `~${num(s.estimated_hours)} h` : ''].filter(Boolean).join(' · ');
+  const next = s.after?.next
+    ? ` Next: <a href="?course=${encodeURIComponent(s.after.next)}">${escapeHtml(titleOf(s.after.next))}</a>.`
+    : '';
+  return `<details class="course-scope">
+    <summary>What's covered and what's not${summary ? ` <span class="scope-meta">${escapeHtml(summary)}</span>` : ''}</summary>
+    <div class="scope-body">
+      ${covers.length ? `<h3>Covers</h3>${list(covers)}` : ''}
+      ${not.length ? `<h3>Does not cover</h3>${list(not)}` : ''}
+      ${assumes.length ? `<h3>Assumes</h3>${list(assumes)}` : ''}
+      ${s.after?.outcome ? `<h3>Afterwards</h3><p>${escapeHtml(s.after.outcome)}${next}</p>` : ''}
+    </div>
+  </details>`;
+}
+
+export function courseCardHTML(course, pct = 0, unmet = [], all = []) {
   const title = escapeHtml(course.title ?? course.slug);
   const desc = escapeHtml(course.description ?? '');
   const progress = pct > 0
@@ -91,6 +117,7 @@ export function courseCardHTML(course, pct = 0, unmet = []) {
         ${progress}
         <span class="course-open" aria-hidden="true">${pct > 0 ? 'Continue' : 'Open'} →</span>
       </a>
+      ${scopeHTML(course, all)}
     </li>`;
 }
 
@@ -195,7 +222,7 @@ export function categoryChipsHTML(courses, active = '') {
 
 /** Course cards grouped under category headings (a flat list when a single category is selected). */
 export function courseGridHTML(courses, storage, grouped = true, all = courses) {
-  const cards = list => orderCourses(list).map(c => courseCardHTML(c, readProgressPct(c, storage), unmetPrerequisites(c, all, storage))).join('');
+  const cards = list => orderCourses(list).map(c => courseCardHTML(c, readProgressPct(c, storage), unmetPrerequisites(c, all, storage), all)).join('');
   if (!grouped) return `<ul class="course-grid" role="list">${cards(courses)}</ul>`;
   return categoryCounts(courses).map(({ name }, i) => {
     const list = courses.filter(c => categoryOf(c) === name);

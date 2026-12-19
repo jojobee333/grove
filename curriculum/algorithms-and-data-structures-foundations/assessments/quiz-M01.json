@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-19",
+  "id": "quiz-M01",
+  "module": "M01",
+  "passing_score": 70,
+  "title": "Module Quiz: Measuring Cost",
+  "type": "module",
+  "questions": [
+    {
+      "id": "M01-Q1",
+      "type": "mcq",
+      "question": "A teammate says an O(2n) loop is slower than an O(n) loop in Big-O terms. What is the right response?",
+      "options": {
+        "A": "O(2n) is O(n^2) because it has two factors",
+        "B": "Both are O(n), because constant factors are omitted",
+        "C": "Big-O ignores the 2 only for n below 100",
+        "D": "O(n) is always slower because it has no constant"
+      },
+      "correct": "B",
+      "explanation": "Big-O omits constant factors, so O(2n) and O(n) are the same class.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "comprehension",
+      "concepts": [
+        "big-o-cost-model"
+      ],
+      "bloom": "understand",
+      "atom": "A007",
+      "distractor_rationales": {
+        "A": "Doubling n does not square the cost.",
+        "C": "Big-O drops constants for every n.",
+        "D": "The missing constant does not make a bound slower."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q2",
+      "type": "mcq",
+      "question": "A routine costs 9 log n + 5 (log n)^4 + 3 n^2 + 2 n^3 steps. What is its Big-O?",
+      "options": {
+        "A": "O(n^3)",
+        "B": "O(log n)",
+        "C": "O(n^2)",
+        "D": "O(9 + 5 + 3 + 2)"
+      },
+      "correct": "A",
+      "explanation": "The fastest-growing term, 2 n^3, sets the order.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "big-o-cost-model"
+      ],
+      "bloom": "apply",
+      "atom": "A002",
+      "distractor_rationales": {
+        "B": "That is the smallest term, not the fastest-growing one.",
+        "C": "n^3 grows faster than n^2.",
+        "D": "Coefficients are constants and are dropped; the growth term decides."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q3",
+      "type": "mcq",
+      "question": "What does a cost model do when comparing two algorithms?",
+      "options": {
+        "A": "Measures wall-clock seconds on one laptop",
+        "B": "Counts every line of source code",
+        "C": "Fixes the input to one example",
+        "D": "Names the basic operation to count so both are measured the same way"
+      },
+      "correct": "D",
+      "explanation": "A cost model names the operation to count, such as array accesses.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "recall",
+      "concepts": [
+        "big-o-cost-model"
+      ],
+      "bloom": "remember",
+      "atom": "A004",
+      "distractor_rationales": {
+        "A": "Seconds depend on the machine and are not a model.",
+        "B": "Source length is not the work done.",
+        "C": "A model counts operations across input sizes."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q4",
+      "type": "mcq",
+      "question": "What does amortized cost express?",
+      "options": {
+        "A": "The average over random inputs",
+        "B": "The best case of a single operation",
+        "C": "The cost of a rare expensive operation spread over the cheap operations around it",
+        "D": "The cost of the cheapest operation in the sequence"
+      },
+      "correct": "C",
+      "explanation": "Amortized cost spreads an occasional expensive step over many cheap ones.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "amortized-analysis"
+      ],
+      "bloom": "understand",
+      "atom": "A009",
+      "distractor_rationales": {
+        "A": "Amortized bounds need no assumption about the input.",
+        "B": "Best case ignores the expensive operations entirely.",
+        "D": "It covers the total of the whole sequence."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q5",
+      "type": "mcq",
+      "question": "A resizing array starts at capacity 1 and doubles when full. How many items are copied during resizes while pushing 8 items?",
+      "options": {
+        "A": "8",
+        "B": "7",
+        "C": "15",
+        "D": "4"
+      },
+      "correct": "B",
+      "explanation": "Resizes at sizes 1, 2 and 4 copy 1 + 2 + 4 = 7 items.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "amortized-analysis"
+      ],
+      "bloom": "apply",
+      "atom": "A013",
+      "distractor_rationales": {
+        "A": "8 is the number of writes, not the copies.",
+        "C": "15 is copies plus writes.",
+        "D": "Resizes copy at sizes 1, 2 and 4."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-S1",
+      "type": "short_answer",
+      "question": "An API promises amortized O(1) append. Explain why that does not guarantee every call finishes quickly, and when it matters.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "amortized-analysis"
+      ],
+      "bloom": "analyze",
+      "atom": "A015",
+      "outcome_ids": [
+        "O1"
+      ],
+      "answer_key": {
+        "required_points": [
+          "One call can still copy the whole array and cost O(n)",
+          "Amortization bounds the total over a sequence, not each call",
+          "It matters for latency-sensitive code with per-call deadlines"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "The three points: spike cost, total-versus-single, and latency sensitivity.",
+        "partial_credit": "At least half of the required points."
+      }
+    }
+  ]
+}

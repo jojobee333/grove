@@ -1,52 +1,27 @@
 {
-  "id": "modcheck-M03",
   "module": "M03",
-  "title": "Module Check: Type Annotations and Documentation",
-  "generated": "2026-04-14",
+  "title": "Module check: The Command-Line Interface",
   "questions": [
     {
-      "id": "MC01",
-      "type": "open",
-      "question": "Name the three required sections of a Google-style docstring for a function.",
-      "answer": "Args (parameter names, types, descriptions), Returns (type and meaning of the return value), Raises (exception types and the conditions that trigger them). The one-line summary above these sections is also required."
+      "id": "MC03-1",
+      "q": "Why use a virtual environment?",
+      "a": "To isolate project dependencies from other projects and the system.",
+      "atom": "A012",
+      "lesson_ref": "L05"
     },
     {
-      "id": "MC02",
-      "type": "open",
-      "question": "What is the `str | None` syntax, and what does it replace?",
-      "answer": "`str | None` is the PEP 604 (Python 3.10+) union type syntax. It replaces `Optional[str]` from typing, which itself is shorthand for `Union[str, None]`. The new syntax is cleaner and works directly in annotations and isinstance() checks."
+      "id": "MC03-2",
+      "q": "Which pyproject.toml table should always be present?",
+      "a": "[build-system].",
+      "atom": "A024",
+      "lesson_ref": "L05"
     },
     {
-      "id": "MC03",
-      "type": "open",
-      "question": "What is structural typing in Python and how does `Protocol` enable it?",
-      "answer": "Structural typing means a type is compatible if it has the required methods/attributes — regardless of inheritance. `Protocol` (PEP 544) lets you define an interface by its shape. Any class that implements the required methods satisfies the Protocol without inheriting it. This enables duck-typed code to be statically type-checked."
-    },
-    {
-      "id": "MC04",
-      "type": "mcq",
-      "question": "When is `from __future__ import annotations` useful?",
-      "options": {
-        "A": "It enables runtime type checking without mypy",
-        "B": "It allows forward references in annotations without string quoting",
-        "C": "It backports Python 3.10 union syntax to Python 3.8+",
-        "D": "It makes all annotations evaluate lazily at import time"
-      },
-      "correct": "B",
-      "explanation": "`from __future__ import annotations` (PEP 563) makes all annotations lazy strings — enabling forward references (class referencing itself) and union syntax like `X | Y` in Python 3.8/3.9 without runtime errors. It does not add runtime type checking; mypy does that statically."
-    },
-    {
-      "id": "MC05",
-      "type": "mcq",
-      "question": "What is the key distinction between PEP 484 type hints and Google Style docstrings for argument documentation?",
-      "options": {
-        "A": "PEP 484 annotations are checked by mypy; Google Style docstrings are for human readers and tools like Sphinx",
-        "B": "Google Style docstrings support generic types; PEP 484 does not",
-        "C": "PEP 484 requires runtime imports; Google Style is import-free",
-        "D": "Google Style is preferred for public APIs; PEP 484 for internal code"
-      },
-      "correct": "A",
-      "explanation": "PEP 484 annotations live in the source code signature and are statically verified by mypy/pyright. Google Style docstrings are prose documentation parsed by tools like Sphinx — useful for generated docs but not type-checked. Modern Python projects use both: annotations for type safety, docstrings for narrative explanation."
+      "id": "MC03-3",
+      "q": "What does uv init --script create?",
+      "a": "A script carrying an inline metadata block.",
+      "atom": "A038",
+      "lesson_ref": "L05"
     }
   ]
 }

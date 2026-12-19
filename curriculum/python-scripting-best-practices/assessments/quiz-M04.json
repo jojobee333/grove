@@ -2,201 +2,239 @@
   "id": "quiz-M04",
   "type": "module",
   "module": "M04",
-  "title": "Resource Management and Configuration — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: Configuration, Secrets and Logging",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M04-Q1",
       "type": "mcq",
+      "question": "What counts as configuration?",
+      "options": {
+        "A": "Every constant in the program",
+        "B": "Only passwords",
+        "C": "Only command-line flags",
+        "D": "Everything likely to vary between deploys"
+      },
+      "correct": "D",
+      "explanation": "Config is what differs between deploys.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
       "difficulty": "recall",
-      "lesson_ref": "L07",
-      "claim_ref": "C7",
-      "question": "What is the recommended replacement for os.path in modern Python?",
-      "options": {
-        "A": "shutil",
-        "B": "pathlib.Path",
-        "C": "glob",
-        "D": "os.walk"
+      "concepts": [
+        "configuration-layers"
+      ],
+      "bloom": "remember",
+      "atom": "A075",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on configuration layers (A075).",
+        "B": "Not correct: this contradicts the lesson on configuration layers (A075).",
+        "C": "Not correct: this contradicts the lesson on configuration layers (A075)."
       },
-      "correct": "B",
-      "explanation": "pathlib.Path is the object-oriented Path API that replaces os.path entirely. Available since Python 3.4+, documented as the baseline for all new Python code. Provides cross-platform path logic and rich method API. (Traced to C7 and L07)"
+      "outcome_ids": [
+        "O4"
+      ]
     },
     {
-      "id": "Q02",
+      "id": "M04-Q2",
       "type": "mcq",
+      "question": "Which home for config does twelve-factor guidance prefer?",
+      "options": {
+        "A": "Constants in code",
+        "B": "Named environment files in git",
+        "C": "Environment variables",
+        "D": "Hard-coded dictionaries"
+      },
+      "correct": "C",
+      "explanation": "Env vars are independent controls.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
       "difficulty": "recall",
-      "lesson_ref": "L07",
-      "claim_ref": "C8",
-      "question": "Why are context managers (with statements) mandatory for all resources?",
-      "options": {
-        "A": "They are faster",
-        "B": "They guarantee __exit__ runs even when exceptions occur, ensuring resource cleanup",
-        "C": "They are required by Python syntax",
-        "D": "They reduce memory usage"
+      "concepts": [
+        "configuration-layers"
+      ],
+      "bloom": "remember",
+      "atom": "A079",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on configuration layers (A079).",
+        "B": "Not correct: this contradicts the lesson on configuration layers (A079).",
+        "D": "Not correct: this contradicts the lesson on configuration layers (A079)."
       },
-      "correct": "B",
-      "explanation": "The with statement guarantees __exit__ runs even when exceptions occur. Without it, resource cleanup (f.close(), cleanup, etc.) may not execute if an exception is raised. Mandated by PEP 8 and Google Style Guide. (Traced to C8 and L07)"
+      "outcome_ids": [
+        "O4"
+      ]
     },
     {
-      "id": "Q03",
+      "id": "M04-Q3",
       "type": "mcq",
+      "question": "How must a file be opened for `tomllib.load`?",
+      "options": {
+        "A": "In text mode with newline=\"\"",
+        "B": "In binary mode",
+        "C": "In append mode",
+        "D": "With shell=True"
+      },
+      "correct": "B",
+      "explanation": "tomllib.load requires a binary file object.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
       "difficulty": "recall",
+      "concepts": [
+        "configuration-layers"
+      ],
+      "bloom": "remember",
+      "atom": "A081",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on configuration layers (A081).",
+        "C": "Not correct: this contradicts the lesson on configuration layers (A081).",
+        "D": "Not correct: this contradicts the lesson on configuration layers (A081)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q4",
+      "type": "mcq",
+      "question": "Why is sharing one secret across many services risky?",
+      "options": {
+        "A": "It is hard to find where a leak began",
+        "B": "It slows the network",
+        "C": "It breaks TOML parsing",
+        "D": "It disables logging"
+      },
+      "correct": "A",
+      "explanation": "Shared secrets hide the leak source.",
       "lesson_ref": "L07",
-      "claim_ref": "C8",
-      "question": "Why is tempfile.mktemp() deprecated?",
-      "options": {
-        "A": "It is too slow",
-        "B": "It has a security race condition (TOCTOU) — another process could create a file at that path before you do",
-        "C": "It does not work on Windows",
-        "D": "It requires admin privileges"
-      },
-      "correct": "B",
-      "explanation": "tempfile.mktemp() has a TOCTOU (time-of-check-to-time-of-use) vulnerability: between generating the name and creating the file, another process could create a file at that path. Use TemporaryDirectory or NamedTemporaryFile context managers instead. (Traced to C8 and L07)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C7",
-      "question": "What are three fundamental problems with os.path that pathlib solves?",
-      "options": {
-        "A": "Speed, memory, compatibility",
-        "B": "No cross-platform path logic, no object model, silently accepts wrong types",
-        "C": "Syntax errors, runtime errors, type errors",
-        "D": "Size, complexity, documentation"
-      },
-      "correct": "B",
-      "explanation": "os.path problems: (1) No cross-platform logic (manual separator handling), (2) No object model (collection of functions, not methods), (3) Silently accepts wrong types inconsistently. pathlib solves all three. (Traced to C7 and L07)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C7",
-      "question": "How do you join paths with pathlib?",
-      "options": {
-        "A": "Path.join('dir', 'file')",
-        "B": "Path('dir') / 'file' using the / operator",
-        "C": "Path.concat('dir', 'file')",
-        "D": "Path('dir').append('file')"
-      },
-      "correct": "B",
-      "explanation": "pathlib uses the / operator for path joining: Path('dir') / 'file' produces the correct platform path automatically. More intuitive than os.path.join() and works cross-platform without manual separator handling. (Traced to C7 and L07)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L08",
-      "claim_ref": "C6",
-      "question": "What is the layered config priority recommended for Python scripts?",
-      "options": {
-        "A": "File > CLI > env > default",
-        "B": "CLI > env > file > default (most explicit wins)",
-        "C": "Default > file > env > CLI",
-        "D": "All sources have equal priority"
-      },
-      "correct": "B",
-      "explanation": "The layered config priority is: CLI arguments > environment variables > config file > defaults. Most explicit (CLI) wins. This allows runtime overrides without editing files. (Traced to C6 and L08)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L08",
-      "claim_ref": "C6",
-      "question": "Where should secrets (API keys, passwords) be stored?",
-      "options": {
-        "A": "In source code for convenience",
-        "B": "In environment variables or secure files, NEVER in source code",
-        "C": "In comments",
-        "D": "In README files"
-      },
-      "correct": "B",
-      "explanation": "Secrets must be in environment variables (os.environ.get()) or secure files, NEVER hardcoded in source. Source code goes into version control and is visible to all developers. Use env vars or secure config files for secrets. (Traced to C6 and L08)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C8",
-      "question": "What happens to a temporary directory created with tempfile.TemporaryDirectory() when the with block exits?",
-      "options": {
-        "A": "Nothing — you must delete it manually",
-        "B": "The directory and all contents are automatically deleted, even if an exception was raised",
-        "C": "Only empty directories are deleted",
-        "D": "It persists for the session"
-      },
-      "correct": "B",
-      "explanation": "TemporaryDirectory is a context manager that automatically deletes the directory and all contents when the with block exits, even if an exception was raised. This is why it is safer than mktemp() — guaranteed cleanup. (Traced to C8 and L07)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L07",
-      "claim_ref": "C7",
-      "question": "You need to read the text content of a file. What is the pathlib approach?",
-      "options": {
-        "A": "open(path, 'r').read()",
-        "B": "path.read_text(encoding='utf-8')",
-        "C": "with open(path) as f: return f.read()",
-        "D": "Path.load(path)"
-      },
-      "correct": "B",
-      "explanation": "pathlib.Path provides read_text(encoding='utf-8') for simple text reads — no open() needed. For more complex cases (large files, streaming), use context manager: with path.open() as f:. But for simple cases, read_text() is idiomatic. (Traced to C7 and L07)"
-    },
-    {
-      "id": "Q10",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L07",
-      "claim_ref": "C8",
-      "question": "You open a file, call process(f), and then f.close(). If process() raises an exception, what happens?",
-      "options": {
-        "A": "f.close() executes normally",
-        "B": "f.close() never executes — resource leak",
-        "C": "Python automatically closes f",
-        "D": "The exception is silently caught"
-      },
-      "correct": "B",
-      "explanation": "Without a context manager, if process() raises, f.close() never executes — resource leak. This is why context managers are mandatory: `with open(...) as f: process(f)` guarantees f is closed even if process() raises. (Traced to C8 and L07)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L08",
-      "claim_ref": "C6",
-      "question": "A script needs a database password. The developer hardcodes it: PASSWORD = 'secret123'. What is the correct approach?",
-      "options": {
-        "A": "Hardcoding is fine if the repo is private",
-        "B": "Use os.environ.get('DB_PASSWORD') to read from environment variables",
-        "C": "Store in a comment instead",
-        "D": "Encrypt the string in source"
-      },
-      "correct": "B",
-      "explanation": "Secrets must NEVER be hardcoded in source. Use os.environ.get('DB_PASSWORD') to read from environment variables. Source code goes into version control and is visible to all developers. Environment variables keep secrets out of source. (Traced to C6 and L08)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "claim_ref": "C9",
       "difficulty": "analysis",
-      "lesson_ref": "L07",
-      "claim_ref": "C8",
-      "question": "A script creates temporary files with mktemp(), runs a long computation, and then deletes the files. Another process occasionally gets 'file already exists' errors. What is the root cause and solution?",
-      "options": {
-        "A": "Network latency — no solution",
-        "B": "mktemp() has a TOCTOU race condition; use TemporaryDirectory context manager for guaranteed unique paths and automatic cleanup",
-        "C": "The other process is buggy",
-        "D": "Temporary files cannot be used in concurrent environments"
+      "concepts": [
+        "secrets-handling"
+      ],
+      "bloom": "analyze",
+      "atom": "A085",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on secrets handling (A085).",
+        "C": "Not correct: this contradicts the lesson on secrets handling (A085).",
+        "D": "Not correct: this contradicts the lesson on secrets handling (A085)."
       },
-      "correct": "B",
-      "explanation": "mktemp() race condition: between generating the name and creating the file, another process can create a file at that path. TemporaryDirectory or NamedTemporaryFile context managers create unique paths atomically and guarantee cleanup. (Traced to C8 and L07)"
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q5",
+      "type": "mcq",
+      "question": "A teammate commits an API key. What should you do?",
+      "options": {
+        "A": "Delete the commit and keep using it",
+        "B": "Rename the variable",
+        "C": "Do nothing",
+        "D": "Treat it as leaked and rotate it"
+      },
+      "correct": "D",
+      "explanation": "Once committed, assume exposure and rotate.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "secrets-handling"
+      ],
+      "bloom": "apply",
+      "atom": "A087",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on secrets handling (A087).",
+        "B": "Not correct: this contradicts the lesson on secrets handling (A087).",
+        "C": "Not correct: this contradicts the lesson on secrets handling (A087)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q6",
+      "type": "mcq",
+      "question": "What is the default logging threshold?",
+      "options": {
+        "A": "DEBUG",
+        "B": "INFO",
+        "C": "WARNING",
+        "D": "CRITICAL"
+      },
+      "correct": "C",
+      "explanation": "By default only WARNING and above show.",
+      "lesson_ref": "L08",
+      "claim_ref": "C10",
+      "difficulty": "recall",
+      "concepts": [
+        "logging"
+      ],
+      "bloom": "remember",
+      "atom": "A093",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on logging (A093).",
+        "B": "Not correct: this contradicts the lesson on logging (A093).",
+        "D": "Not correct: this contradicts the lesson on logging (A093)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-S1",
+      "type": "short_answer",
+      "question": "Explain how to separate configuration and secrets from code in a script.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "configuration-layers"
+      ],
+      "bloom": "apply",
+      "atom": "A076",
+      "answer_key": {
+        "required_points": [
+          "Per-deploy values come from files or environment variables",
+          "Secrets are never committed or logged",
+          "Non-varying defaults may stay in code"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-S2",
+      "type": "short_answer",
+      "question": "Explain how to log verbosely to a file while keeping the console quiet.",
+      "lesson_ref": "L08",
+      "claim_ref": "C10",
+      "difficulty": "application",
+      "concepts": [
+        "logging"
+      ],
+      "bloom": "apply",
+      "atom": "A095",
+      "answer_key": {
+        "required_points": [
+          "Use handlers with different levels",
+          "Logger emits at DEBUG",
+          "File handler DEBUG and console WARNING or ERROR"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O4"
+      ]
     }
   ]
 }

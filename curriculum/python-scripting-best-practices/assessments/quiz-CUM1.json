@@ -1,0 +1,245 @@
+{
+  "id": "quiz-CUM1",
+  "module": "CUM1",
+  "title": "Cumulative Review: Structure, Environments and the CLI",
+  "type": "cumulative",
+  "covers": [
+    "M01",
+    "M02",
+    "M03"
+  ],
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "CUM1-Q1",
+      "type": "mcq",
+      "question": "A script runs a network download at the top level. Another file imports it just to reuse one function. What happens?",
+      "options": {
+        "A": "Nothing, imports never execute code",
+        "B": "Only the function is loaded",
+        "C": "Python skips top-level statements",
+        "D": "The download runs on import"
+      },
+      "correct": "D",
+      "explanation": "Top-level code runs on import unless it is under the main guard.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "entry-point-main-guard"
+      ],
+      "bloom": "apply",
+      "atom": "A001",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on entry point main guard (A001).",
+        "B": "Not correct: this contradicts the lesson on entry point main guard (A001).",
+        "C": "Not correct: this contradicts the lesson on entry point main guard (A001)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "CUM1-Q2",
+      "type": "mcq",
+      "question": "Your tests pass locally but the installed package is broken. Which layout choice would have exposed this earlier?",
+      "options": {
+        "A": "A flat layout with more files",
+        "B": "A src layout that forces testing the installed package",
+        "C": "Putting everything in one module",
+        "D": "Removing the package name"
+      },
+      "correct": "B",
+      "explanation": "In a src layout the package is only importable after install.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "project-layout"
+      ],
+      "bloom": "analyze",
+      "atom": "A006",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on project layout (A006).",
+        "C": "Not correct: this contradicts the lesson on project layout (A006).",
+        "D": "Not correct: this contradicts the lesson on project layout (A006)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "CUM1-Q3",
+      "type": "mcq",
+      "question": "Why create one virtual environment per project?",
+      "options": {
+        "A": "It makes Python faster",
+        "B": "It is required to import pathlib",
+        "C": "Dependencies of different projects cannot conflict",
+        "D": "It encrypts packages"
+      },
+      "correct": "C",
+      "explanation": "Isolation prevents version conflicts between projects.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "virtual-environments"
+      ],
+      "bloom": "apply",
+      "atom": "A013",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on virtual environments (A013).",
+        "B": "Not correct: this contradicts the lesson on virtual environments (A013).",
+        "D": "Not correct: this contradicts the lesson on virtual environments (A013)."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "CUM1-Q4",
+      "type": "mcq",
+      "question": "pip refuses to install with an \"externally-managed-environment\" error. What is the best response?",
+      "options": {
+        "A": "Create a virtual environment and install there",
+        "B": "Delete the marker file immediately",
+        "C": "Use sudo pip install",
+        "D": "Reinstall the operating system"
+      },
+      "correct": "A",
+      "explanation": "A venv avoids touching the system Python.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "pep-668"
+      ],
+      "bloom": "apply",
+      "atom": "A021",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on pep 668 (A021).",
+        "C": "Not correct: this contradicts the lesson on pep 668 (A021).",
+        "D": "Not correct: this contradicts the lesson on pep 668 (A021)."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "CUM1-Q5",
+      "type": "mcq",
+      "question": "Which is the best way to give users the list of valid values for an option?",
+      "options": {
+        "A": "Use `choices=` so invalid values are rejected",
+        "B": "Check manually after parsing and print",
+        "C": "Document it only in the README",
+        "D": "Accept any string"
+      },
+      "correct": "A",
+      "explanation": "choices validates and shows in help.",
+      "lesson_ref": "L05",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "argparse-cli"
+      ],
+      "bloom": "apply",
+      "atom": "A049",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on argparse cli (A049).",
+        "C": "Not correct: this contradicts the lesson on argparse cli (A049).",
+        "D": "Not correct: this contradicts the lesson on argparse cli (A049)."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "CUM1-Q6",
+      "type": "mcq",
+      "question": "When do subcommands fit better than many flags?",
+      "options": {
+        "A": "When there is a single action",
+        "B": "When you want no help text",
+        "C": "Never",
+        "D": "When the tool performs distinct actions with different arguments"
+      },
+      "correct": "D",
+      "explanation": "Subcommands group distinct actions.",
+      "lesson_ref": "L05",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "argparse-cli"
+      ],
+      "bloom": "apply",
+      "atom": "A051",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on argparse cli (A051).",
+        "B": "Not correct: this contradicts the lesson on argparse cli (A051).",
+        "C": "Not correct: this contradicts the lesson on argparse cli (A051)."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "CUM1-S1",
+      "type": "short_answer",
+      "question": "Explain what the main guard does and why a reusable script needs it.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "entry-point-main-guard"
+      ],
+      "bloom": "apply",
+      "atom": "A001",
+      "answer_key": {
+        "required_points": [
+          "Code under the guard runs only when the file is executed directly",
+          "Importing the module does not run that code",
+          "This lets other files import functions safely"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "CUM1-S2",
+      "type": "short_answer",
+      "question": "Why does pip refuse to install into a system Python, and what should you do?",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "pep-668"
+      ],
+      "bloom": "apply",
+      "atom": "A020",
+      "answer_key": {
+        "required_points": [
+          "The system Python is marked externally managed",
+          "Installing could break distribution tools",
+          "Create and use a virtual environment"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    }
+  ]
+}

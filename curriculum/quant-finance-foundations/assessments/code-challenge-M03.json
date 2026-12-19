@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M03",
+  "type": "module",
+  "module": "M03",
+  "title": "Code Challenges: Risk and volatility",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `annualized_volatility(returns)` for a list of daily returns. Use the sample standard deviation (`statistics.stdev`) and scale by the square root of 252. Round to 4 decimals.\n\nExample: `annualized_volatility([0.01, -0.02, 0.015, 0.005, -0.01])` → `0.2314`.",
+      "starter_code": "import math\nimport statistics\n\n\ndef annualized_volatility(returns):\n    \"\"\"Sample stdev of daily returns times sqrt(252), rounded to 4 decimals.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Textbook five days",
+          "input": "[0.01, -0.02, 0.015, 0.005, -0.01]",
+          "expected_output": "0.2314",
+          "visibility": "visible"
+        },
+        {
+          "name": "Symmetric pair",
+          "input": "[0.01, -0.01]",
+          "expected_output": "0.2245",
+          "visibility": "visible"
+        },
+        {
+          "name": "Larger swings",
+          "input": "[0.03, -0.02, 0.04, -0.05, 0.01]",
+          "expected_output": "0.5876",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Constant returns",
+          "input": "[0.01, 0.01, 0.01]",
+          "expected_output": "0.0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Three points",
+          "input": "[0.0, 0.02, -0.02]",
+          "expected_output": "0.3175",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "volatility"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L05",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L05"
+      ],
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A047"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `sharpe_ratio(spec)` where `spec` is `[returns, risk_free]`: a list of per-period returns and a per-period risk-free rate. Return (mean return − risk-free) divided by the sample standard deviation, rounded to 4 decimals.\n\nExample: `sharpe_ratio([[0.02, 0.01, 0.03, 0.0], 0.005])` → `0.7746`.",
+      "starter_code": "import statistics\n\n\ndef sharpe_ratio(spec):\n    \"\"\"spec = [returns, risk_free]; return the per-period Sharpe ratio, 4 decimals.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Basic",
+          "input": "[[0.02, 0.01, 0.03, 0.0], 0.005]",
+          "expected_output": "0.7746",
+          "visibility": "visible"
+        },
+        {
+          "name": "Zero risk-free",
+          "input": "[[0.01, 0.03, 0.02], 0.0]",
+          "expected_output": "2.0",
+          "visibility": "visible"
+        },
+        {
+          "name": "Negative excess",
+          "input": "[[0.01, 0.0, 0.02], 0.02]",
+          "expected_output": "-1.0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Higher rate",
+          "input": "[[0.05, 0.03, 0.04, 0.06], 0.01]",
+          "expected_output": "2.7111",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Noisy series",
+          "input": "[[0.1, -0.05, 0.08, 0.02, -0.01], 0.01]",
+          "expected_output": "0.2893",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "sharpe-ratio"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L06",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L06"
+      ],
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A057"
+    }
+  ]
+}

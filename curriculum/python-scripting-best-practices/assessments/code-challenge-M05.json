@@ -1,0 +1,153 @@
+{
+  "id": "code-challenge-M05",
+  "type": "module",
+  "module": "M05",
+  "title": "Coding Challenge: Failing Safely",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "`spec` is `(attempts, base, cap)`. There is one delay between each pair of attempts, so return `attempts - 1` delays where delay `i` (from 0) is `min(cap, base * 2**i)`. This is capped exponential backoff without jitter.\n\nExample: `backoff_delays((4, 1, 3))` -> `[1, 2, 3]`",
+      "starter_code": "def backoff_delays(spec):\n    \"\"\"Return the capped exponential delays between attempts.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Capped",
+          "input": "(4, 1, 3)",
+          "expected_output": "[1, 2, 3]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Uncapped",
+          "input": "(3, 2, 100)",
+          "expected_output": "[2, 4]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Single attempt",
+          "input": "(1, 1, 5)",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Cap equals base",
+          "input": "(4, 5, 5)",
+          "expected_output": "[5, 5, 5]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "retries-backoff-jitter"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L10",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L10"
+      ],
+      "outcome_ids": [
+        "O5"
+      ],
+      "atom": "A114"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Retry only transient outcomes. Return `True` for HTTP statuses 429, 500, 502, 503 and 504 and for the string `\"timeout\"`. Return `False` for everything else, such as 200, 400, 401, 404 or 501.\n\nExample: `should_retry(503)` -> `True`",
+      "starter_code": "def should_retry(status):\n    \"\"\"Decide whether an outcome is transient.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Service unavailable",
+          "input": "503",
+          "expected_output": "True",
+          "visibility": "visible"
+        },
+        {
+          "name": "Not found",
+          "input": "404",
+          "expected_output": "False",
+          "visibility": "visible"
+        },
+        {
+          "name": "Timeout",
+          "input": "'timeout'",
+          "expected_output": "True",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Not implemented",
+          "input": "501",
+          "expected_output": "False",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "retries-backoff-jitter",
+        "error-handling"
+      ],
+      "cognitive_level": "synthesis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L10",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L10"
+      ],
+      "outcome_ids": [
+        "O5"
+      ],
+      "atom": "A117"
+    },
+    {
+      "id": "CC03",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Build the argument list for compressing a file safely. If `name` is made only of letters, digits, underscores, dots and hyphens, does not start with `-`, and is not empty, return `[\"gzip\", \"--\", name]`. Otherwise return `\"invalid\"`. This rejects shell metacharacters and option-like names.\n\nExample: `safe_command(\"data.txt\")` -> `['gzip', '--', 'data.txt']`",
+      "starter_code": "import re\n\ndef safe_command(name):\n    \"\"\"Build a safe argument list or reject the name.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Plain name",
+          "input": "'data.txt'",
+          "expected_output": "['gzip', '--', 'data.txt']",
+          "visibility": "visible"
+        },
+        {
+          "name": "Injection attempt",
+          "input": "'a.txt; rm -rf ~'",
+          "expected_output": "invalid",
+          "visibility": "visible"
+        },
+        {
+          "name": "Option-like",
+          "input": "'-f'",
+          "expected_output": "invalid",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Empty",
+          "input": "''",
+          "expected_output": "invalid",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "safe-subprocess"
+      ],
+      "cognitive_level": "synthesis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L11",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L11"
+      ],
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A123"
+    }
+  ]
+}

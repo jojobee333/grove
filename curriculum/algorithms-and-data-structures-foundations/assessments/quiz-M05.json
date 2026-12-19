@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-19",
+  "id": "quiz-M05",
+  "module": "M05",
+  "passing_score": 70,
+  "title": "Module Quiz: Sorting, Searching and Recursion",
+  "type": "module",
+  "questions": [
+    {
+      "id": "M05-Q1",
+      "type": "mcq",
+      "question": "What is the lower bound on compares for a comparison-based sort of N items?",
+      "options": {
+        "A": "About N",
+        "B": "About N lg N",
+        "C": "About lg N",
+        "D": "About N^2"
+      },
+      "correct": "B",
+      "explanation": "No comparison sort can beat lg(N!), about N lg N.",
+      "lesson_ref": "L11",
+      "claim_ref": "C11",
+      "difficulty": "recall",
+      "concepts": [
+        "comparison-sorting"
+      ],
+      "bloom": "remember",
+      "atom": "A078",
+      "distractor_rationales": {
+        "A": "Reading the items already costs N, but sorting needs more compares.",
+        "C": "That is far too few for N items.",
+        "D": "That is an upper bound for simple sorts, not the lower bound."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M05-Q2",
+      "type": "mcq",
+      "question": "How do you sort records by age and break ties by name using Python sorts?",
+      "options": {
+        "A": "Sort by name first, then by age",
+        "B": "Sort by age first, then by name",
+        "C": "Sort once with reverse=True",
+        "D": "You cannot; sort is not stable"
+      },
+      "correct": "A",
+      "explanation": "Stability lets earlier ordering survive within ties.",
+      "lesson_ref": "L11",
+      "claim_ref": "C11",
+      "difficulty": "application",
+      "concepts": [
+        "comparison-sorting"
+      ],
+      "bloom": "apply",
+      "atom": "A084",
+      "distractor_rationales": {
+        "B": "The last sort would scramble age order.",
+        "C": "Reverse does not combine keys.",
+        "D": "Python sorts are stable."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M05-Q3",
+      "type": "mcq",
+      "question": "Why does the master theorem not apply to T(n) = T(n-1) + n?",
+      "options": {
+        "A": "Because f(n) = n is too large",
+        "B": "Because a = 1",
+        "C": "Because it has no base case",
+        "D": "It shrinks by subtraction, not by a factor b"
+      },
+      "correct": "D",
+      "explanation": "The subproblem size is n-1, not n/b.",
+      "lesson_ref": "L12",
+      "claim_ref": "C12",
+      "difficulty": "analysis",
+      "concepts": [
+        "divide-and-conquer"
+      ],
+      "bloom": "analyze",
+      "atom": "A094",
+      "distractor_rationales": {
+        "A": "The shrink pattern is the problem.",
+        "B": "a can be 1 in valid cases.",
+        "C": "Base cases are not the issue."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M05-Q4",
+      "type": "mcq",
+      "question": "Which midpoint is safe with fixed-width integers?",
+      "options": {
+        "A": "(low + high) // 2",
+        "B": "(low * high) // 2",
+        "C": "low + (high - low) // 2",
+        "D": "high // 2"
+      },
+      "correct": "C",
+      "explanation": "The safe form never exceeds high.",
+      "lesson_ref": "L13",
+      "claim_ref": "C13",
+      "difficulty": "application",
+      "concepts": [
+        "binary-search"
+      ],
+      "bloom": "apply",
+      "atom": "A102",
+      "distractor_rationales": {
+        "A": "low + high can exceed 2^31 - 1.",
+        "B": "That is not a midpoint.",
+        "D": "It ignores low."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M05-Q5",
+      "type": "mcq",
+      "question": "A recursive function must process 5,000 nested items in Python. What is the standard fix?",
+      "options": {
+        "A": "Rely on Python eliminating the tail call",
+        "B": "Rewrite it as a loop or a loop with an explicit stack",
+        "C": "Set the limit to a huge number",
+        "D": "Catch RecursionError and ignore it"
+      },
+      "correct": "B",
+      "explanation": "Deep recursion is rewritten with a loop or explicit stack.",
+      "lesson_ref": "L14",
+      "claim_ref": "C14",
+      "difficulty": "application",
+      "concepts": [
+        "recursion-depth"
+      ],
+      "bloom": "apply",
+      "atom": "A108",
+      "distractor_rationales": {
+        "A": "Python does not eliminate tail calls.",
+        "C": "The highest usable limit is platform-dependent.",
+        "D": "That drops the computation."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M05-S1",
+      "type": "short_answer",
+      "question": "Compare mergesort and quicksort: what does each guarantee and what does each cost?",
+      "lesson_ref": "L11",
+      "claim_ref": "C11",
+      "difficulty": "analysis",
+      "concepts": [
+        "comparison-sorting"
+      ],
+      "bloom": "analyze",
+      "atom": "A087",
+      "outcome_ids": [
+        "O6"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Mergesort guarantees N lg N compares",
+          "Mergesort needs an auxiliary array",
+          "Quicksort sorts in place but has a quadratic worst case"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "Guarantee versus space.",
+        "partial_credit": "At least half of the required points."
+      }
+    }
+  ]
+}

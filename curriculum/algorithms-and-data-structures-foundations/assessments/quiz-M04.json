@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-19",
+  "id": "quiz-M04",
+  "module": "M04",
+  "passing_score": 70,
+  "title": "Module Quiz: Trees, Heaps and Graphs",
+  "type": "module",
+  "questions": [
+    {
+      "id": "M04-Q1",
+      "type": "mcq",
+      "question": "In a binary search tree, where are keys smaller than a node?",
+      "options": {
+        "A": "In its right subtree",
+        "B": "In its parent only",
+        "C": "In its left subtree",
+        "D": "At the leaves"
+      },
+      "correct": "C",
+      "explanation": "Smaller keys go left, larger keys right.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "recall",
+      "concepts": [
+        "binary-search-trees"
+      ],
+      "bloom": "remember",
+      "atom": "A054",
+      "distractor_rationales": {
+        "A": "Larger keys live on the right.",
+        "B": "Ordering is within subtrees.",
+        "D": "Position depends on comparisons."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q2",
+      "type": "mcq",
+      "question": "What happens to a plain BST when keys are inserted in sorted order?",
+      "options": {
+        "A": "It balances itself",
+        "B": "It degenerates into a chain",
+        "C": "It becomes a heap",
+        "D": "It rejects the insertions"
+      },
+      "correct": "B",
+      "explanation": "Sorted insertion creates a chain with height about N.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "comprehension",
+      "concepts": [
+        "binary-search-trees"
+      ],
+      "bloom": "understand",
+      "atom": "A056",
+      "distractor_rationales": {
+        "A": "Only self-balancing trees do that.",
+        "C": "A heap has a different invariant.",
+        "D": "There is no such rule."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q3",
+      "type": "mcq",
+      "question": "Where is the smallest item of a heapq heap?",
+      "options": {
+        "A": "heap[0]",
+        "B": "heap[-1]",
+        "C": "heap[1]",
+        "D": "Wherever sort() puts it"
+      },
+      "correct": "A",
+      "explanation": "The heap invariant puts the minimum at index 0.",
+      "lesson_ref": "L09",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "binary-heaps"
+      ],
+      "bloom": "apply",
+      "atom": "A064",
+      "distractor_rationales": {
+        "B": "The last item is a leaf with no order guarantee.",
+        "C": "Index 1 is a child, not the minimum.",
+        "D": "A heap is not sorted."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q4",
+      "type": "mcq",
+      "question": "After heappush of 5, 1 and 3, the list is [1, 5, 3]. What does this show?",
+      "options": {
+        "A": "heappush is buggy",
+        "B": "heap[1] is always the second smallest",
+        "C": "heapq sorts on each push",
+        "D": "A heap is not sorted; only parents are ordered against children"
+      },
+      "correct": "D",
+      "explanation": "Only parent-child ordering is guaranteed.",
+      "lesson_ref": "L09",
+      "claim_ref": "C9",
+      "difficulty": "analysis",
+      "concepts": [
+        "binary-heaps"
+      ],
+      "bloom": "analyze",
+      "atom": "A067",
+      "distractor_rationales": {
+        "A": "The list satisfies the invariant.",
+        "B": "Here heap[1] is 5 while 3 is smaller.",
+        "C": "It only maintains the invariant."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q5",
+      "type": "mcq",
+      "question": "Which representation suits a sparse graph with a million vertices?",
+      "options": {
+        "A": "An adjacency matrix",
+        "B": "A list of all vertex pairs",
+        "C": "Adjacency lists",
+        "D": "A sorted list of vertices"
+      },
+      "correct": "C",
+      "explanation": "Adjacency lists use space proportional to V + E.",
+      "lesson_ref": "L10",
+      "claim_ref": "C10",
+      "difficulty": "application",
+      "concepts": [
+        "graph-traversal"
+      ],
+      "bloom": "apply",
+      "atom": "A071",
+      "distractor_rationales": {
+        "A": "It needs V^2 space.",
+        "B": "That is V^2 too.",
+        "D": "It loses the edges."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M04-S1",
+      "type": "short_answer",
+      "question": "Explain why BFS may return a more expensive path on a weighted graph, and what it does guarantee.",
+      "lesson_ref": "L10",
+      "claim_ref": "C10",
+      "difficulty": "analysis",
+      "concepts": [
+        "graph-traversal"
+      ],
+      "bloom": "analyze",
+      "atom": "A076",
+      "outcome_ids": [
+        "O5"
+      ],
+      "answer_key": {
+        "required_points": [
+          "BFS minimises the number of edges, not total weight",
+          "A path with fewer edges can have larger total weight",
+          "It guarantees fewest edges in time proportional to V + E"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "Edges versus weight.",
+        "partial_credit": "At least half of the required points."
+      }
+    }
+  ]
+}

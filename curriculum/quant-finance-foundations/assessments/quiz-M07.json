@@ -1,0 +1,242 @@
+{
+  "id": "quiz-M07",
+  "type": "module",
+  "module": "M07",
+  "title": "Assessment: Market mechanics and Python hygiene",
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "M07-Q1",
+      "type": "mcq",
+      "question": "A stock shows bid 20.00 and ask 20.04. What is the quoted spread as a percent of the midpoint?",
+      "options": {
+        "A": "About 0.20%",
+        "B": "4%",
+        "C": "0.04%",
+        "D": "2%"
+      },
+      "correct": "A",
+      "explanation": "0.04 / 20.02 ≈ 0.20%.",
+      "lesson_ref": "L13",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "microstructure"
+      ],
+      "bloom": "apply",
+      "atom": "A120",
+      "distractor_rationales": {
+        "B": "This forgets to scale by the price.",
+        "C": "This divides by too large a number.",
+        "D": "This misplaces the decimal."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q2",
+      "type": "mcq",
+      "question": "On a standardized exchange, what makes up almost all of the transaction cost?",
+      "options": {
+        "A": "Taxes only",
+        "B": "Brokerage fees and bid–ask spreads",
+        "C": "Index licensing",
+        "D": "Dividend yield"
+      },
+      "correct": "B",
+      "explanation": "Spreads and brokerage dominate.",
+      "lesson_ref": "L13",
+      "claim_ref": "C15",
+      "difficulty": "comprehension",
+      "concepts": [
+        "microstructure"
+      ],
+      "bloom": "understand",
+      "atom": "A123",
+      "distractor_rationales": {
+        "A": "Not the main cost.",
+        "C": "Not the main cost.",
+        "D": "Not a cost."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q3",
+      "type": "mcq",
+      "question": "An order book shows a bid at or above the lowest ask. What does this signal?",
+      "options": {
+        "A": "A guaranteed profit",
+        "B": "A deep book",
+        "C": "A crossed book, signalling an error or odd condition",
+        "D": "A market order"
+      },
+      "correct": "C",
+      "explanation": "A crossed book is a data or market anomaly.",
+      "lesson_ref": "L13",
+      "claim_ref": "C15",
+      "difficulty": "analysis",
+      "concepts": [
+        "microstructure"
+      ],
+      "bloom": "analyze",
+      "atom": "A127",
+      "distractor_rationales": {
+        "A": "It signals an error.",
+        "B": "Depth is about levels.",
+        "D": "Not related."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q4",
+      "type": "mcq",
+      "question": "A rule is tested on today's S&P 500 members back to 1990. What is the problem?",
+      "options": {
+        "A": "None; it is the standard method",
+        "B": "Look-ahead of one day only",
+        "C": "The sample is too large",
+        "D": "Survivorship bias, which tilts the sample toward winners"
+      },
+      "correct": "D",
+      "explanation": "Failures that left the index are absent, so results are biased upward.",
+      "lesson_ref": "L13",
+      "claim_ref": "C15",
+      "difficulty": "analysis",
+      "concepts": [
+        "data-bias"
+      ],
+      "bloom": "evaluate",
+      "atom": "A133",
+      "distractor_rationales": {
+        "A": "Failed firms are missing.",
+        "B": "Not the main issue.",
+        "C": "Size is not the issue."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M07-Q5",
+      "type": "mcq",
+      "question": "Why should floats not be compared with == in Python?",
+      "options": {
+        "A": "Summing 0.1 three times may not equal exactly 0.3",
+        "B": "Python forbids it",
+        "C": "== only works for integers",
+        "D": "It is slower"
+      },
+      "correct": "A",
+      "explanation": "Binary floats store 0.1 approximately.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "application",
+      "concepts": [
+        "python-numerics"
+      ],
+      "bloom": "apply",
+      "atom": "A138",
+      "distractor_rationales": {
+        "B": "It is allowed but unreliable.",
+        "C": "It works but is unreliable for floats.",
+        "D": "Speed is not the reason."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M07-Q6",
+      "type": "mcq",
+      "question": "A list contains NaN values. What happens to its median?",
+      "options": {
+        "A": "It is always exact",
+        "B": "It may be wrong; stripping NaNs changed it from 17.55 to 18.75 in the example",
+        "C": "Python raises an error",
+        "D": "NaNs are ignored automatically"
+      },
+      "correct": "B",
+      "explanation": "NaN makes median, mode and quantiles behave surprisingly.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "application",
+      "concepts": [
+        "python-numerics"
+      ],
+      "bloom": "apply",
+      "atom": "A135",
+      "distractor_rationales": {
+        "A": "NaNs cause surprises.",
+        "C": "Often no error appears.",
+        "D": "Not in statistics.median."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M07-S1",
+      "type": "short_answer",
+      "question": "A researcher builds a backtest dataset from today's index members. Identify the bias, its direction and one fix.",
+      "lesson_ref": "L13",
+      "claim_ref": "C15",
+      "difficulty": "analysis",
+      "concepts": [
+        "data-bias"
+      ],
+      "bloom": "evaluate",
+      "atom": "A130",
+      "outcome_ids": [
+        "O7"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Survivorship bias",
+          "Results are biased upward",
+          "Include delisted and failed firms"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete numeric examples"
+        ],
+        "full_credit": "Bias, direction and fix.",
+        "partial_credit": "Two of three."
+      }
+    },
+    {
+      "id": "M07-S2",
+      "type": "short_answer",
+      "question": "Describe how you would compute daily returns from a price Series with one missing value using pandas, and the choices to document.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "application",
+      "concepts": [
+        "pandas-workflow"
+      ],
+      "bloom": "apply",
+      "atom": "A147",
+      "outcome_ids": [
+        "O8"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Use ffill (or drop) for the gap and note the choice",
+          "Apply pct_change",
+          "First value is NaN; count missing values first"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete numeric examples"
+        ],
+        "full_credit": "A sound sequence with documented assumptions.",
+        "partial_credit": "Two of three."
+      }
+    }
+  ]
+}

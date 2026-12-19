@@ -1,0 +1,104 @@
+{
+  "id": "code-challenge-M07",
+  "type": "module",
+  "module": "M07",
+  "title": "Coding Challenge: Shipping and Scheduling",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Parse one `[project.scripts]` line such as `fetch = \"fetchtool.cli:main\"`. Return a tuple `(command, module, function)`, or `None` when the line is not in that form.\n\nExample: `entry_point_target('fetch = \"fetchtool.cli:main\"')` -> `('fetch', 'fetchtool.cli', 'main')`",
+      "starter_code": "import re\n\ndef entry_point_target(line):\n    \"\"\"Parse a [project.scripts] line.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Valid line",
+          "input": "'fetch = \"fetchtool.cli:main\"'",
+          "expected_output": "('fetch', 'fetchtool.cli', 'main')",
+          "visibility": "visible"
+        },
+        {
+          "name": "Missing function",
+          "input": "'fetch = \"fetchtool.cli\"'",
+          "expected_output": "None",
+          "visibility": "visible"
+        },
+        {
+          "name": "Hyphenated command",
+          "input": "'my-tool = \"pkg:run\"'",
+          "expected_output": "('my-tool', 'pkg', 'run')",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Not a mapping",
+          "input": "'just text'",
+          "expected_output": "None",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "packaging-tool"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L14",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L14"
+      ],
+      "outcome_ids": [
+        "O8"
+      ],
+      "atom": "A152"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Return the five-field crontab schedule that runs every `minutes` minutes as `\"*/N * * * *\"`. Valid values are 1 to 59; otherwise return `\"invalid\"`.\n\nExample: `crontab_every(15)` -> `*/15 * * * *`",
+      "starter_code": "def crontab_every(minutes):\n    \"\"\"Build a crontab schedule.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Every fifteen",
+          "input": "15",
+          "expected_output": "*/15 * * * *",
+          "visibility": "visible"
+        },
+        {
+          "name": "Too large",
+          "input": "60",
+          "expected_output": "invalid",
+          "visibility": "visible"
+        },
+        {
+          "name": "Every minute",
+          "input": "1",
+          "expected_output": "*/1 * * * *",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Zero",
+          "input": "0",
+          "expected_output": "invalid",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "scheduling-overlap"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L15",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L15"
+      ],
+      "outcome_ids": [
+        "O9"
+      ],
+      "atom": "A157"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M02",
+  "type": "module",
+  "module": "M02",
+  "title": "Coding Challenge: Sequences in Memory",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Build a linked-list stack from `Node` objects (a value and a `next` reference) with the top at the front of the list. Write `run_stack_ops(ops)` where `ops` is a list of strings such as `'push 5'` or `'pop'`. Return the list of values returned by each `pop`, using `None` when the stack is empty.\n\nExample: `run_stack_ops(['push 1', 'push 2', 'pop', 'pop', 'pop'])` → `[2, 1, None]`",
+      "starter_code": "class Node:\n    def __init__(self, value, next=None):\n        self.value = value\n        self.next = next\n\n\ndef run_stack_ops(ops):\n    \"\"\"Build a linked-list stack from `Node` objects (a value and a `next` reference) with the top at the f\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Push then pop",
+          "input": "['push 1', 'push 2', 'pop', 'pop', 'pop']",
+          "expected_output": "[2, 1, None]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Interleaved",
+          "input": "['push 3', 'pop', 'push 4', 'push 5', 'pop']",
+          "expected_output": "[3, 5]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Only pops",
+          "input": "['pop', 'pop']",
+          "expected_output": "[None, None]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "No ops",
+          "input": "[]",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Negative values",
+          "input": "['push -7', 'push 0', 'pop', 'pop']",
+          "expected_output": "[0, -7]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "linked-lists"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L04",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L04"
+      ],
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A026"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Use `collections.deque` with `maxlen` to keep a sliding window. Write `last_k(spec)` where `spec` is a dict with `k` (window size) and `items` (a list). Feed the items in order and return the final window as a list. For `k = 0` return an empty list.\n\nExample: `last_k({'k': 3, 'items': [1, 2, 3, 4]})` → `[2, 3, 4]`",
+      "starter_code": "from collections import deque\n\n\ndef last_k(spec):\n    \"\"\"Use `collections.deque` with `maxlen` to keep a sliding window. Write `last_k(spec)` where `spec` is\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Drops the oldest",
+          "input": "{'k': 3, 'items': [1, 2, 3, 4]}",
+          "expected_output": "[2, 3, 4]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Fewer items than k",
+          "input": "{'k': 5, 'items': [1, 2]}",
+          "expected_output": "[1, 2]",
+          "visibility": "visible"
+        },
+        {
+          "name": "k is one",
+          "input": "{'k': 1, 'items': [9, 8, 7]}",
+          "expected_output": "[7]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "k is zero",
+          "input": "{'k': 0, 'items': [1, 2]}",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Empty input",
+          "input": "{'k': 2, 'items': []}",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "stacks-queues-deques"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L05",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L05"
+      ],
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A036"
+    }
+  ]
+}

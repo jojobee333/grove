@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M07",
+  "type": "module",
+  "module": "M07",
+  "title": "Code Challenges: Market mechanics and Python hygiene",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `quoted_spread_pct(quote)` where `quote` is `[bid, ask]`. Return the quoted spread (ask − bid) as a percent of the midpoint, rounded to 4 decimals.\n\nExample: `quoted_spread_pct([20.00, 20.04])` → `0.1998`.",
+      "starter_code": "def quoted_spread_pct(quote):\n    \"\"\"(ask - bid) / midpoint * 100, rounded to 4 decimals.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Cheap stock",
+          "input": "[20.00, 20.04]",
+          "expected_output": "0.1998",
+          "visibility": "visible"
+        },
+        {
+          "name": "Round numbers",
+          "input": "[99.90, 100.10]",
+          "expected_output": "0.2",
+          "visibility": "visible"
+        },
+        {
+          "name": "Tight spread",
+          "input": "[50.00, 50.01]",
+          "expected_output": "0.02",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Wide spread",
+          "input": "[10.00, 10.50]",
+          "expected_output": "4.878",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Zero spread",
+          "input": "[30.00, 30.00]",
+          "expected_output": "0.0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "microstructure"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L13",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L13"
+      ],
+      "outcome_ids": [
+        "O7"
+      ],
+      "atom": "A120"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `clean_median(values)` that ignores missing values (`None` or NaN) before computing the median with `statistics.median`. Return the median as a float rounded to 4 decimals, or `None` if nothing remains.\n\nExample: `clean_median([20.0, None, 17.5, 18.0])` → `18.0`.",
+      "starter_code": "import math\nimport statistics\n\n\ndef clean_median(values):\n    \"\"\"Median of the non-missing values, or None if all are missing.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "One None",
+          "input": "[20.0, None, 17.5, 18.0]",
+          "expected_output": "18.0",
+          "visibility": "visible"
+        },
+        {
+          "name": "With NaN",
+          "input": "[17.5, float(\"nan\"), 20.0, 18.0, 19.5]",
+          "expected_output": "18.75",
+          "visibility": "visible"
+        },
+        {
+          "name": "Even count",
+          "input": "[1.0, 2.0, 3.0, 4.0]",
+          "expected_output": "2.5",
+          "visibility": "hidden"
+        },
+        {
+          "name": "All missing",
+          "input": "[None, float(\"nan\")]",
+          "expected_output": "None",
+          "visibility": "hidden"
+        },
+        {
+          "name": "No gaps",
+          "input": "[5.0, 1.0, 3.0]",
+          "expected_output": "3.0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "python-numerics"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L14",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L14"
+      ],
+      "outcome_ids": [
+        "O8"
+      ],
+      "atom": "A135"
+    }
+  ]
+}

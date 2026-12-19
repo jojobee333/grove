@@ -1,0 +1,246 @@
+{
+  "id": "quiz-CUM2",
+  "module": "CUM2",
+  "title": "Cumulative Review: Configuration, Failure, Files and Shipping",
+  "type": "cumulative",
+  "covers": [
+    "M04",
+    "M05",
+    "M06",
+    "M07"
+  ],
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "CUM2-Q1",
+      "type": "mcq",
+      "question": "Why is sharing one secret across many services risky?",
+      "options": {
+        "A": "It is hard to find where a leak began",
+        "B": "It slows the network",
+        "C": "It breaks TOML parsing",
+        "D": "It disables logging"
+      },
+      "correct": "A",
+      "explanation": "Shared secrets hide the leak source.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
+      "difficulty": "analysis",
+      "concepts": [
+        "secrets-handling"
+      ],
+      "bloom": "analyze",
+      "atom": "A085",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on secrets handling (A085).",
+        "C": "Not correct: this contradicts the lesson on secrets handling (A085).",
+        "D": "Not correct: this contradicts the lesson on secrets handling (A085)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "CUM2-Q2",
+      "type": "mcq",
+      "question": "A teammate commits an API key. What should you do?",
+      "options": {
+        "A": "Delete the commit and keep using it",
+        "B": "Rename the variable",
+        "C": "Do nothing",
+        "D": "Treat it as leaked and rotate it"
+      },
+      "correct": "D",
+      "explanation": "Once committed, assume exposure and rotate.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "secrets-handling"
+      ],
+      "bloom": "apply",
+      "atom": "A087",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on secrets handling (A087).",
+        "B": "Not correct: this contradicts the lesson on secrets handling (A087).",
+        "C": "Not correct: this contradicts the lesson on secrets handling (A087)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "CUM2-Q3",
+      "type": "mcq",
+      "question": "Why should every network call have a timeout?",
+      "options": {
+        "A": "Otherwise it may wait indefinitely",
+        "B": "It makes responses larger",
+        "C": "It disables retries",
+        "D": "It is needed for JSON parsing"
+      },
+      "correct": "A",
+      "explanation": "Without a timeout a hung call blocks forever.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
+      "difficulty": "application",
+      "concepts": [
+        "timeouts"
+      ],
+      "bloom": "apply",
+      "atom": "A103",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on timeouts (A103).",
+        "C": "Not correct: this contradicts the lesson on timeouts (A103).",
+        "D": "Not correct: this contradicts the lesson on timeouts (A103)."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "CUM2-Q4",
+      "type": "mcq",
+      "question": "What does the `requests` timeout limit?",
+      "options": {
+        "A": "The total download time",
+        "B": "The file size",
+        "C": "The number of redirects",
+        "D": "How long the server may stay silent, not the whole download"
+      },
+      "correct": "D",
+      "explanation": "It is not a whole-download limit.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
+      "difficulty": "analysis",
+      "concepts": [
+        "timeouts"
+      ],
+      "bloom": "analyze",
+      "atom": "A106",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on timeouts (A106).",
+        "B": "Not correct: this contradicts the lesson on timeouts (A106).",
+        "C": "Not correct: this contradicts the lesson on timeouts (A106)."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "CUM2-Q5",
+      "type": "mcq",
+      "question": "Why write to a temp file and then rename over the target?",
+      "options": {
+        "A": "It compresses the file",
+        "B": "It avoids encoding errors",
+        "C": "The replace is atomic so readers never see partial content",
+        "D": "It is faster"
+      },
+      "correct": "C",
+      "explanation": "POSIX rename is atomic.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "atomic-writes"
+      ],
+      "bloom": "apply",
+      "atom": "A137",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on atomic writes (A137).",
+        "B": "Not correct: this contradicts the lesson on atomic writes (A137).",
+        "D": "Not correct: this contradicts the lesson on atomic writes (A137)."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "CUM2-Q6",
+      "type": "mcq",
+      "question": "Why pass `allow_nan=False` to json.dump?",
+      "options": {
+        "A": "It speeds up writing",
+        "B": "It sorts keys",
+        "C": "NaN and Infinity are not valid JSON",
+        "D": "It enables comments"
+      },
+      "correct": "C",
+      "explanation": "By default Python emits invalid JSON values.",
+      "lesson_ref": "L13",
+      "claim_ref": "C16",
+      "difficulty": "analysis",
+      "concepts": [
+        "data-formats"
+      ],
+      "bloom": "analyze",
+      "atom": "A144",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on data formats (A144).",
+        "B": "Not correct: this contradicts the lesson on data formats (A144).",
+        "D": "Not correct: this contradicts the lesson on data formats (A144)."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "CUM2-S1",
+      "type": "short_answer",
+      "question": "Explain how to separate configuration and secrets from code in a script.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "configuration-layers"
+      ],
+      "bloom": "apply",
+      "atom": "A076",
+      "answer_key": {
+        "required_points": [
+          "Per-deploy values come from files or environment variables",
+          "Secrets are never committed or logged",
+          "Non-varying defaults may stay in code"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "CUM2-S2",
+      "type": "short_answer",
+      "question": "Explain how timeouts and exceptions make a network call fail predictably.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
+      "difficulty": "application",
+      "concepts": [
+        "timeouts"
+      ],
+      "bloom": "apply",
+      "atom": "A103",
+      "answer_key": {
+        "required_points": [
+          "Set a timeout covering connect and read",
+          "Use raise_for_status to turn bad statuses into exceptions",
+          "Catch specific exceptions and return a non-zero status"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    }
+  ]
+}

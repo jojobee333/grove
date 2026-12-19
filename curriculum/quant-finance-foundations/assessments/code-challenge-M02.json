@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M02",
+  "type": "module",
+  "module": "M02",
+  "title": "Code Challenges: Returns and time value",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Given a list of simple per-period returns as decimals (0.10 means +10%), `geometric_mean_return(returns)` returns the constant per-period return that compounds to the same ending value, rounded to 6 decimals.\n\nExample: `geometric_mean_return([0.5, -0.2, 0.3, -0.4])` → `-0.016399` (about −1.64% per period).",
+      "starter_code": "import math\n\n\ndef geometric_mean_return(returns):\n    \"\"\"Return the geometric average per-period return, rounded to 6 decimals.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Mixed years",
+          "input": "[0.5, -0.2, 0.3, -0.4]",
+          "expected_output": "-0.016399",
+          "visibility": "visible"
+        },
+        {
+          "name": "Two gains",
+          "input": "[0.1, 0.21]",
+          "expected_output": "0.15369",
+          "visibility": "visible"
+        },
+        {
+          "name": "Up then down",
+          "input": "[0.2, -0.2]",
+          "expected_output": "-0.020204",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Single period",
+          "input": "[0.05]",
+          "expected_output": "0.05",
+          "visibility": "hidden"
+        },
+        {
+          "name": "All flat",
+          "input": "[0.0, 0.0, 0.0]",
+          "expected_output": "0.0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "log-and-geometric-returns"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L03",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L03"
+      ],
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A030"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `effective_annual_rate(spec)` where `spec` is `[rate, periods]`: a stated annual rate (0.12 means 12%) compounded `periods` times a year. Return the effective annual rate, rounded to 6 decimals.\n\nExample: `effective_annual_rate([0.12, 12])` → `0.126825`.",
+      "starter_code": "def effective_annual_rate(spec):\n    \"\"\"spec = [stated_rate, periods_per_year]; return the EAR rounded to 6 decimals.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Monthly",
+          "input": "[0.12, 12]",
+          "expected_output": "0.126825",
+          "visibility": "visible"
+        },
+        {
+          "name": "Semiannual",
+          "input": "[0.05, 2]",
+          "expected_output": "0.050625",
+          "visibility": "visible"
+        },
+        {
+          "name": "Annual",
+          "input": "[0.06, 1]",
+          "expected_output": "0.06",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Daily",
+          "input": "[0.12, 365]",
+          "expected_output": "0.127475",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Quarterly",
+          "input": "[0.08, 4]",
+          "expected_output": "0.082432",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "compounding"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L04",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L04"
+      ],
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A040"
+    }
+  ]
+}

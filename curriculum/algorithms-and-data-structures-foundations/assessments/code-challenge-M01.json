@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M01",
+  "type": "module",
+  "module": "M01",
+  "title": "Coding Challenge: Measuring Cost",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "A cost is a sum of terms c * n^p. Write `big_o_of_sum(terms)` where `terms` is a list of `(coefficient, power)` pairs. Keep only the fastest-growing term with a non-zero coefficient and return its Big-O as a string: `'O(1)'` for power 0, `'O(n)'` for power 1, otherwise `'O(n^p)'`. If every coefficient is zero, return `'O(1)'`.\n\nExample: `big_o_of_sum([(2, 3), (3, 2), (5, 0)])` → `'O(n^3)'`",
+      "starter_code": "def big_o_of_sum(terms):\n    \"\"\"A cost is a sum of terms c * n^p. Write `big_o_of_sum(terms)` where `terms` is a list of `(coefficie\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Cubic wins",
+          "input": "[(2, 3), (3, 2), (5, 0)]",
+          "expected_output": "O(n^3)",
+          "visibility": "visible"
+        },
+        {
+          "name": "Linear",
+          "input": "[(7, 1), (100, 0)]",
+          "expected_output": "O(n)",
+          "visibility": "visible"
+        },
+        {
+          "name": "Zero coefficient is skipped",
+          "input": "[(0, 5), (4, 2)]",
+          "expected_output": "O(n^2)",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Constant only",
+          "input": "[(9, 0)]",
+          "expected_output": "O(1)",
+          "visibility": "hidden"
+        },
+        {
+          "name": "All zero",
+          "input": "[(0, 3), (0, 1)]",
+          "expected_output": "O(1)",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "big-o-cost-model"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L01",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L01"
+      ],
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A003"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "A dynamic array starts at capacity 1 and doubles whenever it is full and another item arrives. Write `items_copied(n)` that returns how many items are copied during resizes while pushing `n` items one at a time (writes are not counted).\n\nExample: `items_copied(8)` → `7` because resizes at sizes 1, 2 and 4 copy 1 + 2 + 4 items.",
+      "starter_code": "def items_copied(n):\n    \"\"\"A dynamic array starts at capacity 1 and doubles whenever it is full and another item arrives. Write\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Eight pushes",
+          "input": "8",
+          "expected_output": "7",
+          "visibility": "visible"
+        },
+        {
+          "name": "Single push",
+          "input": "1",
+          "expected_output": "0",
+          "visibility": "visible"
+        },
+        {
+          "name": "Zero pushes",
+          "input": "0",
+          "expected_output": "0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Nine pushes",
+          "input": "9",
+          "expected_output": "15",
+          "visibility": "hidden"
+        },
+        {
+          "name": "One thousand pushes",
+          "input": "1000",
+          "expected_output": "1023",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "amortized-analysis"
+      ],
+      "cognitive_level": "analysis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L02",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L02"
+      ],
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A013"
+    }
+  ]
+}

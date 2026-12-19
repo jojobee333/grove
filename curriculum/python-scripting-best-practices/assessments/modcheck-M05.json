@@ -1,52 +1,27 @@
 {
-  "id": "modcheck-M05",
   "module": "M05",
-  "title": "Module Check: Data Serialisation Formats",
-  "generated": "2026-04-14",
+  "title": "Module check: Failing Safely",
   "questions": [
     {
-      "id": "MC01",
-      "type": "open",
-      "question": "Why is `pickle` a security risk when deserialising data from an untrusted source?",
-      "answer": "pickle's `__reduce__` protocol executes arbitrary Python code during unpickling. A malicious pickle payload can spawn subprocesses, read files, or establish network connections. Never unpickle data received over the network or from user input — use JSON or msgpack instead."
+      "id": "MC05-1",
+      "q": "What logging level is the default threshold?",
+      "a": "WARNING.",
+      "atom": "A093",
+      "lesson_ref": "L09"
     },
     {
-      "id": "MC02",
-      "type": "open",
-      "question": "When would you choose CSV over JSON for data serialisation?",
-      "answer": "CSV for tabular data shared with non-technical stakeholders (Excel-compatible), when column names are fixed and data is homogeneous, or when row-by-row streaming is needed without loading the full structure. JSON for nested/hierarchical data, heterogeneous records, or when a schema must be self-describing."
+      "id": "MC05-2",
+      "q": "Why keep secrets out of code?",
+      "a": "Config varies by deploy and committed secrets leak.",
+      "atom": "A076",
+      "lesson_ref": "L09"
     },
     {
-      "id": "MC03",
-      "type": "open",
-      "question": "What does `csv.DictReader` return per row and what is its advantage over plain `csv.reader`?",
-      "answer": "`DictReader` returns each row as a dict keyed by column headers (from the first row). The advantage is that column access is by name (`row[\"email\"]`) rather than index (`row[2]`), making code readable and resilient to column reordering."
-    },
-    {
-      "id": "MC04",
-      "type": "mcq",
-      "question": "Which serialisation format is most appropriate for a configuration file that humans will read and edit frequently?",
-      "options": {
-        "A": "pickle",
-        "B": "JSON",
-        "C": "TOML",
-        "D": "msgpack"
-      },
-      "correct": "C",
-      "explanation": "TOML is designed for human-editable config: supports comments (unlike JSON), has a clean syntax, and maps naturally to Python dicts. JSON lacks comments, making config awkward. pickle and msgpack are binary formats — not human-readable."
-    },
-    {
-      "id": "MC05",
-      "type": "mcq",
-      "question": "What is the correct way to write a Python dict to a JSON file with readable indentation?",
-      "options": {
-        "A": "open(\"f.json\", \"w\").write(str(data))",
-        "B": "json.dump(data, f)",
-        "C": "json.dump(data, f, indent=2)",
-        "D": "json.dumps(data, indent=2)"
-      },
-      "correct": "C",
-      "explanation": "`json.dump(data, f, indent=2)` writes directly to a file object with pretty-printing. `json.dump` without indent produces a single line. `json.dumps` returns a string (not written to file). `str(data)` produces Python repr syntax, not valid JSON."
+      "id": "MC05-3",
+      "q": "What does getLogger(__name__) give you?",
+      "a": "A per-module logger in a hierarchy.",
+      "atom": "A094",
+      "lesson_ref": "L09"
     }
   ]
 }

@@ -2,93 +2,103 @@
   "id": "code-challenge-M02",
   "type": "module",
   "module": "M02",
-  "title": "Coding Challenge: Script Structure and Observability",
+  "title": "Coding Challenge: Environments and Dependencies",
   "challenges": [
     {
       "id": "CC01",
       "type": "code-challenge",
       "language": "python",
-      "prompt": "Write a function `parse_log_line(line)` that parses a single structured log line.\n\n## Log Format\n\nLog lines follow the format: `LEVEL:MESSAGE`\n\nExample: `'INFO:Server started'`\n\n## Return Value\n\nReturn a tuple `(level, message)`\n\n## Invalid Format Handling\n\nIf the line does not match the format, return `('UNKNOWN', line.strip())`",
-      "starter_code": "def parse_log_line(line):\n    \"\"\"\n    Parse a log line in the format 'LEVEL:MESSAGE'.\n    Returns a tuple (level, message).\n    If the format is invalid, return ('UNKNOWN', line.strip()).\n    \"\"\"\n    pass\n",
+      "prompt": "An inline script metadata block starts with `# /// script`, ends with `# ///`, and each line between them begins with `# `. Write `parse_inline_metadata(text)` returning the list in the `dependencies = [...]` line inside the block, or `[]` if there is none. Use `ast.literal_eval` on the right-hand side.\n\nExample: a block containing `# dependencies = [\"requests\"]` -> `['requests']`",
+      "starter_code": "import re\n\ndef parse_inline_metadata(text):\n    \"\"\"Return the dependencies list from an inline metadata block.\"\"\"\n    pass\n",
       "test_cases": [
         {
-          "name": "Parses INFO line",
-          "input": "'INFO:Server started'",
-          "expected_output": "('INFO', 'Server started')",
+          "name": "One dependency",
+          "input": "'# /// script\\n# dependencies = [\"requests\"]\\n# ///\\nprint(1)'",
+          "expected_output": "['requests']",
           "visibility": "visible"
         },
         {
-          "name": "Parses ERROR line",
-          "input": "'ERROR:Connection refused'",
-          "expected_output": "('ERROR', 'Connection refused')",
+          "name": "Two dependencies",
+          "input": "'# /// script\\n# requires-python = \">=3.11\"\\n# dependencies = [\"rich\", \"httpx\"]\\n# ///'",
+          "expected_output": "['rich', 'httpx']",
           "visibility": "visible"
         },
         {
-          "name": "Handles invalid format",
-          "input": "'not a valid log line'",
-          "expected_output": "('UNKNOWN', 'not a valid log line')",
+          "name": "No block",
+          "input": "'print(1)'",
+          "expected_output": "[]",
           "visibility": "hidden"
         },
         {
-          "name": "Handles WARNING with spaces in message",
-          "input": "'WARNING:Disk space is low'",
-          "expected_output": "('WARNING', 'Disk space is low')",
+          "name": "Block without dependencies",
+          "input": "'# /// script\\n# requires-python = \">=3.11\"\\n# ///'",
+          "expected_output": "[]",
           "visibility": "hidden"
         }
       ],
-      "concepts": ["script-structure", "structured-logging"],
+      "concepts": [
+        "inline-script-metadata"
+      ],
       "cognitive_level": "application",
-      "weight": 1.0,
+      "weight": 1,
       "difficulty": 2,
-      "lesson_ref": "L03",
+      "lesson_ref": "L04",
       "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L03", "L04"]
+      "remediation_lesson_ids": [
+        "L04"
+      ],
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A030"
     },
     {
       "id": "CC02",
       "type": "code-challenge",
       "language": "python",
-      "prompt": "Write a function `get_log_level(severity)` that converts a numeric severity score to a Python logging level name.\n\n## Severity Mapping\n\n- `0-1` → `'DEBUG'`\n- `2-3` → `'INFO'`\n- `4-6` → `'WARNING'`\n- `7-9` → `'ERROR'`\n- `10+` → `'CRITICAL'`\n\n## Return Value\n\nReturn the appropriate logging level as a string.",
-      "starter_code": "def get_log_level(severity):\n    \"\"\"\n    Convert a numeric severity to a Python logging level name.\n    0-1: DEBUG, 2-3: INFO, 4-6: WARNING, 7-9: ERROR, 10+: CRITICAL\n    \"\"\"\n    pass\n",
+      "prompt": "Project names compare case-insensitively and treat runs of hyphens, underscores and periods as equal. Write `normalize_name(name)` that lowercases the name and replaces every run of `-`, `_` or `.` with a single `-`.\n\nExample: `normalize_name(\"Cool_Package..Name\")` -> `cool-package-name`",
+      "starter_code": "import re\n\ndef normalize_name(name):\n    \"\"\"Normalize a project name.\"\"\"\n    pass\n",
       "test_cases": [
         {
-          "name": "severity 0 → DEBUG",
-          "input": "0",
-          "expected_output": "DEBUG",
+          "name": "Mixed separators",
+          "input": "'Cool_Package..Name'",
+          "expected_output": "cool-package-name",
           "visibility": "visible"
         },
         {
-          "name": "severity 3 → INFO",
-          "input": "3",
-          "expected_output": "INFO",
+          "name": "Already normal",
+          "input": "'requests'",
+          "expected_output": "requests",
           "visibility": "visible"
         },
         {
-          "name": "severity 5 → WARNING",
-          "input": "5",
-          "expected_output": "WARNING",
+          "name": "Run of hyphens",
+          "input": "'a---b'",
+          "expected_output": "a-b",
           "visibility": "hidden"
         },
         {
-          "name": "severity 8 → ERROR",
-          "input": "8",
-          "expected_output": "ERROR",
-          "visibility": "hidden"
-        },
-        {
-          "name": "severity 15 → CRITICAL",
-          "input": "15",
-          "expected_output": "CRITICAL",
+          "name": "Uppercase with period",
+          "input": "'Zope.Interface'",
+          "expected_output": "zope-interface",
           "visibility": "hidden"
         }
       ],
-      "concepts": ["structured-logging", "log-levels", "module-logger"],
+      "concepts": [
+        "pyproject-toml"
+      ],
       "cognitive_level": "application",
-      "weight": 1.0,
+      "weight": 1,
       "difficulty": 2,
       "lesson_ref": "L04",
       "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L04"]
+      "remediation_lesson_ids": [
+        "L04"
+      ],
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A029"
     }
   ]
 }

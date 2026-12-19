@@ -545,6 +545,7 @@ const entry = {
   tags: Array.isArray(course.tags) ? course.tags : [],
   ...(course.series ? { series: course.series } : {}),
   prerequisites: Array.isArray(course.prerequisites) ? course.prerequisites : [],
+  ...(course.scope ? { scope: course.scope } : {}),
   adaptive:       (conceptsData.concepts?.length ?? 0) > 0,
   course_mode:    learner?.course_mode ?? 'self-paced',
   bundle_version: '3.0',

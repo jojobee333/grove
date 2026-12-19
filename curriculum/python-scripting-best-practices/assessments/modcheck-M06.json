@@ -1,52 +1,27 @@
 {
-  "id": "modcheck-M06",
   "module": "M06",
-  "title": "Module Check: Concurrency and Async Patterns",
-  "generated": "2026-04-14",
+  "title": "Module check: Files and Data",
   "questions": [
     {
-      "id": "MC01",
-      "type": "open",
-      "question": "Fill out the concurrency selection matrix: REST calls → ?, CPU compression → ?, mixed REST + compress → ?",
-      "answer": "REST calls (I/O-bound, low GIL contention) → asyncio. CPU compression (CPU-bound, GIL blocks threads) → multiprocessing. Mixed REST + compress → asyncio for I/O + asyncio.to_thread() for the CPU work (offloads to thread pool, releasing the event loop)."
+      "id": "MC06-1",
+      "q": "What does a timeout protect against?",
+      "a": "Waiting indefinitely on a call that never completes.",
+      "atom": "A103",
+      "lesson_ref": "L12"
     },
     {
-      "id": "MC02",
-      "type": "open",
-      "question": "What does `asyncio.to_thread()` do and when is it the right choice?",
-      "answer": "`asyncio.to_thread(fn, *args)` runs `fn` in a thread pool executor and returns an awaitable. Use it when you have a blocking CPU-bound or blocking-I/O function that cannot be made async, and you need to call it from async code without freezing the event loop."
+      "id": "MC06-2",
+      "q": "What does jitter add?",
+      "a": "A random delay so retries spread out.",
+      "atom": "A110",
+      "lesson_ref": "L12"
     },
     {
-      "id": "MC03",
-      "type": "open",
-      "question": "Name the three components that must be present for a graceful async shutdown.",
-      "answer": "(1) Signal handler (SIGINT/SIGTERM) that sets a stop event. (2) Task cancellation: cancel all running tasks and await their completion. (3) Cleanup: close connections, flush buffers, remove temp files. Missing any component leaves resources open or tasks abandoned mid-operation."
-    },
-    {
-      "id": "MC04",
-      "type": "mcq",
-      "question": "What is the key advantage of `asyncio.TaskGroup` over `asyncio.gather()` for running concurrent tasks?",
-      "options": {
-        "A": "TaskGroup is faster because it uses a thread pool",
-        "B": "TaskGroup cancels all remaining tasks if any task raises an exception",
-        "C": "gather() does not support exception handling",
-        "D": "TaskGroup supports CPU-bound tasks; gather() only supports I/O"
-      },
-      "correct": "B",
-      "explanation": "TaskGroup (Python 3.11+) implements structured concurrency: if one task raises, all sibling tasks are cancelled and the exception propagates to the caller. `gather()` with `return_exceptions=False` raises the first exception but may leave other tasks running. TaskGroup is safer for production code."
-    },
-    {
-      "id": "MC05",
-      "type": "mcq",
-      "question": "Which statement about the Python GIL is correct in the context of threading?",
-      "options": {
-        "A": "The GIL prevents threads from running Python bytecode concurrently",
-        "B": "The GIL only affects multiprocessing, not threading",
-        "C": "asyncio releases the GIL during await",
-        "D": "The GIL is released during I/O operations in threading"
-      },
-      "correct": "D",
-      "explanation": "CPython releases the GIL during blocking I/O system calls, allowing other threads to run Python. This is why threading works well for I/O-bound tasks. asyncio uses a single thread with cooperative scheduling — it does not \"release\" the GIL in the same sense. The GIL blocks concurrent CPU-bound threads."
+      "id": "MC06-3",
+      "q": "Why pass subprocess arguments as a list?",
+      "a": "Values cannot split or start new commands.",
+      "atom": "A123",
+      "lesson_ref": "L12"
     }
   ]
 }

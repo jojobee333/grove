@@ -2,201 +2,239 @@
   "id": "quiz-M01",
   "type": "module",
   "module": "M01",
-  "title": "The Python Quality Toolchain — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: Structure of a Script",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M01-Q1",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "question": "What are the three tools that form the quality foundation for production Python scripts?",
+      "question": "What does the `if __name__ == \"__main__\":` idiom accomplish?",
       "options": {
-        "A": "black, flake8, and isort",
-        "B": "ruff, mypy, and pytest",
-        "C": "pylint, bandit, and coverage",
-        "D": "autopep8, pydocstyle, and unittest"
+        "A": "Makes the file run faster",
+        "B": "Runs code only when the file is executed directly, not imported",
+        "C": "Hides the code from other modules",
+        "D": "Installs the file as a command"
       },
       "correct": "B",
-      "explanation": "The three-tool quality stack is ruff (style, lint, formatting), mypy (static type checking), and pytest (behaviour verification). Each occupies a distinct failure domain. Ruff alone replaced five tools including flake8, black, and isort. (Traced to C1 and L01)"
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "difficulty": "recall",
+      "explanation": "The guard is true only when the file runs as a script.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "question": "Which five tools did ruff replace?",
-      "options": {
-        "A": "pylint, autopep8, bandit, coverage, unittest",
-        "B": "flake8, black, isort, pydocstyle, pyupgrade",
-        "C": "mypy, pytest, tox, pip, virtualenv",
-        "D": "nose, doctest, setuptools, wheel, twine"
+      "difficulty": "recall",
+      "concepts": [
+        "entry-point-main-guard"
+      ],
+      "bloom": "remember",
+      "atom": "A001",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on entry point main guard (A001).",
+        "C": "Not correct: this contradicts the lesson on entry point main guard (A001).",
+        "D": "Not correct: this contradicts the lesson on entry point main guard (A001)."
       },
-      "correct": "B",
-      "explanation": "Ruff replaced five previously separate tools: flake8 (linting), black (formatting), isort (import sorting), pydocstyle (docstring checks), and pyupgrade (syntax modernization). It runs 10–100× faster because it is implemented in Rust. (Traced to C1 and L01)"
+      "outcome_ids": [
+        "O1"
+      ]
     },
     {
-      "id": "Q03",
+      "id": "M01-Q2",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L02",
-      "claim_ref": "C2",
-      "question": "What is the canonical configuration file for Python dev tools since PEP 517/518?",
+      "question": "What is `__name__` set to when a file is run with `python -m package.module`?",
       "options": {
-        "A": "setup.cfg",
-        "B": "tox.ini",
-        "C": "pyproject.toml",
-        "D": "requirements.txt"
+        "A": "The string \"__main__\"",
+        "B": "The module path \"package.module\"",
+        "C": "None",
+        "D": "The file name"
+      },
+      "correct": "A",
+      "explanation": "Running a file as a script or with -m sets `__name__` to `__main__`.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "recall",
+      "concepts": [
+        "entry-point-main-guard"
+      ],
+      "bloom": "remember",
+      "atom": "A003",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on entry point main guard (A003).",
+        "C": "Not correct: this contradicts the lesson on entry point main guard (A003).",
+        "D": "Not correct: this contradicts the lesson on entry point main guard (A003)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q3",
+      "type": "mcq",
+      "question": "A script runs a network download at the top level. Another file imports it just to reuse one function. What happens?",
+      "options": {
+        "A": "Nothing, imports never execute code",
+        "B": "Only the function is loaded",
+        "C": "Python skips top-level statements",
+        "D": "The download runs on import"
+      },
+      "correct": "D",
+      "explanation": "Top-level code runs on import unless it is under the main guard.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "entry-point-main-guard"
+      ],
+      "bloom": "apply",
+      "atom": "A001",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on entry point main guard (A001).",
+        "B": "Not correct: this contradicts the lesson on entry point main guard (A001).",
+        "C": "Not correct: this contradicts the lesson on entry point main guard (A001)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q4",
+      "type": "mcq",
+      "question": "Why can a flat-layout package shadow an installed copy?",
+      "options": {
+        "A": "Flat layouts delete the installed copy",
+        "B": "pip prefers local folders over site-packages",
+        "C": "The current working directory is first on the import path",
+        "D": "Python ignores installed packages"
       },
       "correct": "C",
-      "explanation": "pyproject.toml is the single configuration file for Python dev tools (ruff, mypy, pytest) and runtime config. PEP 517/518 (2016–2018) ended the proliferation of incompatible config formats (setup.cfg, mypy.ini, .flake8, etc.). (Traced to C2 and L02)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "question": "Why is enforcement by toolchain more reliable than enforcement by discipline?",
-      "options": {
-        "A": "Tools are free and discipline costs money",
-        "B": "A rule in a config file never gets tired, never feels awkward, and never makes deadline exceptions",
-        "C": "Toolchains prevent all bugs",
-        "D": "Discipline requires meetings"
-      },
-      "correct": "B",
-      "explanation": "Automated enforcement via toolchain is categorically more reliable than manual discipline. A config file rule is consistent, never fatigued, never makes exceptions for deadlines, and catches issues before code review. This is the meta-point of the quality stack. (Traced to C1 and L01)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "question": "What category of failure does mypy catch that ruff and pytest cannot?",
-      "options": {
-        "A": "Style inconsistencies",
-        "B": "Type mismatches (e.g., passing str where int is expected) at development time",
-        "C": "Failing test cases",
-        "D": "Missing docstrings"
-      },
-      "correct": "B",
-      "explanation": "Mypy performs static type analysis — it finds type mismatches (function called with wrong argument type) at development time, before tests run. Ruff catches style/lint issues. Pytest verifies behavioral correctness. Each tool occupies a distinct failure domain. (Traced to C1 and L01)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
+      "explanation": "Python puts the working directory first, so local code wins over the installed one.",
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "question": "What is the dual role of pyproject.toml in modern Python projects?",
-      "options": {
-        "A": "It configures dev tools only",
-        "B": "It configures dev tools AND serves as runtime config source via tomllib (Python 3.11+)",
-        "C": "It replaces requirements.txt only",
-        "D": "It is only for packaging metadata"
+      "difficulty": "recall",
+      "concepts": [
+        "project-layout"
+      ],
+      "bloom": "remember",
+      "atom": "A006",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on project layout (A006).",
+        "B": "Not correct: this contradicts the lesson on project layout (A006).",
+        "D": "Not correct: this contradicts the lesson on project layout (A006)."
       },
-      "correct": "B",
-      "explanation": "pyproject.toml configures dev tools (ruff, mypy, pytest) AND can serve as runtime application config via tomllib (stdlib since Python 3.11). This eliminates the 'what format for config?' decision. Developers use TOML for both tool and application config. (Traced to C2 and L02)"
+      "outcome_ids": [
+        "O1"
+      ]
     },
     {
-      "id": "Q07",
+      "id": "M01-Q5",
       "type": "mcq",
-      "difficulty": "comprehension",
+      "question": "Your tests pass locally but the installed package is broken. Which layout choice would have exposed this earlier?",
+      "options": {
+        "A": "A flat layout with more files",
+        "B": "A src layout that forces testing the installed package",
+        "C": "Putting everything in one module",
+        "D": "Removing the package name"
+      },
+      "correct": "B",
+      "explanation": "In a src layout the package is only importable after install.",
       "lesson_ref": "L02",
       "claim_ref": "C2",
-      "question": "How does TOML differ from configparser (INI format) in terms of type handling?",
-      "options": {
-        "A": "No difference — both store everything as strings",
-        "B": "TOML natively represents integers, floats, booleans, dates, and arrays with direct Python type mapping",
-        "C": "TOML is slower to parse",
-        "D": "TOML does not support nested structures"
-      },
-      "correct": "B",
-      "explanation": "configparser stores everything as strings — you must call .getint(), .getboolean() explicitly. TOML natively represents typed values (int, float, bool, date, array) and tomllib maps them directly to Python types with no manual conversion. (Traced to C2 and L02)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L01",
-      "claim_ref": "C11",
-      "question": "What is the mypy documentation's recommendation for new projects regarding strictness?",
-      "options": {
-        "A": "Do not use strict mode — too burdensome",
-        "B": "Use strict = true for new projects; use incremental flags for existing codebases",
-        "C": "Only use strict mode after 100% test coverage",
-        "D": "Strict mode is deprecated"
-      },
-      "correct": "B",
-      "explanation": "The mypy documentation recommends strict = true for all new projects. For existing codebases with unannotated functions, phase in strictness incrementally (check_untyped_defs, then disallow_untyped_defs, then full strict). Major projects like Pandas used this approach. (Traced to C11 and L01)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "question": "A developer writes a function that accepts `path: str` but calls it with a `pathlib.Path` object. The script runs weekly and has not hit that branch yet. Which tool would catch this before the first test runs?",
-      "options": {
-        "A": "ruff",
-        "B": "mypy",
-        "C": "pytest",
-        "D": "None — requires manual code review"
-      },
-      "correct": "B",
-      "explanation": "Mypy performs static type analysis. It would catch the type mismatch (Path passed where str expected) at development time, before any tests run. Ruff catches style/lint issues. Pytest verifies behavior but only on paths executed. (Traced to C1 and L01)"
-    },
-    {
-      "id": "Q10",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L02",
-      "claim_ref": "C2",
-      "question": "What file mode must be used when opening a TOML file for tomllib.load()?",
-      "options": {
-        "A": "Text mode 'r'",
-        "B": "Binary mode 'rb'",
-        "C": "Append mode 'a'",
-        "D": "Any mode — tomllib handles both"
-      },
-      "correct": "B",
-      "explanation": "tomllib.load() REQUIRES binary mode 'rb'. The standard pattern: `with config_path.open('rb') as f: data = tomllib.load(f)`. This is documented in the tomllib standard library reference. (Traced to C2 and L02 code example)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "question": "A team has a legacy codebase with thousands of unannotated functions. They want to adopt mypy. What is the recommended approach?",
-      "options": {
-        "A": "Turn on strict = true immediately and fix all errors",
-        "B": "Use incremental flags: start with check_untyped_defs, then disallow_untyped_defs, then strict",
-        "C": "Do not use mypy on legacy code",
-        "D": "Rewrite the entire codebase first"
-      },
-      "correct": "B",
-      "explanation": "The mypy documentation explicitly supports gradual adoption. Phase in strictness: check_untyped_defs (catch common issues without requiring annotations), then disallow_untyped_defs (require annotations on new code), then strict. Major projects like Pandas used this path. (Traced to C1 and L01 'Incremental adoption' section)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
       "difficulty": "analysis",
+      "concepts": [
+        "project-layout"
+      ],
+      "bloom": "analyze",
+      "atom": "A006",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on project layout (A006).",
+        "C": "Not correct: this contradicts the lesson on project layout (A006).",
+        "D": "Not correct: this contradicts the lesson on project layout (A006)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q6",
+      "type": "mcq",
+      "question": "When is a flat layout a reasonable choice?",
+      "options": {
+        "A": "For a small script or project not meant to be installed",
+        "B": "Only for large libraries",
+        "C": "Never",
+        "D": "Only on Windows"
+      },
+      "correct": "A",
+      "explanation": "Flat layouts are simpler and fit small projects.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "project-layout"
+      ],
+      "bloom": "apply",
+      "atom": "A007",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on project layout (A007).",
+        "C": "Not correct: this contradicts the lesson on project layout (A007).",
+        "D": "Not correct: this contradicts the lesson on project layout (A007)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-S1",
+      "type": "short_answer",
+      "question": "Explain what the main guard does and why a reusable script needs it.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "question": "A developer argues: 'We have code review, so we don't need ruff or mypy — reviewers will catch style and type issues.' What is the correct counter-argument from the lesson's perspective?",
-      "options": {
-        "A": "Code review is always better than automated tools",
-        "B": "Enforcement by toolchain is categorically more reliable — tools are consistent, never fatigued, and catch issues before review consumes human time",
-        "C": "Tools are too expensive to run",
-        "D": "Code review and tools are exactly equivalent"
+      "difficulty": "application",
+      "concepts": [
+        "entry-point-main-guard"
+      ],
+      "bloom": "apply",
+      "atom": "A001",
+      "answer_key": {
+        "required_points": [
+          "Code under the guard runs only when the file is executed directly",
+          "Importing the module does not run that code",
+          "This lets other files import functions safely"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
       },
-      "correct": "B",
-      "explanation": "The core teaching point: enforcement by toolchain is categorically more reliable than discipline-based enforcement (including code review). Tools never get tired, never make exceptions, catch issues instantly. Code review should focus on logic, not style or type issues that tools catch automatically. (Traced to C1 and L01)"
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-S2",
+      "type": "short_answer",
+      "question": "Compare flat and src layouts and say when you would pick each.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "project-layout"
+      ],
+      "bloom": "apply",
+      "atom": "A006",
+      "answer_key": {
+        "required_points": [
+          "Flat layout can shadow the installed package because the working directory is first on the import path",
+          "src layout forces use of the installed package",
+          "Flat suits small scripts, src suits installable packages"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O1"
+      ]
     }
   ]
 }

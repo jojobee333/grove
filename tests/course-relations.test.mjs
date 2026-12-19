@@ -58,3 +58,47 @@ test('catalogue prerequisites reference real courses, have no cycles and series 
     assert.ok(list.every(c => c.series.total === list.length), `series ${id} total mismatch`);
   }
 });
+
+import { scopeHTML } from '../app/modules/views/course-picker-view.js';
+
+const scoped = {
+  slug: 'x',
+  scope: {
+    level: 'intermediate', estimated_hours: 12,
+    covers: ['Write <b>tests</b>'],
+    does_not_cover: [{ topic: 'Mocking', covered_in: 'c' }, { topic: 'Fuzzing', covered_in: null }],
+    assumes: ['Basic Python'],
+    after: { outcome: 'Ship safely', next: 'c' },
+  },
+};
+
+test('scopeHTML lists covered, excluded (with links and gaps), assumptions and next course', () => {
+  const html = scopeHTML(scoped, [C]);
+  assert.match(html, /Intermediate · ~12 h/);
+  assert.match(html, /Write &lt;b&gt;tests&lt;\/b&gt;/);
+  assert.match(html, /Mocking <span class="scope-ref">→ <a href="\?course=c">C<\/a>/);
+  assert.match(html, /Fuzzing <span class="scope-ref scope-gap">\(not covered in any course yet\)/);
+  assert.match(html, /Next: <a href="\?course=c">C<\/a>/);
+  assert.equal(scopeHTML({ slug: 'y' }), '');
+});
+
+test('every catalogue course has a complete scope whose references resolve', () => {
+  const { courses } = JSON.parse(fs.readFileSync(new URL('../curriculum/index.json', import.meta.url), 'utf8'));
+  const slugs = new Set(courses.map(c => c.slug));
+  const gaps = [];
+  for (const c of courses) {
+    const s = c.scope;
+    assert.ok(s, `${c.slug} has no scope`);
+    assert.ok(['beginner', 'intermediate', 'advanced'].includes(s.level), `${c.slug}: bad level`);
+    assert.ok(s.estimated_hours > 0, `${c.slug}: estimated_hours`);
+    assert.ok(s.covers?.length >= 4, `${c.slug}: covers needs at least 4 outcomes`);
+    assert.ok(s.does_not_cover?.length >= 1, `${c.slug}: does_not_cover is empty`);
+    for (const n of s.does_not_cover) {
+      assert.ok(n.topic, `${c.slug}: exclusion without topic`);
+      if (n.covered_in) assert.ok(slugs.has(n.covered_in), `${c.slug}: covered_in ${n.covered_in} is not a course`);
+      else gaps.push(`${c.slug}: ${n.topic}`);
+    }
+    if (s.after?.next) assert.ok(slugs.has(s.after.next), `${c.slug}: after.next ${s.after.next} is not a course`);
+  }
+  if (gaps.length) console.log('Known gaps (not covered in any course):\n  ' + gaps.join('\n  '));
+});

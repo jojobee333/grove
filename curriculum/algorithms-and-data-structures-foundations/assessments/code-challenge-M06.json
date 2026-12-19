@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M06",
+  "type": "module",
+  "module": "M06",
+  "title": "Coding Challenge: Correctness",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "The invariant of a maximum-finding loop is that `m` is the largest of the items seen so far. Write `running_max(items)` that returns the list of values of `m` after each iteration, for a non-empty list of numbers (the first value is `items[0]`).\n\nExample: `running_max([3, 1, 4, 1, 5])` → `[3, 3, 4, 4, 5]`",
+      "starter_code": "def running_max(items):\n    \"\"\"The invariant of a maximum-finding loop is that `m` is the largest of the items seen so far. Write `\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Mixed",
+          "input": "[3, 1, 4, 1, 5]",
+          "expected_output": "[3, 3, 4, 4, 5]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Descending",
+          "input": "[9, 7, 5]",
+          "expected_output": "[9, 9, 9]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Single item",
+          "input": "[42]",
+          "expected_output": "[42]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Negatives",
+          "input": "[-5, -9, -2, -2]",
+          "expected_output": "[-5, -5, -2, -2]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "All equal",
+          "input": "[2, 2, 2]",
+          "expected_output": "[2, 2, 2]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "loop-invariants"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L15",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L15"
+      ],
+      "outcome_ids": [
+        "O8"
+      ],
+      "atom": "A122"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Simulate the binary-search midpoint bug for 32-bit signed integers. Write `midpoint_report(pair)` where `pair` is `(low, high)` with `0 <= low <= high`. Return a tuple `(safe_mid, naive_overflows)`: `safe_mid` is `low + (high - low) // 2`, and `naive_overflows` is `True` when `low + high` exceeds `2**31 - 1`.\n\nExample: `midpoint_report((0, 10))` → `(5, False)`",
+      "starter_code": "def midpoint_report(pair):\n    \"\"\"Simulate the binary-search midpoint bug for 32-bit signed integers. Write `midpoint_report(pair)` wh\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Small range",
+          "input": "(0, 10)",
+          "expected_output": "(5, False)",
+          "visibility": "visible"
+        },
+        {
+          "name": "Large range overflows",
+          "input": "(2**30, 2**30 + 10)",
+          "expected_output": "(1073741829, True)",
+          "visibility": "visible"
+        },
+        {
+          "name": "Exactly at the limit",
+          "input": "(2**30 - 1, 2**30)",
+          "expected_output": "(1073741823, False)",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Equal ends",
+          "input": "(7, 7)",
+          "expected_output": "(7, False)",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Just over the limit",
+          "input": "(2**31 - 1, 2**31)",
+          "expected_output": "(2147483647, True)",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "binary-search"
+      ],
+      "cognitive_level": "analysis",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L13",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L13"
+      ],
+      "outcome_ids": [
+        "O7"
+      ],
+      "atom": "A102"
+    }
+  ]
+}

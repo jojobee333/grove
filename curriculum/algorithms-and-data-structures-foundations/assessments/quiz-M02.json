@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-19",
+  "id": "quiz-M02",
+  "module": "M02",
+  "passing_score": 70,
+  "title": "Module Quiz: Sequences in Memory",
+  "type": "module",
+  "questions": [
+    {
+      "id": "M02-Q1",
+      "type": "mcq",
+      "question": "What is a CPython list internally?",
+      "options": {
+        "A": "A variable-length array of references",
+        "B": "A doubly linked list of nodes",
+        "C": "A hash table of positions",
+        "D": "A balanced tree of items"
+      },
+      "correct": "A",
+      "explanation": "A CPython list is a variable-length array of references.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "dynamic-arrays"
+      ],
+      "bloom": "remember",
+      "atom": "A017",
+      "distractor_rationales": {
+        "B": "Lists are contiguous, not linked.",
+        "C": "Positions are array indexes, not hashed.",
+        "D": "There is no tree structure."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "M02-Q2",
+      "type": "mcq",
+      "question": "Which call on a list of n items is the most expensive?",
+      "options": {
+        "A": "append(x)",
+        "B": "x = a[0]",
+        "C": "pop() with no argument",
+        "D": "insert(0, x)"
+      },
+      "correct": "D",
+      "explanation": "insert(0, x) moves every existing element.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "dynamic-arrays"
+      ],
+      "bloom": "apply",
+      "atom": "A022",
+      "distractor_rationales": {
+        "A": "Append is amortized O(1).",
+        "B": "Indexing is O(1).",
+        "C": "Removing the last item is O(1)."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "M02-Q3",
+      "type": "mcq",
+      "question": "In a doubly linked list, which cost is still O(k)?",
+      "options": {
+        "A": "Pushing at the head",
+        "B": "Popping from the tail",
+        "C": "Reaching the k-th element",
+        "D": "Pushing at the tail"
+      },
+      "correct": "C",
+      "explanation": "Nodes must be followed one by one to reach position k.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "linked-lists"
+      ],
+      "bloom": "understand",
+      "atom": "A027",
+      "distractor_rationales": {
+        "A": "Head operations are constant time.",
+        "B": "Tail operations are constant time in a doubly linked list.",
+        "D": "Tail operations are constant time."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "M02-Q4",
+      "type": "mcq",
+      "question": "You need to add and remove at both ends of a sequence. Which Python container fits best?",
+      "options": {
+        "A": "list",
+        "B": "collections.deque",
+        "C": "tuple",
+        "D": "set"
+      },
+      "correct": "B",
+      "explanation": "deque gives amortized O(1) at both ends.",
+      "lesson_ref": "L05",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "stacks-queues-deques"
+      ],
+      "bloom": "apply",
+      "atom": "A034",
+      "distractor_rationales": {
+        "A": "list.pop(0) and insert(0, v) are O(n).",
+        "C": "Tuples are immutable.",
+        "D": "Sets are unordered."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "M02-Q5",
+      "type": "mcq",
+      "question": "Why does a resizing-array stack halve its array only at one-quarter full?",
+      "options": {
+        "A": "So alternating push and pop cannot trigger repeated resizing",
+        "B": "Because halving earlier would make push O(n^2)",
+        "C": "Because arrays cannot shrink below a quarter",
+        "D": "To keep the array sorted"
+      },
+      "correct": "A",
+      "explanation": "Halving at half full can thrash across the boundary on alternating push and pop.",
+      "lesson_ref": "L05",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "stacks-queues-deques"
+      ],
+      "bloom": "analyze",
+      "atom": "A035",
+      "distractor_rationales": {
+        "B": "Alternating operations are the issue, not push cost per se.",
+        "C": "Arrays can shrink to any size.",
+        "D": "Sorting is unrelated."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "M02-S1",
+      "type": "short_answer",
+      "question": "Why do array-based containers usually beat linked lists in practice even when both give constant-time end operations?",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "linked-lists"
+      ],
+      "bloom": "analyze",
+      "atom": "A028",
+      "outcome_ids": [
+        "O2"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Contiguous data uses the CPU cache well",
+          "A linked list needs a pointer per element",
+          "A linked list needs an allocation per node"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "Cache locality plus per-node overhead.",
+        "partial_credit": "At least half of the required points."
+      }
+    }
+  ]
+}

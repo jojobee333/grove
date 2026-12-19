@@ -1,0 +1,105 @@
+{
+  "id": "code-challenge-M06",
+  "type": "module",
+  "module": "M06",
+  "title": "Coding Challenge: Files and Data",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Atomic writes need a temporary file in the same directory as the target so the final rename stays on one filesystem. Using POSIX-style paths, return a path in the same directory whose file name is `\".\"` + the original name + `\".tmp\"`. If the path has no directory, return just the file name.\n\nExample: `temp_path_for(\"out/report.json\")` -> `out/.report.json.tmp`",
+      "starter_code": "def temp_path_for(path):\n    \"\"\"Name a temp file beside the target.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Nested",
+          "input": "'out/report.json'",
+          "expected_output": "out/.report.json.tmp",
+          "visibility": "visible"
+        },
+        {
+          "name": "No directory",
+          "input": "'report.json'",
+          "expected_output": ".report.json.tmp",
+          "visibility": "visible"
+        },
+        {
+          "name": "Deep",
+          "input": "'a/b/c.csv'",
+          "expected_output": "a/b/.c.csv.tmp",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Absolute",
+          "input": "'/var/data/x.txt'",
+          "expected_output": "/var/data/.x.txt.tmp",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "atomic-writes",
+        "pathlib"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L12",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L12"
+      ],
+      "outcome_ids": [
+        "O7"
+      ],
+      "atom": "A137"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Use the `csv` module to parse `text`. For each row return the sum of the cells that look like numbers (optional minus sign, digits, optional decimal part) as floats, ignoring other cells. Return the list of sums. Quoted fields must be handled by the csv module, not by `split`.\n\nExample: `csv_row_totals(\"a,1,2\")` -> `[3.0]`",
+      "starter_code": "def csv_row_totals(text):\n    \"\"\"Sum the numeric cells of each CSV row.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Simple",
+          "input": "'a,1,2\\nb,3,4'",
+          "expected_output": "[3.0, 7.0]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Quoted comma",
+          "input": "'\"x,y\",5,1.5'",
+          "expected_output": "[6.5]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Negative",
+          "input": "'k,-2,2'",
+          "expected_output": "[0.0]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "One number",
+          "input": "'a,b,7'",
+          "expected_output": "[7.0]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "data-formats"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L13",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L13"
+      ],
+      "outcome_ids": [
+        "O7"
+      ],
+      "atom": "A141"
+    }
+  ]
+}

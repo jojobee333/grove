@@ -1,0 +1,189 @@
+{
+  "generated": "2026-12-19",
+  "id": "quiz-M07",
+  "module": "M07",
+  "passing_score": 70,
+  "title": "Module Quiz: Judgement",
+  "type": "module",
+  "questions": [
+    {
+      "id": "M07-Q1",
+      "type": "mcq",
+      "question": "Two traversals of a million items are both O(n). Why might an array be much faster than a linked list?",
+      "options": {
+        "A": "Arrays have a lower Big-O",
+        "B": "Linked lists must sort first",
+        "C": "Arrays skip comparisons",
+        "D": "Contiguous memory suits the CPU cache"
+      },
+      "correct": "D",
+      "explanation": "Big-O ignores cache effects.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "analysis",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "bloom": "analyze",
+      "atom": "A112",
+      "distractor_rationales": {
+        "A": "Both are O(n).",
+        "B": "They need no sorting.",
+        "C": "Both visit each item."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-Q2",
+      "type": "mcq",
+      "question": "What is wrong with \"dict lookup is always O(1)\"?",
+      "options": {
+        "A": "Dict lookup is always O(log n)",
+        "B": "Dict lookup is O(n) always",
+        "C": "The documented O(1) is an average-case figure",
+        "D": "Python dicts are sorted"
+      },
+      "correct": "C",
+      "explanation": "Average-case; worst case O(n) with collisions.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "comprehension",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "bloom": "understand",
+      "atom": "A118",
+      "distractor_rationales": {
+        "A": "Hashing gives O(1) on average.",
+        "B": "The worst case is rare.",
+        "D": "They are hash tables."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-Q3",
+      "type": "mcq",
+      "question": "What is the first step in choosing a data structure?",
+      "options": {
+        "A": "Pick the one with the best worst-case Big-O",
+        "B": "List the operations the program performs most often",
+        "C": "Use a list for everything",
+        "D": "Pick the newest structure"
+      },
+      "correct": "B",
+      "explanation": "Match structure costs to the most frequent operations.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "recall",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "bloom": "remember",
+      "atom": "A133",
+      "distractor_rationales": {
+        "A": "Operations come first.",
+        "C": "A list is poor for front operations.",
+        "D": "Novelty is not a criterion."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-Q4",
+      "type": "mcq",
+      "question": "A program tests membership in the same collection a million times. What helps?",
+      "options": {
+        "A": "Convert the list to a set",
+        "B": "Sort the list each time",
+        "C": "Use a deque",
+        "D": "Use a larger list"
+      },
+      "correct": "A",
+      "explanation": "Set membership is O(1) on average, list membership O(n).",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "bloom": "apply",
+      "atom": "A138",
+      "distractor_rationales": {
+        "B": "Sorting repeatedly is costly.",
+        "C": "Deque search is linear.",
+        "D": "Size does not help."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-Q5",
+      "type": "mcq",
+      "question": "Track the 10 smallest of a million streamed numbers. Which approach is cheaper?",
+      "options": {
+        "A": "Sort the whole stream",
+        "B": "Use a deque of size 10",
+        "C": "Store them in a dict",
+        "D": "Keep a heap of size 10"
+      },
+      "correct": "D",
+      "explanation": "A bounded heap costs about N log 10 compares.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "bloom": "apply",
+      "atom": "A139",
+      "distractor_rationales": {
+        "A": "Costs about N log N instead of N log 10.",
+        "B": "Deque does not order items.",
+        "C": "A dict does not track order."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-S1",
+      "type": "short_answer",
+      "question": "You must pick a structure for a job scheduler that always runs the earliest deadline and often inserts new jobs. Name a structure and justify it with costs.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "evaluation",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "atom": "A133",
+      "outcome_ids": [
+        "O9"
+      ],
+      "answer_key": {
+        "required_points": [
+          "A heap or priority queue",
+          "heap[0] gives the minimum in O(1)",
+          "Insert and remove cost O(log n)"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "Operation-driven choice.",
+        "partial_credit": "At least half of the required points."
+      }
+    }
+  ]
+}

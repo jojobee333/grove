@@ -2,155 +2,239 @@
   "id": "quiz-M01",
   "type": "module",
   "module": "M01",
-  "title": "Assessment: Foundations - Architectural Thinking",
-  "generated": "2026-07-07",
+  "title": "Module 01 Quiz: Foundations of Architecture",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M01-Q1",
       "type": "mcq",
-      "question": "Two architectural styles differ primarily in how components are deployed and how they communicate. Style A deploys all components in a single process with shared database access. Style B deploys components as independent services communicating via network APIs. What is the fundamental tradeoff this choice represents?",
+      "question": "Ralph Johnson reframes architecture mainly as what?",
       "options": {
-        "A": "Style A is faster to develop, Style B is faster to deploy",
-        "B": "Style A has high coupling/simple deployment, Style B has low coupling/complex deployment",
-        "C": "Style A scales better vertically, Style B scales better horizontally",
-        "D": "Style A requires more experienced developers, Style B requires more hardware"
+        "A": "A fixed diagram approved by management",
+        "B": "The shared understanding expert developers have of the system design",
+        "C": "The list of frameworks in use",
+        "D": "The physical servers a system runs on"
       },
       "correct": "B",
-      "explanation": "The coupling/cohesion tradeoff is the fundamental differentiator (Claim C1). Style A (monolithic) accepts high coupling for operational simplicity (single deployment, shared database). Style B (microservices) accepts distributed complexity for low coupling (independent deployment). Option A is secondary (both can be fast to develop depending on team), C addresses scalability not coupling, D is not fundamental.",
+      "explanation": "Nothing objective defines \"fundamental\", so architecture is what experts share as important.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "comprehension"
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "question": "A 5-person startup with uncertain product-market fit is choosing between monolithic and microservices architecture. They have manual deployments and no distributed tracing. Using Chris Richardson's forces framework, what should they choose?",
-      "options": {
-        "A": "Microservices, to prepare for future scale and avoid costly migration later",
-        "B": "Monolithic, because dark matter forces (ACID, operational simplicity) dominate their context",
-        "C": "Event-driven, to handle uncertain scaling requirements asynchronously",
-        "D": "Layered architecture, to separate presentation from business logic"
+      "difficulty": "recall",
+      "concepts": [
+        "architecture-and-significance"
+      ],
+      "bloom": "remember",
+      "atom": "A002",
+      "distractor_rationales": {
+        "A": "Diagrams record architecture but do not define it.",
+        "C": "Tools are details, not what experts treat as fundamental.",
+        "D": "Hosting is a deployment detail, not the definition."
       },
-      "correct": "B",
-      "explanation": "Dark matter forces (prefer ACID over BASE, simple interactions, low runtime coupling, operational simplicity) are HIGH for this context (Claim C5). Dark energy forces (team autonomy, fast deployment, independent scaling) are LOW (5 people can coordinate easily, scale is unknown). Monolithic is correct choice. Option A is premature optimization, C addresses different problem, D doesn't address deployment complexity.",
-      "lesson_ref": "L02",
-      "claim_ref": "C5",
-      "difficulty": "application"
+      "outcome_ids": [
+        "O1"
+      ]
     },
     {
-      "id": "Q03",
+      "id": "M01-Q2",
       "type": "mcq",
-      "question": "Your enterprise has 50 developers across 8 product teams. Teams want to deploy independently multiple times per day. You have mature DevOps (automated CI/CD, distributed tracing, monitoring). Using the forces framework, what architecture is most appropriate?",
+      "question": "A manager wants to postpone code cleanup to hit a quarter goal. What does the evidence on internal quality suggest?",
       "options": {
-        "A": "Monolithic, to maintain ACID consistency across all teams",
-        "B": "Layered, to separate technical concerns and enable specialist teams",
-        "C": "Microservices, because dark energy forces (team autonomy, fast deployment) dominate",
-        "D": "Client-server, to centralize control and simplify deployment coordination"
+        "A": "The cost will only show after several years",
+        "B": "Quality only matters for systems with hundreds of developers",
+        "C": "Skipping it will probably slow delivery within weeks",
+        "D": "Cleanup is cheaper than new features only for prototypes"
       },
       "correct": "C",
-      "explanation": "Dark energy forces (team autonomy, independent deployment, technology diversity) are HIGH: 8 teams need deployment independence, coordination is expensive at this scale (Claim C5). Organizational maturity exists (DevOps, monitoring) to handle distributed complexity (Claim C2). Options A and D fight against team autonomy, B doesn't address deployment independence.",
-      "lesson_ref": "L02",
-      "claim_ref": "C5",
-      "difficulty": "application"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "question": "You need to add employee bonus calculation to an existing 3-tier layered architecture system. Which layers will this business capability change touch?",
-      "options": {
-        "A": "Only the business logic layer (bonus calculation logic belongs there)",
-        "B": "Business logic and data access layers (logic + database)",
-        "C": "All three layers: presentation (UI), business logic (calculation), data access (persistence)",
-        "D": "Presentation and business logic only (data access layer handles all entities generically)"
-      },
-      "correct": "C",
-      "explanation": "Layered architecture's vertical ripple effect means business capability changes touch all layers (Claim C6): presentation (new UI form for bonus), business logic (CalculateBonus() method), data access (new Bonus column in database). This is the core tradeoff of horizontal slicing by technical responsibility. Options A, B, D miss layers required for complete functionality.",
-      "lesson_ref": "L03",
-      "claim_ref": "C6",
-      "difficulty": "application"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "question": "What is the primary difference between layered architecture's horizontal slicing and microservices' vertical slicing?",
-      "options": {
-        "A": "Layered slices by business capability, microservices slices by technical responsibility",
-        "B": "Layered slices by technical responsibility (UI/logic/data), microservices slices by business capability",
-        "C": "Layered requires three tiers, microservices can have any number of services",
-        "D": "Layered uses synchronous calls, microservices uses asynchronous events"
-      },
-      "correct": "B",
-      "explanation": "Layered architecture slices horizontally by technical responsibility (presentation layer, business logic layer, data access layer). Microservices slices vertically by business capability (Employee Service owns all employee-related UI/logic/data) (Claim C6). Option A reverses them, C addresses tier count not slicing approach, D conflates slicing with communication patterns.",
-      "lesson_ref": "L03",
-      "claim_ref": "C6",
-      "difficulty": "comprehension"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "question": "Which of the following statements accurately describes coupling in the context of architectural styles?",
-      "options": {
-        "A": "Coupling is always bad and should be minimized in every system regardless of context",
-        "B": "High coupling via shared database enables ACID transactions but makes components harder to change independently",
-        "C": "Low coupling is only achievable in microservices; monolithic systems cannot have low coupling",
-        "D": "Coupling refers to how many lines of code are in each component"
-      },
-      "correct": "B",
-      "explanation": "Coupling represents a tradeoff (Claim C1): high coupling (shared database) enables ACID consistency but couples components in deployment and change propagation. Low coupling (network boundaries) enables independent change but requires distributed transaction patterns. Option A misses that coupling is a tradeoff not absolute bad, C is false (monoliths can have low coupling via modularity), D confuses coupling with component size.",
+      "explanation": "Experienced developers find that attention to internal quality pays off within weeks, not months.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "difficulty": "comprehension"
+      "difficulty": "application",
+      "concepts": [
+        "architecture-and-significance"
+      ],
+      "bloom": "apply",
+      "atom": "A005",
+      "distractor_rationales": {
+        "A": "Payback was described as weeks, not years.",
+        "B": "Cruft affects any size of team.",
+        "D": "The claim is general: higher internal quality is cheaper over time."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
     },
     {
-      "id": "Q07",
-      "type": "short_answer",
-      "question": "A company's product manager says: 'Netflix uses microservices and they're successful, so we should too.' Using the context-dependent selection framework from the research, explain why this reasoning is flawed and what factors the company should actually consider.",
-      "answer_key": {
-        "required_points": [
-          "No universally 'best' architecture exists (Claim C5)",
-          "Must match architecture to YOUR context (team size, maturity, scale)",
-          "Netflix operates at 1B+ API calls/day with hundreds of services and massive operational sophistication—different scale than most organizations",
-          "Should weigh dark energy vs. dark matter forces for their specific situation"
-        ],
-        "acceptable_variations": "Can reference forces framework generally or give specific examples of their context vs. Netflix context",
-        "full_credit": "Explains Claim C5 (no best architecture), identifies Netflix scale as different context, recommends context-dependent analysis (forces or similar framework) rather than trend-following",
-        "partial_credit": "Identifies that Netflix context is different (team size or scale) but doesn't explain context-dependent selection principle"
+      "id": "M01-Q3",
+      "type": "mcq",
+      "question": "In a quality model such as ISO 25010, quality is defined relative to what?",
+      "options": {
+        "A": "A single universal benchmark score",
+        "B": "The language the code is written in",
+        "C": "The number of developers",
+        "D": "Stakeholders and their needs"
       },
+      "correct": "D",
+      "explanation": "Quality is a relative notion tied to stakeholders.",
       "lesson_ref": "L02",
-      "claim_ref": "C5",
-      "difficulty": "application"
+      "claim_ref": "C2",
+      "difficulty": "recall",
+      "concepts": [
+        "quality-attributes-and-tradeoffs"
+      ],
+      "bloom": "remember",
+      "atom": "A009",
+      "distractor_rationales": {
+        "A": "No absolute property of software exists.",
+        "B": "Language does not define quality needs.",
+        "C": "Team size shapes size, not quality definition."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
     },
     {
-      "id": "Q08",
+      "id": "M01-Q4",
+      "type": "mcq",
+      "question": "Which pair of qualities most often pulls against each other?",
+      "options": {
+        "A": "Agility and flexibility versus stability and resiliency",
+        "B": "Readability and spelling",
+        "C": "Cost and the colour of the UI",
+        "D": "Throughput and the number of repositories"
+      },
+      "correct": "A",
+      "explanation": "Stability is pursued by controlling change, agility by reducing barriers to change.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "quality-attributes-and-tradeoffs"
+      ],
+      "bloom": "understand",
+      "atom": "A013",
+      "distractor_rationales": {
+        "B": "Not a pair named as conflicting.",
+        "C": "Irrelevant to the described tension.",
+        "D": "Not the conflict described."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q5",
+      "type": "mcq",
+      "question": "In ATAM, what does a utility tree do?",
+      "options": {
+        "A": "Lists the servers in the deployment",
+        "B": "Breaks quality factors into concrete scenarios and prioritises them",
+        "C": "Draws the class hierarchy",
+        "D": "Records the final decision log"
+      },
+      "correct": "B",
+      "explanation": "Scenarios have stimuli and responses and are ranked.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "atam-style-evaluation"
+      ],
+      "bloom": "understand",
+      "atom": "A017",
+      "distractor_rationales": {
+        "A": "It deals with quality scenarios, not hardware.",
+        "C": "Class design is not its job.",
+        "D": "Decisions are captured elsewhere, for example in ADRs."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-Q6",
+      "type": "mcq",
+      "question": "A decision makes reads faster but complicates the rule that prevents overselling. In ATAM terms this is a:",
+      "options": {
+        "A": "Non-risk",
+        "B": "Business driver",
+        "C": "Tradeoff point",
+        "D": "Stakeholder vote"
+      },
+      "correct": "C",
+      "explanation": "A tradeoff point affects more than one quality in opposite directions.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "atam-style-evaluation"
+      ],
+      "bloom": "analyze",
+      "atom": "A018",
+      "distractor_rationales": {
+        "A": "A non-risk is a decision judged safe.",
+        "B": "Drivers are goals, not analysis results.",
+        "D": "Votes prioritise scenarios, they do not classify decisions."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "M01-S1",
       "type": "short_answer",
-      "question": "Explain the vertical ripple effect in layered architecture and why this tradeoff is sometimes acceptable despite adding complexity to business capability changes.",
+      "question": "Name four of the nine ATAM steps or phases in order of occurrence.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "atam-style-evaluation"
+      ],
+      "bloom": "apply",
+      "atom": "A016",
+      "outcome_ids": [
+        "O1"
+      ],
       "answer_key": {
         "required_points": [
-          "Vertical ripple: business capability changes touch multiple technical layers (presentation, business logic, data access)",
-          "Tradeoff: enables technical separation and specialist teams but couples layers in business changes",
-          "Acceptable when: technical concerns change at different rates OR teams organized by technical specialty OR operational simplicity valued over deployment independence"
+          "Business drivers presented",
+          "A utility tree is built",
+          "Scenarios are analysed and results presented"
         ],
-        "acceptable_variations": "Can give concrete example of a change rippling across layers OR explain when layered is NOT acceptable (frequent business changes, need deployment independence)",
-        "full_credit": "Explains vertical ripple effect, identifies the tradeoff (technical separation vs. business coupling), states when acceptable",
-        "partial_credit": "Explains vertical ripple but doesn't explain when/why the tradeoff is acceptable"
-      },
-      "lesson_ref": "L03",
-      "claim_ref": "C6",
-      "difficulty": "comprehension"
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism"
+        ],
+        "full_credit": "Names four steps in a plausible order, including the utility tree and scenario analysis.",
+        "partial_credit": "Two of the three points."
+      }
     },
     {
-      "id": "Q09",
-      "type": "essay",
-      "prompt": "You are advising two different companies on architecture selection. Company A: 15-person startup, manual deployments, simple CRUD application, uncertain scale. Company B: 50-developer enterprise, mature DevOps, variable component load patterns (authentication needs 10x scaling but catalog doesn't), proven scale. For each company, recommend an architecture and defend your choice using coupling/cohesion tradeoffs and the forces framework. Explain what each company would gain and what complexity they would avoid or accept.",
-      "guidance": "A strong response analyzes both companies separately, applies both coupling/cohesion and forces frameworks, recommends appropriate architectures with clear reasoning, and explains tradeoffs (what's gained vs. what complexity is accepted).",
-      "rubric": {
-        "A": "Recommends monolithic for A (operational simplicity, high dark matter forces) and microservices for B (component scaling independence, high dark energy forces). Explicitly references coupling/cohesion tradeoffs and forces analysis. Identifies specific gains and complexity for each.",
-        "B": "Recommends appropriate architectures for both but reasoning is incomplete (missing forces framework OR coupling/cohesion tradeoffs) OR tradeoff analysis is superficial",
-        "C": "Recommends architectures without clear reasoning from frameworks OR makes inappropriate recommendations (e.g., microservices for startup without justification)"
-      },
-      "lesson_ref": "L01-L02",
-      "difficulty": "analysis"
+      "id": "M01-S2",
+      "type": "short_answer",
+      "question": "Explain in two or three sentences why \"quality costs speed\" is a misleading belief.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "architecture-and-significance"
+      ],
+      "bloom": "apply",
+      "atom": "A006",
+      "outcome_ids": [
+        "O1"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Internal quality pays back within weeks",
+          "Cruft slows features and adds defects",
+          "Higher internal quality is cheaper over time"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism"
+        ],
+        "full_credit": "States the weeks-scale payback and the cruft cost.",
+        "partial_credit": "Two of the three points."
+      }
     }
   ]
 }

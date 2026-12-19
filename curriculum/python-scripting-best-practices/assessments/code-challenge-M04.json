@@ -2,127 +2,103 @@
   "id": "code-challenge-M04",
   "type": "module",
   "module": "M04",
-  "title": "Coding Challenge: pathlib and Resource Management",
+  "title": "Coding Challenge: Configuration, Secrets and Logging",
   "challenges": [
     {
       "id": "CC01",
       "type": "code-challenge",
       "language": "python",
-      "prompt": "Write a function `join_paths(parts)` that joins path components using pathlib semantics.\n\n## Input Format\n\nReceives a tuple of path parts: `(base, *components)`\n\nExample: `('/home', 'user', 'file.txt')`\n\n## Return Value\n\nReturn the joined path as a string.\n\n## Expected Output\n\nExample output: `'/home/user/file.txt'`\n\n## Path Semantics\n\nUse forward slashes to join components (Unix-style path joining).",
-      "starter_code": "def join_paths(parts):\n    \"\"\"\n    Join path components using pathlib / operator semantics.\n    Args:\n        parts: tuple of (base, *components) path strings\n    Returns:\n        str: joined path\n    \"\"\"\n    pass\n",
+      "prompt": "Configuration comes in layers, such as defaults, a file and the environment. `layers` is a list of dicts from lowest to highest priority. Merge them so later layers win, but ignore keys whose value is `None` (meaning \"not set\").\n\nExample: `merge_config([{\"a\": 1}, {\"a\": 2}])` -> `{'a': 2}`",
+      "starter_code": "def merge_config(layers):\n    \"\"\"Merge config layers, later layers win.\"\"\"\n    pass\n",
       "test_cases": [
         {
-          "name": "Three components",
-          "input": "('/home', 'user', 'file.txt')",
-          "expected_output": "/home/user/file.txt",
+          "name": "Override",
+          "input": "[{'a': 1, 'b': 1}, {'a': 2}]",
+          "expected_output": "{'a': 2, 'b': 1}",
           "visibility": "visible"
         },
         {
-          "name": "Two components",
-          "input": "('/tmp', 'data.json')",
-          "expected_output": "/tmp/data.json",
+          "name": "None is ignored",
+          "input": "[{'a': 1}, {'a': None}]",
+          "expected_output": "{'a': 1}",
           "visibility": "visible"
         },
         {
-          "name": "Single component",
-          "input": "('/root',)",
-          "expected_output": "/root",
+          "name": "Empty",
+          "input": "[]",
+          "expected_output": "{}",
           "visibility": "hidden"
         },
         {
-          "name": "Four components",
-          "input": "('/var', 'log', 'app', 'error.log')",
-          "expected_output": "/var/log/app/error.log",
+          "name": "Three layers",
+          "input": "[{'a': 1}, {'b': 2}, {'a': 3, 'c': None}]",
+          "expected_output": "{'a': 3, 'b': 2}",
           "visibility": "hidden"
         }
       ],
-      "concepts": ["pathlib"],
+      "concepts": [
+        "configuration-layers"
+      ],
       "cognitive_level": "application",
-      "weight": 1.0,
+      "weight": 1,
       "difficulty": 2,
       "lesson_ref": "L07",
       "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L07"]
+      "remediation_lesson_ids": [
+        "L07"
+      ],
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A079"
     },
     {
       "id": "CC02",
       "type": "code-challenge",
       "language": "python",
-      "prompt": "Write a function `extract_parent(path_str)` that extracts the parent directory from a file path using pathlib semantics.\n\n## Input Format\n\nFile path as a string.\n\nExample: `'/home/user/file.txt'`\n\n## Return Value\n\nThe parent directory path as a string.\n\n## Expected Behavior\n\nExample: `'/home/user/file.txt'` → `'/home/user'`\n\n## Pathlib Semantics\n\nUse `.parent` directory semantics for path extraction.",
-      "starter_code": "def extract_parent(path_str):\n    \"\"\"\n    Extract parent directory from path using pathlib .parent.\n    Args:\n        path_str: file path as string\n    Returns:\n        str: parent directory path\n    \"\"\"\n    pass\n",
+      "prompt": "Never log a secret. `spec` is a tuple `(text, secrets)`. Return the text with every secret replaced by `***`. Replace longer secrets first so a secret that contains another is fully hidden.\n\nExample: `redact((\"token=abc\", [\"abc\"]))` -> `token=***`",
+      "starter_code": "def redact(spec):\n    \"\"\"Replace secrets with ***.\"\"\"\n    pass\n",
       "test_cases": [
         {
-          "name": "File in nested dir",
-          "input": "'/home/user/file.txt'",
-          "expected_output": "/home/user",
+          "name": "One secret",
+          "input": "('token=abc', ['abc'])",
+          "expected_output": "token=***",
           "visibility": "visible"
         },
         {
-          "name": "File in root-level dir",
-          "input": "'/tmp/data.json'",
-          "expected_output": "/tmp",
+          "name": "No secret present",
+          "input": "('hello', ['abc'])",
+          "expected_output": "hello",
           "visibility": "visible"
         },
         {
-          "name": "Deep nesting",
-          "input": "'/var/log/app/error.log'",
-          "expected_output": "/var/log/app",
+          "name": "Overlapping secrets",
+          "input": "('key=abcdef', ['abc', 'abcdef'])",
+          "expected_output": "key=***",
           "visibility": "hidden"
         },
         {
-          "name": "Root file",
-          "input": "'/config.toml'",
-          "expected_output": "/",
+          "name": "Repeated",
+          "input": "('a b a', ['a'])",
+          "expected_output": "*** b ***",
           "visibility": "hidden"
         }
       ],
-      "concepts": ["pathlib"],
-      "cognitive_level": "application",
-      "weight": 1.0,
-      "difficulty": 2,
-      "lesson_ref": "L07",
-      "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L07"]
-    },
-    {
-      "id": "CC03",
-      "type": "code-challenge",
-      "language": "python",
-      "prompt": "Write a function `count_context_managers(code_lines)` that takes a list of Python code lines and returns the number that use context managers (lines containing 'with ' as a statement start, not in strings). This identifies proper resource management patterns.",
-      "starter_code": "def count_context_managers(code_lines):\n    \"\"\"\n    Count lines that use with statements for context managers.\n    Args:\n        code_lines: list of code line strings\n    Returns:\n        int: number of lines starting with 'with '\n    \"\"\"\n    pass\n",
-      "test_cases": [
-        {
-          "name": "Two with statements",
-          "input": "['with open(f) as file:', '    data = file.read()', 'with lock:', '    process()']",
-          "expected_output": "2",
-          "visibility": "visible"
-        },
-        {
-          "name": "No context managers",
-          "input": "['f = open(file)', 'data = f.read()', 'f.close()']",
-          "expected_output": "0",
-          "visibility": "visible"
-        },
-        {
-          "name": "All with statements",
-          "input": "['with A():', 'with B():', 'with C():']",
-          "expected_output": "3",
-          "visibility": "hidden"
-        },
-        {
-          "name": "Mixed code",
-          "input": "['import os', 'with open(f):', 'with db.connect():', 'return result']",
-          "expected_output": "2",
-          "visibility": "hidden"
-        }
+      "concepts": [
+        "secrets-handling"
       ],
-      "concepts": ["context-managers"],
       "cognitive_level": "application",
-      "weight": 1.0,
+      "weight": 1,
       "difficulty": 2,
       "lesson_ref": "L07",
       "pass_criteria": 0.75,
-      "remediation_lesson_ids": ["L07"]
+      "remediation_lesson_ids": [
+        "L07"
+      ],
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A085"
     }
   ]
 }

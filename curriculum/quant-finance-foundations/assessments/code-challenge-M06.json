@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M06",
+  "type": "module",
+  "module": "M06",
+  "title": "Code Challenges: Pricing models: CAPM, factors, efficiency",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `capm_expected_return(spec)` where `spec` is `[rf, beta, market_premium]`: the risk-free rate, the asset beta and the market risk premium (E(RM) − Rf). Return the CAPM expected return rounded to 6 decimals.\n\nExample: `capm_expected_return([0.03, 1.2, 0.05])` → `0.09`.",
+      "starter_code": "def capm_expected_return(spec):\n    \"\"\"Rf + beta * market premium, rounded to 6 decimals.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Beta 1.2",
+          "input": "[0.03, 1.2, 0.05]",
+          "expected_output": "0.09",
+          "visibility": "visible"
+        },
+        {
+          "name": "Beta 0.8",
+          "input": "[0.02, 0.8, 0.05]",
+          "expected_output": "0.06",
+          "visibility": "visible"
+        },
+        {
+          "name": "Beta zero",
+          "input": "[0.03, 0.0, 0.05]",
+          "expected_output": "0.03",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Beta 1.5",
+          "input": "[0.03, 1.5, 0.06]",
+          "expected_output": "0.12",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Negative beta",
+          "input": "[0.02, -0.5, 0.05]",
+          "expected_output": "-0.005",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "capm"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L11",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L11"
+      ],
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A099"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Write `beta_from_returns(spec)` where `spec` is `[asset, market]`: two equal-length lists of returns. Return beta as the sample covariance of the asset with the market divided by the sample variance of the market (use `statistics.covariance` and `statistics.variance`), rounded to 4 decimals.\n\nExample: `beta_from_returns([[0.02, -0.01, 0.03], [0.01, -0.01, 0.02]])` → `1.3571`.",
+      "starter_code": "import statistics\n\n\ndef beta_from_returns(spec):\n    \"\"\"Sample covariance(asset, market) / sample variance(market), 4 decimals.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Beta above one",
+          "input": "[[0.02, -0.01, 0.03], [0.01, -0.01, 0.02]]",
+          "expected_output": "1.3571",
+          "visibility": "visible"
+        },
+        {
+          "name": "Beta one",
+          "input": "[[0.01, 0.02, 0.03], [0.01, 0.02, 0.03]]",
+          "expected_output": "1.0",
+          "visibility": "visible"
+        },
+        {
+          "name": "Half the market",
+          "input": "[[0.005, 0.01, 0.015], [0.01, 0.02, 0.03]]",
+          "expected_output": "0.5",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Inverse",
+          "input": "[[-0.01, -0.02, -0.03], [0.01, 0.02, 0.03]]",
+          "expected_output": "-1.0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Noisy",
+          "input": "[[0.03, -0.02, 0.01, 0.0], [0.02, -0.01, 0.02, -0.01]]",
+          "expected_output": "1.0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "capm"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 4,
+      "lesson_ref": "L11",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L11"
+      ],
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A101"
+    }
+  ]
+}

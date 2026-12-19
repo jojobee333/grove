@@ -1,0 +1,356 @@
+{
+  "kind": "pretest",
+  "module": "PRE",
+  "title": "Pretest: What do you already know?",
+  "questions": [
+    {
+      "id": "PRE-01",
+      "type": "mcq",
+      "question": "To state a Big-O bound for a cost expression, what do you do with constant factors and lower-order terms?",
+      "options": {
+        "A": "Keep them so the bound is exact",
+        "B": "Square them",
+        "C": "Omit them and keep the simplest bounding function",
+        "D": "Average them over the terms"
+      },
+      "correct": "C",
+      "explanation": "Big-O keeps only the dominant growth.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "recall",
+      "concepts": [
+        "big-o-cost-model"
+      ],
+      "bloom": "remember",
+      "atom": "A003",
+      "distractor_rationales": {
+        "A": "Big-O hides the constants.",
+        "B": "No such rule applies.",
+        "D": "Terms are not averaged."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "PRE-02",
+      "type": "mcq",
+      "question": "Why does appending n items to a doubling dynamic array cost O(n) in total?",
+      "options": {
+        "A": "Every append is a constant-time write and nothing is copied",
+        "B": "The copies during resizes form a geometric series that sums to O(n)",
+        "C": "Each resize copies only one item",
+        "D": "The array never needs to grow"
+      },
+      "correct": "B",
+      "explanation": "Geometric copy sizes sum to O(n).",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "amortized-analysis"
+      ],
+      "bloom": "understand",
+      "atom": "A011",
+      "distractor_rationales": {
+        "A": "Resizes do copy items.",
+        "C": "A resize copies every current item.",
+        "D": "It grows when full."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "PRE-03",
+      "type": "mcq",
+      "question": "Why is list indexing O(1) in Python?",
+      "options": {
+        "A": "The list is a contiguous array of references",
+        "B": "The list is hashed",
+        "C": "The list is sorted",
+        "D": "The list is a linked chain"
+      },
+      "correct": "A",
+      "explanation": "Contiguity makes the address computable.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "dynamic-arrays"
+      ],
+      "bloom": "remember",
+      "atom": "A018",
+      "distractor_rationales": {
+        "B": "Lists are not hashed.",
+        "C": "Sorting does not give indexing.",
+        "D": "Chains need traversal."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "PRE-04",
+      "type": "mcq",
+      "question": "Which list operation is O(n) because every other element moves?",
+      "options": {
+        "A": "append(x)",
+        "B": "a[2]",
+        "C": "len(a)",
+        "D": "pop(0)"
+      },
+      "correct": "D",
+      "explanation": "pop(0) shifts the remaining elements.",
+      "lesson_ref": "L05",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "stacks-queues-deques"
+      ],
+      "bloom": "apply",
+      "atom": "A033",
+      "distractor_rationales": {
+        "A": "Append is amortized O(1).",
+        "B": "Indexing is O(1).",
+        "C": "Length is stored."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "PRE-05",
+      "type": "mcq",
+      "question": "What does a hash function return?",
+      "options": {
+        "A": "The key sorted alphabetically",
+        "B": "The key length",
+        "C": "An array index in the range 0 to M-1",
+        "D": "A random number each time"
+      },
+      "correct": "C",
+      "explanation": "A hash function maps a key to a table index.",
+      "lesson_ref": "L06",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "hash-tables"
+      ],
+      "bloom": "remember",
+      "atom": "A039",
+      "distractor_rationales": {
+        "A": "A hash is not a sort.",
+        "B": "Length is unrelated.",
+        "D": "Hashing is deterministic."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "PRE-06",
+      "type": "mcq",
+      "question": "What does an in-order traversal of a binary search tree produce?",
+      "options": {
+        "A": "The keys in insertion order",
+        "B": "The keys in non-decreasing order",
+        "C": "The keys in reverse order",
+        "D": "Only the leaf keys"
+      },
+      "correct": "B",
+      "explanation": "Left, node, right yields sorted keys.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "comprehension",
+      "concepts": [
+        "binary-search-trees"
+      ],
+      "bloom": "understand",
+      "atom": "A057",
+      "distractor_rationales": {
+        "A": "The shape, not insertion order, determines the walk.",
+        "C": "Reverse needs right-first.",
+        "D": "All keys are visited."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "PRE-07",
+      "type": "mcq",
+      "question": "What is the min-heap invariant?",
+      "options": {
+        "A": "Every parent is less than or equal to its children",
+        "B": "The list is sorted ascending",
+        "C": "Every parent is greater than its children",
+        "D": "Leaves are smallest"
+      },
+      "correct": "A",
+      "explanation": "Parents are ordered against children.",
+      "lesson_ref": "L09",
+      "claim_ref": "C9",
+      "difficulty": "recall",
+      "concepts": [
+        "binary-heaps"
+      ],
+      "bloom": "remember",
+      "atom": "A062",
+      "distractor_rationales": {
+        "B": "Heaps are only partially ordered.",
+        "C": "That is a max-heap.",
+        "D": "Leaves have no ordering guarantee."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "PRE-08",
+      "type": "mcq",
+      "question": "What does BFS find from a start vertex?",
+      "options": {
+        "A": "The cheapest weighted path",
+        "B": "Only the longest path",
+        "C": "A random spanning tree",
+        "D": "A path with the fewest edges to each reachable vertex"
+      },
+      "correct": "D",
+      "explanation": "BFS minimises edge count.",
+      "lesson_ref": "L10",
+      "claim_ref": "C10",
+      "difficulty": "comprehension",
+      "concepts": [
+        "graph-traversal"
+      ],
+      "bloom": "understand",
+      "atom": "A072",
+      "distractor_rationales": {
+        "A": "BFS ignores weights.",
+        "B": "It does not seek long paths.",
+        "C": "Order is determined by the queue."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "PRE-09",
+      "type": "mcq",
+      "question": "What does it mean that Python sorts are stable?",
+      "options": {
+        "A": "The sort never raises exceptions",
+        "B": "The sort uses no memory",
+        "C": "Records with equal keys keep their original relative order",
+        "D": "The sort is deterministic only for ints"
+      },
+      "correct": "C",
+      "explanation": "Stable sorts preserve tie order.",
+      "lesson_ref": "L11",
+      "claim_ref": "C11",
+      "difficulty": "comprehension",
+      "concepts": [
+        "comparison-sorting"
+      ],
+      "bloom": "understand",
+      "atom": "A083",
+      "distractor_rationales": {
+        "A": "Stability is about tie order.",
+        "B": "It may use temporary memory.",
+        "D": "Stability applies to all keys."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "PRE-10",
+      "type": "mcq",
+      "question": "Roughly how many nested recursive calls does typical Python allow?",
+      "options": {
+        "A": "About 10",
+        "B": "About 1000",
+        "C": "About a million",
+        "D": "Unlimited"
+      },
+      "correct": "B",
+      "explanation": "The default limit is about 1000.",
+      "lesson_ref": "L14",
+      "claim_ref": "C14",
+      "difficulty": "recall",
+      "concepts": [
+        "recursion-depth"
+      ],
+      "bloom": "remember",
+      "atom": "A105",
+      "distractor_rationales": {
+        "A": "That is far too small.",
+        "C": "Frames would overflow the C stack.",
+        "D": "Python limits depth."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "PRE-11",
+      "type": "mcq",
+      "question": "What is a loop invariant?",
+      "options": {
+        "A": "A property true before and after each iteration",
+        "B": "The loop counter",
+        "C": "The exit condition",
+        "D": "The loop body"
+      },
+      "correct": "A",
+      "explanation": "An invariant is a property that holds each time around.",
+      "lesson_ref": "L15",
+      "claim_ref": "C16",
+      "difficulty": "recall",
+      "concepts": [
+        "loop-invariants"
+      ],
+      "bloom": "remember",
+      "atom": "A119",
+      "distractor_rationales": {
+        "B": "The counter changes.",
+        "C": "That is the termination test.",
+        "D": "That is code, not a property."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "PRE-12",
+      "type": "mcq",
+      "question": "How should you choose between data structures?",
+      "options": {
+        "A": "Always choose the one with the smallest memory",
+        "B": "Always choose a list",
+        "C": "Choose by name familiarity",
+        "D": "Pick the one whose costs are lowest for the operations the program performs most often"
+      },
+      "correct": "D",
+      "explanation": "Match structure to the dominant operations.",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "recall",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "bloom": "remember",
+      "atom": "A133",
+      "distractor_rationales": {
+        "A": "Operations decide, not size alone.",
+        "B": "A list is poor at front operations.",
+        "C": "Familiarity is not a criterion."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    }
+  ]
+}

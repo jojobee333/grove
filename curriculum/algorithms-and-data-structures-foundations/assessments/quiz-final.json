@@ -1,0 +1,360 @@
+{
+  "id": "quiz-final",
+  "module": "FINAL",
+  "title": "Final Assessment",
+  "type": "final",
+  "covers": "M01 M02 M03 M04 M05 M06 M07",
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "FIN-Q1",
+      "type": "mcq",
+      "question": "A count is N^3/6 + N^2 + N. How does tilde notation read it?",
+      "options": {
+        "A": "~N^2",
+        "B": "~N",
+        "C": "~N^3/6",
+        "D": "~N^3/6 + N^2"
+      },
+      "correct": "C",
+      "explanation": "The ratio approaches 1 as N grows.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "big-o-cost-model"
+      ],
+      "bloom": "apply",
+      "atom": "A006",
+      "distractor_rationales": {
+        "A": "N^3 dominates.",
+        "B": "That is the smallest term.",
+        "D": "Tilde keeps only the leading term."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "FIN-Q2",
+      "type": "mcq",
+      "question": "What separates amortized cost from average-case cost?",
+      "options": {
+        "A": "Amortized assumes random inputs",
+        "B": "Amortized holds for the worst-case sequence with no input assumption",
+        "C": "Amortized ignores expensive operations",
+        "D": "Amortized is the same as best case"
+      },
+      "correct": "B",
+      "explanation": "Amortization gives a worst-case total.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "amortized-analysis"
+      ],
+      "bloom": "analyze",
+      "atom": "A016",
+      "distractor_rationales": {
+        "A": "That describes average-case.",
+        "C": "It accounts for them.",
+        "D": "It is not best case."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "FIN-Q3",
+      "type": "mcq",
+      "question": "What growth does CPython use when a list resizes?",
+      "options": {
+        "A": "About newsize + newsize/8 + 6, rounded to a multiple of 4",
+        "B": "Exactly double",
+        "C": "One extra slot",
+        "D": "Square of the size"
+      },
+      "correct": "A",
+      "explanation": "The proportional growth is about 12.5 percent.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "dynamic-arrays"
+      ],
+      "bloom": "apply",
+      "atom": "A021",
+      "distractor_rationales": {
+        "B": "That is a common myth.",
+        "C": "That would be O(n) per append.",
+        "D": "Far too much memory."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "FIN-Q4",
+      "type": "mcq",
+      "question": "Which deque operations are linear?",
+      "options": {
+        "A": "append and popleft",
+        "B": "append and pop",
+        "C": "appendleft",
+        "D": "Membership tests and remove(x)"
+      },
+      "correct": "D",
+      "explanation": "Only the ends are cheap.",
+      "lesson_ref": "L05",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "stacks-queues-deques"
+      ],
+      "bloom": "understand",
+      "atom": "A037",
+      "distractor_rationales": {
+        "A": "Those are the cheap end operations.",
+        "B": "Also end operations.",
+        "C": "Also an end operation."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "FIN-Q5",
+      "type": "mcq",
+      "question": "Expected constant-time hash lookup relies on what?",
+      "options": {
+        "A": "Keys being sorted",
+        "B": "Keys being integers",
+        "C": "A hash function that spreads keys uniformly",
+        "D": "A table of size one"
+      },
+      "correct": "C",
+      "explanation": "Uniform spreading keeps chains short.",
+      "lesson_ref": "L06",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "hash-tables"
+      ],
+      "bloom": "analyze",
+      "atom": "A043",
+      "distractor_rationales": {
+        "A": "Sorting is unrelated.",
+        "B": "Any hashable key works.",
+        "D": "That would collide constantly."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "FIN-Q6",
+      "type": "mcq",
+      "question": "What do AVL and red-black trees do?",
+      "options": {
+        "A": "Store keys in arrays",
+        "B": "Restructure to keep height O(log n)",
+        "C": "Hash keys into buckets",
+        "D": "Sort keys after every insert"
+      },
+      "correct": "B",
+      "explanation": "Self-balancing trees avoid the sorted-input chain.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "comprehension",
+      "concepts": [
+        "binary-search-trees"
+      ],
+      "bloom": "understand",
+      "atom": "A059",
+      "distractor_rationales": {
+        "A": "They are pointer-based trees.",
+        "C": "Trees order, not hash.",
+        "D": "They rebalance locally."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "FIN-Q7",
+      "type": "mcq",
+      "question": "What is the cheapest way to turn a list of n items into a heap?",
+      "options": {
+        "A": "heapq.heapify",
+        "B": "n calls to heappush",
+        "C": "sort then heappush",
+        "D": "Copy into a deque"
+      },
+      "correct": "A",
+      "explanation": "heapify is linear and in place.",
+      "lesson_ref": "L09",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "binary-heaps"
+      ],
+      "bloom": "apply",
+      "atom": "A066",
+      "distractor_rationales": {
+        "B": "That is O(n log n).",
+        "C": "Sorting already satisfies it but costs more.",
+        "D": "A deque is not a heap."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "FIN-Q8",
+      "type": "mcq",
+      "question": "About how many compares does quicksort use on average for distinct keys?",
+      "options": {
+        "A": "About N^2/2",
+        "B": "About N",
+        "C": "About lg N",
+        "D": "About 2 N ln N"
+      },
+      "correct": "D",
+      "explanation": "Average quicksort is N log N.",
+      "lesson_ref": "L11",
+      "claim_ref": "C11",
+      "difficulty": "comprehension",
+      "concepts": [
+        "comparison-sorting"
+      ],
+      "bloom": "understand",
+      "atom": "A081",
+      "distractor_rationales": {
+        "A": "That is the worst case.",
+        "B": "Too few.",
+        "C": "Far too few."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "FIN-Q9",
+      "type": "mcq",
+      "question": "When does the master theorem apply?",
+      "options": {
+        "A": "To any recurrence",
+        "B": "Only to binary search",
+        "C": "To T(n) = aT(n/b) + f(n) with a and b independent of n",
+        "D": "Only to recurrences with f(n) = 1"
+      },
+      "correct": "C",
+      "explanation": "a and b must be fixed constants.",
+      "lesson_ref": "L12",
+      "claim_ref": "C12",
+      "difficulty": "analysis",
+      "concepts": [
+        "divide-and-conquer"
+      ],
+      "bloom": "analyze",
+      "atom": "A091",
+      "distractor_rationales": {
+        "A": "It has conditions.",
+        "B": "It covers many recurrences.",
+        "D": "f(n) can vary."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "FIN-Q10",
+      "type": "mcq",
+      "question": "For a = [1, 2, 4, 4, 7], which is bisect_right(a, 4)?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "5"
+      },
+      "correct": "B",
+      "explanation": "bisect_right returns the point after equal entries.",
+      "lesson_ref": "L13",
+      "claim_ref": "C13",
+      "difficulty": "application",
+      "concepts": [
+        "binary-search"
+      ],
+      "bloom": "apply",
+      "atom": "A100",
+      "distractor_rationales": {
+        "A": "That is bisect_left.",
+        "C": "It lies between the equal entries.",
+        "D": "Seven comes after index 4."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "FIN-Q11",
+      "type": "mcq",
+      "question": "How long did the binary-search midpoint overflow sit in the JDK before a program broke on it?",
+      "options": {
+        "A": "About nine years",
+        "B": "About one week",
+        "C": "About 90 years",
+        "D": "It was never found"
+      },
+      "correct": "A",
+      "explanation": "The bug survived for roughly nine years.",
+      "lesson_ref": "L16",
+      "claim_ref": "C17",
+      "difficulty": "comprehension",
+      "concepts": [
+        "proof-vs-testing"
+      ],
+      "bloom": "understand",
+      "atom": "A127",
+      "distractor_rationales": {
+        "B": "It was long-lived.",
+        "C": "Java is younger than that.",
+        "D": "It was found and fixed."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "FIN-Q12",
+      "type": "mcq",
+      "question": "A scheduler repeatedly needs the earliest-deadline job. Which structure fits?",
+      "options": {
+        "A": "A sorted list rebuilt each time",
+        "B": "A deque",
+        "C": "A set",
+        "D": "A heap"
+      },
+      "correct": "D",
+      "explanation": "heap[0] is the minimum and removal costs O(log n).",
+      "lesson_ref": "L17",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "big-o-limits",
+        "choosing-structures"
+      ],
+      "bloom": "apply",
+      "atom": "A137",
+      "distractor_rationales": {
+        "A": "That costs O(n log n) per rebuild.",
+        "B": "Deque order is insertion order.",
+        "C": "A set has no order."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "kind": "pretest",
+  "module": "PRE",
+  "title": "Pretest: Python Scripting Best Practices",
+  "questions": [
+    {
+      "id": "PRE-01",
+      "type": "mcq",
+      "question": "Where should the main logic of a script live so it can be reused?",
+      "options": {
+        "A": "In the guard block itself",
+        "B": "In global variables",
+        "C": "In a separate shell script",
+        "D": "In a main() function called from the guard"
+      },
+      "correct": "D",
+      "explanation": "A main() function can be imported and called; guard code cannot.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "entry-point-main-guard"
+      ],
+      "bloom": "apply",
+      "atom": "A002",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on entry point main guard (A002).",
+        "B": "Not correct: this contradicts the lesson on entry point main guard (A002).",
+        "C": "Not correct: this contradicts the lesson on entry point main guard (A002)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "PRE-02",
+      "type": "mcq",
+      "question": "Which statement about layout is true?",
+      "options": {
+        "A": "Layout has no effect on imports",
+        "B": "src layouts disable pip",
+        "C": "The choice affects which code gets imported during testing",
+        "D": "Flat layouts require a lock file"
+      },
+      "correct": "C",
+      "explanation": "Layout changes import behaviour.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "recall",
+      "concepts": [
+        "project-layout"
+      ],
+      "bloom": "remember",
+      "atom": "A008",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on project layout (A008).",
+        "B": "Not correct: this contradicts the lesson on project layout (A008).",
+        "D": "Not correct: this contradicts the lesson on project layout (A008)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "PRE-03",
+      "type": "mcq",
+      "question": "Why use a lock file in addition to declared dependency ranges?",
+      "options": {
+        "A": "It makes ranges unnecessary forever",
+        "B": "It records exact resolved versions so installs are reproducible",
+        "C": "It speeds up Python",
+        "D": "It stores secrets"
+      },
+      "correct": "B",
+      "explanation": "Locks pin exact versions for repeatable installs.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "uv-workflow"
+      ],
+      "bloom": "analyze",
+      "atom": "A047",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on uv workflow (A047).",
+        "C": "Not correct: this contradicts the lesson on uv workflow (A047).",
+        "D": "Not correct: this contradicts the lesson on uv workflow (A047)."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "PRE-04",
+      "type": "mcq",
+      "question": "A teammate installs your project a month later and gets different versions. What was missing?",
+      "options": {
+        "A": "A committed lock file",
+        "B": "A longer README",
+        "C": "A second virtual environment",
+        "D": "A src layout"
+      },
+      "correct": "A",
+      "explanation": "Without a lock, resolution can pick newer versions.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "lock-files"
+      ],
+      "bloom": "apply",
+      "atom": "A047",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on lock files (A047).",
+        "C": "Not correct: this contradicts the lesson on lock files (A047).",
+        "D": "Not correct: this contradicts the lesson on lock files (A047)."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "PRE-05",
+      "type": "mcq",
+      "question": "Which programs read a script's exit status to decide whether a step succeeded?",
+      "options": {
+        "A": "Only the Python interpreter",
+        "B": "The terminal font renderer",
+        "C": "Nothing reads it",
+        "D": "Shells and schedulers"
+      },
+      "correct": "D",
+      "explanation": "Shells and schedulers branch on the exit status.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
+      "difficulty": "recall",
+      "concepts": [
+        "streams-exit-codes"
+      ],
+      "bloom": "remember",
+      "atom": "A070",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on streams exit codes (A070).",
+        "B": "Not correct: this contradicts the lesson on streams exit codes (A070).",
+        "C": "Not correct: this contradicts the lesson on streams exit codes (A070)."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "PRE-06",
+      "type": "mcq",
+      "question": "What does `logging.getLogger(__name__)` provide?",
+      "options": {
+        "A": "A new log file",
+        "B": "A global print function",
+        "C": "A per-module logger in a configurable hierarchy",
+        "D": "A secret store"
+      },
+      "correct": "C",
+      "explanation": "Per-module loggers form a hierarchy.",
+      "lesson_ref": "L08",
+      "claim_ref": "C10",
+      "difficulty": "recall",
+      "concepts": [
+        "logging"
+      ],
+      "bloom": "remember",
+      "atom": "A094",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on logging (A094).",
+        "B": "Not correct: this contradicts the lesson on logging (A094).",
+        "D": "Not correct: this contradicts the lesson on logging (A094)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "PRE-07",
+      "type": "mcq",
+      "question": "How can a script log DEBUG detail to a file but show only errors on the console?",
+      "options": {
+        "A": "Call print twice",
+        "B": "Attach handlers with different levels",
+        "C": "Run the script twice",
+        "D": "Disable the logger"
+      },
+      "correct": "B",
+      "explanation": "Handlers carry their own levels.",
+      "lesson_ref": "L08",
+      "claim_ref": "C10",
+      "difficulty": "application",
+      "concepts": [
+        "logging"
+      ],
+      "bloom": "apply",
+      "atom": "A095",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on logging (A095).",
+        "C": "Not correct: this contradicts the lesson on logging (A095).",
+        "D": "Not correct: this contradicts the lesson on logging (A095)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "PRE-08",
+      "type": "mcq",
+      "question": "How should arguments be passed to subprocess to avoid injection?",
+      "options": {
+        "A": "As a list, without a shell",
+        "B": "As one formatted string with shell=True",
+        "C": "Inside backticks",
+        "D": "Through eval"
+      },
+      "correct": "A",
+      "explanation": "List arguments cannot split into new commands.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "application",
+      "concepts": [
+        "safe-subprocess"
+      ],
+      "bloom": "apply",
+      "atom": "A123",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on safe subprocess (A123).",
+        "C": "Not correct: this contradicts the lesson on safe subprocess (A123).",
+        "D": "Not correct: this contradicts the lesson on safe subprocess (A123)."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "PRE-09",
+      "type": "mcq",
+      "question": "Does escaping shell metacharacters fully protect a command?",
+      "options": {
+        "A": "Yes, completely",
+        "B": "Only on Windows",
+        "C": "Only with sudo",
+        "D": "No, argument injection can still occur"
+      },
+      "correct": "D",
+      "explanation": "Escaping stops extra commands but not extra arguments.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "analysis",
+      "concepts": [
+        "safe-subprocess"
+      ],
+      "bloom": "analyze",
+      "atom": "A129",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on safe subprocess (A129).",
+        "B": "Not correct: this contradicts the lesson on safe subprocess (A129).",
+        "C": "Not correct: this contradicts the lesson on safe subprocess (A129)."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "PRE-10",
+      "type": "mcq",
+      "question": "What does mypy do by default with unannotated functions?",
+      "options": {
+        "A": "Rejects them",
+        "B": "Infers everything and checks",
+        "C": "Skips checking their bodies",
+        "D": "Runs them"
+      },
+      "correct": "C",
+      "explanation": "Unannotated bodies are skipped by default.",
+      "lesson_ref": "L13",
+      "claim_ref": "C16",
+      "difficulty": "recall",
+      "concepts": [
+        "type-hints"
+      ],
+      "bloom": "remember",
+      "atom": "A150",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on type hints (A150).",
+        "B": "Not correct: this contradicts the lesson on type hints (A150).",
+        "D": "Not correct: this contradicts the lesson on type hints (A150)."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "PRE-11",
+      "type": "mcq",
+      "question": "A cron job sometimes runs long and starts twice. What helps?",
+      "options": {
+        "A": "Add more retries",
+        "B": "Wrap it with flock -n so a second run exits",
+        "C": "Increase the log level",
+        "D": "Use shell=True"
+      },
+      "correct": "B",
+      "explanation": "flock prevents overlap.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "application",
+      "concepts": [
+        "scheduling-overlap"
+      ],
+      "bloom": "apply",
+      "atom": "A121",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on scheduling overlap (A121).",
+        "C": "Not correct: this contradicts the lesson on scheduling overlap (A121).",
+        "D": "Not correct: this contradicts the lesson on scheduling overlap (A121)."
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    },
+    {
+      "id": "PRE-12",
+      "type": "mcq",
+      "question": "How does a systemd timer handle a service that is still active?",
+      "options": {
+        "A": "It does not start a second instance",
+        "B": "It kills the service",
+        "C": "It queues infinite copies",
+        "D": "It ignores the timer"
+      },
+      "correct": "A",
+      "explanation": "Timers do not start an active service again.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "analysis",
+      "concepts": [
+        "scheduling-overlap"
+      ],
+      "bloom": "analyze",
+      "atom": "A122",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on scheduling overlap (A122).",
+        "C": "Not correct: this contradicts the lesson on scheduling overlap (A122).",
+        "D": "Not correct: this contradicts the lesson on scheduling overlap (A122)."
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "generated": "2026-12-19",
+  "id": "quiz-M06",
+  "module": "M06",
+  "passing_score": 70,
+  "title": "Module Quiz: Correctness",
+  "type": "module",
+  "questions": [
+    {
+      "id": "M06-Q1",
+      "type": "mcq",
+      "question": "What is a loop invariant?",
+      "options": {
+        "A": "A property true before and after each iteration",
+        "B": "A variable that never changes",
+        "C": "The loop condition",
+        "D": "The number of iterations"
+      },
+      "correct": "A",
+      "explanation": "An invariant is a property that holds before and after every iteration.",
+      "lesson_ref": "L15",
+      "claim_ref": "C16",
+      "difficulty": "recall",
+      "concepts": [
+        "loop-invariants"
+      ],
+      "bloom": "remember",
+      "atom": "A119",
+      "distractor_rationales": {
+        "B": "Variables may change; the property holds.",
+        "C": "The condition may be false at the end.",
+        "D": "That is a different quantity."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M06-Q2",
+      "type": "mcq",
+      "question": "Which list names the three parts of an invariant argument?",
+      "options": {
+        "A": "Base case, induction, contradiction",
+        "B": "Input, process, output",
+        "C": "Setup, loop, return",
+        "D": "Initialization, maintenance, termination"
+      },
+      "correct": "D",
+      "explanation": "The argument shows the invariant holds first, persists, and implies the goal.",
+      "lesson_ref": "L15",
+      "claim_ref": "C16",
+      "difficulty": "comprehension",
+      "concepts": [
+        "loop-invariants"
+      ],
+      "bloom": "understand",
+      "atom": "A120",
+      "distractor_rationales": {
+        "A": "That is a different proof pattern.",
+        "B": "Those are program stages.",
+        "C": "Those are code stages."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M06-Q3",
+      "type": "mcq",
+      "question": "Why is \"m is at least items[0]\" a poor invariant for a maximum loop?",
+      "options": {
+        "A": "It is false before the loop",
+        "B": "It is not preserved by iterations",
+        "C": "It is true throughout but does not imply the answer at exit",
+        "D": "It mentions an index"
+      },
+      "correct": "C",
+      "explanation": "An invariant must be strong enough to give the goal at termination.",
+      "lesson_ref": "L15",
+      "claim_ref": "C16",
+      "difficulty": "analysis",
+      "concepts": [
+        "loop-invariants"
+      ],
+      "bloom": "analyze",
+      "atom": "A124",
+      "distractor_rationales": {
+        "A": "It is true initially.",
+        "B": "It is preserved.",
+        "D": "Indexes are allowed."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M06-Q4",
+      "type": "mcq",
+      "question": "Why did a binary-search proof fail on a 32-bit machine?",
+      "options": {
+        "A": "The loop never terminated",
+        "B": "It assumed unbounded integers, so low + high could wrap negative",
+        "C": "The array was unsorted",
+        "D": "The recursion went too deep"
+      },
+      "correct": "B",
+      "explanation": "The model of arithmetic differed from the machine.",
+      "lesson_ref": "L16",
+      "claim_ref": "C17",
+      "difficulty": "analysis",
+      "concepts": [
+        "proof-vs-testing"
+      ],
+      "bloom": "analyze",
+      "atom": "A128",
+      "distractor_rationales": {
+        "A": "Termination was fine.",
+        "C": "The input was sorted.",
+        "D": "The search is iterative or shallow."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M06-Q5",
+      "type": "mcq",
+      "question": "What does the Timsort history show?",
+      "options": {
+        "A": "Widely used code may run for years before its worst-case bound is proved",
+        "B": "Proofs are never possible for sorts",
+        "C": "Python sort is incorrect",
+        "D": "All sorts are proved before release"
+      },
+      "correct": "A",
+      "explanation": "Use does not imply proof.",
+      "lesson_ref": "L16",
+      "claim_ref": "C17",
+      "difficulty": "comprehension",
+      "concepts": [
+        "proof-vs-testing"
+      ],
+      "bloom": "understand",
+      "atom": "A131",
+      "distractor_rationales": {
+        "B": "The bound was eventually analysed.",
+        "C": "The sort works; the proof lagged.",
+        "D": "Timsort shows the opposite."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M06-S1",
+      "type": "short_answer",
+      "question": "A colleague says, \"We proved the algorithm correct, so tests are redundant.\" Respond with two concrete reasons from the course.",
+      "lesson_ref": "L16",
+      "claim_ref": "C17",
+      "difficulty": "evaluation",
+      "concepts": [
+        "proof-vs-testing"
+      ],
+      "atom": "A125",
+      "outcome_ids": [
+        "O8"
+      ],
+      "answer_key": {
+        "required_points": [
+          "The proof assumed unbounded integers in the midpoint bug",
+          "A bug sat in the JDK about nine years despite a proof",
+          "A proof covers a model; tests check the real machine"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "Midpoint overflow and the proof-versus-model gap.",
+        "partial_credit": "At least half of the required points."
+      }
+    }
+  ]
+}

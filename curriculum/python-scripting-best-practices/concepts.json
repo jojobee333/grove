@@ -1,190 +1,397 @@
 {
   "slug": "python-scripting-best-practices",
-  "generated": "2026-04-13",
+  "generated": "2026-12-19",
   "concepts": [
     {
-      "id": "quality-toolchain",
-      "title": "Python Quality Toolchain",
+      "id": "entry-point-main-guard",
+      "title": "entry point main guard",
       "depends_on": [],
-      "introduced_in": ["L01"],
-      "reinforced_in": ["L02", "L05"],
-      "assessment_sources": ["Q-M01-01", "Q-M01-02"]
+      "introduced_in": [
+        "L01"
+      ],
+      "reinforced_in": [
+        "L05"
+      ],
+      "assessment_sources": [
+        "quiz-M01"
+      ]
     },
     {
-      "id": "ruff",
-      "title": "Ruff Linter and Formatter",
-      "depends_on": ["quality-toolchain"],
-      "introduced_in": ["L01"],
-      "reinforced_in": ["L05"],
-      "assessment_sources": []
-    },
-    {
-      "id": "mypy",
-      "title": "Mypy Static Type Checker",
-      "depends_on": ["quality-toolchain"],
-      "introduced_in": ["L01"],
-      "reinforced_in": ["L05"],
-      "assessment_sources": []
-    },
-    {
-      "id": "pytest",
-      "title": "Pytest Test Framework",
-      "depends_on": ["quality-toolchain"],
-      "introduced_in": ["L01"],
+      "id": "project-layout",
+      "title": "project layout",
+      "depends_on": [
+        "entry-point-main-guard"
+      ],
+      "introduced_in": [
+        "L02"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M01"
+      ]
     },
     {
-      "id": "pyproject-config",
-      "title": "pyproject.toml as Single Config Hub",
-      "depends_on": ["quality-toolchain"],
-      "introduced_in": ["L02"],
-      "reinforced_in": ["L03"],
-      "assessment_sources": []
-    },
-    {
-      "id": "script-structure",
-      "title": "Universal Script Skeleton",
-      "depends_on": ["pyproject-config"],
-      "introduced_in": ["L03"],
-      "reinforced_in": ["L04", "L07", "L10"],
-      "assessment_sources": []
-    },
-    {
-      "id": "main-guard",
-      "title": "if __name__ == __main__ Guard",
-      "depends_on": ["script-structure"],
-      "introduced_in": ["L03"],
+      "id": "virtual-environments",
+      "title": "virtual environments",
+      "depends_on": [
+        "project-layout"
+      ],
+      "introduced_in": [
+        "L03"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M02"
+      ]
     },
     {
-      "id": "structured-logging",
-      "title": "Structured Logging Over print()",
-      "depends_on": ["script-structure"],
-      "introduced_in": ["L04"],
+      "id": "pep-668",
+      "title": "pep 668",
+      "depends_on": [
+        "virtual-environments"
+      ],
+      "introduced_in": [
+        "L03"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M02"
+      ]
     },
     {
-      "id": "log-levels",
-      "title": "Logging Levels and basicConfig",
-      "depends_on": ["structured-logging"],
-      "introduced_in": ["L04"],
+      "id": "pyproject-toml",
+      "title": "pyproject toml",
+      "depends_on": [
+        "virtual-environments"
+      ],
+      "introduced_in": [
+        "L04"
+      ],
+      "reinforced_in": [
+        "L14"
+      ],
+      "assessment_sources": [
+        "quiz-M02"
+      ]
+    },
+    {
+      "id": "inline-script-metadata",
+      "title": "inline script metadata",
+      "depends_on": [
+        "pyproject-toml"
+      ],
+      "introduced_in": [
+        "L04"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M02"
+      ]
     },
     {
-      "id": "module-logger",
-      "title": "Module-Level Logger Pattern",
-      "depends_on": ["structured-logging"],
-      "introduced_in": ["L04"],
+      "id": "uv-workflow",
+      "title": "uv workflow",
+      "depends_on": [
+        "pyproject-toml"
+      ],
+      "introduced_in": [
+        "L04"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M02"
+      ]
     },
     {
-      "id": "docstrings",
-      "title": "PEP 257 Google-Style Docstrings",
-      "depends_on": ["quality-toolchain"],
-      "introduced_in": ["L05"],
+      "id": "lock-files",
+      "title": "lock files",
+      "depends_on": [
+        "uv-workflow"
+      ],
+      "introduced_in": [
+        "L04"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M02"
+      ]
     },
     {
-      "id": "type-annotations",
-      "title": "Type Annotations for Public Functions",
-      "depends_on": ["mypy"],
-      "introduced_in": ["L05"],
-      "reinforced_in": ["L06", "L12"],
-      "assessment_sources": []
+      "id": "argparse-cli",
+      "title": "argparse cli",
+      "depends_on": [
+        "entry-point-main-guard"
+      ],
+      "introduced_in": [
+        "L05"
+      ],
+      "reinforced_in": [
+        "L14"
+      ],
+      "assessment_sources": [
+        "quiz-M03"
+      ]
     },
     {
-      "id": "type-annotation-policy",
-      "title": "Type Annotation Enforcement Policy",
-      "depends_on": ["type-annotations"],
-      "introduced_in": ["L05"],
-      "reinforced_in": ["L06", "L12"],
-      "assessment_sources": []
+      "id": "typer-cli",
+      "title": "typer cli",
+      "depends_on": [
+        "argparse-cli"
+      ],
+      "introduced_in": [
+        "L06"
+      ],
+      "reinforced_in": [
+        "L13"
+      ],
+      "assessment_sources": [
+        "quiz-M03"
+      ]
     },
     {
-      "id": "modern-type-syntax",
-      "title": "Python 3.10+ Type Syntax",
-      "depends_on": ["type-annotations"],
-      "introduced_in": ["L06"],
-      "reinforced_in": ["L12"],
-      "assessment_sources": []
+      "id": "streams-exit-codes",
+      "title": "streams exit codes",
+      "depends_on": [
+        "argparse-cli"
+      ],
+      "introduced_in": [
+        "L06"
+      ],
+      "reinforced_in": [
+        "L07",
+        "L08",
+        "L09"
+      ],
+      "assessment_sources": [
+        "quiz-M03"
+      ]
+    },
+    {
+      "id": "configuration-layers",
+      "title": "configuration layers",
+      "depends_on": [
+        "streams-exit-codes"
+      ],
+      "introduced_in": [
+        "L07"
+      ],
+      "reinforced_in": [],
+      "assessment_sources": [
+        "quiz-M04"
+      ]
+    },
+    {
+      "id": "secrets-handling",
+      "title": "secrets handling",
+      "depends_on": [
+        "configuration-layers"
+      ],
+      "introduced_in": [
+        "L07"
+      ],
+      "reinforced_in": [],
+      "assessment_sources": [
+        "quiz-M04"
+      ]
+    },
+    {
+      "id": "logging",
+      "title": "logging",
+      "depends_on": [
+        "streams-exit-codes"
+      ],
+      "introduced_in": [
+        "L08"
+      ],
+      "reinforced_in": [
+        "L09",
+        "L15"
+      ],
+      "assessment_sources": [
+        "quiz-M04"
+      ]
+    },
+    {
+      "id": "error-handling",
+      "title": "error handling",
+      "depends_on": [
+        "logging"
+      ],
+      "introduced_in": [
+        "L09"
+      ],
+      "reinforced_in": [
+        "L11"
+      ],
+      "assessment_sources": [
+        "quiz-M05"
+      ]
+    },
+    {
+      "id": "timeouts",
+      "title": "timeouts",
+      "depends_on": [
+        "error-handling"
+      ],
+      "introduced_in": [
+        "L09"
+      ],
+      "reinforced_in": [
+        "L10",
+        "L11"
+      ],
+      "assessment_sources": [
+        "quiz-M05"
+      ]
+    },
+    {
+      "id": "retries-backoff-jitter",
+      "title": "retries backoff jitter",
+      "depends_on": [
+        "timeouts"
+      ],
+      "introduced_in": [
+        "L10"
+      ],
+      "reinforced_in": [],
+      "assessment_sources": [
+        "quiz-M05"
+      ]
+    },
+    {
+      "id": "idempotency",
+      "title": "idempotency",
+      "depends_on": [
+        "retries-backoff-jitter"
+      ],
+      "introduced_in": [
+        "L10"
+      ],
+      "reinforced_in": [
+        "L12",
+        "L15"
+      ],
+      "assessment_sources": [
+        "quiz-M05"
+      ]
+    },
+    {
+      "id": "safe-subprocess",
+      "title": "safe subprocess",
+      "depends_on": [
+        "error-handling"
+      ],
+      "introduced_in": [
+        "L11"
+      ],
+      "reinforced_in": [],
+      "assessment_sources": [
+        "quiz-M05"
+      ]
     },
     {
       "id": "pathlib",
-      "title": "pathlib over os.path",
-      "depends_on": ["script-structure"],
-      "introduced_in": ["L07"],
-      "reinforced_in": ["L08"],
-      "assessment_sources": []
+      "title": "pathlib",
+      "depends_on": [
+        "idempotency"
+      ],
+      "introduced_in": [
+        "L12"
+      ],
+      "reinforced_in": [
+        "L13"
+      ],
+      "assessment_sources": [
+        "quiz-M06"
+      ]
     },
     {
-      "id": "context-managers",
-      "title": "Context Managers for Resource Safety",
-      "depends_on": ["script-structure"],
-      "introduced_in": ["L07"],
-      "reinforced_in": ["L10"],
-      "assessment_sources": []
-    },
-    {
-      "id": "config-layering",
-      "title": "Layered Config Priority Pattern",
-      "depends_on": ["pathlib"],
-      "introduced_in": ["L08"],
+      "id": "atomic-writes",
+      "title": "atomic writes",
+      "depends_on": [
+        "pathlib"
+      ],
+      "introduced_in": [
+        "L12"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M06"
+      ]
     },
     {
-      "id": "secrets-management",
-      "title": "Secrets in Env Vars, Never Source",
-      "depends_on": ["config-layering"],
-      "introduced_in": ["L08"],
-      "reinforced_in": ["L09"],
-      "assessment_sources": []
-    },
-    {
-      "id": "serialization",
-      "title": "Security-Aware Serialization Format Selection",
-      "depends_on": ["secrets-management"],
-      "introduced_in": ["L09"],
+      "id": "data-formats",
+      "title": "data formats",
+      "depends_on": [
+        "pathlib"
+      ],
+      "introduced_in": [
+        "L13"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M06"
+      ]
     },
     {
-      "id": "concurrency-model",
-      "title": "Concurrency Model Selection by Task Type",
-      "depends_on": ["script-structure", "context-managers"],
-      "introduced_in": ["L10"],
-      "reinforced_in": ["L11"],
-      "assessment_sources": []
+      "id": "type-hints",
+      "title": "type hints",
+      "depends_on": [
+        "data-formats"
+      ],
+      "introduced_in": [
+        "L13"
+      ],
+      "reinforced_in": [
+        "L14"
+      ],
+      "assessment_sources": [
+        "quiz-M06"
+      ]
     },
     {
-      "id": "asyncio",
-      "title": "asyncio and ThreadPoolExecutor Patterns",
-      "depends_on": ["concurrency-model"],
-      "introduced_in": ["L10"],
-      "reinforced_in": ["L11"],
-      "assessment_sources": []
-    },
-    {
-      "id": "graceful-shutdown",
-      "title": "Graceful Shutdown Pattern",
-      "depends_on": ["asyncio"],
-      "introduced_in": ["L11"],
+      "id": "packaging-tool",
+      "title": "packaging tool",
+      "depends_on": [
+        "pyproject-toml",
+        "argparse-cli"
+      ],
+      "introduced_in": [
+        "L14"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M07"
+      ]
     },
     {
-      "id": "signal-handling",
-      "title": "SIGTERM and SIGINT Signal Handling",
-      "depends_on": ["graceful-shutdown"],
-      "introduced_in": ["L11"],
+      "id": "scheduling-overlap",
+      "title": "scheduling overlap",
+      "depends_on": [
+        "idempotency",
+        "logging"
+      ],
+      "introduced_in": [
+        "L15"
+      ],
       "reinforced_in": [],
-      "assessment_sources": []
+      "assessment_sources": [
+        "quiz-M07"
+      ]
+    },
+    {
+      "id": "documentation",
+      "title": "documentation",
+      "depends_on": [
+        "argparse-cli"
+      ],
+      "introduced_in": [
+        "L14"
+      ],
+      "reinforced_in": [],
+      "assessment_sources": [
+        "quiz-M07"
+      ]
     }
   ]
 }

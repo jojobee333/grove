@@ -2,201 +2,243 @@
   "id": "quiz-M05",
   "type": "module",
   "module": "M05",
-  "title": "Data Serialization — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: Failing Safely",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M05-Q1",
       "type": "mcq",
+      "question": "What does `subprocess.run(..., check=True)` do on a non-zero exit?",
+      "options": {
+        "A": "Returns None",
+        "B": "Raises CalledProcessError",
+        "C": "Retries the command",
+        "D": "Exits the Python interpreter silently"
+      },
+      "correct": "B",
+      "explanation": "check=True converts failure to an exception.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
       "difficulty": "recall",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "What is the trust-based rule for choosing between JSON, CSV, TOML, and pickle?",
-      "options": {
-        "A": "Use whichever is most convenient",
-        "B": "JSON/CSV for untrusted external data; TOML/INI for trusted config; pickle only for trusted internal caching",
-        "C": "Always use pickle for best performance",
-        "D": "JSON for everything"
+      "concepts": [
+        "error-handling"
+      ],
+      "bloom": "remember",
+      "atom": "A100",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on error handling (A100).",
+        "C": "Not correct: this contradicts the lesson on error handling (A100).",
+        "D": "Not correct: this contradicts the lesson on error handling (A100)."
       },
-      "correct": "B",
-      "explanation": "Serialization choice is security-based: JSON/CSV for untrusted external data (APIs, web). TOML/INI for trusted developer/user config. Pickle ONLY for trusted internal caching (same process, same machine). Trust level determines format. (Traced to C9 and L09)"
+      "outcome_ids": [
+        "O5"
+      ]
     },
     {
-      "id": "Q02",
+      "id": "M05-Q2",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "What is the security warning in the pickle documentation?",
+      "question": "Why should every network call have a timeout?",
       "options": {
-        "A": "Pickle is slow",
-        "B": "Only unpickle data you trust — pickle executes code during deserialization",
-        "C": "Pickle only works on Linux",
-        "D": "Pickle requires special permissions"
+        "A": "Otherwise it may wait indefinitely",
+        "B": "It makes responses larger",
+        "C": "It disables retries",
+        "D": "It is needed for JSON parsing"
       },
-      "correct": "B",
-      "explanation": "Pickle documentation explicit warning: 'Only unpickle data you trust.' Pickle executes Python code during deserialization — not theoretical, documented behavior. An attacker can encode arbitrary commands. Use only for data your process wrote. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "difficulty": "recall",
+      "correct": "A",
+      "explanation": "Without a timeout a hung call blocks forever.",
       "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "What format should you use for external data exchange and APIs?",
-      "options": {
-        "A": "pickle",
-        "B": "JSON",
-        "C": "TOML",
-        "D": "INI"
-      },
-      "correct": "B",
-      "explanation": "JSON is the correct format for any data crossing a process boundary or network. It is safe for untrusted data (parses data, never executes code), human-readable, and has universal tooling support. Standard for APIs and web data exchange. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "What is the difference between JSON and pickle regarding code execution?",
-      "options": {
-        "A": "No difference — both are safe",
-        "B": "json.loads() parses data and never executes code; pickle.loads() executes Python code during deserialization",
-        "C": "JSON is faster",
-        "D": "Pickle is safer"
-      },
-      "correct": "B",
-      "explanation": "json.loads() parses data, never executes code — worst case is json.JSONDecodeError. pickle.loads() executes Python code to reconstruct objects — this is its power and its danger. Malicious pickle can run arbitrary commands. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "When is pickle appropriate to use?",
-      "options": {
-        "A": "Never — always use JSON",
-        "B": "Only for data your own process wrote, on the same machine, never over network or untrusted paths (e.g., caching computed objects)",
-        "C": "For all Python object serialization",
-        "D": "Only in production"
-      },
-      "correct": "B",
-      "explanation": "Pickle is appropriate ONLY for data your process wrote, on the same machine, never over network or untrusted paths. Canonical use case: caching computed Python objects (trained models, large arrays) to avoid re-computation. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "What do the ensure_ascii=False and indent=2 flags do in json.dumps()?",
-      "options": {
-        "A": "Make JSON faster",
-        "B": "ensure_ascii=False preserves Unicode; indent=2 makes output human-readable",
-        "C": "Compress the output",
-        "D": "Enable encryption"
-      },
-      "correct": "B",
-      "explanation": "ensure_ascii=False preserves Unicode characters in output (don't escape to \\uXXXX). indent=2 adds indentation making the file human-readable. Both are best practices for JSON files humans might inspect. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "Why should callers of a JSON-loading function handle json.JSONDecodeError explicitly?",
-      "options": {
-        "A": "It is a Python syntax requirement",
-        "B": "Callers must decide how to handle corrupt files; silently swallowing errors leads to wrong program behavior with no signal",
-        "C": "JSON loading never fails",
-        "D": "JSONDecodeError is not a real exception"
-      },
-      "correct": "B",
-      "explanation": "Callers must decide how to handle corrupt files. Silently swallowing json.JSONDecodeError (common bug) leads to wrong program behavior with no error signal. Document in Raises: section so callers know to handle it. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "What is the canonical use case for pickle?",
-      "options": {
-        "A": "API responses",
-        "B": "Caching a computed Python object (trained model, preprocessed array) to disk to avoid re-computing",
-        "C": "User configuration files",
-        "D": "Database serialization"
-      },
-      "correct": "B",
-      "explanation": "Canonical pickle use case: caching computed Python objects between invocations of the same trusted script (e.g., trained scikit-learn model, large numpy array). Avoids re-computation. NEVER for data crossing trust boundaries. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
+      "claim_ref": "C11",
       "difficulty": "application",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "You are building an API that returns user data to a web frontend. What serialization format should you use?",
-      "options": {
-        "A": "pickle for efficiency",
-        "B": "JSON — safe for untrusted data, universal web standard",
-        "C": "TOML",
-        "D": "CSV"
+      "concepts": [
+        "timeouts"
+      ],
+      "bloom": "apply",
+      "atom": "A103",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on timeouts (A103).",
+        "C": "Not correct: this contradicts the lesson on timeouts (A103).",
+        "D": "Not correct: this contradicts the lesson on timeouts (A103)."
       },
-      "correct": "B",
-      "explanation": "JSON is the correct format for API responses and web data exchange. It is safe for untrusted data (never executes code), human-readable, and the universal web standard. Pickle is never safe for external data. (Traced to C9 and L09)"
+      "outcome_ids": [
+        "O5"
+      ]
     },
     {
-      "id": "Q10",
+      "id": "M05-Q3",
       "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "A script caches a large numpy array to disk using pickle. A user manually edits the pickle file. What is the risk?",
+      "question": "What does the `requests` timeout limit?",
       "options": {
-        "A": "No risk — pickle files cannot be edited",
-        "B": "The user could encode arbitrary shell commands that execute when the script loads the pickle file",
-        "C": "The array might be slightly corrupted",
-        "D": "Python will detect the change automatically"
+        "A": "The total download time",
+        "B": "The file size",
+        "C": "The number of redirects",
+        "D": "How long the server may stay silent, not the whole download"
       },
-      "correct": "B",
-      "explanation": "Pickle executes code during deserialization. If a user edits the pickle file (or an attacker replaces it), they can encode arbitrary commands that execute when pickle.loads() runs. This is why pickle is ONLY safe for data you wrote. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
+      "correct": "D",
+      "explanation": "It is not a whole-download limit.",
       "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "You need to store developer configuration (build flags, paths). What format should you use?",
-      "options": {
-        "A": "JSON",
-        "B": "TOML — trusted authors, developer-editable config",
-        "C": "pickle",
-        "D": "CSV"
-      },
-      "correct": "B",
-      "explanation": "TOML is for developer/tool configuration with trusted authors. It is human-editable and has good Python support (tomllib in 3.11+). JSON is also valid, but TOML is more readable for config. Pickle is never appropriate for human-editable files. (Traced to C9 and L09)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "claim_ref": "C11",
       "difficulty": "analysis",
-      "lesson_ref": "L09",
-      "claim_ref": "C9",
-      "question": "A production script receives a pickle file from an external service, unpickles it, and processes the data. After a security audit, the system is compromised. What is the root cause and solution?",
+      "concepts": [
+        "timeouts"
+      ],
+      "bloom": "analyze",
+      "atom": "A106",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on timeouts (A106).",
+        "B": "Not correct: this contradicts the lesson on timeouts (A106).",
+        "C": "Not correct: this contradicts the lesson on timeouts (A106)."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M05-Q4",
+      "type": "mcq",
+      "question": "What does jitter add to retries?",
       "options": {
-        "A": "Network failure — use retry logic",
-        "B": "Pickle from external/untrusted source is a remote code execution vector; replace with JSON",
-        "C": "The external service is buggy",
-        "D": "Pickle files need encryption"
+        "A": "More attempts",
+        "B": "A longer timeout",
+        "C": "A random delay so arrivals spread out",
+        "D": "A lock"
+      },
+      "correct": "C",
+      "explanation": "Jitter breaks synchronized retry bursts.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "recall",
+      "concepts": [
+        "retries-backoff-jitter"
+      ],
+      "bloom": "remember",
+      "atom": "A110",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on retries backoff jitter (A110).",
+        "B": "Not correct: this contradicts the lesson on retries backoff jitter (A110).",
+        "D": "Not correct: this contradicts the lesson on retries backoff jitter (A110)."
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    },
+    {
+      "id": "M05-Q5",
+      "type": "mcq",
+      "question": "A request times out. Why might retrying \"create invoice\" be dangerous?",
+      "options": {
+        "A": "Timeouts always mean failure",
+        "B": "The first request may have succeeded before the response was lost",
+        "C": "Retries disable jitter",
+        "D": "Invoices cannot be created twice by design"
       },
       "correct": "B",
-      "explanation": "Pickle from external/untrusted source is a remote code execution (RCE) vector. An attacker can encode arbitrary commands in the pickle. The solution: NEVER unpickle external data. Replace with JSON (safe for untrusted data). (Traced to C9 and L09)"
+      "explanation": "A timeout does not prove no side effect.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "analysis",
+      "concepts": [
+        "idempotency"
+      ],
+      "bloom": "analyze",
+      "atom": "A118",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on idempotency (A118).",
+        "C": "Not correct: this contradicts the lesson on idempotency (A118).",
+        "D": "Not correct: this contradicts the lesson on idempotency (A118)."
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    },
+    {
+      "id": "M05-Q6",
+      "type": "mcq",
+      "question": "tenacity retries on any exception by default. What should you do?",
+      "options": {
+        "A": "Restrict it to the transient exceptions you expect",
+        "B": "Leave it, it is safest",
+        "C": "Retry forever",
+        "D": "Remove the stop condition"
+      },
+      "correct": "A",
+      "explanation": "Narrow retries to transient errors.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "application",
+      "concepts": [
+        "retries-backoff-jitter"
+      ],
+      "bloom": "apply",
+      "atom": "A117",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on retries backoff jitter (A117).",
+        "C": "Not correct: this contradicts the lesson on retries backoff jitter (A117).",
+        "D": "Not correct: this contradicts the lesson on retries backoff jitter (A117)."
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    },
+    {
+      "id": "M05-S1",
+      "type": "short_answer",
+      "question": "Explain how timeouts and exceptions make a network call fail predictably.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
+      "difficulty": "application",
+      "concepts": [
+        "timeouts"
+      ],
+      "bloom": "apply",
+      "atom": "A103",
+      "answer_key": {
+        "required_points": [
+          "Set a timeout covering connect and read",
+          "Use raise_for_status to turn bad statuses into exceptions",
+          "Catch specific exceptions and return a non-zero status"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M05-S2",
+      "type": "short_answer",
+      "question": "Explain why retries need backoff, jitter, a stop condition and idempotent operations.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "application",
+      "concepts": [
+        "retries-backoff-jitter"
+      ],
+      "bloom": "apply",
+      "atom": "A113",
+      "answer_key": {
+        "required_points": [
+          "Backoff spaces out retries",
+          "Jitter prevents synchronized bursts",
+          "A stop condition and idempotency prevent endless or duplicated effects"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
     }
   ]
 }

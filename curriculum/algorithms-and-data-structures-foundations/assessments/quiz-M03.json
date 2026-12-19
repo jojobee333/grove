@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-19",
+  "id": "quiz-M03",
+  "module": "M03",
+  "passing_score": 70,
+  "title": "Module Quiz: Hashing",
+  "type": "module",
+  "questions": [
+    {
+      "id": "M03-Q1",
+      "type": "mcq",
+      "question": "What is a collision in a hash table?",
+      "options": {
+        "A": "A key that is missing",
+        "B": "A table that has run out of memory",
+        "C": "Two equal keys stored twice",
+        "D": "Two different keys hash to the same index"
+      },
+      "correct": "D",
+      "explanation": "A collision is two distinct keys sharing an index.",
+      "lesson_ref": "L06",
+      "claim_ref": "C6",
+      "difficulty": "recall",
+      "concepts": [
+        "hash-tables"
+      ],
+      "bloom": "remember",
+      "atom": "A040",
+      "distractor_rationales": {
+        "A": "A missing key is a miss, not a collision.",
+        "B": "Memory exhaustion is a separate failure.",
+        "C": "Equal keys occupy a single entry."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q2",
+      "type": "mcq",
+      "question": "A table has 8 slots and uses linear probing. Keys with hashes 3, 3 and 4 are inserted in order. Which slots do they occupy?",
+      "options": {
+        "A": "3, 3 and 4",
+        "B": "3, 4 and 4",
+        "C": "3, 4 and 5",
+        "D": "3, 5 and 6"
+      },
+      "correct": "C",
+      "explanation": "The second key probes to 4 and the third finds 4 taken and moves to 5.",
+      "lesson_ref": "L06",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "hash-tables"
+      ],
+      "bloom": "apply",
+      "atom": "A046",
+      "distractor_rationales": {
+        "A": "Two keys cannot share a slot.",
+        "B": "The third key finds slot 4 taken by the second key.",
+        "D": "The second key takes the next free slot, 4."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q3",
+      "type": "mcq",
+      "question": "When can dict operations that are usually O(1) become O(n)?",
+      "options": {
+        "A": "When the dict has more than 1,000 keys",
+        "B": "When every key hashes to the same value",
+        "C": "When keys are strings",
+        "D": "When the dict is created in a function"
+      },
+      "correct": "B",
+      "explanation": "Total collision forces a scan of all keys.",
+      "lesson_ref": "L06",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "hash-tables"
+      ],
+      "bloom": "understand",
+      "atom": "A044",
+      "distractor_rationales": {
+        "A": "Size alone does not cause it.",
+        "C": "Strings hash well.",
+        "D": "Scope is irrelevant."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q4",
+      "type": "mcq",
+      "question": "A class defines __eq__ but not __hash__. What happens when an instance is put in a set?",
+      "options": {
+        "A": "TypeError, because __hash__ is None",
+        "B": "It uses the default identity hash",
+        "C": "It hashes the attribute dictionary",
+        "D": "Nothing; sets ignore __hash__"
+      },
+      "correct": "A",
+      "explanation": "Defining __eq__ without __hash__ makes the class unhashable.",
+      "lesson_ref": "L07",
+      "claim_ref": "C7",
+      "difficulty": "application",
+      "concepts": [
+        "hashability"
+      ],
+      "bloom": "apply",
+      "atom": "A049",
+      "distractor_rationales": {
+        "B": "Python sets __hash__ to None instead.",
+        "C": "Python does not do that.",
+        "D": "Sets require hashing."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q5",
+      "type": "mcq",
+      "question": "Why is mutating a dict key after insertion dangerous?",
+      "options": {
+        "A": "The dict raises an error immediately",
+        "B": "The dict re-sorts itself automatically",
+        "C": "Only the value changes, not the key",
+        "D": "Its hash changes, so neither the old nor new value finds the entry"
+      },
+      "correct": "D",
+      "explanation": "The stored position no longer matches the key hash.",
+      "lesson_ref": "L07",
+      "claim_ref": "C7",
+      "difficulty": "analysis",
+      "concepts": [
+        "hashability"
+      ],
+      "bloom": "analyze",
+      "atom": "A050",
+      "distractor_rationales": {
+        "A": "Python does not detect it.",
+        "B": "Dicts do not re-sort keys.",
+        "C": "The key hash is stored at insertion."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-S1",
+      "type": "short_answer",
+      "question": "Two different keys have the same hash value. Explain how a dict still tells them apart and what the equal-hash fact does and does not mean.",
+      "lesson_ref": "L07",
+      "claim_ref": "C7",
+      "difficulty": "analysis",
+      "concepts": [
+        "hashability"
+      ],
+      "bloom": "analyze",
+      "atom": "A052",
+      "outcome_ids": [
+        "O3"
+      ],
+      "answer_key": {
+        "required_points": [
+          "After finding a slot the dict compares keys with ==",
+          "Equal hashes do not imply equal objects",
+          "Equal objects must have equal hashes"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "Distinguish the contract direction.",
+        "partial_credit": "At least half of the required points."
+      }
+    }
+  ]
+}

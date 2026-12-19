@@ -1,0 +1,427 @@
+{
+  "id": "quiz-final",
+  "type": "final",
+  "module": "FINAL",
+  "title": "Final Assessment: Python Scripting Best Practices",
+  "covers": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07"
+  ],
+  "generated": "2026-12-19",
+  "passing_score": 75,
+  "questions": [
+    {
+      "id": "FINAL-Q1",
+      "type": "mcq",
+      "question": "When is a flat layout a reasonable choice?",
+      "options": {
+        "A": "For a small script or project not meant to be installed",
+        "B": "Only for large libraries",
+        "C": "Never",
+        "D": "Only on Windows"
+      },
+      "correct": "A",
+      "explanation": "Flat layouts are simpler and fit small projects.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "project-layout"
+      ],
+      "bloom": "apply",
+      "atom": "A007",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on project layout (A007).",
+        "C": "Not correct: this contradicts the lesson on project layout (A007).",
+        "D": "Not correct: this contradicts the lesson on project layout (A007)."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "FINAL-Q2",
+      "type": "mcq",
+      "question": "pip refuses to install with an \"externally-managed-environment\" error. What is the best response?",
+      "options": {
+        "A": "Create a virtual environment and install there",
+        "B": "Delete the marker file immediately",
+        "C": "Use sudo pip install",
+        "D": "Reinstall the operating system"
+      },
+      "correct": "A",
+      "explanation": "A venv avoids touching the system Python.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "pep-668"
+      ],
+      "bloom": "apply",
+      "atom": "A021",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on pep 668 (A021).",
+        "C": "Not correct: this contradicts the lesson on pep 668 (A021).",
+        "D": "Not correct: this contradicts the lesson on pep 668 (A021)."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "FINAL-Q3",
+      "type": "mcq",
+      "question": "A script prints a progress banner to stdout and its output is piped into another program. What goes wrong?",
+      "options": {
+        "A": "The banner corrupts the data stream",
+        "B": "Nothing, pipes ignore banners",
+        "C": "The exit code becomes zero",
+        "D": "stderr closes"
+      },
+      "correct": "A",
+      "explanation": "Mixing messages with results breaks pipes.",
+      "lesson_ref": "L06",
+      "claim_ref": "C7",
+      "difficulty": "analysis",
+      "concepts": [
+        "streams-exit-codes"
+      ],
+      "bloom": "analyze",
+      "atom": "A064",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on streams exit codes (A064).",
+        "C": "Not correct: this contradicts the lesson on streams exit codes (A064).",
+        "D": "Not correct: this contradicts the lesson on streams exit codes (A064)."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "FINAL-Q4",
+      "type": "mcq",
+      "question": "A teammate commits an API key. What should you do?",
+      "options": {
+        "A": "Delete the commit and keep using it",
+        "B": "Rename the variable",
+        "C": "Do nothing",
+        "D": "Treat it as leaked and rotate it"
+      },
+      "correct": "D",
+      "explanation": "Once committed, assume exposure and rotate.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "secrets-handling"
+      ],
+      "bloom": "apply",
+      "atom": "A087",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on secrets handling (A087).",
+        "B": "Not correct: this contradicts the lesson on secrets handling (A087).",
+        "C": "Not correct: this contradicts the lesson on secrets handling (A087)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "FINAL-Q5",
+      "type": "mcq",
+      "question": "tenacity retries on any exception by default. What should you do?",
+      "options": {
+        "A": "Restrict it to the transient exceptions you expect",
+        "B": "Leave it, it is safest",
+        "C": "Retry forever",
+        "D": "Remove the stop condition"
+      },
+      "correct": "A",
+      "explanation": "Narrow retries to transient errors.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "application",
+      "concepts": [
+        "retries-backoff-jitter"
+      ],
+      "bloom": "apply",
+      "atom": "A117",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on retries backoff jitter (A117).",
+        "C": "Not correct: this contradicts the lesson on retries backoff jitter (A117).",
+        "D": "Not correct: this contradicts the lesson on retries backoff jitter (A117)."
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    },
+    {
+      "id": "FINAL-Q6",
+      "type": "mcq",
+      "question": "Why pass `allow_nan=False` to json.dump?",
+      "options": {
+        "A": "It speeds up writing",
+        "B": "It sorts keys",
+        "C": "NaN and Infinity are not valid JSON",
+        "D": "It enables comments"
+      },
+      "correct": "C",
+      "explanation": "By default Python emits invalid JSON values.",
+      "lesson_ref": "L13",
+      "claim_ref": "C16",
+      "difficulty": "analysis",
+      "concepts": [
+        "data-formats"
+      ],
+      "bloom": "analyze",
+      "atom": "A144",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on data formats (A144).",
+        "B": "Not correct: this contradicts the lesson on data formats (A144).",
+        "D": "Not correct: this contradicts the lesson on data formats (A144)."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "FINAL-Q7",
+      "type": "mcq",
+      "question": "Which help text ordering is best?",
+      "options": {
+        "A": "License first",
+        "B": "Changelog first",
+        "C": "Internal notes first",
+        "D": "Examples first"
+      },
+      "correct": "D",
+      "explanation": "Users read examples first.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "application",
+      "concepts": [
+        "documentation"
+      ],
+      "bloom": "apply",
+      "atom": "A165",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on documentation (A165).",
+        "B": "Not correct: this contradicts the lesson on documentation (A165).",
+        "C": "Not correct: this contradicts the lesson on documentation (A165)."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "FINAL-Q8",
+      "type": "mcq",
+      "question": "What does the `requests` timeout limit?",
+      "options": {
+        "A": "The total download time",
+        "B": "The file size",
+        "C": "The number of redirects",
+        "D": "How long the server may stay silent, not the whole download"
+      },
+      "correct": "D",
+      "explanation": "It is not a whole-download limit.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
+      "difficulty": "analysis",
+      "concepts": [
+        "timeouts"
+      ],
+      "bloom": "analyze",
+      "atom": "A106",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on timeouts (A106).",
+        "B": "Not correct: this contradicts the lesson on timeouts (A106).",
+        "C": "Not correct: this contradicts the lesson on timeouts (A106)."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "FINAL-Q9",
+      "type": "mcq",
+      "question": "Why is sharing one secret across many services risky?",
+      "options": {
+        "A": "It is hard to find where a leak began",
+        "B": "It slows the network",
+        "C": "It breaks TOML parsing",
+        "D": "It disables logging"
+      },
+      "correct": "A",
+      "explanation": "Shared secrets hide the leak source.",
+      "lesson_ref": "L07",
+      "claim_ref": "C9",
+      "difficulty": "analysis",
+      "concepts": [
+        "secrets-handling"
+      ],
+      "bloom": "analyze",
+      "atom": "A085",
+      "distractor_rationales": {
+        "B": "Not correct: this contradicts the lesson on secrets handling (A085).",
+        "C": "Not correct: this contradicts the lesson on secrets handling (A085).",
+        "D": "Not correct: this contradicts the lesson on secrets handling (A085)."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "FINAL-Q10",
+      "type": "mcq",
+      "question": "What does `uv init --script example.py` give you?",
+      "options": {
+        "A": "A full package directory",
+        "B": "A Docker image",
+        "C": "A script with an inline metadata block",
+        "D": "A lock file only"
+      },
+      "correct": "C",
+      "explanation": "It creates a script already carrying inline metadata.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "recall",
+      "concepts": [
+        "inline-script-metadata"
+      ],
+      "bloom": "remember",
+      "atom": "A038",
+      "distractor_rationales": {
+        "A": "Not correct: this contradicts the lesson on inline script metadata (A038).",
+        "B": "Not correct: this contradicts the lesson on inline script metadata (A038).",
+        "D": "Not correct: this contradicts the lesson on inline script metadata (A038)."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "FINAL-S1",
+      "type": "short_answer",
+      "question": "Describe how argparse validates input and why that is better than checking manually.",
+      "lesson_ref": "L05",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "argparse-cli"
+      ],
+      "bloom": "apply",
+      "atom": "A051",
+      "answer_key": {
+        "required_points": [
+          "type and choices reject bad values before main logic runs",
+          "Errors give a usage message and a non-zero exit",
+          "Help text is generated from the definitions"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "FINAL-S2",
+      "type": "short_answer",
+      "question": "Explain why retries need backoff, jitter, a stop condition and idempotent operations.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "application",
+      "concepts": [
+        "retries-backoff-jitter"
+      ],
+      "bloom": "apply",
+      "atom": "A113",
+      "answer_key": {
+        "required_points": [
+          "Backoff spaces out retries",
+          "Jitter prevents synchronized bursts",
+          "A stop condition and idempotency prevent endless or duplicated effects"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    },
+    {
+      "id": "FINAL-S3",
+      "type": "short_answer",
+      "question": "Explain how to turn a script into an installable command.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "application",
+      "concepts": [
+        "packaging-tool"
+      ],
+      "bloom": "apply",
+      "atom": "A152",
+      "answer_key": {
+        "required_points": [
+          "Declare [project.scripts] mapping a name to module:function",
+          "Install with pipx or uv tool",
+          "Write helpful --help text"
+        ],
+        "acceptable_variations": [
+          "Any wording that covers the required points"
+        ],
+        "full_credit": "All required points are covered",
+        "partial_credit": "Some required points are covered"
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "FINAL-E1",
+      "type": "essay",
+      "question": "You inherit a 200-line script that runs nightly from cron, calls an API and writes a report. List the changes you would make, in priority order, to make it production-quality, and justify each with a principle from the course.",
+      "lesson_ref": "L15",
+      "claim_ref": "C18",
+      "difficulty": "analysis",
+      "concepts": [
+        "scheduling-overlap",
+        "retries-backoff-jitter",
+        "atomic-writes"
+      ],
+      "bloom": "evaluate",
+      "atom": "A118",
+      "answer_key": {
+        "required_points": [
+          "Add timeouts and bounded retries with backoff and jitter on idempotent calls",
+          "Move config and secrets out of code and add logging",
+          "Write the report atomically",
+          "Add flock or a systemd timer for overlap protection and use absolute paths"
+        ],
+        "acceptable_variations": [
+          "Any justified ordering"
+        ],
+        "full_credit": "Covers at least three required points with justification",
+        "partial_credit": "Covers one or two points"
+      },
+      "outcome_ids": [
+        "O5",
+        "O9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "quiz-CUM1",
+  "module": "CUM1",
+  "title": "Cumulative Quiz: Modules 1 to 3",
+  "type": "cumulative",
+  "covers": "M01 M02 M03",
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "CUM1-Q1",
+      "type": "mcq",
+      "question": "What does the implied constant in a Big-O bound tell you?",
+      "options": {
+        "A": "The exact value of the constant",
+        "B": "That the constant is 1",
+        "C": "That some finite constant exists, not its value",
+        "D": "That the constant is zero"
+      },
+      "correct": "C",
+      "explanation": "Big-O states existence, not size.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "comprehension",
+      "concepts": [
+        "big-o-cost-model"
+      ],
+      "bloom": "understand",
+      "atom": "A001",
+      "distractor_rationales": {
+        "A": "The bound does not state it.",
+        "B": "The constant is unspecified.",
+        "D": "It is a positive finite multiplier."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "CUM1-Q2",
+      "type": "mcq",
+      "question": "Any sequence of N pushes on a resizing-array stack takes time proportional to what?",
+      "options": {
+        "A": "N squared",
+        "B": "N",
+        "C": "log N",
+        "D": "N log N"
+      },
+      "correct": "B",
+      "explanation": "Linear total, amortized O(1) each.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "amortized-analysis"
+      ],
+      "bloom": "apply",
+      "atom": "A012",
+      "distractor_rationales": {
+        "A": "Resizing copies sum to O(N).",
+        "C": "Each push writes at least once.",
+        "D": "Doubling gives a linear total."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "CUM1-Q3",
+      "type": "mcq",
+      "question": "What is true about how CPython lists grow?",
+      "options": {
+        "A": "Mild proportional over-allocation, roughly 12.5 percent",
+        "B": "They double every time they fill",
+        "C": "They grow by one slot each append",
+        "D": "They never grow"
+      },
+      "correct": "A",
+      "explanation": "CPython over-allocates by about an eighth plus a constant.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "dynamic-arrays"
+      ],
+      "bloom": "understand",
+      "atom": "A023",
+      "distractor_rationales": {
+        "B": "That is the common simplification, not CPython.",
+        "C": "That would make appends O(n) each.",
+        "D": "They are resizable."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "CUM1-Q4",
+      "type": "mcq",
+      "question": "Why is a linked list rarely the best queue in practice?",
+      "options": {
+        "A": "Linked lists cannot append",
+        "B": "Linked lists have O(n) pop at the head",
+        "C": "Queues must be sorted",
+        "D": "A resizable-array deque is likely faster, with less memory and better cache use"
+      },
+      "correct": "D",
+      "explanation": "Array-based deques beat linked queues in practice.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "linked-lists"
+      ],
+      "bloom": "analyze",
+      "atom": "A029",
+      "distractor_rationales": {
+        "A": "They can append in O(1).",
+        "B": "Head removal is constant time.",
+        "C": "Queues have no ordering requirement."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "CUM1-Q5",
+      "type": "mcq",
+      "question": "What do Python docs say about dict operation costs?",
+      "options": {
+        "A": "They are guaranteed O(1) in the worst case",
+        "B": "They are O(log n)",
+        "C": "They are average-case figures assuming a robust hash",
+        "D": "They depend on key order"
+      },
+      "correct": "C",
+      "explanation": "The documentation gives average-case numbers.",
+      "lesson_ref": "L06",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "hash-tables"
+      ],
+      "bloom": "understand",
+      "atom": "A045",
+      "distractor_rationales": {
+        "A": "The worst case can be O(n).",
+        "B": "Hash tables are not trees.",
+        "D": "Order is irrelevant to the hash."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "CUM1-Q6",
+      "type": "mcq",
+      "question": "How should you write __hash__ for a class whose __eq__ compares fields a and b?",
+      "options": {
+        "A": "return id(self)",
+        "B": "return hash((self.a, self.b))",
+        "C": "return hash(self.a) + random()",
+        "D": "return 0 always"
+      },
+      "correct": "B",
+      "explanation": "Hash exactly the fields __eq__ compares.",
+      "lesson_ref": "L07",
+      "claim_ref": "C7",
+      "difficulty": "procedure",
+      "concepts": [
+        "hashability"
+      ],
+      "atom": "A051",
+      "distractor_rationales": {
+        "A": "That would break equal objects having equal hashes.",
+        "C": "Hashes must be stable.",
+        "D": "Valid but makes every operation O(n)."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    }
+  ]
+}
