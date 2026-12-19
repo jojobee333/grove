@@ -74,6 +74,41 @@ This writes `curriculum/<slug>/bundle.json`.
 
 All fields are optional; older bundles keep working.
 
+## Refresh quizzes with Codex
+
+Open this checkout in Codex with Git and Node 20+ available. In a new session,
+choose one of these prompts. Use the course directory name as the slug.
+
+```text
+$grove-validate architectural-styles-for-software-systems
+$grove-regenerate architectural-styles-for-software-systems M01
+$grove-regenerate architectural-styles-for-software-systems
+```
+
+The last prompt covers seven modules, two cumulative quizzes and the final.
+Use exact filename suffixes such as M01 or CUM1 for a subset. The diagnostic,
+written prompts, lesson mappings and passing thresholds stay in place. Start
+with a clean course checkout. The current workflow supports tracked v3 bundles
+and MCQs with four options keyed A through D.
+
+`$grove` routes a general request. `$grove-assess` drafts questions.
+`$grove-assess-review` tries to guess from options alone, solves the questions
+with their prompts and finally checks the answers against lessons. If a fresh
+agent is unavailable, use a separate Codex session in that same order. Return
+the findings before continuing.
+A failed review gets one repair pass. Unresolved findings stop the rebuild.
+
+Codex performs the writing and review. The Node tools can inventory or check files
+without a model. The build command runs the existing builder in isolation and
+updates only the requested quizzes in the course bundle. Review the Git diff
+before committing. Nothing is published by these commands.
+
+```sh
+node scripts/quiz-workflow.mjs plan architectural-styles-for-software-systems
+node scripts/quiz-workflow.mjs check architectural-styles-for-software-systems M01
+node --test tests/quiz-workflow.test.mjs
+```
+
 ## Scripts
 
 ```sh

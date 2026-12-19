@@ -27,6 +27,10 @@ curriculum that can be studied with or without an LLM.
   (your research)      (outline)      (content)    (recall)       (testing)
 ```
 
+For an existing course quiz refresh in Codex, follow
+`.agents/skills/grove-regenerate/SKILL.md` directly. It uses the Step 6a
+rubric and rebuilds only selected quizzes. Skip full course creation.
+
 ## Step 1 — Validate Strata input
 
 Look for the Strata project at `research/[topic-slug]/`.
@@ -149,7 +153,10 @@ Apply the following rules even when that companion is absent.
    grammar, technical detail and scope. Remove silly alternatives, echoed wording,
    giveaway qualifiers and extra explanation embedded in only the right choice.
 4. Hide the key and explanations. Solve from the stem, then try guessing from
-   the options alone. Resolve ambiguity and rewrite any item solvable by style.
+   the options alone. Keep uncertainty words consistent. If alternatives combine
+   two variables, offer symmetric combinations so the key cannot be reconstructed
+   from repeated halves. Make every choice address the same actors and outcomes.
+   Avoid copying a target verbatim into just one choice. Resolve ambiguity and rewrite any item solvable by style.
    Shuffle each item's options independently at generation time, relabel A–D in
    display order and remap the key and rationales together. Never rotate keys.
 5. In each JSON questions array use unique id, type "mcq", question, options

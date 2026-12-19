@@ -19,6 +19,8 @@ for (const file of files) {
     const stem = normalize(q.question);
     if (!stem || stems.has(stem)) fail('missing or repeated prompt');
     stems.add(stem);
+    // Mixed quizzes retain self-assessed prompts. Only MCQs contribute to these metrics.
+    if (['short_answer', 'essay'].includes(q.type)) continue;
     const values = letters.map(k => normalize(q.options?.[k]));
     if (q.type !== 'mcq' || Object.keys(q.options ?? {}).join('') !== 'ABCD' ||
         !letters.includes(q.correct) || values.includes('') || new Set(values).size !== 4) {
@@ -43,6 +45,9 @@ for (const file of files) {
   if (n >= 6) {
     if (Math.max(longest, shortest) > n * 0.45) errors.push('option length predicts the key');
     if (letters.some(k => keys.filter(x => x === k).length > n / 2)) errors.push('one key dominates');
+    // A six-item ABCDAB rotation gives away two answers before a full second cycle.
+    if (n < 8 && new Set(keys.slice(0, 4)).size === 4 &&
+        keys.every((k, i) => k === keys[i % 4])) errors.push('repeating four-position rotation');
     for (let period = 1; period <= 4 && period * 2 <= n; period++) {
       if (keys.every((k,i) => k === keys[i % period])) errors.push('repeating answer cycle of length ' + period);
     }
