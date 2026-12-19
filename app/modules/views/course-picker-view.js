@@ -103,7 +103,8 @@ export function pickerListHTML(courses, storage) {
         </div>
       </div>
       <p class="picker-status" id="course-count" role="status" aria-live="polite">${courses.length} courses</p>
-      <ul class="course-grid" id="course-grid" role="list">${courses.map(c => courseCardHTML(c, readProgressPct(c, storage))).join('')}</ul>
+      ${categoryChipsHTML(courses)}
+      <div id="course-grid">${courseGridHTML(courses, storage)}</div>
       <div class="state-panel" id="course-nomatch" role="status" hidden>
         <p class="state-title">No courses match your filter</p>
         <div class="btn-row"><button type="button" class="btn" data-action="clear-filter">Clear filter</button></div>
@@ -112,10 +113,45 @@ export function pickerListHTML(courses, storage) {
     </div>`;
 }
 
-export function filterCourses(courses, query) {
+export const UNCATEGORIZED = 'Uncategorized';
+export const categoryOf = c => (c.category && String(c.category).trim()) || UNCATEGORIZED;
+
+export function filterCourses(courses, query, category = '') {
   const q = String(query ?? '').trim().toLowerCase();
-  if (!q) return courses;
-  return courses.filter(c => `${c.title ?? ''} ${c.description ?? ''} ${c.slug ?? ''}`.toLowerCase().includes(q));
+  return courses.filter(c => {
+    if (category && categoryOf(c) !== category) return false;
+    if (!q) return true;
+    const hay = `${c.title ?? ''} ${c.description ?? ''} ${c.slug ?? ''} ${categoryOf(c)} ${(c.tags ?? []).join(' ')}`;
+    return hay.toLowerCase().includes(q);
+  });
+}
+
+/** Categories in alphabetical order (Uncategorized last) with course counts. */
+export function categoryCounts(courses) {
+  const map = new Map();
+  for (const c of courses) map.set(categoryOf(c), (map.get(categoryOf(c)) ?? 0) + 1);
+  return [...map.entries()]
+    .sort(([a], [b]) => (a === UNCATEGORIZED) - (b === UNCATEGORIZED) || a.localeCompare(b))
+    .map(([name, count]) => ({ name, count }));
+}
+
+export function categoryChipsHTML(courses, active = '') {
+  const chip = (name, label, count) =>
+    `<button type="button" class="chip" data-category="${escapeHtml(name)}" aria-pressed="${name === active}">${escapeHtml(label)} <span class="chip-count">${count}</span></button>`;
+  return `<div class="category-chips" role="group" aria-label="Filter by category">${chip('', 'All', courses.length)}${categoryCounts(courses).map(({ name, count }) => chip(name, name, count)).join('')}</div>`;
+}
+
+/** Course cards grouped under category headings (a flat list when a single category is selected). */
+export function courseGridHTML(courses, storage, grouped = true) {
+  const cards = list => list.map(c => courseCardHTML(c, readProgressPct(c, storage))).join('');
+  if (!grouped) return `<ul class="course-grid" role="list">${cards(courses)}</ul>`;
+  return categoryCounts(courses).map(({ name }, i) => {
+    const list = courses.filter(c => categoryOf(c) === name);
+    return `<section class="course-category" aria-labelledby="cat-${i}">
+      <h2 class="category-title" id="cat-${i}">${escapeHtml(name)} <span class="chip-count">${list.length}</span></h2>
+      <ul class="course-grid" role="list">${cards(list)}</ul>
+    </section>`;
+  }).join('');
 }
 
 /**
@@ -151,15 +187,19 @@ export async function mountCoursePicker(main, { indexUrl, fetchFn = fetch, stora
   const grid = main.querySelector('#course-grid');
   const count = main.querySelector('#course-count');
   const nomatch = main.querySelector('#course-nomatch');
+  let category = '';
+  const chips = main.querySelectorAll('.category-chips [data-category]');
   const apply = () => {
-    const shown = filterCourses(courses, input.value);
-    grid.innerHTML = shown.map(c => courseCardHTML(c, readProgressPct(c, storage))).join('');
+    const shown = filterCourses(courses, input.value, category);
+    chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === category)));
+    grid.innerHTML = courseGridHTML(shown, storage, !category);
     grid.hidden = !shown.length;
     nomatch.hidden = !!shown.length;
     count.textContent = shown.length === courses.length ? `${courses.length} courses` : `${shown.length} of ${courses.length} courses`;
   };
   input.addEventListener('input', apply);
-  wire(main, { clickLoad, onClear: () => { input.value = ''; apply(); input.focus(); } });
+  chips.forEach(b => b.addEventListener('click', () => { category = b.dataset.category; apply(); }));
+  wire(main, { clickLoad, onClear: () => { input.value = ''; category = ''; apply(); input.focus(); } });
   return 'populated';
 }
 

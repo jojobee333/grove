@@ -541,6 +541,8 @@ const entry = {
   total_practical_applications: Object.values(enrichedPracticalApplications).reduce((n, set) => n + (set.applications?.length ?? 0), 0),
   generated: course.generated,
   generated_at: course.generated_at,
+  category: course.category ?? 'Uncategorized',
+  tags: Array.isArray(course.tags) ? course.tags : [],
   adaptive:       (conceptsData.concepts?.length ?? 0) > 0,
   course_mode:    learner?.course_mode ?? 'self-paced',
   bundle_version: '3.0',
