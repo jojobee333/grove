@@ -31,7 +31,46 @@ export function generatedHTML(course) {
   return `<span class="course-generated">Generated <time datetime="${escapeHtml(String(raw))}">${escapeHtml(label)}</time></span>`;
 }
 
-export function courseCardHTML(course, pct = 0) {
+export const COMPLETE_AT_PCT = 80;
+
+/** Prerequisites of `course` the learner has not finished yet, with titles resolved from the catalogue. */
+export function unmetPrerequisites(course, all, storage) {
+  const bySlug = new Map(all.map(c => [c.slug, c]));
+  return (course.prerequisites ?? [])
+    .map(p => ({ ...p, course: bySlug.get(p.slug) }))
+    .filter(p => p.course && readProgressPct(p.course, storage) < COMPLETE_AT_PCT)
+    .map(p => ({ slug: p.slug, title: p.course.title ?? p.slug, level: p.level === 'required' ? 'required' : 'recommended', reason: p.reason ?? '' }))
+    .sort((a, b) => (a.level === 'required' ? 0 : 1) - (b.level === 'required' ? 0 : 1));
+}
+
+/** Keeps each series together and in order; other courses keep their position. */
+export function orderCourses(list) {
+  const out = [];
+  const seen = new Set();
+  for (const c of list) {
+    const sid = c.series?.id;
+    if (!sid) { out.push(c); continue; }
+    if (seen.has(sid)) continue;
+    seen.add(sid);
+    out.push(...list.filter(x => x.series?.id === sid).sort((a, b) => (a.series.order ?? 0) - (b.series.order ?? 0)));
+  }
+  return out;
+}
+
+export function seriesBadgeHTML(course) {
+  const s = course.series;
+  if (!s?.name) return '';
+  const part = s.order ? ` · Part ${num(s.order)}${s.total ? ` of ${num(s.total)}` : ''}` : '';
+  return `<span class="course-series">${escapeHtml(s.name)} series${part}</span>`;
+}
+
+export function prerequisitesHTML(unmet) {
+  if (!unmet?.length) return '';
+  const items = unmet.map(p => `<li class="prereq prereq-${p.level}"><strong>${p.level === 'required' ? 'Take first' : 'Recommended first'}:</strong> ${escapeHtml(p.title)}${p.reason ? ` <span class="prereq-reason">${escapeHtml(p.reason)}</span>` : ''}</li>`).join('');
+  return `<ul class="course-prereqs" aria-label="Prerequisites">${items}</ul>`;
+}
+
+export function courseCardHTML(course, pct = 0, unmet = []) {
   const title = escapeHtml(course.title ?? course.slug);
   const desc = escapeHtml(course.description ?? '');
   const progress = pct > 0
@@ -43,10 +82,12 @@ export function courseCardHTML(course, pct = 0) {
   return `
     <li class="course-item">
       <a class="course-card" href="?course=${encodeURIComponent(course.slug)}">
+        ${seriesBadgeHTML(course)}
         <span class="course-title">${title}</span>
         <span class="course-desc">${desc}</span>
         <span class="course-meta">${num(course.total_modules)} modules · ${num(course.total_lessons)} lessons · ${num(course.total_cards)} cards</span>
         ${generatedHTML(course)}
+        ${prerequisitesHTML(unmet)}
         ${progress}
         <span class="course-open" aria-hidden="true">${pct > 0 ? 'Continue' : 'Open'} →</span>
       </a>
@@ -105,7 +146,7 @@ export function pickerListHTML(courses, storage) {
       </div>
       <p class="picker-status" id="course-count" role="status" aria-live="polite">${courses.length} courses</p>
       ${categoryChipsHTML(courses)}
-      <div id="course-grid">${courseGridHTML(courses, storage)}</div>
+      <div id="course-grid">${courseGridHTML(courses, storage, true, courses)}</div>
       <div class="state-panel" id="course-nomatch" role="status" hidden>
         <p class="state-title">No courses match your filter</p>
         <div class="btn-row"><button type="button" class="btn" data-action="clear-filter">Clear filter</button></div>
@@ -132,7 +173,7 @@ export function filterCourses(courses, query, category = '') {
   return courses.filter(c => {
     if (category && categoryOf(c) !== category) return false;
     if (!q) return true;
-    const hay = `${c.title ?? ''} ${c.description ?? ''} ${c.slug ?? ''} ${categoryOf(c)} ${(c.tags ?? []).join(' ')}`;
+    const hay = `${c.title ?? ''} ${c.description ?? ''} ${c.slug ?? ''} ${categoryOf(c)} ${c.series?.name ?? ''} ${(c.tags ?? []).join(' ')}`;
     return hay.toLowerCase().includes(q);
   });
 }
@@ -153,8 +194,8 @@ export function categoryChipsHTML(courses, active = '') {
 }
 
 /** Course cards grouped under category headings (a flat list when a single category is selected). */
-export function courseGridHTML(courses, storage, grouped = true) {
-  const cards = list => list.map(c => courseCardHTML(c, readProgressPct(c, storage))).join('');
+export function courseGridHTML(courses, storage, grouped = true, all = courses) {
+  const cards = list => orderCourses(list).map(c => courseCardHTML(c, readProgressPct(c, storage), unmetPrerequisites(c, all, storage))).join('');
   if (!grouped) return `<ul class="course-grid" role="list">${cards(courses)}</ul>`;
   return categoryCounts(courses).map(({ name }, i) => {
     const list = courses.filter(c => categoryOf(c) === name);
@@ -203,14 +244,14 @@ export async function mountCoursePicker(main, { indexUrl, fetchFn = fetch, stora
   const apply = () => {
     const shown = filterCourses(courses, input.value, category);
     chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === category)));
-    grid.innerHTML = courseGridHTML(shown, storage, !category);
+    grid.innerHTML = courseGridHTML(shown, storage, !category, courses);
     grid.hidden = !shown.length;
     nomatch.hidden = !!shown.length;
     count.textContent = shown.length === courses.length ? `${courses.length} courses` : `${shown.length} of ${courses.length} courses`;
   };
   input.addEventListener('input', apply);
   chips.forEach(b => b.addEventListener('click', () => { category = b.dataset.category; apply(); }));
-  wireBackup(main, storage, () => { grid.innerHTML = courseGridHTML(filterCourses(courses, input.value, category), storage, !category); });
+  wireBackup(main, storage, () => { grid.innerHTML = courseGridHTML(filterCourses(courses, input.value, category), storage, !category, courses); });
   wire(main, { clickLoad, onClear: () => { input.value = ''; category = ''; apply(); input.focus(); } });
   return 'populated';
 }
