@@ -7,8 +7,8 @@ const THEME_STORAGE_KEY = 'grove-theme';
 const DEFAULT_THEME = 'dark-plus';
 const HIGHLIGHTJS_CDN = 'https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles';
 const THEMES = {
-  'dark-plus': 'Dark+',
-  'light-plus': 'Light+',
+  'dark-plus': 'Calm dark',
+  'light-plus': 'Calm light',
   'solarized-dark': 'Solarized Dark',
   'monokai': 'Monokai',
   'forest': 'Forest',
@@ -20,20 +20,21 @@ const THEMES = {
  * Apply a theme to the document
  * @param {string} themeName - Theme identifier (e.g., 'dark-plus', 'monokai', 'ocean')
  */
-export function setTheme(themeName) {
+export function setTheme(themeName, { persist = true } = {}) {
   if (!THEMES[themeName]) {
     console.warn(`Unknown theme: ${themeName}, falling back to ${DEFAULT_THEME}`);
     themeName = DEFAULT_THEME;
   }
   
   document.documentElement.setAttribute('data-theme', themeName);
-  localStorage.setItem(THEME_STORAGE_KEY, themeName);
+  if (persist) localStorage.setItem(THEME_STORAGE_KEY, themeName);
   
   // Update syntax highlighting theme if highlight.js is loaded
   updateSyntaxTheme(themeName);
   
   // Update theme selector UI if it exists
   updateThemeSelector(themeName);
+  document.dispatchEvent(new CustomEvent('grove:themechange', { detail: { theme: themeName } }));
 }
 
 /**
@@ -50,8 +51,14 @@ export function getTheme() {
  */
 export function initTheme() {
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  const theme = saved && THEMES[saved] ? saved : DEFAULT_THEME;
-  setTheme(theme);
+  if (saved && THEMES[saved]) { setTheme(saved); return; }
+  // No saved choice: follow the OS preference without persisting it
+  const prefersDark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(prefersDark ? 'dark-plus' : 'light-plus', { persist: false });
+}
+
+export function isDarkTheme(themeName = getTheme()) {
+  return themeName !== 'light-plus';
 }
 
 /**

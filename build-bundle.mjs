@@ -35,17 +35,18 @@ function readText(path) {
 }
 
 /*g* Map card type to cognitive level for auto-enrichment. */
-function cognitiveLevel(cardType) {
-  if (cardType === 'definition' || cardType === 'context') return 'recall';
-  if (cardType === 'application' || cardType === 'synthesis') return 'application';
-  return 'comprehension'; // claim, distinction, comparison, debate, etc.
+const BLOOM_LEVEL = { remember: 'recall', understand: 'comprehension', apply: 'application', analyze: 'application', evaluate: 'application', create: 'application' };
+
+function cognitiveLevel(cardType, bloom) {
+  if (BLOOM_LEVEL[bloom]) return BLOOM_LEVEL[bloom];
+  if (cardType === 'definition' || cardType === 'context' || cardType === 'basic' || cardType === 'cloze' || cardType === 'reversed') return 'recall';
+  if (cardType === 'application' || cardType === 'synthesis' || cardType === 'procedure') return 'application';
+  return 'comprehension'; // claim, distinction, comparison, contrast, misconception, debate, etc.
 }
 
-/** Map card type to default mastery weight for auto-enrichment. */
-function defaultWeight(cardType) {
-  if (cardType === 'definition' || cardType === 'context') return 0.5;
-  if (cardType === 'application' || cardType === 'synthesis') return 1.0;
-  return 0.75;
+/** Map card type (and optional bloom) to default mastery weight for auto-enrichment. */
+function defaultWeight(cardType, bloom) {
+  return { recall: 0.5, application: 1.0, comprehension: 0.75 }[cognitiveLevel(cardType, bloom)];
 }
 
 /** Map quiz question difficulty field to cognitive level. */
@@ -202,6 +203,7 @@ else
 
 // ── Quizzes ─────────────────────────────────────────────────────────────────
 const quizzes    = {};
+let pretest      = null;
 const modchecks  = {};
 const codeChallenges = {};
 const assessmentsDir = join(base, 'assessments');
@@ -210,6 +212,8 @@ if (existsSync(assessmentsDir)) {
   for (const file of files) {
     const data = readJSON(join(assessmentsDir, file));
     if (!data) continue;
+    // pretest.json → bundle.pretest (diagnostic; not a module quiz)
+    if (/^pretest\.json$/i.test(file) || data.kind === 'pretest') { pretest = data; continue; }
     // modcheck-M01.json → modchecks
     const mcMatch = file.match(/modcheck-([A-Z0-9]+)\.json$/i);
     if (mcMatch) { modchecks[mcMatch[1]] = data; continue; }
@@ -385,6 +389,7 @@ for (const application of applicationsData.applications ?? []) {
 
 // ── Auto-enrich cards with derived v3 fields (if not already explicit) ────────
 const lessonConceptMap = {};
+const allConceptIdsForCards = new Set((conceptsData.concepts ?? []).map(c => c.id));
 const lessonToModule = {};   // lesson-id → module-id (also maps module-id → module-id)
 for (const m of course.modules) {
   lessonToModule[m.id] = m.id;   // allow cards that use module ID directly as their lesson value
@@ -393,14 +398,21 @@ for (const m of course.modules) {
     lessonToModule[l.id]   = m.id;
   }
 }
-const enrichedCards = cards.map(card => ({
-  ...card,
-  module:          card.module          ?? lessonToModule[card.lesson] ?? card.lesson,
-  concepts:        card.concepts        ?? lessonConceptMap[card.lesson] ?? [],
-  cognitive_level: card.cognitive_level ?? cognitiveLevel(card.type),
-  weight:          card.weight          ?? defaultWeight(card.type),
-  reviewable:      card.reviewable      ?? true,
-}));
+const enrichedCards = cards.map(card => {
+  // v2 cards carry a single `concept` key; prefer it when it is a known concept id
+  const lessonConcepts = lessonConceptMap[card.lesson] ?? [];
+  const derivedConcepts = card.concept && allConceptIdsForCards.has(card.concept)
+    ? [card.concept, ...lessonConcepts.filter(c => c !== card.concept)]
+    : lessonConcepts;
+  return {
+    ...card,
+    module:          card.module          ?? lessonToModule[card.lesson] ?? card.lesson,
+    concepts:        card.concepts        ?? derivedConcepts,
+    cognitive_level: card.cognitive_level ?? cognitiveLevel(card.type, card.bloom),
+    weight:          card.weight          ?? defaultWeight(card.type, card.bloom),
+    reviewable:      card.reviewable      ?? true,
+  };
+});
 
 // ── Auto-enrich quiz questions with derived v3 fields ────────────────────────
 function enrichQuestions(questions) {
@@ -421,6 +433,9 @@ const enrichedQuizzes = {};
 for (const [k, v] of Object.entries(quizzes)) {
   enrichedQuizzes[k] = { ...v, questions: enrichQuestions(v.questions) };
 }
+
+const enrichedPretest = pretest ? { ...pretest, questions: enrichQuestions(pretest.questions) } : null;
+if (enrichedPretest) console.log(`  ✓ pretest: ${enrichedPretest.questions.length} questions`);
 
 // ── Auto-enrich code challenges with derived v3 fields ──────────────────────────
 function enrichChallenges(challenges) {
@@ -460,6 +475,10 @@ for (const [k, v] of Object.entries(practicalApplications)) {
 }
 
 // ── Build bundle ─────────────────────────────────────────────────────────────
+// Course generation timestamp (ISO 8601). Authored by grove-map; fall back to now for older courses.
+course.generated_at = course.generated_at ?? new Date().toISOString();
+course.generated = course.generated ?? course.generated_at.slice(0, 10);
+
 // Enrich course with computed summary fields the app reads at runtime
 course.total_lessons = allLessonIds.length;
 course.total_estimated_hours = Math.round(
@@ -486,6 +505,7 @@ const bundle = {
   adaptiveRules,
   learningPaths,
   glossary,
+  ...(enrichedPretest ? { pretest: enrichedPretest } : {}),
 };
 
 const bundlePath = join(base, 'bundle.json');
@@ -519,10 +539,13 @@ const entry = {
   total_cards: enrichedCards.length,
   total_questions: Object.values(enrichedQuizzes).reduce((n, q) => n + (q.questions?.length ?? 0), 0),
   total_practical_applications: Object.values(enrichedPracticalApplications).reduce((n, set) => n + (set.applications?.length ?? 0), 0),
-  generated: course.generated ?? new Date().toISOString().slice(0, 10),
+  generated: course.generated,
+  generated_at: course.generated_at,
   adaptive:       (conceptsData.concepts?.length ?? 0) > 0,
   course_mode:    learner?.course_mode ?? 'self-paced',
   bundle_version: '3.0',
+  ...(course.outcomes?.length ? { total_outcomes: course.outcomes.length } : {}),
+  ...(enrichedPretest ? { has_pretest: true } : {}),
 };
 
 const existingIdx = index.courses.findIndex(c => c.slug === slug);

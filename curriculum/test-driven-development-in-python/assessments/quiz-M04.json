@@ -2,201 +2,242 @@
   "id": "quiz-M04",
   "type": "module",
   "module": "M04",
-  "title": "Design Seams the Tests Can Trust — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: Boundaries and Shared State",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M04-Q1",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "What is a seam in TDD context?",
+      "question": "Why does patching requests.get directly in many tests conflict with Don't Mock What You Don't Own?",
       "options": {
-        "A": "A database join",
-        "B": "A boundary that lets you express domain behavior without making tests speak the language of external systems (HTTP clients, SDKs, ORMs)",
-        "C": "A thread synchronization point",
-        "D": "A deployment stage"
+        "A": "The tests encode your guess about a library whose behaviour you do not control",
+        "B": "requests cannot be patched at all",
+        "C": "Patching makes the library slower",
+        "D": "The rule forbids patching your own modules only"
       },
-      "correct": "B",
-      "explanation": "A seam is a boundary that lets you express your own domain behavior without making every test speak the language of an HTTP client, cloud SDK, ORM detail, or vendor response object. It translates between external system shape and your application shape. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "difficulty": "recall",
+      "correct": "A",
+      "explanation": "Mock objects should substitute your own objects, not third-party ones.",
       "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "What is an adapter in the context of testing and design?",
-      "options": {
-        "A": "A hardware connector",
-        "B": "A translation layer that speaks both the external system's language and your application's language, so the rest of the app only needs to speak one",
-        "C": "A test runner",
-        "D": "A mock object"
-      },
-      "correct": "B",
-      "explanation": "An adapter translates from the external system's shape into your application's shape. It speaks both languages so that the rest of the application only needs to speak one. This creates a deliberate translation layer that reduces test brittleness. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "What is dependency injection in testing context?",
-      "options": {
-        "A": "Installing packages",
-        "B": "Giving code a way to receive a collaborator rather than construct it internally, keeping the test in control of what the code uses",
-        "C": "A security vulnerability",
-        "D": "A database pattern"
-      },
-      "correct": "B",
-      "explanation": "Dependency injection gives code a way to receive a collaborator rather than construct it internally. This keeps the test in control of what the code under test actually uses, making tests more controlled and less brittle. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
+      "claim_ref": "C8",
       "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "Why do tests become brittle without owned seams?",
-      "options": {
-        "A": "They run slower",
-        "B": "A change to vendor SDK response structure, import path, or argument shape breaks tests even though domain behavior hasn't changed",
-        "C": "They use more memory",
-        "D": "They are harder to read"
+      "concepts": [
+        "own-the-boundary"
+      ],
+      "bloom": "understand",
+      "atom": "A036",
+      "distractor_rationales": {
+        "B": "It can be patched; the problem is what the test asserts.",
+        "C": "Speed is not the issue.",
+        "D": "The rule is about third-party objects."
       },
-      "correct": "B",
-      "explanation": "Without owned seams, tests break for the wrong reason. A vendor SDK change (response structure, import path, argument shape) breaks tests even though domain behavior hasn't changed. Teams patch mock setup and ship fixes that restore green without improving real behavior. (Traced to C4 and L07)"
+      "outcome_ids": [
+        "O5"
+      ]
     },
     {
-      "id": "Q05",
+      "id": "M04-Q2",
       "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "What vocabulary should tests use to express behavior?",
+      "question": "What did Schlawack add about ownership of a third-party library?",
       "options": {
-        "A": "The vendor SDK's vocabulary",
-        "B": "Your application's domain vocabulary ('send welcome notification') not infrastructure detail ('call client.messages.create with these parameters')",
-        "C": "Database schema names",
-        "D": "HTTP status codes"
+        "A": "You own anything you import",
+        "B": "Owning an object differs from owning the API used to reach it, so wrap the library in an adapter you own",
+        "C": "Ownership only matters for open-source licences",
+        "D": "Only the standard library needs adapters"
       },
       "correct": "B",
-      "explanation": "Tests should use your application's domain vocabulary: 'send a welcome notification to the new customer' is a good test-level concept. Infrastructure detail ('call client.messages.create with template_id, nested parameters') belongs inside the adapter, not in domain tests. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
+      "explanation": "There is a difference between owning an object and owning the API used to reach it.",
       "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "How does writing the failing test first help with seam design?",
-      "options": {
-        "A": "It doesn't",
-        "B": "Writing the test in terms of what the application should do (not how) forces you to design an interface that makes intention legible — that interface becomes the seam",
-        "C": "It makes tests faster",
-        "D": "It reduces code size"
-      },
-      "correct": "B",
-      "explanation": "When you write the test in terms of what the application should do rather than how it will do it, you are forced to design an interface that makes the intention legible. That interface becomes the seam. TDD helps discover the right seam. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "Where does vendor detail (API keys, template IDs, response shapes) belong?",
-      "options": {
-        "A": "Spread across all domain code",
-        "B": "Inside the adapter — the rest of the application never sees it",
-        "C": "In test files",
-        "D": "In configuration only"
-      },
-      "correct": "B",
-      "explanation": "Vendor detail lives inside the adapter. The rest of the application never sees it. The adapter is where ThirdPartyMailer, template IDs, API keys, and response shapes live. Domain code depends on your owned interface, not vendor details. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "What happens when a vendor updates their SDK and you have owned seams?",
-      "options": {
-        "A": "All tests break",
-        "B": "Only the adapter class changes; domain tests stay green because the seam they depend on has not moved",
-        "C": "Tests must be rewritten",
-        "D": "Code stops working"
-      },
-      "correct": "B",
-      "explanation": "With owned seams: when the vendor changes their SDK, only the adapter class changes. Domain tests stay green because the seam (your owned interface) has not moved. The adapter absorbs the change. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "Domain code directly imports and calls ThirdPartyMailer. Every test that touches this code must patch ThirdPartyMailer with exact call shapes. What is the problem?",
-      "options": {
-        "A": "No problem — this is standard practice",
-        "B": "Tight coupling — tests inherit vendor API surface; vendor SDK changes break tests even when domain behavior is unchanged",
-        "C": "Tests run too fast",
-        "D": "Not enough documentation"
-      },
-      "correct": "B",
-      "explanation": "Direct vendor imports create tight coupling. Tests inherit the vendor API surface, patch location complexity, and response object model. Each vendor change breaks tests even though domain behavior hasn't changed. Solution: introduce owned seam (adapter + dependency injection). (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q10",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "You introduce a Notifier ABC with send_welcome(). Domain code receives notifier: Notifier via dependency injection. How do you test this?",
-      "options": {
-        "A": "Call the real mail provider",
-        "B": "Use create_autospec(Notifier, instance=True) to mock the owned interface — test says nothing about vendor SDK",
-        "C": "Skip testing",
-        "D": "Patch ThirdPartyMailer"
-      },
-      "correct": "B",
-      "explanation": "Mock the owned interface (Notifier) using create_autospec(Notifier, instance=True). Test asserts send_welcome() is called with correct args. Test says nothing about ThirdPartyMailer, templates, or API keys. Clean, vendor-independent test. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "A function constructs ThirdPartyMailer internally: provider = ThirdPartyMailer(api_key=...). How can tests control which mail provider is used?",
-      "options": {
-        "A": "Tests cannot control it without complex patching",
-        "B": "Refactor to dependency injection: function receives provider: Notifier parameter, tests pass in test double",
-        "C": "Environment variables only",
-        "D": "Mock all imports"
-      },
-      "correct": "B",
-      "explanation": "Internal construction makes tests lose control. Refactor to dependency injection: function receives provider: Notifier parameter. Tests pass in a test double (mock or fake). This keeps tests in control of what the code uses. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "claim_ref": "C8",
       "difficulty": "analysis",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "A vendor renames template_id to template in their SDK. 47 tests fail even though the application's business logic (send welcome message) hasn't changed. What is the root cause and solution?",
+      "concepts": [
+        "own-the-boundary"
+      ],
+      "bloom": "analyze",
+      "atom": "A037",
+      "distractor_rationales": {
+        "A": "Importing does not give ownership of the API.",
+        "C": "The point is design, not licensing.",
+        "D": "Any third-party library may need an adapter."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M04-Q3",
+      "type": "mcq",
+      "question": "How do you make a fake client trustworthy for other tests?",
       "options": {
-        "A": "Vendor is unreliable — switch vendors",
-        "B": "Tests are tightly coupled to vendor SDK details; solution: introduce owned Notifier interface + adapter so vendor changes only affect adapter, not domain tests",
-        "C": "Tests need better documentation",
-        "D": "This is unavoidable"
+        "A": "Add more assertions inside the fake",
+        "B": "Give the fake the same class name as the real client",
+        "C": "Run one set of tests against both the real client and the fake",
+        "D": "Patch the fake into every test with autospec"
+      },
+      "correct": "C",
+      "explanation": "An additional set of tests runs against both the real client and the fake client.",
+      "lesson_ref": "L07",
+      "claim_ref": "C8",
+      "difficulty": "application",
+      "concepts": [
+        "verified-fakes"
+      ],
+      "bloom": "apply",
+      "atom": "A038",
+      "distractor_rationales": {
+        "A": "Assertions in the fake do not compare it to the real thing.",
+        "B": "Names prove nothing.",
+        "D": "autospec checks signatures, not behaviour."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M04-Q4",
+      "type": "mcq",
+      "question": "A test freezes Python's clock, but the SQL query uses NOW(). What follows?",
+      "options": {
+        "A": "The query returns the frozen time",
+        "B": "The query raises an exception",
+        "C": "The database clock is paused too",
+        "D": "The database returns the real time, because freezing Python's clock does not change the server's"
+      },
+      "correct": "D",
+      "explanation": "If you call datetime functions on a database server, they will return the real time.",
+      "lesson_ref": "L08",
+      "claim_ref": "C9",
+      "difficulty": "analysis",
+      "concepts": [
+        "time-and-state-isolation"
+      ],
+      "bloom": "analyze",
+      "atom": "A043",
+      "distractor_rationales": {
+        "A": "The server has its own clock.",
+        "B": "No exception is raised.",
+        "C": "Python-level freezing does not reach the server."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M04-Q5",
+      "type": "mcq",
+      "question": "In pytest-asyncio strict mode, what does an async test and its async fixture need?",
+      "options": {
+        "A": "The asyncio marker on the test and @pytest_asyncio.fixture on the async fixture",
+        "B": "Nothing; strict mode auto-detects all coroutines",
+        "C": "Only the plain @pytest.fixture decorator on the fixture",
+        "D": "A custom event loop passed to every test"
+      },
+      "correct": "A",
+      "explanation": "In strict mode pytest-asyncio only runs tests with the asyncio marker and only evaluates async fixtures decorated with @pytest_asyncio.fixture.",
+      "lesson_ref": "L08",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "async-testing"
+      ],
+      "bloom": "apply",
+      "atom": "A049",
+      "distractor_rationales": {
+        "B": "Auto-detection is another mode.",
+        "C": "Plain fixtures are not evaluated as async in strict mode.",
+        "D": "A loop is provided per collector."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M04-Q6",
+      "type": "mcq",
+      "question": "What does rolling back a SQLAlchemy session do?",
+      "options": {
+        "A": "Commits the transaction and closes the connection",
+        "B": "Cancels the transaction and expunges all objects in the session's state",
+        "C": "Drops the tables created in the session",
+        "D": "Restores the Python clock"
       },
       "correct": "B",
-      "explanation": "Tests tightly coupled to vendor SDK break when vendor changes shape. Solution: owned interface (Notifier ABC) + adapter. Domain code depends on Notifier, adapter translates to vendor SDK. When vendor changes, only adapter updates — domain tests stay green. (Traced to C4 and L07)"
+      "explanation": "Rolling back cancels the transaction and also expunges all objects contained within the session's state.",
+      "lesson_ref": "L08",
+      "claim_ref": "C9",
+      "difficulty": "comprehension",
+      "concepts": [
+        "time-and-state-isolation"
+      ],
+      "bloom": "understand",
+      "atom": "A044",
+      "distractor_rationales": {
+        "A": "That is a commit.",
+        "C": "Tables are not dropped.",
+        "D": "Time is unrelated."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M04-S1",
+      "type": "short_answer",
+      "question": "When is patching a third-party call still acceptable, and when would you move to an adapter and a verified fake?",
+      "lesson_ref": "L07",
+      "claim_ref": "C8",
+      "difficulty": "analysis",
+      "concepts": [
+        "own-the-boundary",
+        "verified-fakes"
+      ],
+      "bloom": "evaluate",
+      "atom": "A040",
+      "outcome_ids": [
+        "O5"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Mocks stay manageable while things are simple",
+          "Growing numbers of patched call sites need manual syncing",
+          "Adapter plus verified fake for more complex scenarios"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "M04-S2",
+      "type": "short_answer",
+      "question": "Describe how to make a time-dependent function testable without patching the clock, and one risk of mocking time.",
+      "lesson_ref": "L08",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "time-and-state-isolation"
+      ],
+      "bloom": "apply",
+      "atom": "A042",
+      "outcome_ids": [
+        "O6"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Inject the clock or timestamp as a parameter",
+          "Tests supply a fixed value",
+          "Mocked time is global state and affects threads and async code"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
     }
   ]
 }

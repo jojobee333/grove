@@ -1,0 +1,124 @@
+{
+  "id": "code-challenge-M03",
+  "type": "module",
+  "module": "M03",
+  "title": "Coding Challenge: Test Doubles and the Two Schools",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Use `unittest.mock.Mock` as a spy. Write `run_with_spy(amounts)` that creates `Mock(return_value='approved')`, calls it once for each amount, and returns a tuple `(call_count, args)` where `args` is the list of first positional arguments the mock received, using `call_count` and `call_args_list`.\n\nExample: `run_with_spy([20, 30])` → `(2, [20, 30])`",
+      "starter_code": "from unittest.mock import Mock\n\ndef run_with_spy(amounts):\n    \"\"\"Charge each amount through a Mock gateway and report what it saw.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Two charges",
+          "input": "[20, 30]",
+          "expected_output": "(2, [20, 30])",
+          "visibility": "visible"
+        },
+        {
+          "name": "One charge",
+          "input": "[5]",
+          "expected_output": "(1, [5])",
+          "visibility": "visible"
+        },
+        {
+          "name": "No charges",
+          "input": "[]",
+          "expected_output": "(0, [])",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Repeated amounts",
+          "input": "[1, 1, 1]",
+          "expected_output": "(3, [1, 1, 1])",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Order preserved",
+          "input": "[9, 3, 7]",
+          "expected_output": "(3, [9, 3, 7])",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "mock-strictness",
+        "test-double-taxonomy"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L06",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L05",
+        "L06"
+      ],
+      "outcome_ids": [
+        "O5"
+      ],
+      "atom": "A029"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Classify a test double from its behaviour. Write `classify_double(b)` where `b` is a dict of booleans and return one of `'dummy'`, `'fake'`, `'mock'`, `'spy'`, `'stub'` or `'unknown'`, checking in this order: `unused` -> dummy; `working_shortcut` -> fake; `expectations` (pre-programmed expectations) -> mock; `returns_canned` and `records_calls` -> spy; `returns_canned` alone -> stub; otherwise unknown. Missing keys count as False.\n\nExample: `classify_double({'returns_canned': True})` → `stub`",
+      "starter_code": "def classify_double(b):\n    \"\"\"Name the kind of test double described by the behaviour flags.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Stub",
+          "input": "{'returns_canned': True}",
+          "expected_output": "stub",
+          "visibility": "visible"
+        },
+        {
+          "name": "Spy",
+          "input": "{'returns_canned': True, 'records_calls': True}",
+          "expected_output": "spy",
+          "visibility": "visible"
+        },
+        {
+          "name": "Fake",
+          "input": "{'working_shortcut': True}",
+          "expected_output": "fake",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Dummy",
+          "input": "{'unused': True}",
+          "expected_output": "dummy",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Mock",
+          "input": "{'expectations': True, 'records_calls': True}",
+          "expected_output": "mock",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Nothing set",
+          "input": "{}",
+          "expected_output": "unknown",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "test-double-taxonomy"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L05",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L05"
+      ],
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A027"
+    }
+  ]
+}

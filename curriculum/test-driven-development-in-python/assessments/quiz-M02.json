@@ -2,201 +2,242 @@
   "id": "quiz-M02",
   "type": "module",
   "module": "M02",
-  "title": "Control State, Isolation, and Cleanup — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: The pytest Toolkit",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M02-Q1",
       "type": "mcq",
+      "question": "A test function has a parameter named db. How does pytest supply it?",
+      "options": {
+        "A": "It finds a fixture named db and passes in what that fixture returns",
+        "B": "It calls a function named db from the test module's globals",
+        "C": "It reads db from the command line options",
+        "D": "It requires pytest.mark.usefixtures('db') on the test"
+      },
+      "correct": "A",
+      "explanation": "pytest finds fixtures with the same names as the test's parameters and passes in what they return.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pytest-fixtures"
+      ],
+      "bloom": "understand",
+      "atom": "A010",
+      "distractor_rationales": {
+        "B": "Globals are not searched.",
+        "C": "Command-line options are unrelated.",
+        "D": "Naming the parameter is sufficient."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M02-Q2",
+      "type": "mcq",
+      "question": "What is a test fixture?",
+      "options": {
+        "A": "A single assertion about the code under test",
+        "B": "The preparation needed for one or more tests plus any associated cleanup actions",
+        "C": "A marker that skips slow tests",
+        "D": "A mocked version of a collaborator"
+      },
+      "correct": "B",
+      "explanation": "A test fixture is the preparation needed for one or more tests plus any associated cleanup actions.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
       "difficulty": "recall",
+      "concepts": [
+        "pytest-fixtures"
+      ],
+      "bloom": "remember",
+      "atom": "A012",
+      "distractor_rationales": {
+        "A": "Assertions are separate from fixtures.",
+        "C": "Markers select or label tests.",
+        "D": "Doubles are a different concept."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M02-Q3",
+      "type": "mcq",
+      "question": "You have ten input and expected-result pairs for one function. Which idiom does pytest provide?",
+      "options": {
+        "A": "Write ten near-identical test functions",
+        "B": "Loop over the pairs inside one test with a single assert",
+        "C": "Decorate one test with pytest.mark.parametrize holding the table",
+        "D": "Store the pairs in a global list and assert once"
+      },
+      "correct": "C",
+      "explanation": "Parametrize turns a table of inputs and expected results into separate test runs.",
       "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "What is the default pytest fixture scope that gives each test its own instance?",
-      "options": {
-        "A": "module",
-        "B": "function",
-        "C": "session",
-        "D": "class"
-      },
-      "correct": "B",
-      "explanation": "Function scope (the default) gives each test its own instance of the fixture. This preserves isolation. Class, module, and session scope share more broadly, trading isolation for speed. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "What is the pytest yield fixture pattern used for?",
-      "options": {
-        "A": "Generating test data",
-        "B": "Deterministic cleanup — setup and teardown colocated, cleanup runs even if test raises",
-        "C": "Improving performance",
-        "D": "Skipping tests"
-      },
-      "correct": "B",
-      "explanation": "Yield fixtures keep setup and teardown colocated. Teardown runs in the same stack frame as setup and runs even if the test body raises an exception. This makes cleanup deterministic and prevents the common mistake of teardown that only runs when no exception occurred. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
-      "question": "How do pytest-asyncio async tests run by default?",
-      "options": {
-        "A": "Concurrently in parallel",
-        "B": "Sequentially, not concurrently — each gets its own event loop for isolation",
-        "C": "Randomly",
-        "D": "In a single shared event loop"
-      },
-      "correct": "B",
-      "explanation": "Async tests run SEQUENTIALLY, not concurrently, even though they use await. Two 2-second async tests take ~4 seconds total. This prioritizes reliability over raw throughput — concurrent tests sharing an event loop can interfere through shared coroutine state. (Traced to C2 and L04)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "Why does test isolation matter for TDD feedback?",
-      "options": {
-        "A": "It makes tests faster",
-        "B": "Red-green-refactor depends on short, believable feedback cycles; shared state makes the signal noisy — failures might come from previous tests' state",
-        "C": "It reduces code size",
-        "D": "It is a hygiene concern after tests work"
-      },
-      "correct": "B",
-      "explanation": "TDD depends on short, believable feedback cycles. If shared state leaks between tests, the red-green signal becomes noisy. Failing tests might fail because previous tests left unexpected state. Developers stop trusting the suite. Isolation preserves feedback quality. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "When should you elevate a pytest fixture from function scope to class, module, or session scope?",
-      "options": {
-        "A": "Always — broader scope is faster",
-        "B": "Only when: (1) fixture creation is genuinely expensive AND (2) tests that share the scope do not mutate the fixture's state",
-        "C": "Never — always use function scope",
-        "D": "Randomly"
-      },
-      "correct": "B",
-      "explanation": "Elevate fixture scope only when: (1) creation is genuinely expensive (DB connection pool, process launch) AND (2) tests sharing the scope do not mutate the fixture. Each step up the hierarchy trades isolation for speed. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
-      "question": "What does join_transaction_mode='create_savepoint' do in SQLAlchemy test sessions?",
-      "options": {
-        "A": "Disables commits",
-        "B": "When application calls session.commit(), SQLAlchemy issues a SAVEPOINT instead of real commit, allowing outer transaction rollback to undo all test changes",
-        "C": "Speeds up queries",
-        "D": "Enables caching"
-      },
-      "correct": "B",
-      "explanation": "join_transaction_mode='create_savepoint' makes session.commit() issue a SAVEPOINT command instead of real commit. The outer transaction remains open. At teardown, transaction.rollback() reverts everything including savepoint data. Real SQL runs, but nothing persists. (Traced to C2 and L04)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L04",
-      "claim_ref": "C7",
-      "question": "What are the three options for database-backed tests, and which is recommended?",
-      "options": {
-        "A": "No difference — all are equal",
-        "B": "Mock the session (not realistic), truncate tables (slow), or external transaction rollback (realistic SQL, fast, safe) — rollback is recommended",
-        "C": "Only mocking is safe",
-        "D": "Only truncation is reliable"
-      },
-      "correct": "B",
-      "explanation": "Options: (1) Mock session (not realistic — no real SQL), (2) Truncate tables between tests (slow), (3) External transaction rollback (realistic — real SQL runs, fast — one rollback, safe — guaranteed cleanup). Rollback is the recommended pattern. (Traced to C2, C7 and L04)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
-      "question": "Why does pytest-asyncio give each test its own event loop by default?",
-      "options": {
-        "A": "Speed",
-        "B": "Isolation — two async tests sharing a loop can interfere through shared coroutine state",
-        "C": "Memory savings",
-        "D": "Python limitation"
-      },
-      "correct": "B",
-      "explanation": "Each test gets its own event loop for isolation. Two async tests sharing a loop can interfere with each other through shared coroutine state. Sequential execution prioritizes reliability over raw throughput. (Traced to C2 and L04)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
+      "claim_ref": "C3",
       "difficulty": "application",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "You have a module-level shared TaskRepository object. Tests mutate it. The third test passes only if test_added_task_is_returned ran first. What is the problem and solution?",
-      "options": {
-        "A": "No problem — tests should run in order",
-        "B": "Hidden dependency from shared mutable state; use function-scoped fixture so each test gets fresh TaskRepository",
-        "C": "Tests need better names",
-        "D": "Use more assertions"
+      "concepts": [
+        "parametrization"
+      ],
+      "bloom": "apply",
+      "atom": "A014",
+      "distractor_rationales": {
+        "A": "Copies are hard to maintain.",
+        "B": "A loop stops at the first failure and reports one test.",
+        "D": "A single assert hides which row failed."
       },
-      "correct": "B",
-      "explanation": "Shared mutable state creates hidden dependencies. Tests pass/fail based on run order. Solution: function-scoped fixture gives each test its own fresh TaskRepository. Tests can run in any order, in isolation, or in parallel without different results. (Traced to C2 and L03)"
+      "outcome_ids": [
+        "O3"
+      ]
     },
     {
-      "id": "Q10",
+      "id": "M02-Q4",
       "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "A fixture creates a temporary file. Teardown is in a separate method. A test raises an exception. What happens to the temporary file?",
+      "question": "A test calls monkeypatch.setattr('pkg.mod.fucntion', fake) with a typo in the name. What happens by default?",
       "options": {
-        "A": "Always cleaned up",
-        "B": "Cleanup might not run if teardown is not in a yield fixture or finally block — file leaks",
-        "C": "Python auto-cleans it",
-        "D": "File stays forever"
+        "A": "The attribute is created silently and the test passes",
+        "B": "The test is skipped",
+        "C": "pytest patches the nearest similarly named function",
+        "D": "AttributeError is raised because the target does not exist, which catches the typo"
       },
-      "correct": "B",
-      "explanation": "If teardown is in a separate method (not yield fixture or finally block), it might not run if the test raises. Yield fixtures guarantee cleanup runs in the same stack frame and runs even if test raises. This prevents resource leaks. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
+      "correct": "D",
+      "explanation": "By default monkeypatch raises KeyError or AttributeError when the target does not exist, which catches typos.",
       "lesson_ref": "L04",
-      "claim_ref": "C2",
-      "question": "You run two async tests. Each takes 2 seconds. Total runtime is ~4 seconds. Why not ~2 seconds?",
-      "options": {
-        "A": "Bug in pytest",
-        "B": "Async tests run sequentially (not concurrently) for isolation — sharing an event loop risks interference",
-        "C": "Network latency",
-        "D": "Python is slow"
-      },
-      "correct": "B",
-      "explanation": "pytest-asyncio runs async tests sequentially, not concurrently, for isolation. Each gets its own event loop. Concurrent tests sharing a loop can interfere through shared coroutine state. Prioritizes reliability over throughput. (Traced to C2 and L04)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "claim_ref": "C4",
       "difficulty": "analysis",
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
-      "question": "A TDD suite for a database-backed app calls session.commit() in production code. Tests truncate all tables between tests. The suite takes 5 minutes to run. What is the problem and solution?",
+      "concepts": [
+        "test-isolation-tools"
+      ],
+      "bloom": "analyze",
+      "atom": "A018",
+      "distractor_rationales": {
+        "A": "That would hide the typo; the default prevents it.",
+        "B": "Skipping is not the behaviour.",
+        "C": "No fuzzy matching occurs."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M02-Q5",
+      "type": "mcq",
+      "question": "Your code writes a report file. How should a test isolate the filesystem?",
       "options": {
-        "A": "Hardware too slow — buy faster servers",
-        "B": "Truncating tables is slow; use external transaction rollback pattern so commit() creates savepoints, then rollback reverts all changes in one operation",
-        "C": "Database is broken",
-        "D": "TDD is not suitable for databases"
+        "A": "Use tmp_path, which gives each test its own temporary directory as a pathlib.Path",
+        "B": "Write to a fixed folder beside the tests and delete it by hand",
+        "C": "Use monkeypatch to point at the repository root",
+        "D": "Mark the test so it runs last"
+      },
+      "correct": "A",
+      "explanation": "The tmp_path fixture provides each test function with its own temporary directory as a pathlib.Path.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "test-isolation-tools"
+      ],
+      "bloom": "apply",
+      "atom": "A017",
+      "distractor_rationales": {
+        "B": "A fixed folder can leak files between tests.",
+        "C": "The repository root would be polluted.",
+        "D": "Ordering does not isolate state."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M02-Q6",
+      "type": "mcq",
+      "question": "A developer puts @pytest.mark.slow on a fixture hoping to skip slow setup. What is the result?",
+      "options": {
+        "A": "The fixture is skipped whenever -m 'not slow' is used",
+        "B": "Nothing, because marks can only be applied to tests",
+        "C": "The fixture runs once per session",
+        "D": "pytest raises an error at collection time"
       },
       "correct": "B",
-      "explanation": "Truncating tables between tests is slow (many delete operations). External transaction rollback pattern: bind session to connection inside outer transaction, join_transaction_mode='create_savepoint' makes commit() create savepoints, rollback reverts all changes in one fast operation. (Traced to C2 and L04)"
+      "explanation": "Putting a marker on a fixture does nothing, because marks can only be applied to tests.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "markers"
+      ],
+      "bloom": "analyze",
+      "atom": "A020",
+      "distractor_rationales": {
+        "A": "Marks on fixtures have no effect.",
+        "C": "Scope is controlled separately.",
+        "D": "It is silently ineffective rather than an error."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M02-S1",
+      "type": "short_answer",
+      "question": "Write a parametrized pytest test for is_even(n) with three cases, and explain how the cases are reported.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "application",
+      "concepts": [
+        "parametrization"
+      ],
+      "bloom": "apply",
+      "atom": "A013",
+      "outcome_ids": [
+        "O3"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Uses pytest.mark.parametrize with argument names and a table",
+          "Asserts is_even(n) == expected",
+          "Each row is a separate test run"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "A correct decorator, assertion and explanation.",
+        "partial_credit": "Two of three points."
+      }
+    },
+    {
+      "id": "M02-S2",
+      "type": "short_answer",
+      "question": "Explain what happens to monkeypatch changes after a test, and how a marker lets you run only part of a suite.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "test-isolation-tools",
+        "markers"
+      ],
+      "bloom": "understand",
+      "atom": "A016",
+      "outcome_ids": [
+        "O3"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Changes are undone after the test or fixture finishes",
+          "Markers attach metadata to tests",
+          "The -m option selects tests by marker"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
     }
   ]
 }

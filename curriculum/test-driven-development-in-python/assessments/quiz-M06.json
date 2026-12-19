@@ -2,201 +2,242 @@
   "id": "quiz-M06",
   "type": "module",
   "module": "M06",
-  "title": "Broaden Specification Beyond Single Examples — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: Beyond Examples: Mutation, Properties and the Suite",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M06-Q1",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "What are the two Python TDD tools for moving beyond single-example tests?",
+      "question": "A mutation tool changes >= to > and every test still passes. What does that live mutant indicate?",
       "options": {
-        "A": "unittest and pytest",
-        "B": "Parametrization (express known case families) and property-based testing with Hypothesis (generate inputs, find counterexamples)",
-        "C": "Mocking and stubbing",
-        "D": "Coverage and profiling"
+        "A": "A gap in the tests that could have caught a real bug",
+        "B": "The mutation tool is broken",
+        "C": "The code is already perfect",
+        "D": "Coverage is below 100%"
       },
-      "correct": "B",
-      "explanation": "Two tools: (1) Parametrization (pytest.mark.parametrize) expresses known case families with one test design. (2) Property-based testing (Hypothesis) defines an invariant, generates inputs, searches for counterexamples you didn't think to write. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "difficulty": "recall",
+      "correct": "A",
+      "explanation": "A live mutant that survives the test run points at a gap that could have prevented a real bug.",
       "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "What question does parametrization answer?",
-      "options": {
-        "A": "How fast is my code?",
-        "B": "'This behavior should produce exactly these outputs for these named cases' — expresses a known family of cases",
-        "C": "How much code is covered?",
-        "D": "What language to use?"
-      },
-      "correct": "B",
-      "explanation": "Parametrization says: 'This behavior should produce exactly these outputs for these named cases.' It expresses a known family of cases where the developer chooses and names the cases intentionally. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "What question does Hypothesis property-based testing answer?",
-      "options": {
-        "A": "What are the exact outputs?",
-        "B": "'This property should hold for any input the library can generate — find the smallest one that breaks it'",
-        "C": "How many tests exist?",
-        "D": "What is code coverage?"
-      },
-      "correct": "B",
-      "explanation": "Hypothesis says: 'This property should hold for any input the library can generate — find the smallest one that breaks it.' It explores beyond the developer's choices, looking for inputs where the stated invariant breaks. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "Why do single-example tests have a ceiling?",
-      "options": {
-        "A": "They are too slow",
-        "B": "Once a behavior has more than 2-3 interesting input families, writing one example at a time stops being efficient; large input spaces may leave whole regions unexplored",
-        "C": "They use too much memory",
-        "D": "They are hard to read"
-      },
-      "correct": "B",
-      "explanation": "Single examples are readable, concrete, and fast to write — but have a ceiling. Once a behavior has more than 2-3 interesting input families, writing one example at a time stops being efficient. Large input spaces may leave whole regions unexplored. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "What is the advantage of pytest.mark.parametrize over separate test functions?",
-      "options": {
-        "A": "Faster execution",
-        "B": "Makes case family relationship explicit, keeps test file readable as case list grows, adds new case with one line",
-        "C": "Better documentation",
-        "D": "Lower memory usage"
-      },
-      "correct": "B",
-      "explanation": "Parametrization makes the family relationship explicit and keeps the test file readable as the case list grows. Adding a new case is one line in the table. More expressive, not less readable — pytest reports each case individually on failure. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "What does Hypothesis do when it finds a falsifying example?",
-      "options": {
-        "A": "Ignores it",
-        "B": "Shrinks the example to its minimum form — shows you the smallest input that demonstrates the failure",
-        "C": "Generates more cases",
-        "D": "Stops immediately"
-      },
-      "correct": "B",
-      "explanation": "Hypothesis generates hundreds of inputs, then shrinks any falsifying example to its minimum form. If your implementation has a bug with a specific Unicode character or whitespace combination, Hypothesis finds it and shows the smallest input that demonstrates the failure. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "Do parametrization and property-based testing replace small example-driven TDD?",
-      "options": {
-        "A": "Yes — always use them instead",
-        "B": "No — they extend example-driven TDD when the example space becomes too large or unpredictable to express manually",
-        "C": "Yes — examples are obsolete",
-        "D": "No — they are incompatible"
-      },
-      "correct": "B",
-      "explanation": "Neither replaces small example-driven TDD. They extend it when the example space becomes too large or unpredictable to express manually. Start with examples, add parametrization for case families, add Hypothesis for broad invariants. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "What is the gap that parametrization and property-based testing reduce?",
-      "options": {
-        "A": "Between code and documentation",
-        "B": "Between what the tests verify and what the function is actually expected to do — under-specification in hand-picked examples",
-        "C": "Between languages",
-        "D": "Between frameworks"
-      },
-      "correct": "B",
-      "explanation": "A suite with one happy-path, one failure case, one edge case per function is often under-specified. Behavior on inputs you didn't explicitly choose is undefined territory. Parametrization and Hypothesis reduce the gap between what tests verify and what the function is expected to do. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "You have 3 tests with identical structure: call function(input), assert output. All test the same behavior with different inputs. What should you do?",
-      "options": {
-        "A": "Keep them separate",
-        "B": "Consolidate with @pytest.mark.parametrize — the repetition is the signal",
-        "C": "Delete two",
-        "D": "Use a loop"
-      },
-      "correct": "B",
-      "explanation": "Identical structure across tests (call function, assert output) is the signal to consolidate with @pytest.mark.parametrize. Express the family of cases in one test design with a table of inputs/outputs. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q10",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "A normalize_tag function should be idempotent: normalizing an already-normalized tag returns the same tag. How do you test this property?",
-      "options": {
-        "A": "Write 3 examples",
-        "B": "Use @given(st.text()) with Hypothesis to test: normalize_tag(normalize_tag(x)) == normalize_tag(x) for generated inputs",
-        "C": "Skip testing",
-        "D": "Manual testing only"
-      },
-      "correct": "B",
-      "explanation": "Idempotency is a property that should hold for any input. Use @given(st.text()) with Hypothesis to generate hundreds of inputs and assert normalize_tag(normalize_tag(x)) == normalize_tag(x). Hypothesis will find any input where this breaks. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "A discount function should never return a discount > 100% of order total. How do you test this invariant?",
-      "options": {
-        "A": "One example",
-        "B": "Use @given(st.integers(), st.integers(), st.floats()) with Hypothesis to generate order amounts, thresholds, rates and assert discount <= total",
-        "C": "Trust the code",
-        "D": "Manual calculation"
-      },
-      "correct": "B",
-      "explanation": "Discount <= total is an invariant that should hold for any valid inputs. Use @given() with Hypothesis to generate order amounts, thresholds, and rates. Assert discount <= total. Hypothesis will search for any combination that violates this. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "claim_ref": "C13",
       "difficulty": "analysis",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "A team has 3 hand-picked test cases per function. Tests are green but production sees frequent edge-case bugs. What is the problem and solution?",
+      "concepts": [
+        "mutation-testing"
+      ],
+      "bloom": "evaluate",
+      "atom": "A064",
+      "distractor_rationales": {
+        "B": "Surviving mutants are signals, not tool failures.",
+        "C": "It signals weak tests, not perfect code.",
+        "D": "Coverage can be 100% with live mutants."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M06-Q2",
+      "type": "mcq",
+      "question": "What are mutants in mutation testing?",
       "options": {
-        "A": "Not enough developers",
-        "B": "Under-specification — behavior on inputs not explicitly chosen is undefined; solution: add parametrization for known case families and Hypothesis for broad invariants",
-        "C": "Wrong framework",
-        "D": "Tests are too slow"
+        "A": "Randomly generated test inputs",
+        "B": "Artificial defects that identify holes in a test suite and suggest additional tests",
+        "C": "Copies of the test suite",
+        "D": "Bugs reported by users"
       },
       "correct": "B",
-      "explanation": "Under-specification: 3 hand-picked cases leave the input space mostly unexplored. Bugs from that territory are hard to reproduce. Solution: parametrization makes case families explicit (developer chooses cases), Hypothesis explores beyond choices (finds counterexamples). (Traced to C7 and L11)"
+      "explanation": "Artificial defects called mutants identify holes in a test suite and suggest concrete additional tests.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "recall",
+      "concepts": [
+        "mutation-testing"
+      ],
+      "bloom": "remember",
+      "atom": "A062",
+      "distractor_rationales": {
+        "A": "That describes property-based testing.",
+        "C": "Mutants change the code, not the tests.",
+        "D": "They are artificial, not reported."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M06-Q3",
+      "type": "mcq",
+      "question": "By default, how many random inputs does Hypothesis generate per test, and which setting changes it?",
+      "options": {
+        "A": "10 inputs, changed with max_cases",
+        "B": "1000 inputs, changed with deadline",
+        "C": "100 inputs, changed with max_examples",
+        "D": "1 input, changed with seed"
+      },
+      "correct": "C",
+      "explanation": "By default Hypothesis generates 100 random inputs, which you can change with the max_examples setting.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "recall",
+      "concepts": [
+        "property-based-testing"
+      ],
+      "bloom": "remember",
+      "atom": "A066",
+      "distractor_rationales": {
+        "A": "Wrong default and setting.",
+        "B": "deadline controls time limits.",
+        "D": "seed controls reproducibility."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M06-Q4",
+      "type": "mcq",
+      "question": "A property fails and Hypothesis reports n=50. Why does it not report a huge random number?",
+      "options": {
+        "A": "It rounds all inputs to multiples of ten",
+        "B": "It only generates small numbers",
+        "C": "It reports the first value it generated",
+        "D": "It shrinks the failing input to a concrete, simpler failing case"
+      },
+      "correct": "D",
+      "explanation": "Hypothesis reports a concrete failing case such as n=50 after shrinking, instead of an arbitrary large random input.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "application",
+      "concepts": [
+        "property-based-testing"
+      ],
+      "bloom": "apply",
+      "atom": "A068",
+      "distractor_rationales": {
+        "A": "No rounding occurs.",
+        "B": "Generation covers many sizes.",
+        "C": "The first value is not necessarily reported."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "M06-Q5",
+      "type": "mcq",
+      "question": "How does pytest detect that it is running in a CI environment?",
+      "options": {
+        "A": "An environment variable such as CI or BUILD_NUMBER is set to a non-empty value",
+        "B": "It checks whether the terminal is interactive",
+        "C": "It reads a ci option from pytest.ini only",
+        "D": "It looks for a .github directory"
+      },
+      "correct": "A",
+      "explanation": "pytest detects a CI environment when an environment variable such as CI or BUILD_NUMBER is set to a non-empty value.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "comprehension",
+      "concepts": [
+        "ci-integration"
+      ],
+      "bloom": "understand",
+      "atom": "A073",
+      "distractor_rationales": {
+        "B": "Terminal checks are not the mechanism.",
+        "C": "Environment variables are used.",
+        "D": "Directory presence is unrelated."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M06-Q6",
+      "type": "mcq",
+      "question": "A suite has 20 unit tests and 300 browser tests and takes 40 minutes. Which direction does the pyramid suggest?",
+      "options": {
+        "A": "Add more browser tests to catch the remaining bugs",
+        "B": "Push behaviour down into many fast unit tests and keep very few end-to-end tests",
+        "C": "Delete all unit tests",
+        "D": "Run the browser tests only on release day"
+      },
+      "correct": "B",
+      "explanation": "Write lots of small fast unit tests, some coarse-grained tests and very few high-level end-to-end tests.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "test-pyramid"
+      ],
+      "bloom": "apply",
+      "atom": "A069",
+      "distractor_rationales": {
+        "A": "That worsens the inverted shape.",
+        "C": "Unit tests form the base.",
+        "D": "Delaying feedback is not the pyramid's advice."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "M06-S1",
+      "type": "short_answer",
+      "question": "Write a Hypothesis property test for sorted(xs) on lists of integers and name the decorator that supplies inputs.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "application",
+      "concepts": [
+        "property-based-testing"
+      ],
+      "bloom": "apply",
+      "atom": "A065",
+      "outcome_ids": [
+        "O7"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Uses the given decorator with a lists-of-integers strategy",
+          "Asserts a property such as equal length or ordered output",
+          "The test is a regular function run by pytest"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "M06-S2",
+      "type": "short_answer",
+      "question": "Outline a CI workflow for a pytest suite and how you keep the local TDD loop fast.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "ci-integration",
+        "test-pyramid"
+      ],
+      "bloom": "create",
+      "atom": "A072",
+      "outcome_ids": [
+        "O8"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Triggers on push and pull request",
+          "Runs pytest on a hosted runner that already has Python",
+          "Marks slow tests and excludes them locally with -m"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
     }
   ]
 }

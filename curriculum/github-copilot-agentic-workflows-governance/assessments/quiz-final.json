@@ -1,164 +1,420 @@
 {
   "id": "quiz-final",
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "module": "FINAL",
+  "title": "Final Assessment",
   "type": "final",
-  "module": "all",
-  "title": "Final Assessment: GitHub Copilot Agentic Workflows and Governance",
-  "generated": "2026-04-15",
-  "passing_score": 75,
+  "covers": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06"
+  ],
   "questions": [
     {
-      "id": "F01",
+      "id": "FIN-Q1",
       "type": "mcq",
-      "question": "Which pairing of responsibility and artifact is most consistent with the course?",
+      "question": "Your policy requires cross-repository sessions. A developer assigns an issue to Copilot. What is the issue with that route?",
       "options": {
-        "A": "Baseline standards -> prompt file; reusable task entry point -> instructions",
-        "B": "Reusable workflow capability -> skill; isolated exploratory side work -> subagent",
-        "C": "Protected path enforcement -> prompt file; repository governance -> lesson",
-        "D": "Context compaction -> instruction file; audit trail -> card deck"
+        "A": "Issue assignment always runs on Actions, which is single-repository",
+        "B": "It always runs in a sandbox",
+        "C": "It runs locally",
+        "D": "It requires a new policy"
       },
-      "correct": "B",
+      "correct": "A",
+      "explanation": "Assignment is fixed to Actions.",
       "lesson_ref": "L01",
-      "module_ref": "M01",
-      "difficulty": "comprehension",
-      "concepts": [
-        "prompt-layer",
-        "instruction-layer",
-        "skill-layer",
-        "agent-layer",
-        "subagent-layer"
-      ]
-    },
-    {
-      "id": "F02",
-      "type": "mcq",
-      "question": "What is the strongest reason the course rejects monolithic prompts as a default workflow design?",
-      "options": {
-        "A": "They prevent any use of subagents",
-        "B": "They are incompatible with MCP",
-        "C": "They waste context budget, blur responsibilities, and make important instructions compete with irrelevant detail",
-        "D": "They cannot mention tools by name"
-      },
-      "correct": "C",
-      "lesson_ref": "L03",
-      "module_ref": "M02",
+      "claim_ref": "C6",
       "difficulty": "application",
       "concepts": [
-        "progressive-disclosure",
-        "context-budget",
-        "artifact-selection",
-        "skill-layer"
+        "c-csd-model"
+      ],
+      "bloom": "apply",
+      "atom": "A063",
+      "distractor_rationales": {
+        "B": "It is Actions.",
+        "C": "It is not local.",
+        "D": "No new policy exists for that."
+      },
+      "outcome_ids": [
+        "O1"
       ]
     },
     {
-      "id": "F03",
+      "id": "FIN-Q2",
       "type": "mcq",
-      "question": "Why does the course insist that governance lives outside prompt wording?",
+      "question": "Why is local sandboxing weaker than a separate virtual machine?",
       "options": {
-        "A": "Because prompts are never portable",
-        "B": "Because behavior guidance does not create enforceable control boundaries",
-        "C": "Because hooks can replace all instruction files",
-        "D": "Because audit logs are stored in course.json"
+        "A": "It has no policy",
+        "B": "It restricts a process rather than running it in a separate machine",
+        "C": "It is billed higher",
+        "D": "It only works on Linux"
       },
       "correct": "B",
-      "lesson_ref": "L05",
-      "module_ref": "M03",
-      "difficulty": "comprehension",
-      "concepts": [
-        "behavior-vs-enforcement",
-        "governance-layering",
-        "instruction-layer",
-        "agent-layer"
-      ]
-    },
-    {
-      "id": "F04",
-      "type": "mcq",
-      "question": "What is the best reason to keep review as a distinct phase from implementation?",
-      "options": {
-        "A": "To guarantee slower workflows",
-        "B": "To preserve independent judgment and reduce inherited framing from earlier steps",
-        "C": "To make prompts longer",
-        "D": "To avoid using any reusable artifacts"
-      },
-      "correct": "B",
-      "lesson_ref": "L08",
-      "module_ref": "M04",
-      "difficulty": "application",
-      "concepts": [
-        "parallel-independence",
-        "role-contamination",
-        "coordinator-worker",
-        "context-isolation"
-      ]
-    },
-    {
-      "id": "F05",
-      "type": "mcq",
-      "question": "Which statement best captures the course's view of portability?",
-      "options": {
-        "A": "If an artifact is portable structurally, it is safe to assume identical runtime behavior",
-        "B": "Portability is mostly an illusion and should never be attempted",
-        "C": "Standards-backed artifacts are worth sharing, but behavior still needs per-host validation",
-        "D": "Only filenames matter for compatibility"
-      },
-      "correct": "C",
-      "lesson_ref": "L10",
-      "module_ref": "M05",
+      "explanation": "It applies OS restrictions.",
+      "lesson_ref": "L02",
+      "claim_ref": "C1",
       "difficulty": "analysis",
       "concepts": [
-        "behavioral-portability",
-        "artifact-portability",
-        "agent-layer",
-        "instruction-layer"
+        "c-sandboxing"
+      ],
+      "bloom": "analyze",
+      "atom": "A106",
+      "distractor_rationales": {
+        "A": "Policy exists.",
+        "C": "It is free.",
+        "D": "MXC is cross-platform."
+      },
+      "outcome_ids": [
+        "O1"
       ]
     },
     {
-      "id": "F06",
+      "id": "FIN-Q3",
       "type": "mcq",
-      "question": "What does the `AGENTS.md` contradiction teach most directly?",
+      "question": "Where must a rule live so an IDE-only developer sees it?",
       "options": {
-        "A": "One filename has one universal meaning across all tools",
-        "B": "A shared convention can still hide different host semantics",
-        "C": "Claude and GitHub use the same instruction precedence model",
-        "D": "Compatibility notes are unnecessary if the file is named consistently"
+        "A": "In organization instructions only",
+        "B": "In a hook",
+        "C": "In the repo-wide instruction file",
+        "D": "In the registry"
       },
-      "correct": "B",
-      "lesson_ref": "L11",
-      "module_ref": "M06",
+      "correct": "C",
+      "explanation": "Local clients do not receive organization instructions.",
+      "lesson_ref": "L03",
+      "claim_ref": "C4",
       "difficulty": "application",
       "concepts": [
-        "agents-md-semantics",
-        "behavioral-portability"
+        "c-instruction-layers"
+      ],
+      "bloom": "apply",
+      "atom": "A026",
+      "distractor_rationales": {
+        "A": "Not delivered locally.",
+        "B": "Hooks are code, not instructions.",
+        "D": "Registry is for MCP."
+      },
+      "outcome_ids": [
+        "O2"
       ]
     },
     {
-      "id": "F07",
-      "type": "short_answer",
-      "question": "Explain how the course would tell you to combine shared artifacts with host-specific governance and validation in a real workflow.",
-      "answer_key": {
-        "required_points": [
-          "Reuse standards-backed artifacts such as skills where they add value",
-          "Treat policy intent as shareable but implement enforcement with host-native controls",
-          "Validate runtime behavior per host rather than assuming portable structure means portable semantics"
-        ],
-        "full_credit": "Connects artifact reuse, governance layering, and per-host validation into one coherent workflow strategy",
-        "partial_credit": "Mentions reuse or validation but not both"
+      "id": "FIN-Q4",
+      "type": "mcq",
+      "question": "What is the limit of hidden-character filtering?",
+      "options": {
+        "A": "It blocks all injection",
+        "B": "It blocks secrets",
+        "C": "It only works in sandboxes",
+        "D": "It does not stop visible malicious text from a trusted writer"
       },
-      "module_ref": "all",
-      "difficulty": "analysis"
+      "correct": "D",
+      "explanation": "It removes one concealment technique.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-builtin-guardrails"
+      ],
+      "bloom": "analyze",
+      "atom": "A042",
+      "distractor_rationales": {
+        "A": "It does not.",
+        "B": "Different topic.",
+        "C": "No such restriction."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
     },
     {
-      "id": "F08",
-      "type": "essay",
-      "prompt": "Design a governed, token-efficient cross-tool workflow for a nontrivial software task. Your answer should assign responsibilities across artifacts, explain where phase boundaries belong, justify how governance is enforced, and show how you would operate safely where documentation remains incomplete.",
-      "guidance": "Strong answers integrate the whole course: artifact layering, progressive disclosure, staged workflow, role independence, portability limits, host-specific controls, and explicit fallback plans for open gaps.",
-      "rubric": {
-        "A": "Integrates the course's major frameworks into one coherent workflow and handles uncertainty with explicit validation and conservative assumptions",
-        "B": "Applies several frameworks correctly but leaves one major area underdeveloped",
-        "C": "Describes a workflow without using the course's governing ideas"
+      "id": "FIN-Q5",
+      "type": "mcq",
+      "question": "How should a ruleset target agent repositories?",
+      "options": {
+        "A": "By a custom property such as ai-agents=enabled",
+        "B": "By repository color",
+        "C": "By branch age",
+        "D": "By user count"
       },
-      "module_ref": "all",
-      "difficulty": "analysis"
+      "correct": "A",
+      "explanation": "A custom property targets repositories.",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "c-repo-enforcement"
+      ],
+      "bloom": "apply",
+      "atom": "A041",
+      "distractor_rationales": {
+        "B": "Not a feature.",
+        "C": "Not a feature.",
+        "D": "Not a feature."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "FIN-Q6",
+      "type": "mcq",
+      "question": "Which gate decides whether an outside contributor issue body reaches the agent?",
+      "options": {
+        "A": "Issue label",
+        "B": "Maintainer assignment",
+        "C": "Branch name",
+        "D": "Runner size"
+      },
+      "correct": "B",
+      "explanation": "Assignment brings it into scope.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-lethal-trifecta"
+      ],
+      "bloom": "analyze",
+      "atom": "A086",
+      "distractor_rationales": {
+        "A": "Labels do not decide.",
+        "C": "Irrelevant.",
+        "D": "Irrelevant."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "FIN-Q7",
+      "type": "mcq",
+      "question": "Which tools may ignore content exclusion?",
+      "options": {
+        "A": "Copilot code review",
+        "B": "Inline suggestions",
+        "C": "Third-party MCP servers and clients",
+        "D": "Chat"
+      },
+      "correct": "C",
+      "explanation": "Exclusion is not guaranteed for third parties.",
+      "lesson_ref": "L09",
+      "claim_ref": "C9",
+      "difficulty": "comprehension",
+      "concepts": [
+        "c-control-limits"
+      ],
+      "bloom": "understand",
+      "atom": "A076",
+      "distractor_rationales": {
+        "A": "It honours it.",
+        "B": "It honours it.",
+        "D": "It honours it."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "FIN-Q8",
+      "type": "mcq",
+      "question": "Which admin change is no longer possible under the single cloud policy?",
+      "options": {
+        "A": "Enabling managed settings",
+        "B": "Setting budgets",
+        "C": "Using CODEOWNERS",
+        "D": "Disabling chat while leaving delegated work enabled"
+      },
+      "correct": "D",
+      "explanation": "Chat and delegation are under one policy.",
+      "lesson_ref": "L10",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "c-enterprise-policy"
+      ],
+      "bloom": "understand",
+      "atom": "A057",
+      "distractor_rationales": {
+        "A": "Still possible.",
+        "B": "Still possible.",
+        "C": "Still possible."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "FIN-Q9",
+      "type": "mcq",
+      "question": "How many credits does an Enterprise seat contribute per month?",
+      "options": {
+        "A": "3,900",
+        "B": "1,900",
+        "C": "19,000",
+        "D": "390"
+      },
+      "correct": "A",
+      "explanation": "Enterprise seats contribute 3,900.",
+      "lesson_ref": "L11",
+      "claim_ref": "C7",
+      "difficulty": "recall",
+      "concepts": [
+        "c-ai-credits"
+      ],
+      "bloom": "remember",
+      "atom": "A065",
+      "distractor_rationales": {
+        "B": "That is Business.",
+        "C": "Wrong figure.",
+        "D": "Wrong figure."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "FIN-Q10",
+      "type": "mcq",
+      "question": "A team reviews 2.5 pushes per pull request on average. What does the budget need to count?",
+      "options": {
+        "A": "Seats only",
+        "B": "Reviews, not pull requests",
+        "C": "Branches only",
+        "D": "Comments only"
+      },
+      "correct": "B",
+      "explanation": "Every review uses credits.",
+      "lesson_ref": "L12",
+      "claim_ref": "C10",
+      "difficulty": "application",
+      "concepts": [
+        "c-review-cost"
+      ],
+      "bloom": "apply",
+      "atom": "A090",
+      "distractor_rationales": {
+        "A": "Seats are separate.",
+        "C": "Not a unit.",
+        "D": "Not a unit."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "FIN-S1",
+      "type": "short_answer",
+      "question": "Evaluate this plan: \"We put all our agent rules in copilot-instructions.md.\" Say what is missing.",
+      "lesson_ref": "L06",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-repo-enforcement"
+      ],
+      "bloom": "evaluate",
+      "atom": "A031",
+      "outcome_ids": [
+        "O3"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Instructions are guidance only",
+          "Needs enforcement via rulesets, hooks or required checks",
+          "Mentions protecting config with CODEOWNERS"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "First two points."
+      }
+    },
+    {
+      "id": "FIN-S2",
+      "type": "short_answer",
+      "question": "An agent reads public issues, holds secrets and has an HTTP tool. Apply the trifecta and recommend a change.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-lethal-trifecta"
+      ],
+      "bloom": "analyze",
+      "atom": "A082",
+      "outcome_ids": [
+        "O4"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Identifies all three legs",
+          "Recommends removing one",
+          "Notes a prompt warning is insufficient"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Legs only."
+      }
+    },
+    {
+      "id": "FIN-S3",
+      "type": "short_answer",
+      "question": "Design budgets for a 50-seat team including cloud sandbox compute.",
+      "lesson_ref": "L11",
+      "claim_ref": "C7",
+      "difficulty": "application",
+      "concepts": [
+        "c-ai-credits"
+      ],
+      "bloom": "apply",
+      "atom": "A072",
+      "outcome_ids": [
+        "O5"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Uses more than one budget level",
+          "Separate budget for sandbox compute",
+          "Notes user-level budget precedence"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "FIN-E1",
+      "type": "essay",
+      "question": "Write a governance plan for adopting Copilot cloud agents in a 200-developer organization. Cover environment choice, enforcement controls, security reasoning, cost caps and how you will keep the plan current.",
+      "prompt": "Write a governance plan for adopting Copilot cloud agents in a 200-developer organization. Cover environment choice, enforcement controls, security reasoning, cost caps and how you will keep the plan current.",
+      "guidance": "Aim for 300 to 500 words. Reference specific mechanisms and dates, and mark anything you could not verify.",
+      "rubric": [
+        "Chooses environments with reasons (L01, L02)",
+        "Separates guidance from enforcement (L03, L06)",
+        "Applies the lethal trifecta and notes control limits (L08, L09)",
+        "Sets policy, allowlist and budgets (L10, L11)",
+        "Plans re-verification against dated claims (L13)"
+      ],
+      "lesson_ref": "L13",
+      "claim_ref": "C12",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-portability-change"
+      ],
+      "bloom": "evaluate",
+      "atom": "A103",
+      "outcome_ids": [
+        "O6"
+      ]
     }
   ]
 }

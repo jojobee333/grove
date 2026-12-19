@@ -1,323 +1,320 @@
 {
+  "schema_version": "3.1",
   "topic": "Test-Driven Development in Python",
   "slug": "test-driven-development-in-python",
   "strata_source": "vault/research/test-driven-development-in-python/",
-  "generated": "2026-04-15",
-  "learner": {
-    "goal": "apply_practically",
-    "background": "some_exposure",
-    "session_time_min": 60,
-    "session_time_mode": "flexible"
+  "generated": "2026-12-19",
+  "generated_at": "2026-12-19T15:00:55.695Z",
+  "learner": { "goal": "apply", "background": "intermediate", "session_time_min": 30 },
+  "summary": "Learn to practise test-driven development in Python as a disciplined loop of small steps: write a failing test, make it pass, refactor. You will use pytest and unittest.mock effectively, choose between stubs, fakes and mocks, isolate time, databases and async code, pin down legacy behaviour, judge test quality with branch coverage, mutation and property-based testing, run everything in CI, and weigh the contested design claims and mixed empirical evidence for TDD honestly.",
+  "total_lessons": 14,
+  "total_estimated_hours": 6.2,
+  "outcomes": [
+    { "id": "O1", "text": "Apply the red-green-refactor loop with a test list to build a small Python function one test at a time", "bloom": "apply", "modules": ["M01"], "lessons": ["L01"], "atoms": ["A001", "A002", "A003", "A004", "A005", "A006"] },
+    { "id": "O2", "text": "Diagnose TDD mistakes such as skipped refactoring and premature abstraction in a sequence of commits", "bloom": "analyze", "modules": ["M01"], "lessons": ["L02"], "atoms": ["A007", "A008", "A009"] },
+    { "id": "O3", "text": "Use pytest fixtures, parametrization, monkeypatch, tmp_path and markers to write isolated, readable tests", "bloom": "apply", "modules": ["M02"], "lessons": ["L03", "L04"], "atoms": ["A010", "A011", "A013", "A015", "A017", "A019"] },
+    { "id": "O4", "text": "Contrast dummy, fake, stub, spy and mock doubles and the classical and mockist TDD schools", "bloom": "analyze", "modules": ["M03"], "lessons": ["L05"], "atoms": ["A023", "A024", "A025", "A026", "A027", "A028"] },
+    { "id": "O5", "text": "Implement strict mocks, adapters and verified fakes that keep tests honest at system boundaries", "bloom": "apply", "modules": ["M03", "M04"], "lessons": ["L06", "L07"], "atoms": ["A031", "A034", "A036", "A037", "A038"] },
+    { "id": "O6", "text": "Isolate time, databases and the asyncio event loop, and write characterization tests for untested legacy code", "bloom": "apply", "modules": ["M04", "M05"], "lessons": ["L08", "L09"], "atoms": ["A042", "A044", "A048", "A051", "A052"] },
+    { "id": "O7", "text": "Evaluate test-suite quality with branch coverage, mutation testing and property-based tests, and justify their limits", "bloom": "evaluate", "modules": ["M05", "M06"], "lessons": ["L10", "L11"], "atoms": ["A055", "A056", "A059", "A062", "A064", "A065"] },
+    { "id": "O8", "text": "Design a CI-backed test suite shaped by the test pyramid with fast feedback", "bloom": "create", "modules": ["M06"], "lessons": ["L12"], "atoms": ["A069", "A072", "A073", "A075"] },
+    { "id": "O9", "text": "Critique claims about TDD's design benefits against the practitioner debate and the experimental evidence", "bloom": "evaluate", "modules": ["M07"], "lessons": ["L13", "L14"], "atoms": ["A077", "A078", "A082", "A083", "A085"] }
+  ],
+  "prerequisites_knowledge": [
+    "Comfortable writing Python functions, classes and modules",
+    "Basic command-line use and a virtual environment",
+    "Familiarity with git commits"
+  ],
+  "pretest": "assessments/pretest.json",
+  "capstone": {
+    "title": "Test-drive a small service with an external API boundary",
+    "brief": "Build a small Python package that converts and reports currency amounts, fetching rates from an external HTTP API. Grow it entirely through red-green-refactor, keep the API behind an adapter you own, write a verified fake for it, isolate time and files in tests, run branch coverage and a mutation spot-check, and finish with a CI workflow and a one-page note on what TDD did and did not do for you.",
+    "rubric": [
+      "Commit history or a log shows many small red-green-refactor cycles with refactoring steps",
+      "Third-party HTTP code sits behind an adapter and tests use a verified fake or a strict autospec'd mock of your own adapter",
+      "Time, environment variables and files are isolated with injection, monkeypatch or tmp_path",
+      "Branch coverage is measured and one live mutant or weak assertion is found and fixed",
+      "A CI workflow runs the suite on every push",
+      "The note cites at least two points from the evidence modules and avoids overclaiming"
+    ],
+    "deliverables": ["Python repository with tests", "CI workflow file", "One-page reflection note"],
+    "outcome_ids": ["O1", "O3", "O5", "O6", "O7", "O8", "O9"]
   },
-  "summary": "Learn to practice Python TDD as a design discipline by mastering the canonical loop, choosing between pytest and unittest, designing seams that reduce brittleness, using mocks and fakes intentionally, and handling advanced concerns such as async code, persistence, and empirical limits on TDD outcome claims.",
+  "study_plan": {
+    "weekly_hours": 1.5,
+    "spacing": "1-3-7-14-30",
+    "interleave": true,
+    "pretest_first": true,
+    "weeks": [
+      { "week": 1, "lessons": ["L01", "L02", "L03"], "reviews": [], "interleave_from": [] },
+      { "week": 2, "lessons": ["L04", "L05", "L06"], "reviews": ["L01", "L02"], "interleave_from": ["M01"] },
+      { "week": 3, "lessons": ["L07", "L08"], "reviews": ["L03", "L04"], "interleave_from": ["M01", "M02"] },
+      { "week": 4, "lessons": ["L09", "L10", "L11"], "reviews": ["L05", "L06"], "interleave_from": ["M02", "M03"] },
+      { "week": 5, "lessons": ["L12", "L13", "L14"], "reviews": ["L07", "L08", "L09"], "interleave_from": ["M03", "M04", "M05"] }
+    ]
+  },
   "modules": [
     {
       "id": "M01",
-      "title": "Drive Design with Red-Green-Refactor",
-      "strata_theme": "Theme 1 - TDD is a behavior-first, incremental workflow rather than a generic write-tests-first slogan",
-      "description": "Establish the canonical Python TDD loop as a design method built around behavior selection, failing tests, minimal implementation, and ongoing cleanup.",
+      "title": "The Red-Green-Refactor Loop",
+      "description": "Learn the TDD cycle as Beck and Fowler describe it, and the two mistakes that quietly break it.",
+      "strata_theme": "Theme 1",
       "objectives": [
-        "Differentiate canonical TDD from generic test-first coding",
-        "Sequence a small Python feature through red, green, and refactor without collapsing the steps"
+        "Apply the loop with a test list to grow a small function",
+        "Diagnose skipped refactoring and premature abstraction"
       ],
+      "overview": {
+        "why_it_matters": "Every later technique in this course assumes you can work in tiny verified steps. If you skip the refactor step or abstract too early, the loop quietly stops paying for itself, so this module sets the habit you will rely on everywhere else.",
+        "by_the_end": [
+          "List the five steps of Canon TDD in order",
+          "Turn one item from a test list into a failing pytest test",
+          "Write the minimum code to turn a test green without breaking earlier tests",
+          "Explain why duplication is a hint rather than a command",
+          "Spot a skipped refactor step in a sequence of commits"
+        ]
+      },
+      "outcome_ids": ["O1", "O2"],
+      "entry_check": [],
+      "module_project": {
+        "title": "String calculator kata",
+        "brief": "Test-drive a small add(text) function that sums comma-separated numbers, growing it one test list item at a time.",
+        "deliverable": "A test file and implementation plus a short log of each red, green and refactor step",
+        "success_criteria": ["At least six separate cycles are logged", "At least one explicit refactor step is logged", "No test was written after its production code"]
+      },
+      "retrospective_prompts": ["Which step of the loop did you most want to skip, and what happened when you did?"],
+      "assessment": "assessments/quiz-M01.json",
       "lessons": [
-        {
-          "id": "L01",
-          "title": "Canonical TDD in Python: Behavior Before Implementation",
-          "strata_claim": "C1",
-          "type": "core",
-          "estimated_minutes": 12,
-          "description": "Define TDD as a behavior-design loop and contrast it with shallow test-first habits that skip sequencing or refactoring discipline.",
-          "prerequisites": [],
-          "teaches_concepts": ["red-green-refactor", "test-list", "behavior-first-design"],
-          "reinforces_concepts": [],
-          "mastery_threshold": 0.8,
-          "difficulty": 2,
-          "unlock_rule": "always",
-          "review_after_days": [1, 3, 7, 14]
-        },
-        {
-          "id": "L02",
-          "title": "Refactor Timing and Small-Step Control",
-          "strata_claim": "C1",
-          "type": "applied",
-          "estimated_minutes": 14,
-          "description": "Practice deciding when code is good enough for the next test and when refactoring is necessary to protect future changeability.",
-          "prerequisites": ["L01"],
-          "teaches_concepts": ["micro-cycle-judgment"],
-          "reinforces_concepts": ["red-green-refactor", "test-list"],
-          "mastery_threshold": 0.8,
-          "difficulty": 3,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        }
-      ],
-      "has_assessment": true
+        { "id": "L01", "title": "Red-Green-Refactor and the Test List", "type": "core", "estimated_minutes": 25, "description": "The five steps of Canon TDD, the test list, and a first cycle in pytest.", "strata_claim": "C1", "atoms": ["A001", "A002", "A003", "A004", "A005", "A006", "A022"], "outcome_ids": ["O1"], "prerequisites": [], "teaches_concepts": ["red-green-refactor", "test-list"], "reinforces_concepts": [], "mastery_threshold": 0.8, "difficulty": 1, "unlock_rule": "always", "review_after_days": [1, 3, 7, 14] },
+        { "id": "L02", "title": "Refactoring and Premature Abstraction", "type": "applied", "estimated_minutes": 25, "description": "Why the third step matters most and how duplication guides, but does not command, abstraction.", "strata_claim": "C2", "atoms": ["A007", "A008", "A009"], "outcome_ids": ["O2"], "prerequisites": ["L01"], "teaches_concepts": ["refactoring-discipline"], "reinforces_concepts": ["red-green-refactor", "test-list"], "mastery_threshold": 0.8, "difficulty": 2, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] }
+      ]
     },
     {
       "id": "M02",
-      "title": "Control State, Isolation, and Cleanup",
-      "strata_theme": "Theme 2 - In Python, trustworthy TDD depends heavily on explicit isolation and teardown discipline",
-      "description": "Treat fixture scope, cleanup strategy, async loop handling, and database rollback patterns as central parts of reliable Python TDD.",
+      "title": "The pytest Toolkit",
+      "description": "Use pytest's fixtures, parametrization, monkeypatch, tmp_path and markers to keep each cycle small and isolated.",
+      "strata_theme": "Theme 2",
       "objectives": [
-        "Choose fixture and teardown patterns that preserve isolation in Python tests",
-        "Apply lifecycle controls for async and persistence-heavy tests without relying on brittle shortcuts"
+        "Inject setup with fixtures and run one test over many cases",
+        "Isolate environment and files with built-in fixtures and select tests with markers"
       ],
+      "overview": {
+        "why_it_matters": "TDD only stays fast if writing a test costs seconds. pytest's built-in features remove the setup and duplication that make developers skip the loop, so you need to know exactly what each one does and what it does not do.",
+        "by_the_end": [
+          "Write a fixture and request it by parameter name",
+          "Turn a table of cases into a parametrized test with readable ids",
+          "Use monkeypatch to set an environment variable for one test only",
+          "Use tmp_path to test file-writing code without touching the real disk",
+          "Register and select tests with a marker"
+        ]
+      },
+      "outcome_ids": ["O3"],
+      "entry_check": [
+        { "q": "In what order does Canon TDD proceed, and what repeats?", "a": "List scenarios, turn one into a failing test, make it and all earlier tests pass, optionally refactor, repeat until the list is empty.", "atom": "A005" },
+        { "q": "Which TDD step is most often neglected?", "a": "The third step, refactoring.", "atom": "A007" },
+        { "q": "Why is duplication a hint rather than a command?", "a": "Extracting an abstraction too early locks in a guess; wait until the duplication shows the real shape.", "atom": "A008" }
+      ],
+      "module_project": {
+        "title": "Config loader with fixtures",
+        "brief": "Test-drive a function that reads settings from an environment variable and a JSON file, using fixtures, parametrization, monkeypatch and tmp_path.",
+        "deliverable": "A tests folder with at least one fixture, one parametrized test, one monkeypatch test and one tmp_path test",
+        "success_criteria": ["No test depends on the real environment or the working directory", "Parametrized cases have readable ids", "A custom marker is registered and used"]
+      },
+      "retrospective_prompts": ["Which pytest feature removed the most duplication from your tests, and which one made a test harder to read?"],
+      "assessment": "assessments/quiz-M02.json",
       "lessons": [
-        {
-          "id": "L03",
-          "title": "Isolation by Default: Fixtures, Scope, and Cleanup",
-          "strata_claim": "C2",
-          "type": "core",
-          "estimated_minutes": 13,
-          "description": "Use fixture structure, scope choices, and deterministic teardown to keep Python tests independent and readable.",
-          "prerequisites": ["L02"],
-          "teaches_concepts": ["fixture-scope", "deterministic-cleanup", "test-isolation"],
-          "reinforces_concepts": ["micro-cycle-judgment"],
-          "mastery_threshold": 0.8,
-          "difficulty": 3,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        },
-        {
-          "id": "L04",
-          "title": "Async Loops and Transaction Rollbacks in Real Test Suites",
-          "strata_claim": "C2, C7",
-          "type": "advanced",
-          "estimated_minutes": 15,
-          "description": "Extend the isolation model to asyncio and database-backed code by controlling event-loop scope and wrapping persistence in rollback-safe test boundaries.",
-          "prerequisites": ["L03"],
-          "teaches_concepts": ["async-loop-scope", "transactional-test-isolation"],
-          "reinforces_concepts": ["test-isolation", "deterministic-cleanup"],
-          "mastery_threshold": 0.8,
-          "difficulty": 4,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        }
-      ],
-      "has_assessment": true
+        { "id": "L03", "title": "Fixtures and Parametrization", "type": "core", "estimated_minutes": 25, "description": "How pytest injects fixtures by name and runs one test over many cases.", "strata_claim": "C3", "atoms": ["A010", "A011", "A012", "A013", "A014"], "outcome_ids": ["O3"], "prerequisites": ["L01"], "teaches_concepts": ["pytest-fixtures", "parametrization"], "reinforces_concepts": ["red-green-refactor"], "mastery_threshold": 0.8, "difficulty": 2, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] },
+        { "id": "L04", "title": "monkeypatch, tmp_path and Markers", "type": "applied", "estimated_minutes": 30, "description": "Undo-safe patching, per-test directories, marker-based selection and a clean virtual environment.", "strata_claim": "C4", "atoms": ["A015", "A016", "A017", "A018", "A019", "A020", "A021"], "outcome_ids": ["O3"], "prerequisites": ["L03"], "teaches_concepts": ["test-isolation-tools", "markers"], "reinforces_concepts": ["pytest-fixtures"], "mastery_threshold": 0.8, "difficulty": 2, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] }
+      ]
     },
     {
       "id": "M03",
-      "title": "Choose the Right Python Testing Surface",
-      "strata_theme": "Theme 3 - pytest is the ergonomic center of modern Python TDD, while unittest remains the compatibility baseline",
-      "description": "Learn when pytest should be the default, what unittest still contributes, and how to navigate mixed or migrating codebases without losing TDD discipline.",
+      "title": "Test Doubles and the Two Schools",
+      "description": "Name the kinds of test double precisely, learn how classical and mockist TDD differ, and make unittest.mock strict.",
+      "strata_theme": "Theme 3",
       "objectives": [
-        "Compare pytest and unittest by ergonomics, feature model, and migration value",
-        "Select a framework strategy that fits a Python codebase’s age, constraints, and TDD goals"
+        "Classify a double as dummy, fake, stub, spy or mock",
+        "Make a mock strict with spec and autospec and explain what it still cannot prove"
       ],
+      "overview": {
+        "why_it_matters": "Nearly every Python test that talks to a collaborator uses a double, and sloppy mocks are the main reason tests pass while code is broken. Precise vocabulary and strict mocks let you choose deliberately.",
+        "by_the_end": [
+          "Name the five kinds of test double and give a Python example of each",
+          "Contrast state verification with behaviour verification",
+          "Create a strict mock with autospec=True",
+          "Explain why a passing mock test does not prove real behaviour",
+          "Predict the argument order of stacked patch decorators"
+        ]
+      },
+      "outcome_ids": ["O4", "O5"],
+      "entry_check": [
+        { "q": "What does pytest do with a test function's parameter names?", "a": "Looks for fixtures with the same names, runs them and passes the results in.", "atom": "A010" },
+        { "q": "What does monkeypatch do when the test ends?", "a": "Undoes every change it made.", "atom": "A016" },
+        { "q": "How do you select tests by marker?", "a": "Use pytest -m with the marker name.", "atom": "A019" }
+      ],
+      "module_project": {
+        "title": "Notifier with a spy and a stub",
+        "brief": "Test-drive a notifier that asks a rate-limit service for permission and then sends a message, once with a stub and once with a strict autospec'd mock.",
+        "deliverable": "Two test modules, one using a hand-written stub and spy, one using unittest.mock with autospec",
+        "success_criteria": ["Each double is correctly named in a comment or test name", "One test would fail if the real method signature changed", "A short note says which test you trust more and why"]
+      },
+      "retrospective_prompts": ["Where did a lenient mock hide a bug in your own code?"],
+      "assessment": "assessments/quiz-M03.json",
       "lessons": [
-        {
-          "id": "L05",
-          "title": "pytest as the Daily Driver",
-          "strata_claim": "C3",
-          "type": "core",
-          "estimated_minutes": 12,
-          "description": "Use pytest’s configuration, fixtures, and parametrization model as the default surface for modern Python TDD.",
-          "prerequisites": ["L03"],
-          "teaches_concepts": ["pytest-default", "parametrization", "test-layout"],
-          "reinforces_concepts": ["fixture-scope", "test-isolation"],
-          "mastery_threshold": 0.8,
-          "difficulty": 2,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        },
-        {
-          "id": "L06",
-          "title": "unittest Fluency and Incremental Migration",
-          "strata_claim": "C3",
-          "type": "applied",
-          "estimated_minutes": 13,
-          "description": "Retain standard-library fluency and migrate older suites pragmatically without pretending pytest features map perfectly into TestCase-based code.",
-          "prerequisites": ["L05"],
-          "teaches_concepts": ["unittest-baseline", "migration-strategy"],
-          "reinforces_concepts": ["pytest-default", "test-layout"],
-          "mastery_threshold": 0.8,
-          "difficulty": 3,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        }
-      ],
-      "has_assessment": true
+        { "id": "L05", "title": "Test Double Taxonomy and the Two Schools", "type": "core", "estimated_minutes": 25, "description": "Dummy, fake, stub, spy and mock, and why classical and mockist TDDers choose differently.", "strata_claim": "C7", "atoms": ["A023", "A024", "A025", "A026", "A027", "A028"], "outcome_ids": ["O4"], "prerequisites": ["L01"], "teaches_concepts": ["test-double-taxonomy", "classical-vs-mockist"], "reinforces_concepts": ["red-green-refactor"], "mastery_threshold": 0.8, "difficulty": 2, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] },
+        { "id": "L06", "title": "Mocks That Tell the Truth", "type": "applied", "estimated_minutes": 35, "description": "unittest.mock basics, spec and autospec, patch ordering and what mocks cannot prove.", "strata_claim": "C5", "atoms": ["A029", "A030", "A031", "A032", "A033", "A034", "A035", "A039"], "outcome_ids": ["O5"], "prerequisites": ["L05"], "teaches_concepts": ["mock-strictness"], "reinforces_concepts": ["test-double-taxonomy", "classical-vs-mockist"], "mastery_threshold": 0.8, "difficulty": 3, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] }
+      ]
     },
     {
       "id": "M04",
-      "title": "Design Seams the Tests Can Trust",
-      "strata_theme": "Theme 4 - Python test design improves when external boundaries are hidden behind owned seams",
-      "description": "Make TDD easier by shaping the code around adapters, dependency injection, and boundary-focused abstractions instead of direct dependence on external APIs.",
+      "title": "Boundaries and Shared State",
+      "description": "Own your boundaries with adapters and verified fakes, and isolate time, databases and async code.",
+      "strata_theme": "Theme 3 and Theme 4",
       "objectives": [
-        "Design owned seams that reduce coupling to third-party systems",
-        "Choose adapter and injection patterns that improve both code clarity and testability"
+        "Wrap a third-party library in an adapter and test against a verified fake",
+        "Isolate clocks, database sessions and event loops in tests"
       ],
+      "overview": {
+        "why_it_matters": "Real applications call APIs, databases and clocks. Tests that touch them directly are slow and flaky, and tests that mock them carelessly lie. This module gives you repeatable techniques to cut those dependencies safely.",
+        "by_the_end": [
+          "Explain 'don't mock what you don't own' and apply it to an HTTP client",
+          "Write a contract test that runs against both a real client and its fake",
+          "Replace the global clock with an injected clock in a test",
+          "Describe how session rollback isolates database tests",
+          "Choose the default pytest-asyncio loop scope and strict mode correctly"
+        ]
+      },
+      "outcome_ids": ["O5", "O6"],
+      "entry_check": [
+        { "q": "What is a stub and what is a fake?", "a": "A stub returns canned answers; a fake has a working shortcut implementation.", "atom": "A026" },
+        { "q": "What does spec on a mock prevent?", "a": "Accessing attributes the real object does not have; it raises AttributeError.", "atom": "A031" },
+        { "q": "Why is stacked patch argument order surprising?", "a": "The first decorator corresponds to the last argument.", "atom": "A035" }
+      ],
+      "module_project": {
+        "title": "Weather adapter with a verified fake",
+        "brief": "Wrap an HTTP weather API in an adapter you own, write a fake, and run one shared contract test suite against a recorded real response and the fake.",
+        "deliverable": "Adapter, fake, contract tests and a clock-injected function with tests",
+        "success_criteria": ["Business logic never imports the HTTP library", "The contract tests run against both implementations", "No test depends on the current time"]
+      },
+      "retrospective_prompts": ["What was the cheapest boundary to own and what was the most expensive?"],
+      "assessment": "assessments/quiz-M04.json",
       "lessons": [
-        {
-          "id": "L07",
-          "title": "Adapters, Injection, and Owned Interfaces",
-          "strata_claim": "C4",
-          "type": "core",
-          "estimated_minutes": 14,
-          "description": "Use seam design to keep business logic testable, readable, and less dependent on third-party call shapes or transport details.",
-          "prerequisites": ["L06"],
-          "teaches_concepts": ["owned-seams", "adapter-pattern", "dependency-injection"],
-          "reinforces_concepts": ["pytest-default", "migration-strategy"],
-          "mastery_threshold": 0.8,
-          "difficulty": 3,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        },
-        {
-          "id": "L08",
-          "title": "Boundary Decisions for APIs, Services, and Persistence",
-          "strata_claim": "C4, C7",
-          "type": "applied",
-          "estimated_minutes": 15,
-          "description": "Map seam design decisions onto external APIs, service messages, and persistence layers so tests target behavior instead of incidental wiring.",
-          "prerequisites": ["L07"],
-          "teaches_concepts": ["boundary-targeting", "service-adapter", "persistence-boundary"],
-          "reinforces_concepts": ["owned-seams", "adapter-pattern", "transactional-test-isolation"],
-          "mastery_threshold": 0.8,
-          "difficulty": 4,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        }
-      ],
-      "has_assessment": true
+        { "id": "L07", "title": "Own the Boundary: Adapters and Verified Fakes", "type": "core", "estimated_minutes": 30, "description": "Why you should not mock third-party objects, how adapters help, and how verified fakes are proven.", "strata_claim": "C8", "atoms": ["A036", "A037", "A038", "A040", "A041"], "outcome_ids": ["O5"], "prerequisites": ["L06"], "teaches_concepts": ["own-the-boundary", "verified-fakes"], "reinforces_concepts": ["mock-strictness", "classical-vs-mockist"], "mastery_threshold": 0.8, "difficulty": 3, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] },
+        { "id": "L08", "title": "Isolating Time, Databases and Async", "type": "applied", "estimated_minutes": 35, "description": "Time as global state, session rollback and pytest-asyncio loop scopes.", "strata_claim": "C9, C10", "atoms": ["A042", "A043", "A044", "A045", "A046", "A047", "A048", "A049", "A050"], "outcome_ids": ["O6"], "prerequisites": ["L04", "L07"], "teaches_concepts": ["time-and-state-isolation", "async-testing"], "reinforces_concepts": ["test-isolation-tools", "markers"], "mastery_threshold": 0.8, "difficulty": 4, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] }
+      ]
     },
     {
       "id": "M05",
-      "title": "Use Mocks, Fakes, and Contracts Intentionally",
-      "strata_theme": "Theme 5 - Mocks are still useful, but they need to be narrow, strict, and complemented by higher-fidelity checks",
-      "description": "Separate narrow collaborator mocking from brittle infrastructure simulation, then choose when verified fakes, integration tests, or contract-style checks are the better move.",
+      "title": "Legacy Code and Measuring Test Quality",
+      "description": "Pin down untested code with characterization tests and learn what coverage can and cannot tell you.",
+      "strata_theme": "Theme 4 and Theme 5",
       "objectives": [
-        "Apply strict mocks only where they isolate owned collaborators cleanly",
-        "Choose between mocks, verified fakes, integration tests, and contract-style checks based on fidelity needs"
+        "Write a characterization test for legacy behaviour",
+        "Use branch coverage and read a partial branch report"
       ],
+      "overview": {
+        "why_it_matters": "Most real Python code was not test-driven, and most teams track coverage numbers. You need a safe way to start changing legacy code and an honest reading of what coverage means.",
+        "by_the_end": [
+          "Write a characterization test with a placeholder and then pin the actual value",
+          "Explain why pasting actual values is wrong in new work but right in legacy work",
+          "Run coverage.py with --branch and find a partial branch",
+          "Explain why a high coverage number does not prove good tests",
+          "Distinguish expecting high coverage from requiring it"
+        ]
+      },
+      "outcome_ids": ["O6", "O7"],
+      "entry_check": [
+        { "q": "What does Don't Mock What You Don't Own recommend?", "a": "Mock your own objects, wrapping third-party APIs in adapters you own.", "atom": "A036" },
+        { "q": "How does a verified fake earn its name?", "a": "The same tests run against both the real client and the fake.", "atom": "A038" },
+        { "q": "Why does freezing Python's clock not fix a database NOW()?", "a": "The database server still returns the real time.", "atom": "A043" }
+      ],
+      "module_project": {
+        "title": "Characterize and cover a legacy function",
+        "brief": "Take an untested report-formatting function, pin its behaviour with characterization tests, then measure branch coverage and close one partial branch.",
+        "deliverable": "Characterization tests, a coverage report and a refactoring commit that keeps tests green",
+        "success_criteria": ["Tests were written before any change to the function", "The coverage report shows branch coverage", "At least one partial branch is closed with a meaningful assertion"]
+      },
+      "retrospective_prompts": ["Did a characterization test reveal behaviour you considered a bug? What did you do?"],
+      "assessment": "assessments/quiz-M05.json",
       "lessons": [
-        {
-          "id": "L09",
-          "title": "Strict Mocks Without False Confidence",
-          "strata_claim": "C5",
-          "type": "core",
-          "estimated_minutes": 14,
-          "description": "Use autospec, correct patch locations, and narrow collaborator focus so mocks stay precise instead of becoming fragile stand-ins for systems.",
-          "prerequisites": ["L07"],
-          "teaches_concepts": ["strict-mocks", "patch-location", "autospec"],
-          "reinforces_concepts": ["owned-seams", "boundary-targeting"],
-          "mastery_threshold": 0.8,
-          "difficulty": 3,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        },
-        {
-          "id": "L10",
-          "title": "When to Prefer Verified Fakes or Contract Checks",
-          "strata_claim": "C6",
-          "type": "debate",
-          "estimated_minutes": 16,
-          "description": "Compare higher-fidelity alternatives to deep mocking, including verified fakes and service contract checks, while making the contract-testing terminology explicit.",
-          "prerequisites": ["L09"],
-          "teaches_concepts": ["verified-fakes", "consumer-provider-contracts", "contract-ambiguity"],
-          "reinforces_concepts": ["strict-mocks", "service-adapter", "persistence-boundary"],
-          "mastery_threshold": 0.75,
-          "difficulty": 4,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [3, 7, 14]
-        }
-      ],
-      "has_assessment": true
+        { "id": "L09", "title": "Legacy Code and Characterization Tests", "type": "applied", "estimated_minutes": 25, "description": "Characterize what code does, then change it safely.", "strata_claim": "C11", "atoms": ["A051", "A052", "A053", "A054"], "outcome_ids": ["O6"], "prerequisites": ["L02", "L08"], "teaches_concepts": ["characterization-tests"], "reinforces_concepts": ["refactoring-discipline", "time-and-state-isolation"], "mastery_threshold": 0.8, "difficulty": 3, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] },
+        { "id": "L10", "title": "Coverage and Its Limits", "type": "core", "estimated_minutes": 30, "description": "Statement versus branch coverage and why coverage is not a quality score.", "strata_claim": "C12", "atoms": ["A055", "A056", "A057", "A058", "A059", "A060", "A061"], "outcome_ids": ["O7"], "prerequisites": ["L01"], "teaches_concepts": ["coverage-limits", "branch-coverage"], "reinforces_concepts": ["red-green-refactor"], "mastery_threshold": 0.8, "difficulty": 3, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] }
+      ]
     },
     {
       "id": "M06",
-      "title": "Broaden Specification Beyond Single Examples",
-      "strata_theme": "Theme 6 - SME-level Python TDD extends beyond single examples into broader specification techniques and boundary-aware testing",
-      "description": "Advance from small example tests into parametrization, property-based testing, async strategy, and realistic persistence and service-boundary verification.",
+      "title": "Beyond Examples: Mutation, Properties and the Suite",
+      "description": "Probe assertion strength with mutation testing, explore inputs with Hypothesis, and shape the whole suite with the test pyramid and CI.",
+      "strata_theme": "Theme 5 and Theme 6",
       "objectives": [
-        "Expand a Python TDD suite with broader specification techniques that improve confidence",
-        "Match advanced test techniques to the behavior or boundary they are best suited to cover"
+        "Explain what a live mutant means and how Hypothesis shrinks failures",
+        "Design a pyramid-shaped suite run in CI"
       ],
+      "overview": {
+        "why_it_matters": "Example-based tests only check the cases you thought of, and green builds are only useful if every change is checked automatically. Mutation, property tests and CI close those gaps.",
+        "by_the_end": [
+          "Explain what a mutant is and what a surviving mutant tells you",
+          "Write a Hypothesis test with @given and a strategy",
+          "State the default number of Hypothesis examples and how to change it",
+          "Describe the three layers of the test pyramid",
+          "Write a GitHub Actions workflow that runs pytest on every push"
+        ]
+      },
+      "outcome_ids": ["O7", "O8"],
+      "entry_check": [
+        { "q": "What is a characterization test?", "a": "A test that records what code actually does rather than what it should do.", "atom": "A051" },
+        { "q": "What does branch coverage catch that statement coverage misses?", "a": "A branch that was never taken, called a partial branch.", "atom": "A056" },
+        { "q": "What is the main limit of coverage as a measure?", "a": "It shows what ran, not whether anything was checked, so it is of little use as a numeric statement of test quality.", "atom": "A059" }
+      ],
+      "module_project": {
+        "title": "Property tests and a CI workflow",
+        "brief": "Add Hypothesis property tests to a small encode/decode module, do a manual mutation spot-check, and add a GitHub Actions workflow.",
+        "deliverable": "Property tests, a note on one mutant you tried, and a workflow file",
+        "success_criteria": ["A round-trip property is tested", "One hand-made mutant is killed by a new assertion", "The workflow runs on push and pull request"]
+      },
+      "retrospective_prompts": ["Which technique found something your example tests had missed?"],
+      "assessment": "assessments/quiz-M06.json",
       "lessons": [
-        {
-          "id": "L11",
-          "title": "Parametrization and Property-Based Testing",
-          "strata_claim": "C7",
-          "type": "advanced",
-          "estimated_minutes": 15,
-          "description": "Use parametrized and generated examples to move beyond one-case-at-a-time testing without sacrificing clarity about intended behavior.",
-          "prerequisites": ["L05", "L09"],
-          "teaches_concepts": ["broad-specification", "property-based-testing", "falsifying-example"],
-          "reinforces_concepts": ["parametrization", "strict-mocks"],
-          "mastery_threshold": 0.8,
-          "difficulty": 4,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        },
-        {
-          "id": "L12",
-          "title": "Advanced Boundary Coverage in Practice",
-          "strata_claim": "C7",
-          "type": "synthesis",
-          "estimated_minutes": 17,
-          "description": "Combine async strategy, persistence realism, and boundary verification into a practical decision model for non-trivial Python systems.",
-          "prerequisites": ["L04", "L08", "L10", "L11"],
-          "teaches_concepts": ["boundary-coverage-strategy"],
-          "reinforces_concepts": ["async-loop-scope", "transactional-test-isolation", "consumer-provider-contracts", "property-based-testing"],
-          "mastery_threshold": 0.8,
-          "difficulty": 4,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [1, 3, 7, 14]
-        }
-      ],
-      "has_assessment": true
+        { "id": "L11", "title": "Mutation and Property-Based Testing", "type": "advanced", "estimated_minutes": 30, "description": "Mutants expose weak assertions and Hypothesis explores generated inputs.", "strata_claim": "C13, C14", "atoms": ["A062", "A063", "A064", "A065", "A066", "A067", "A068"], "outcome_ids": ["O7"], "prerequisites": ["L03", "L10"], "teaches_concepts": ["mutation-testing", "property-based-testing"], "reinforces_concepts": ["parametrization", "coverage-limits"], "mastery_threshold": 0.8, "difficulty": 4, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] },
+        { "id": "L12", "title": "The Test Pyramid and CI", "type": "applied", "estimated_minutes": 30, "description": "Suite shape, CI differences and a minimal GitHub Actions pipeline.", "strata_claim": "C15", "atoms": ["A069", "A070", "A071", "A072", "A073", "A074", "A075", "A076"], "outcome_ids": ["O8"], "prerequisites": ["L04"], "teaches_concepts": ["test-pyramid", "ci-integration"], "reinforces_concepts": ["markers"], "mastery_threshold": 0.8, "difficulty": 3, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [1, 3, 7, 14] }
+      ]
     },
     {
       "id": "M07",
-      "title": "Adopt TDD Without Overclaiming It",
-      "strata_theme": "Theme 7 - Empirical evidence on TDD outcomes is mixed and highly context-sensitive",
-      "description": "Close the course by calibrating what the evidence does and does not support about TDD outcomes, then translate that caution into practical adoption decisions.",
+      "title": "Design Effects and the Evidence",
+      "description": "Weigh the contested design claims for TDD and the mixed empirical evidence.",
+      "strata_theme": "Theme 7",
       "objectives": [
-        "Evaluate TDD outcome claims against the actual limits of the empirical evidence",
-        "Plan a Python TDD adoption approach that reflects mixed evidence, open gaps, and real system constraints"
+        "Summarise the test-induced damage debate",
+        "Interpret the experimental evidence without overclaiming"
       ],
+      "overview": {
+        "why_it_matters": "You will be asked to justify TDD to colleagues or to defend skipping it. A calibrated reading of the debate and the studies lets you do either honestly and choose practices that survive scrutiny.",
+        "by_the_end": [
+          "State the three issues Hansson raised against TDD",
+          "Explain Beck's position that TDD is one, not the only, route to confidence",
+          "Report what a dissection of 82 data points found about sequencing",
+          "Explain why aggregating TDD studies is problematic",
+          "Write a balanced recommendation for adopting TDD on a team"
+        ]
+      },
+      "outcome_ids": ["O9"],
+      "entry_check": [
+        { "q": "What does a live mutant tell you?", "a": "A defect that no test caught, so a gap in the tests.", "atom": "A064" },
+        { "q": "What default number of examples does Hypothesis generate?", "a": "100.", "atom": "A066" },
+        { "q": "What shape does Cohn's test pyramid recommend for a suite?", "a": "Many small fast tests at the bottom, fewer coarse-grained tests in the middle, very few end-to-end tests on top.", "atom": "A069" }
+      ],
+      "module_project": {
+        "title": "Evidence-based adoption memo",
+        "brief": "Write a one-page memo recommending how your team should use TDD, citing the debate and the experiments and distinguishing what is established from what is claimed.",
+        "deliverable": "A one-page memo",
+        "success_criteria": ["Cites at least two sources from the evidence lessons", "Separates established from contested claims", "Proposes practices that do not depend on the test-first ordering claim"]
+      },
+      "retrospective_prompts": ["Which belief about TDD did you hold before this course that the evidence does not support?"],
+      "assessment": "assessments/quiz-M07.json",
       "lessons": [
-        {
-          "id": "L13",
-          "title": "What the Empirical Evidence Actually Supports",
-          "strata_claim": "C8",
-          "type": "debate",
-          "estimated_minutes": 14,
-          "description": "Interpret the mixed TDD outcome evidence without collapsing into either blind advocacy or blanket rejection.",
-          "prerequisites": ["L12"],
-          "teaches_concepts": ["evidence-calibration", "context-sensitive-outcomes"],
-          "reinforces_concepts": ["boundary-coverage-strategy", "behavior-first-design"],
-          "mastery_threshold": 0.75,
-          "difficulty": 3,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [3, 7, 14]
-        },
-        {
-          "id": "L14",
-          "title": "Open Limits: Large Systems, Contract Ambiguity, and Next Evidence",
-          "strata_claim": "C6, C8",
-          "type": "gap",
-          "estimated_minutes": 13,
-          "description": "Turn the remaining gaps into explicit operating constraints so learners know where the current evidence thins out and what to validate inside their own environment.",
-          "prerequisites": ["L13"],
-          "teaches_concepts": ["large-system-limit", "evidence-gap-planning"],
-          "reinforces_concepts": ["contract-ambiguity", "context-sensitive-outcomes", "boundary-coverage-strategy"],
-          "mastery_threshold": 0.75,
-          "difficulty": 3,
-          "unlock_rule": "all_prerequisites_mastered",
-          "review_after_days": [3, 7, 14]
-        }
-      ],
-      "has_assessment": true
+        { "id": "L13", "title": "Design Effects and the Great Debate", "type": "debate", "estimated_minutes": 25, "description": "Test-induced damage, TDD versus self-testing code and what Beck conceded.", "strata_claim": "C16", "atoms": ["A077", "A078", "A079", "A080"], "outcome_ids": ["O9"], "prerequisites": ["L05"], "teaches_concepts": ["tdd-design-debate"], "reinforces_concepts": ["classical-vs-mockist"], "mastery_threshold": 0.75, "difficulty": 3, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [3, 7, 14] },
+        { "id": "L14", "title": "What the Evidence Actually Says", "type": "debate", "estimated_minutes": 30, "description": "Sequencing, granularity and the limits of aggregating TDD experiments.", "strata_claim": "C17", "atoms": ["A081", "A082", "A083", "A084", "A085", "A086", "A087"], "outcome_ids": ["O9"], "prerequisites": ["L13", "L10"], "teaches_concepts": ["tdd-evidence"], "reinforces_concepts": ["tdd-design-debate", "coverage-limits"], "mastery_threshold": 0.75, "difficulty": 4, "unlock_rule": "all_prerequisites_mastered", "review_after_days": [3, 7, 14] }
+      ]
     }
-  ],
-  "total_lessons": 14,
-  "total_estimated_hours": 3.2,
-  "learning_plan": {
-    "sessions_to_complete": 4,
-    "suggested_schedule": "2-4 lessons per session, paced around active Python practice; most learners can complete the map in 2-3 weeks while coding alongside it.",
-    "milestone_lessons": ["L02", "L04", "L06", "L08", "L10", "L12", "L14"]
-  }
+  ]
 }

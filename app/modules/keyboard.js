@@ -23,6 +23,13 @@ export function mapKeyToCardAction(key, state) {
   }
 
   // Card is flipped — accept rating keys
+  if (state.fourButton) {
+    if (key === '1') return 'grade-again';
+    if (key === '2') return 'grade-hard';
+    if (key === '3') return 'grade-good';
+    if (key === '4') return 'grade-easy';
+    return null;
+  }
   if (key === '1') return 'rate-hard';
   if (key === '2') return 'rate-okay';
   if (key === '3') return 'rate-easy';

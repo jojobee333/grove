@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grove</title>
+<link rel="stylesheet" href="/app/styles/tokens.css">
 <link rel="stylesheet" href="/app/app.css">
 <link rel="stylesheet" href="/app/styles/themes/dark-plus.css">
 <link rel="stylesheet" href="/app/styles/themes/light-plus.css">
@@ -12,6 +13,15 @@
 <link rel="stylesheet" href="/app/styles/themes/forest.css">
 <link rel="stylesheet" href="/app/styles/themes/ocean.css">
 <link rel="stylesheet" href="/app/styles/themes/dark-pastel-forest.css">
+<link rel="stylesheet" href="/app/styles/components.css">
+<script>
+  // Apply the saved or OS theme before first paint to avoid a flash
+  try {
+    var t = localStorage.getItem('grove-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark-plus' : 'light-plus';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
 <!-- Pyodide: Python in the browser via WebAssembly (lazy-loaded on first Python challenge) -->
 <script>
   window._pyodidePromise = null;
@@ -87,30 +97,48 @@
 </script>
 </head>
 <body>
-<h2 class="sr-only">Grove — structured learning from research</h2>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- HEADER: brand, course title, tools menu, theme controls -->
+<header class="app-header" id="app-header">
+  <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a href="/app/" class="brand-link"><span class="brand">Grove</span></a>
+  <span id="bundle-badge" class="bundle-badge" style="display:none">v3</span>
+  <span class="header-course" id="course-title"></span>
+  <div class="header-actions">
+    <div class="tools">
+      <button type="button" class="btn btn-sm" id="tools-toggle" aria-label="Study tools" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="9" r="5.2"/><path d="M8 6v3l2 1.2M6.5 1.5h3"/></svg>
+        <span>Tools</span>
+      </button>
+      <div class="tools-menu" id="tools-menu" role="group" aria-label="Study tools" hidden>
+        <!-- Pomodoro (rendered by modules/pomodoro.js) -->
+        <div id="pomodoro-widget" class="pomo-widget"></div>
+      </div>
+    </div>
+    <label class="sr-only" for="theme-selector">Theme</label>
+    <select id="theme-selector" class="theme-select" onchange="window.handleThemeChange(this.value)">
+      <option value="dark-plus">Calm dark</option>
+      <option value="light-plus">Calm light</option>
+      <option value="solarized-dark">Solarized Dark</option>
+      <option value="monokai">Monokai</option>
+      <option value="forest">Forest</option>
+      <option value="ocean">Ocean</option>
+      <option value="dark-pastel-forest">Dark Pastel Forest</option>
+    </select>
+    <button type="button" class="btn btn-sm" id="theme-toggle" aria-label="Switch to light theme">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M13 3l-1 1M4 12l-1 1"/></svg>
+      <span id="theme-toggle-label">Light</span>
+    </button>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim" hidden></div>
 
 <div class="app">
   <!-- SIDEBAR -->
-  <nav class="sidebar" id="sidebar">
-    <div style="display:flex;align-items:center;justify-content:space-between">
-      <a href="./" style="text-decoration:none"><div class="brand">Grove</div></a>
-      <span id="bundle-badge" style="display:none;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--accent);color:white;letter-spacing:0.5px">v3</span>
-    </div>
-
-    <!-- Theme selector -->
-    <div style="margin-top:1rem;margin-bottom:1rem">
-      <label for="theme-selector" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);display:block;margin-bottom:6px">Theme</label>
-      <select id="theme-selector" onchange="window.handleThemeChange(this.value)" style="width:100%;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;cursor:pointer;font-family:inherit">
-        <option value="dark-plus">Dark+</option>
-        <option value="light-plus">Light+</option>
-        <option value="solarized-dark">Solarized Dark</option>
-        <option value="monokai">Monokai</option>
-        <option value="forest">Forest</option>
-        <option value="ocean">Ocean</option>
-        <option value="dark-pastel-forest">Dark Pastel Forest</option>
-      </select>
-    </div>
-
+  <nav class="sidebar" id="sidebar" aria-label="Course navigation">
     <div id="course-meta" style="display:none">
       <div class="progress-wrap">
         <div class="progress-label">
@@ -120,52 +148,65 @@
         <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
       </div>
 
-      <div class="nav-section">Navigate</div>
-      <button class="nav-item active" onclick="showView('plan')" id="nav-plan">
-        <span class="nav-dot done"></span> Learning plan
-      </button>
-      <button class="nav-item" onclick="showView('cards')" id="nav-cards">
-        <span class="nav-dot" id="dot-cards"></span> Flashcards
-      </button>
-      <button class="nav-item" onclick="showView('code')" id="nav-code" style="display:none">
-        <span class="nav-dot" id="dot-code"></span> Code challenges
-      </button>
-      <button class="nav-item" onclick="showView('applications')" id="nav-applications" style="display:none">
-        <span class="nav-dot" id="dot-applications"></span> Practical applications
-      </button>
-      <button class="nav-item" onclick="showView('notes')" id="nav-notes" style="display:none">
-        <span class="nav-dot" id="dot-notes"></span> My notes
-      </button>
-      <button class="nav-item" onclick="showView('mistakes')" id="nav-mistakes" style="display:none">
-        <span class="nav-dot" id="dot-mistakes"></span> Mistake journal
-      </button>
-      <button class="nav-item" onclick="showView('progress')" id="nav-progress" style="display:none">
-        <span class="nav-dot" id="dot-progress"></span> My progress
-      </button>
-      <button class="nav-item" onclick="showView('paths')" id="nav-paths" style="display:none">
-        <span class="nav-dot" id="dot-paths"></span> Learning paths
-      </button>
-      <button class="nav-item" onclick="showView('glossary')" id="nav-glossary" style="display:none">
-        <span class="nav-dot" id="dot-glossary"></span> Glossary
-      </button>
-      <button class="nav-item" onclick="showView('assessments')" id="nav-assessments" style="display:none">
-        <span class="nav-dot" id="dot-assessments"></span> Assessments
-      </button>
-      <button class="nav-item" onclick="showView('syllabus')" id="nav-syllabus" style="display:none">
-        <span class="nav-dot" id="dot-syllabus"></span> Syllabus
-      </button>
-      <button class="nav-item" onclick="showView('reflections')" id="nav-reflections" style="display:none">
-        <span class="nav-dot" id="dot-reflections"></span> Reflections &amp; essay
-      </button>
-      <button class="nav-item" onclick="showView('sandbox')" id="nav-sandbox">
-        <span class="nav-dot"></span> Practice Sandbox
-      </button>
-      <button class="nav-item" onclick="showView('projects')" id="nav-projects">
-        <span class="nav-dot"></span> Guided Projects
-      </button>
+      <div class="nav-group" data-nav-group="learn" role="group" aria-labelledby="ng-learn">
+        <p class="nav-section" id="ng-learn">Learn</p>
+        <button class="nav-item active" onclick="showView('plan')" id="nav-plan">
+          <span class="nav-dot"></span> Learning plan
+        </button>
+        <button class="nav-item" onclick="showView('paths')" id="nav-paths" style="display:none">
+          <span class="nav-dot" id="dot-paths"></span> Learning paths
+        </button>
+        <button class="nav-item" onclick="showView('glossary')" id="nav-glossary" style="display:none">
+          <span class="nav-dot" id="dot-glossary"></span> Glossary
+        </button>
+        <button class="nav-item" onclick="showView('syllabus')" id="nav-syllabus" style="display:none">
+          <span class="nav-dot" id="dot-syllabus"></span> Syllabus
+        </button>
+        <button class="nav-item" onclick="showView('reflections')" id="nav-reflections" style="display:none">
+          <span class="nav-dot" id="dot-reflections"></span> Reflections &amp; essay
+        </button>
+        <p class="nav-subsection" id="ng-lessons">Lessons by module</p>
+        <div id="module-nav" role="group" aria-labelledby="ng-lessons"></div>
+      </div>
 
-      <div class="nav-section">Modules</div>
-      <div id="module-nav"></div>
+      <div class="nav-group" data-nav-group="practice" role="group" aria-labelledby="ng-practice">
+        <p class="nav-section" id="ng-practice">Practice</p>
+        <button class="nav-item" onclick="showView('code')" id="nav-code" style="display:none">
+          <span class="nav-dot" id="dot-code"></span> Code challenges
+        </button>
+        <button class="nav-item" onclick="showView('sandbox')" id="nav-sandbox">
+          <span class="nav-dot"></span> Practice Sandbox
+        </button>
+        <button class="nav-item" onclick="showView('projects')" id="nav-projects">
+          <span class="nav-dot"></span> Guided Projects
+        </button>
+        <button class="nav-item" onclick="showView('applications')" id="nav-applications" style="display:none">
+          <span class="nav-dot" id="dot-applications"></span> Practical applications
+        </button>
+        <button class="nav-item" onclick="showView('assessments')" id="nav-assessments" style="display:none">
+          <span class="nav-dot" id="dot-assessments"></span> Assessments
+        </button>
+      </div>
+
+      <div class="nav-group" data-nav-group="review" role="group" aria-labelledby="ng-review">
+        <p class="nav-section" id="ng-review">Review</p>
+        <button class="nav-item" onclick="showView('cards')" id="nav-cards">
+          <span class="nav-dot" id="dot-cards"></span> Flashcards
+        </button>
+        <button class="nav-item" onclick="showView('mistakes')" id="nav-mistakes" style="display:none">
+          <span class="nav-dot" id="dot-mistakes"></span> Mistake journal
+        </button>
+      </div>
+
+      <div class="nav-group" data-nav-group="track" role="group" aria-labelledby="ng-track">
+        <p class="nav-section" id="ng-track">Track</p>
+        <button class="nav-item" onclick="showView('progress')" id="nav-progress" style="display:none">
+          <span class="nav-dot" id="dot-progress"></span> My progress
+        </button>
+        <button class="nav-item" onclick="showView('notes')" id="nav-notes" style="display:none">
+          <span class="nav-dot" id="dot-notes"></span> My notes
+        </button>
+      </div>
     </div>
 
     <div id="load-prompt" style="margin-top:1rem">
@@ -179,7 +220,7 @@
   </nav>
 
   <!-- MAIN -->
-  <main class="main" id="main">
+  <main class="main" id="main" tabindex="-1">
     <div class="card" style="text-align:center;padding:3rem">
       <h1 style="margin-bottom:0.5rem">Grove</h1>
       <p>Load a curriculum generated by the <strong>/grove</strong> skill to start learning.</p>
@@ -193,9 +234,6 @@
 </div>
 
 <script type="module" src="/app/app.js"></script>
-
-<!-- Pomodoro floating widget -->
-<div id="pomodoro-widget" class="pomo-widget"></div>
 
 <!-- Floating highlight toolbar (shown on text selection inside lesson body) -->
 <div id="hl-toolbar" role="toolbar" aria-label="Highlight selected text" onmousedown="event.preventDefault()">

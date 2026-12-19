@@ -1,0 +1,120 @@
+{
+  "id": "code-challenge-M01",
+  "type": "module",
+  "module": "M01",
+  "title": "Coding Challenge: The Red-Green-Refactor Loop",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Practice one red-green cycle per test-list item. Write `slugify(text)` that lowercases the text, replaces every run of characters other than a-z and 0-9 with a single hyphen, and removes leading and trailing hyphens.\n\nTest list to work through, one item at a time: a single word; two words; extra spaces; punctuation.\n\nExample: `slugify('Hello World')` → `hello-world`",
+      "starter_code": "import re\n\ndef slugify(text):\n    \"\"\"Return a URL slug for text.\n\n    Test list (take one item at a time):\n    - single word\n    - two words joined by a hyphen\n    - extra spaces collapse to one hyphen\n    - punctuation is dropped\n    \"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Two words",
+          "input": "'Hello World'",
+          "expected_output": "hello-world",
+          "visibility": "visible"
+        },
+        {
+          "name": "Extra spaces",
+          "input": "'  Trim   me  '",
+          "expected_output": "trim-me",
+          "visibility": "visible"
+        },
+        {
+          "name": "Punctuation",
+          "input": "'Python 3.12 Rocks!'",
+          "expected_output": "python-3-12-rocks",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Single word",
+          "input": "'Already'",
+          "expected_output": "already",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Existing hyphen",
+          "input": "'A -- B'",
+          "expected_output": "a-b",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "red-green-refactor",
+        "test-list"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 1,
+      "lesson_ref": "L01",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L01"
+      ],
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A006"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Implement `run_stack(ops)` for a stack, matching the test list from the lesson: push, pop, and pop on an empty stack. `ops` is a list of strings: `'push N'` pushes the integer N, and `'pop'` pops. Return the list of popped values in order; a pop on an empty stack contributes the string `'error'`.\n\nExample: `run_stack(['push 1', 'push 2', 'pop'])` → `[2]`",
+      "starter_code": "def run_stack(ops):\n    \"\"\"Run stack operations and return the popped values.\n\n    Test list: push then pop; pop returns last pushed; pop on empty -> 'error'.\n    \"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Push then pop",
+          "input": "['push 1', 'push 2', 'pop']",
+          "expected_output": "[2]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Pop on empty",
+          "input": "['pop']",
+          "expected_output": "['error']",
+          "visibility": "visible"
+        },
+        {
+          "name": "Pop past empty",
+          "input": "['push 5', 'pop', 'pop']",
+          "expected_output": "[5, 'error']",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Last in first out",
+          "input": "['push 1', 'push 2', 'push 3', 'pop', 'pop']",
+          "expected_output": "[3, 2]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Only pushes",
+          "input": "['push 1']",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "test-list",
+        "refactoring-discipline"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L02",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L01",
+        "L02"
+      ],
+      "outcome_ids": [
+        "O1",
+        "O2"
+      ],
+      "atom": "A009"
+    }
+  ]
+}

@@ -17,10 +17,11 @@ export function renderSandboxView() {
   return `
     <div class="sandbox-container">
       <div class="sandbox-header">
-        <h2>Practice Sandbox</h2>
+        <h1>Practice Sandbox</h1>
+        <p class="sandbox-lede">Write and test code freely. Your work is kept in this browser.</p>
         <div class="sandbox-controls">
           <label>
-            Language:
+            Language
             <select id="sandbox-language-selector" class="sandbox-language-selector">
               <option value="javascript">JavaScript</option>
               <option value="python">Python</option>
@@ -29,16 +30,18 @@ export function renderSandboxView() {
           </label>
           
           <label>
-            Version History:
+            Version history
             <select id="sandbox-version-history" class="sandbox-version-selector">
               <option value="">Current (unsaved)</option>
             </select>
           </label>
 
-          <button id="sandbox-export-btn" class="btn-secondary">Export</button>
-          <button id="sandbox-import-btn" class="btn-secondary">Import</button>
-          <button id="sandbox-prompt-builder-btn" class="btn-secondary">Prompt Builder</button>
-          <button id="sandbox-clear-btn" class="btn-danger">Clear All</button>
+          <div class="sandbox-actions">
+            <button id="sandbox-export-btn" class="btn btn-secondary">Export</button>
+            <button id="sandbox-import-btn" class="btn btn-secondary">Import</button>
+            <button id="sandbox-prompt-builder-btn" class="btn btn-secondary">Prompt Builder</button>
+            <button id="sandbox-clear-btn" class="btn btn-danger">Clear All</button>
+          </div>
           <input type="file" id="sandbox-import-input" style="display: none;" accept=".js,.py,.html,.txt">
         </div>
       </div>
@@ -67,7 +70,7 @@ export function renderSandboxView() {
       </div>
 
       <div class="sandbox-help">
-        <p><strong>Keyboard Shortcuts:</strong></p>
+        <p><strong>Keyboard shortcuts</strong></p>
         <ul>
           <li><kbd>Ctrl+S</kbd> / <kbd>Cmd+S</kbd>: Save current version</li>
           <li><kbd>Ctrl+Enter</kbd>: Run code (JavaScript/Python)</li>
@@ -91,11 +94,11 @@ export function saveVersion(code, language) {
   versions[versionId] = {
     code,
     language,
-    timestamp: parseInt(timestamp, 10)
+    timestamp: Number.parseInt(timestamp, 10)
   };
 
   // Keep only MAX_VERSIONS most recent
-  const sortedIds = Object.keys(versions).sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
+  const sortedIds = Object.keys(versions).sort((a, b) => Number.parseInt(b, 10) - Number.parseInt(a, 10));
   if (sortedIds.length > MAX_VERSIONS) {
     const toDelete = sortedIds.slice(MAX_VERSIONS);
     toDelete.forEach(id => delete versions[id]);

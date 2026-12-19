@@ -14,6 +14,49 @@
     "total_estimated_hours":   { "type": "number",  "minimum": 0 },
     "course_mode":             { "type": ["string", "null"], "enum": ["self-paced", "academic", null] },
     "course_level":            { "type": ["string", "null"] },
+    "schema_version":          { "type": "string", "description": "\"3.1\" enables the comprehensive-course checks in validate-curriculum.mjs" },
+    "generated":               { "type": "string" },
+    "strata_source":           { "type": "string" },
+    "learner":                 { "type": "object" },
+    "outcomes": {
+      "type": "array",
+      "description": "Course learning outcomes; each must map to >=1 module, lesson and assessment item",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "bloom", "modules"],
+        "properties": {
+          "id":      { "type": "string", "pattern": "^O\\d+$" },
+          "text":    { "type": "string", "minLength": 1 },
+          "bloom":   { "type": "string", "enum": ["remember","understand","apply","analyze","evaluate","create"] },
+          "modules": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^M\\d+$" } },
+          "lessons": { "type": "array", "items": { "type": "string" } },
+          "atoms":   { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "prerequisites_knowledge": { "type": "array", "items": { "type": "string" } },
+    "pretest":                 { "type": "string", "description": "Relative path, normally assessments/pretest.json" },
+    "capstone": {
+      "type": "object",
+      "required": ["title", "brief", "rubric", "deliverables"],
+      "properties": {
+        "title":        { "type": "string" },
+        "brief":        { "type": "string" },
+        "rubric":       { "type": "array", "items": { "type": ["string", "object"] } },
+        "deliverables": { "type": "array", "items": { "type": "string" } },
+        "outcome_ids":  { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "study_plan": {
+      "type": "object",
+      "properties": {
+        "weekly_hours": { "type": "number", "minimum": 0 },
+        "spacing":      { "type": "string", "pattern": "^\\d+(-\\d+)+$" },
+        "interleave":   { "type": "boolean" },
+        "pretest_first": { "type": "boolean" },
+        "weeks":        { "type": "array", "items": { "type": "object" } }
+      }
+    },
     "credit_hours":            { "type": ["number", "null"], "minimum": 1 },
     "term_weeks":              { "type": ["integer", "null"], "minimum": 1 },
     "learning_plan": {
@@ -39,7 +82,22 @@
           "week_start":   { "type": ["integer", "null"], "minimum": 1 },
           "week_end":     { "type": ["integer", "null"], "minimum": 1 },
           "objectives":   { "type": "array", "items": { "type": "string" } },
-          "has_assessment": { "type": "boolean" },
+          "overview": {
+            "type": "object",
+            "properties": {
+              "why_it_matters": { "type": "string" },
+              "by_the_end":     { "type": "array", "minItems": 3, "maxItems": 5, "items": { "type": "string" } }
+            }
+          },
+          "outcome_ids":  { "type": "array", "items": { "type": "string" } },
+          "entry_check":  {
+            "type": "array",
+            "description": "3 retrieval questions on prior-module content",
+            "items": { "type": "object", "required": ["q", "a"], "properties": { "q": { "type": "string" }, "a": { "type": "string" }, "atom": { "type": "string" }, "concept": { "type": "string" } } }
+          },
+          "module_project": { "type": "object", "properties": { "title": { "type": "string" }, "brief": { "type": "string" }, "deliverable": { "type": "string" }, "success_criteria": { "type": "array", "items": { "type": "string" } } } },
+          "retrospective_prompts": { "type": "array", "items": { "type": "string" } },
+          "assessment":   { "type": ["string", "object"] },          "has_assessment": { "type": "boolean" },
           "lessons": {
             "type": "array",
             "minItems": 1,
@@ -58,6 +116,8 @@
                 "estimated_minutes":   { "type": "integer", "minimum": 1 },
                 "description":         { "type": "string" },
                 "strata_claim":        { "type": "string" },
+                "atoms":               { "type": "array", "items": { "type": "string" }, "description": "Strata atom ids taught by this lesson" },
+                "outcome_ids":         { "type": "array", "items": { "type": "string" } },
                 "prerequisites":       { "type": "array", "items": { "type": "string" } },
                 "teaches_concepts":    { "type": "array", "items": { "type": "string" } },
                 "reinforces_concepts": { "type": "array", "items": { "type": "string" } },

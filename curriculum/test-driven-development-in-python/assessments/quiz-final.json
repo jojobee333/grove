@@ -1,394 +1,419 @@
 {
   "id": "quiz-final",
+  "module": "FINAL",
+  "title": "Final Assessment",
   "type": "final",
-  "module": "final",
-  "title": "Test-Driven Development in Python — Final Assessment",
-  "generated": "2026-06-18",
-  "passing_score": 75,
+  "covers": "M01 M02 M03 M04 M05 M06 M07",
+  "generated": "2026-12-19",
+  "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "FIN-Q1",
       "type": "mcq",
-      "difficulty": "recall",
+      "question": "Which is a correct way to start a TDD cycle for a slugify function?",
+      "options": {
+        "A": "Implement slugify fully, then write assertions",
+        "B": "Write one failing assertion for the next bit of functionality",
+        "C": "Write ten passing tests first",
+        "D": "Refactor an existing slugify without tests"
+      },
+      "correct": "B",
+      "explanation": "A TDD cycle starts by writing a test for the next bit of functionality you want to add, for example one failing assertion on slugify.",
       "lesson_ref": "L01",
       "claim_ref": "C1",
-      "question": "What are the three phases of the canonical TDD cycle?",
-      "options": {
-        "A": "Design, implement, test",
-        "B": "Red (write failing test), Green (minimum code to pass), Refactor (improve structure while keeping tests green)",
-        "C": "Plan, code, deploy",
-        "D": "Write, debug, fix"
+      "difficulty": "application",
+      "concepts": [
+        "red-green-refactor"
+      ],
+      "bloom": "apply",
+      "atom": "A006",
+      "distractor_rationales": {
+        "A": "That is test-after.",
+        "C": "Tests should start red.",
+        "D": "Refactoring needs tests."
       },
-      "correct": "B",
-      "explanation": "Red: write a failing test. Green: write minimum code to pass. Refactor: improve structure while keeping tests green. These are separate modes of work that should not be mixed. (Traced to C1 and L01)"
+      "outcome_ids": [
+        "O1"
+      ]
     },
     {
-      "id": "Q02",
+      "id": "FIN-Q2",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "What is the default pytest fixture scope?",
+      "question": "What can the monkeypatch fixture safely set or delete?",
       "options": {
-        "A": "session",
-        "B": "function — gives each test its own instance for isolation",
-        "C": "module",
-        "D": "class"
+        "A": "Only environment variables",
+        "B": "Only attributes of your own classes",
+        "C": "Attributes, dictionary items, environment variables, and sys.path modifications",
+        "D": "Files on disk"
       },
-      "correct": "B",
-      "explanation": "Function scope is the default. Each test gets its own instance of the fixture, preserving isolation. Other scopes (class, module, session) trade isolation for speed. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What is the pragmatic default testing framework for modern Python TDD?",
-      "options": {
-        "A": "unittest",
-        "B": "pytest — reduces friction most consistently",
-        "C": "doctest",
-        "D": "nose"
-      },
-      "correct": "B",
-      "explanation": "pytest is the pragmatic default: plain functions, fixture injection, parametrization, clear failure output. Reduces friction most consistently across the TDD workflow. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "What is an adapter in testing context?",
-      "options": {
-        "A": "A hardware component",
-        "B": "A translation layer that speaks both the external system's language and your application's language",
-        "C": "A test runner",
-        "D": "A database"
-      },
-      "correct": "B",
-      "explanation": "An adapter translates from the external system's shape into your application's shape. It speaks both languages so the rest of the app only needs to speak one. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L09",
-      "claim_ref": "C5",
-      "question": "What does create_autospec() do?",
-      "options": {
-        "A": "Creates faster mocks",
-        "B": "Locks the mock to the shape of the real object — raises TypeError on wrong signature",
-        "C": "Generates tests",
-        "D": "Optimizes code"
-      },
-      "correct": "B",
-      "explanation": "create_autospec() locks the mock to the real object's shape. Raises TypeError if test calls method with wrong signature. Prevents false confidence from unconstrained mocks. (Traced to C5 and L09)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "What are the two tools for broadening specification beyond single examples?",
-      "options": {
-        "A": "Mocking and stubbing",
-        "B": "Parametrization (express case families) and Hypothesis (generate inputs, find counterexamples)",
-        "C": "unittest and pytest",
-        "D": "Coverage and profiling"
-      },
-      "correct": "B",
-      "explanation": "Parametrization expresses known case families with one test design. Hypothesis defines invariants and generates inputs to find counterexamples. Both extend example-driven TDD. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "question": "Why does writing the test first improve interface design?",
-      "options": {
-        "A": "Makes code faster",
-        "B": "Forces thinking from caller's perspective (interface) before implementer's perspective — interface decisions before implementation decisions",
-        "C": "Reduces test count",
-        "D": "Eliminates bugs"
-      },
-      "correct": "B",
-      "explanation": "Writing the test first forces thinking from the caller's perspective before the implementer's. You decide function name, argument type, and return value before knowing how it works internally. Keeps interface clarity upfront. (Traced to C1 and L01)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L02",
-      "claim_ref": "C1",
-      "question": "What are the three checks after every green step?",
-      "options": {
-        "A": "Speed, memory, security",
-        "B": "Readability, duplication/awkwardness, pressure from next likely behavior",
-        "C": "Coverage, complexity, coupling",
-        "D": "Syntax, semantics, style"
-      },
-      "correct": "B",
-      "explanation": "After green: (1) Readability — can you explain without accidental details? (2) Duplication/awkwardness — repeated logic? (3) Pressure from next behavior — will next test be painful? Only do cleanup that protects the next change. (Traced to C1 and L02)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "Why does test isolation matter for TDD?",
-      "options": {
-        "A": "Makes tests faster",
-        "B": "TDD depends on believable feedback cycles; shared state makes the signal noisy — failures might come from previous tests' state",
-        "C": "Reduces code size",
-        "D": "Optional hygiene"
-      },
-      "correct": "B",
-      "explanation": "TDD depends on short, believable feedback cycles. Shared state leaks make the red-green signal noisy. Failing tests might fail because previous tests left unexpected state. Developers stop trusting the suite. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q10",
-      "type": "mcq",
-      "difficulty": "comprehension",
+      "correct": "C",
+      "explanation": "The monkeypatch fixture safely sets or deletes attributes, dictionary items and environment variables, or modifies sys.path.",
       "lesson_ref": "L04",
-      "claim_ref": "C2",
-      "question": "What does join_transaction_mode='create_savepoint' do?",
-      "options": {
-        "A": "Disables commits",
-        "B": "Makes session.commit() issue a SAVEPOINT instead of real commit, allowing outer transaction rollback to undo all test changes",
-        "C": "Speeds up queries",
-        "D": "Enables caching"
+      "claim_ref": "C4",
+      "difficulty": "recall",
+      "concepts": [
+        "test-isolation-tools"
+      ],
+      "bloom": "remember",
+      "atom": "A015",
+      "distractor_rationales": {
+        "A": "Its scope is wider.",
+        "B": "Any attribute may be patched.",
+        "D": "Files are the job of tmp_path."
       },
-      "correct": "B",
-      "explanation": "join_transaction_mode='create_savepoint' makes session.commit() issue a SAVEPOINT instead of real commit. Outer transaction remains open. At teardown, rollback reverts everything. Real SQL runs, nothing persists. (Traced to C2 and L04)"
+      "outcome_ids": [
+        "O3"
+      ]
     },
     {
-      "id": "Q11",
+      "id": "FIN-Q3",
       "type": "mcq",
-      "difficulty": "comprehension",
+      "question": "A team uses a mock for every object with interesting behaviour. Which school is it following?",
+      "options": {
+        "A": "The classical school",
+        "B": "Neither; this is property-based testing",
+        "C": "The characterization school",
+        "D": "The mockist school"
+      },
+      "correct": "D",
+      "explanation": "A mockist TDDer will always use a mock for any object with interesting behaviour.",
       "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "Why does test framework ergonomics matter for TDD?",
-      "options": {
-        "A": "It doesn't",
-        "B": "TDD lives or dies when a developer decides whether to write the next test; expensive decisions → skipped tests → worse design",
-        "C": "Only for beginners",
-        "D": "Only for speed"
-      },
-      "correct": "B",
-      "explanation": "TDD lives or dies at the moment when a developer decides whether to write the next test. The more expensive that decision (syntactically, structurally, cognitively), the more often tests get skipped that would have driven better design. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "Why do tests become brittle without owned seams?",
-      "options": {
-        "A": "They run slower",
-        "B": "Vendor SDK changes (response structure, import path, args) break tests even though domain behavior hasn't changed",
-        "C": "They use more memory",
-        "D": "They are harder to read"
-      },
-      "correct": "B",
-      "explanation": "Without owned seams, vendor SDK changes (response structure, import path, argument shape) break tests even though domain behavior hasn't changed. Teams patch mock setup and ship fixes without improving real behavior. (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q13",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L09",
-      "claim_ref": "C5",
-      "question": "What is the danger of plain MagicMock()?",
-      "options": {
-        "A": "Too slow",
-        "B": "Accepts any attribute/call — test stays green after real interface changes; false confidence",
-        "C": "Uses too much memory",
-        "D": "Deprecated"
-      },
-      "correct": "B",
-      "explanation": "Plain MagicMock() accepts any attribute access and call. If you rename a method on the real class, mock invents a new attribute. Test passes, real behavior is broken. False confidence. (Traced to C5 and L09)"
-    },
-    {
-      "id": "Q14",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L11",
       "claim_ref": "C7",
-      "question": "What is the ceiling of single-example tests?",
-      "options": {
-        "A": "They are too slow",
-        "B": "Once a behavior has >2-3 input families, writing one example at a time stops being efficient; large spaces leave regions unexplored",
-        "C": "Too much memory",
-        "D": "Hard to read"
+      "difficulty": "analysis",
+      "concepts": [
+        "classical-vs-mockist"
+      ],
+      "bloom": "analyze",
+      "atom": "A028",
+      "distractor_rationales": {
+        "A": "Classical uses real objects where possible.",
+        "B": "Property-based testing is unrelated.",
+        "C": "Characterization is a legacy technique."
       },
-      "correct": "B",
-      "explanation": "Single examples have a ceiling. Once a behavior has more than 2-3 interesting input families, writing one example at a time stops being efficient. Large input spaces may leave whole regions unexplored. (Traced to C7 and L11)"
+      "outcome_ids": [
+        "O4"
+      ]
     },
     {
-      "id": "Q15",
+      "id": "FIN-Q4",
       "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "What does empirical evidence on TDD outcomes show?",
+      "question": "What is the ceiling of a strict mock-based test?",
       "options": {
-        "A": "TDD always wins",
-        "B": "Evidence is mixed and context-sensitive — effects depend on task, team skill, practice quality",
-        "C": "TDD has no value",
-        "D": "Evidence is conclusive"
+        "A": "It checks at best that the call matches the function signature, not that the real behaviour is right",
+        "B": "It proves the real service behaves correctly",
+        "C": "It checks database state",
+        "D": "It measures coverage"
       },
-      "correct": "B",
-      "explanation": "Empirical evidence is mixed and context-sensitive. Effects are highly sensitive to context, team skill, task complexity, and what outcome is measured. This is a precise conclusion, not a weak one. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q16",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "According to Fowler, what is TDD's clearest value?",
-      "options": {
-        "A": "Speed",
-        "B": "Design and feedback — forcing earlier thinking about interfaces, raising cost of bad coupling, keeping code change-ready",
-        "C": "Documentation",
-        "D": "Coverage"
-      },
-      "correct": "B",
-      "explanation": "Fowler: TDD's clearest benefits are at design and feedback level. Forces earlier thinking about interfaces, raises cost of bad coupling, keeps code change-ready. Real but hard to capture in short controlled experiments. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q17",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L01",
-      "claim_ref": "C1",
-      "question": "You write a test for a non-existent function. NameError. What TDD phase?",
-      "options": {
-        "A": "Green",
-        "B": "Red — test is failing for the right reason",
-        "C": "Refactor",
-        "D": "Bug fixing"
-      },
-      "correct": "B",
-      "explanation": "NameError means the function doesn't exist — test is failing for the right reason. This is Red phase. Now write minimum code to pass (Green), then improve structure (Refactor). (Traced to C1 and L01)"
-    },
-    {
-      "id": "Q18",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L03",
-      "claim_ref": "C2",
-      "question": "Module-level shared TaskRepository. Third test passes only if second ran first. Problem?",
-      "options": {
-        "A": "No problem",
-        "B": "Hidden dependency from shared mutable state; use function-scoped fixture so each test gets fresh repository",
-        "C": "Need better names",
-        "D": "More assertions"
-      },
-      "correct": "B",
-      "explanation": "Shared mutable state creates hidden dependencies. Tests pass/fail based on run order. Solution: function-scoped fixture gives each test its own fresh repository. Tests can run in any order. (Traced to C2 and L03)"
-    },
-    {
-      "id": "Q19",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L07",
-      "claim_ref": "C4",
-      "question": "Code directly imports ThirdPartyMailer. Tests must patch exact call shapes. Problem?",
-      "options": {
-        "A": "No problem",
-        "B": "Tight coupling — tests inherit vendor API surface; vendor changes break tests even when domain behavior unchanged",
-        "C": "Too fast",
-        "D": "Not enough docs"
-      },
-      "correct": "B",
-      "explanation": "Direct vendor imports create tight coupling. Tests inherit vendor API surface, patch location complexity. Each vendor change breaks tests even though domain behavior hasn't changed. Solution: owned seam (adapter + DI). (Traced to C4 and L07)"
-    },
-    {
-      "id": "Q20",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L09",
+      "correct": "A",
+      "explanation": "Mock libraries at best make sure you are matching the function signature.",
+      "lesson_ref": "L06",
       "claim_ref": "C5",
-      "question": "Test uses ledger = MagicMock() and calls ledger.record(invoice='INV-1'). Real signature: record(invoice_id: str). What happens?",
-      "options": {
-        "A": "Test fails",
-        "B": "Test passes even though arg names wrong — false confidence; real call would fail",
-        "C": "SyntaxError",
-        "D": "Auto-corrects"
+      "difficulty": "analysis",
+      "concepts": [
+        "mock-strictness"
+      ],
+      "bloom": "evaluate",
+      "atom": "A039",
+      "distractor_rationales": {
+        "B": "It does not prove real behaviour.",
+        "C": "State is not checked.",
+        "D": "Coverage is separate."
       },
-      "correct": "B",
-      "explanation": "Plain MagicMock accepts any call. Test passes even though argument names are wrong (invoice vs invoice_id). False confidence. With create_autospec(Ledger), wrong call raises TypeError. (Traced to C5 and L09)"
+      "outcome_ids": [
+        "O5"
+      ]
     },
     {
-      "id": "Q21",
+      "id": "FIN-Q5",
       "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L11",
-      "claim_ref": "C7",
-      "question": "Function should be idempotent. How to test this property?",
+      "question": "According to Percival, when is mocking a third-party API manageable?",
       "options": {
-        "A": "3 examples",
-        "B": "Use @given(st.text()) with Hypothesis: assert normalize_tag(normalize_tag(x)) == normalize_tag(x) for generated inputs",
-        "C": "Skip",
-        "D": "Manual only"
+        "A": "Never; it always fails",
+        "B": "As long as things stay simple",
+        "C": "Only with real network access",
+        "D": "Only inside CI"
       },
       "correct": "B",
-      "explanation": "Idempotency is a property for any input. Use @given(st.text()) with Hypothesis to generate hundreds of inputs and assert normalize_tag(normalize_tag(x)) == normalize_tag(x). Hypothesis finds any breaking input. (Traced to C7 and L11)"
-    },
-    {
-      "id": "Q22",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L13",
+      "explanation": "When you test code that calls a third-party API, the typical reaction is to reach for mocks, and as long as things stay simple it is pretty manageable.",
+      "lesson_ref": "L07",
       "claim_ref": "C8",
-      "question": "Manager asks you to cite studies showing '50% fewer defects' to justify TDD. Response?",
-      "options": {
-        "A": "Cite studies",
-        "B": "Evidence is mixed and context-sensitive; propose local evaluation with real metrics instead of blanket statistics",
-        "C": "Lie",
-        "D": "Refuse TDD"
+      "difficulty": "comprehension",
+      "concepts": [
+        "own-the-boundary"
+      ],
+      "bloom": "understand",
+      "atom": "A040",
+      "distractor_rationales": {
+        "A": "It can be manageable.",
+        "C": "Mocks avoid the network.",
+        "D": "CI is not required."
       },
-      "correct": "B",
-      "explanation": "Stop quoting blanket statistics — evidence doesn't support that confidence. Instead: 'Evidence is mixed and context-dependent. Propose local evaluation: track defect rates, change failure frequency, test maintenance cost over time, then decide based on our own data.' (Traced to C8 and L13)"
+      "outcome_ids": [
+        "O5"
+      ]
     },
     {
-      "id": "Q23",
+      "id": "FIN-Q6",
       "type": "mcq",
-      "difficulty": "analysis",
-      "lesson_ref": "L02",
-      "claim_ref": "C1",
-      "question": "Team practices TDD but accumulates brittle tests. Reviews show they skip refactor after green. Root cause and consequence?",
+      "question": "What does a SQLAlchemy session context block do at its end?",
       "options": {
-        "A": "Too many tests",
-        "B": "Neglecting refactoring accumulates friction; suite becomes harder to extend, tests become brittle",
-        "C": "Wrong framework",
-        "D": "TDD doesn't work"
+        "A": "Always rolls back",
+        "B": "Always leaves the transaction open",
+        "C": "Commits at the end, or rolls back if an exception is raised",
+        "D": "Drops the connection pool"
       },
-      "correct": "B",
-      "explanation": "Neglecting refactoring after green accumulates friction that compounds in future cycles. Suite slowly becomes harder to extend and tests become brittle. Refactoring is essential to TDD's value over time. (Traced to C1 and L02)"
+      "correct": "C",
+      "explanation": "A session context block commits at the end or rolls back if an exception is raised.",
+      "lesson_ref": "L08",
+      "claim_ref": "C9",
+      "difficulty": "comprehension",
+      "concepts": [
+        "time-and-state-isolation"
+      ],
+      "bloom": "understand",
+      "atom": "A045",
+      "distractor_rationales": {
+        "A": "That is only the exception path.",
+        "B": "It does not leave things open.",
+        "D": "The pool is unaffected."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
     },
     {
-      "id": "Q24",
+      "id": "FIN-Q7",
       "type": "mcq",
-      "difficulty": "analysis",
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
-      "question": "Database-backed TDD suite calls session.commit(). Tests truncate tables between tests. Suite takes 5 minutes. Problem and solution?",
+      "question": "How does the research literature describe the link between coverage and test quality?",
       "options": {
-        "A": "Hardware too slow",
-        "B": "Truncating is slow (many deletes); use external transaction rollback so commit() creates savepoints, rollback reverts all in one operation",
-        "C": "Database broken",
-        "D": "TDD not suitable"
+        "A": "Settled: high coverage proves quality",
+        "B": "Settled: coverage is unrelated to quality",
+        "C": "Not studied",
+        "D": "It is still a matter of ongoing debate"
+      },
+      "correct": "D",
+      "explanation": "How coverage relates to test quality is still a matter of ongoing debate.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "comprehension",
+      "concepts": [
+        "coverage-limits"
+      ],
+      "bloom": "understand",
+      "atom": "A061",
+      "distractor_rationales": {
+        "A": "The debate is ongoing.",
+        "B": "It is not settled either way.",
+        "C": "It has been studied."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "FIN-Q8",
+      "type": "mcq",
+      "question": "About how many mutants did the large study analyse?",
+      "options": {
+        "A": "Almost 15 million",
+        "B": "About 15 thousand",
+        "C": "About 150",
+        "D": "About 1.5 billion"
+      },
+      "correct": "A",
+      "explanation": "One study analysed almost 15 million mutants to see how they influenced developers.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "recall",
+      "concepts": [
+        "mutation-testing"
+      ],
+      "bloom": "remember",
+      "atom": "A063",
+      "distractor_rationales": {
+        "B": "Too small.",
+        "C": "Too small.",
+        "D": "Too large."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "FIN-Q9",
+      "type": "mcq",
+      "question": "What is the misconception about the test pyramid's layer names?",
+      "options": {
+        "A": "That the pyramid has more than three layers",
+        "B": "Treating them as precise categories, since the names of the layers can be misleading",
+        "C": "That unit tests are slow",
+        "D": "That end-to-end tests are free"
       },
       "correct": "B",
-      "explanation": "Truncating tables is slow (many delete operations). External transaction rollback: bind session to connection inside outer transaction, join_transaction_mode='create_savepoint' makes commit() create savepoints, rollback reverts all in one fast operation. (Traced to C2 and L04)"
+      "explanation": "Treating the pyramid's layer names as precise categories is a misconception.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "analysis",
+      "concepts": [
+        "test-pyramid"
+      ],
+      "bloom": "analyze",
+      "atom": "A071",
+      "distractor_rationales": {
+        "A": "The pyramid has three layers.",
+        "C": "Unit tests are fast.",
+        "D": "Cost is not the point."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "FIN-Q10",
+      "type": "mcq",
+      "question": "According to the family-of-experiments authors, what does the improvement from TDD depend on?",
+      "options": {
+        "A": "Only on programmer age",
+        "B": "Only on the programming language",
+        "C": "Largely on the characteristics of the study, such as method, participants and environment",
+        "D": "Nothing; it is constant"
+      },
+      "correct": "C",
+      "explanation": "How far TDD improves quality depends largely on the characteristics of the study.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "comprehension",
+      "concepts": [
+        "tdd-evidence"
+      ],
+      "bloom": "understand",
+      "atom": "A085",
+      "distractor_rationales": {
+        "A": "Not the stated factor.",
+        "B": "Not the stated factor.",
+        "D": "It varies."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "FIN-S1",
+      "type": "short_answer",
+      "question": "Your service calls a payment API. Describe how an adapter, a fake and contract tests work together.",
+      "lesson_ref": "L07",
+      "claim_ref": "C8",
+      "difficulty": "application",
+      "concepts": [
+        "own-the-boundary",
+        "verified-fakes"
+      ],
+      "bloom": "apply",
+      "atom": "A038",
+      "outcome_ids": [
+        "O5"
+      ],
+      "answer_key": {
+        "required_points": [
+          "The adapter is an API you own",
+          "The fake lets unit tests run quickly",
+          "Contract tests run against both the fake and the real client"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "FIN-S2",
+      "type": "short_answer",
+      "question": "A suite has 95% coverage yet bugs get through. Which techniques would you add and why?",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "analysis",
+      "concepts": [
+        "coverage-limits",
+        "mutation-testing"
+      ],
+      "bloom": "evaluate",
+      "atom": "A064",
+      "outcome_ids": [
+        "O7"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Coverage does not grade test quality",
+          "Mutation testing shows weak tests via live mutants",
+          "Property-based tests explore beyond chosen examples"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "FIN-S3",
+      "type": "short_answer",
+      "question": "Design a test suite shape and CI trigger plan for a small Python service.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "application",
+      "concepts": [
+        "test-pyramid",
+        "ci-integration"
+      ],
+      "bloom": "create",
+      "atom": "A072",
+      "outcome_ids": [
+        "O8"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Many fast unit tests and few end-to-end tests",
+          "Markers separate slow tests locally",
+          "CI runs on push and pull request"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "FIN-E1",
+      "type": "essay",
+      "question": "Write a recommendation for a team of ten Python developers deciding whether and how to adopt TDD. Name the practices and pytest tools you would adopt, how you would keep the suite healthy, and what the design critique and the empirical studies do and do not support.",
+      "prompt": "Write a recommendation for a team of ten Python developers deciding whether and how to adopt TDD. Name the practices and pytest tools you would adopt, how you would keep the suite healthy, and what the design critique and the empirical studies do and do not support.",
+      "guidance": "Aim for 300 to 500 words. Name sources (Hansson, the dissection study, the family of experiments) and mark what the evidence cannot show.",
+      "rubric": [
+        "Chooses practices from the course with reasons (L01, L03, L06, L07)",
+        "Describes suite shape and CI (L12)",
+        "States the design critique accurately (L13)",
+        "Uses the empirical evidence with its limits (L14)",
+        "Reaches a reasoned recommendation without a universal claim"
+      ],
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "analysis",
+      "concepts": [
+        "tdd-design-debate",
+        "tdd-evidence",
+        "test-pyramid"
+      ],
+      "bloom": "create",
+      "atom": "A083",
+      "outcome_ids": [
+        "O8",
+        "O9"
+      ]
     }
   ]
 }

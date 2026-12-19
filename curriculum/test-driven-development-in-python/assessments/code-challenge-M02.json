@@ -1,0 +1,116 @@
+{
+  "id": "code-challenge-M02",
+  "type": "module",
+  "module": "M02",
+  "title": "Coding Challenge: The pytest Toolkit",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "pytest.mark.parametrize turns a table into separate test runs. Write `expand_params(spec)` that models the expansion: `spec` is a dict with `argnames` (a comma-separated string, spaces allowed) and `rows` (a list of tuples). Return a list with one dict per row mapping each argument name to the row's value.\n\nExample: `expand_params({'argnames': 'a,b', 'rows': [(1, 2)]})` → `[{'a': 1, 'b': 2}]`",
+      "starter_code": "def expand_params(spec):\n    \"\"\"Return one {argname: value} dict per row of the table.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Two arguments",
+          "input": "{'argnames': 'a,b', 'rows': [(1, 2), (3, 4)]}",
+          "expected_output": "[{'a': 1, 'b': 2}, {'a': 3, 'b': 4}]",
+          "visibility": "visible"
+        },
+        {
+          "name": "One argument",
+          "input": "{'argnames': 'n', 'rows': [(2,), (3,)]}",
+          "expected_output": "[{'n': 2}, {'n': 3}]",
+          "visibility": "visible"
+        },
+        {
+          "name": "Spaces in names",
+          "input": "{'argnames': 'x, y', 'rows': [(5, 6)]}",
+          "expected_output": "[{'x': 5, 'y': 6}]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Empty table",
+          "input": "{'argnames': 'a', 'rows': []}",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Mixed types",
+          "input": "{'argnames': 'text,expected', 'rows': [('A b', 'a-b'), ('C', 'c')]}",
+          "expected_output": "[{'text': 'A b', 'expected': 'a-b'}, {'text': 'C', 'expected': 'c'}]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "parametrization"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L03",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L03"
+      ],
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A014"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "pytest matches a test's parameter names to fixture names. Write `match_fixtures(spec)` where `spec` has `params` (a list of parameter names) and `fixtures` (a dict of fixture name to value). Return a dict of each parameter name to its fixture value. If a parameter has no fixture, return the string `\"error: fixture 'NAME' not found\"` for the first missing name.\n\nExample: `match_fixtures({'params': ['db'], 'fixtures': {'db': 'D'}})` → `{'db': 'D'}`",
+      "starter_code": "def match_fixtures(spec):\n    \"\"\"Resolve each parameter name to a fixture value.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Two fixtures",
+          "input": "{'params': ['db', 'user'], 'fixtures': {'db': 'D', 'user': 'U', 'x': 'X'}}",
+          "expected_output": "{'db': 'D', 'user': 'U'}",
+          "visibility": "visible"
+        },
+        {
+          "name": "Missing fixture",
+          "input": "{'params': ['z'], 'fixtures': {'db': 'D'}}",
+          "expected_output": "error: fixture 'z' not found",
+          "visibility": "visible"
+        },
+        {
+          "name": "No parameters",
+          "input": "{'params': [], 'fixtures': {'db': 'D'}}",
+          "expected_output": "{}",
+          "visibility": "hidden"
+        },
+        {
+          "name": "First missing reported",
+          "input": "{'params': ['db', 'a', 'b'], 'fixtures': {'db': 1}}",
+          "expected_output": "error: fixture 'a' not found",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Order follows params",
+          "input": "{'params': ['b', 'a'], 'fixtures': {'a': 1, 'b': 2}}",
+          "expected_output": "{'b': 2, 'a': 1}",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "pytest-fixtures"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L03",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L03"
+      ],
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A010"
+    }
+  ]
+}

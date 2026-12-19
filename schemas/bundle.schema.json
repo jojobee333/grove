@@ -30,6 +30,15 @@
           "lesson":          { "type": "string" },
           "type":            { "type": "string" },
           "source_ref":      { "type": "string" },
+          "guid":            { "type": "string", "minLength": 10 },
+          "atom":            { "type": "string" },
+          "concept":         { "type": "string" },
+          "cloze":           { "type": "string" },
+          "extra":           { "type": "string" },
+          "example":         { "type": "string" },
+          "hint":            { "type": "string" },
+          "mnemonic":        { "type": "string" },
+          "bloom":           { "type": "string", "enum": ["remember","understand","apply","analyze","evaluate","create"] },
           "concepts":        { "type": "array", "items": { "type": "string" } },
           "cognitive_level": { "type": "string", "enum": ["recall","comprehension","application"] },
           "weight":          { "type": "number", "minimum": 0, "maximum": 1 },
@@ -65,6 +74,16 @@
             }
           }
         }
+      }
+    },
+    "pretest": {
+      "type": "object",
+      "description": "Optional diagnostic (kind: pretest). Same item format as quizzes; every item carries concepts[] so the app can suggest skip/review per concept.",
+      "required": ["kind", "questions"],
+      "properties": {
+        "kind":      { "type": "string", "const": "pretest" },
+        "title":     { "type": "string" },
+        "questions": { "type": "array", "items": { "type": "object", "required": ["id", "type", "question", "concepts"], "properties": { "concepts": { "type": "array", "minItems": 1, "items": { "type": "string" } } } } }
       }
     },
     "modchecks": {

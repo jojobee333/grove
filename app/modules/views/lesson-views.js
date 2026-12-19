@@ -22,7 +22,7 @@ export function renderModuleCardHTML(module, progress, bundle, utils) {
       ? `<span title="Complete prerequisites first" style="margin-left:auto;font-size:13px;opacity:0.5">🔒</span>`
       : `<span class="text-muted" style="margin-left:auto">${l.estimated_minutes}m</span>`;
     return `
-    <li class="lesson-item${locked ? ' locked' : ''}" ${handler} style="${locked ? 'opacity:0.45;cursor:default;' : ''}">
+    <li class="lesson-item${locked ? ' locked' : ''}" ${handler} style="${locked ? 'opacity:0.75;cursor:default;' : ''}">
       <div class="lesson-check ${done ? 'done' : ''}">
         ${done ? '✓' : ''}
       </div>
@@ -76,8 +76,7 @@ export function renderModuleHTML(module, progress, bundle, cardSummary, moduleAp
   const mcDone = !!progress.modchecks?.[module.id]?.done;
 
   const flashcardSection = cardSummary ? `
-    <div class="card card-sm flex justify-between items-center" style="margin-top:8px;${cardSummary.isReached ? '' : 'opacity:0.55;'}">
-      <div>
+    <div class="card card-sm flex justify-between items-center" style="margin-top:8px;${cardSummary.isReached ?     '' : 'opacity:0.75;'}">      <div>
         <div style="font-size:14px;font-weight:500">Module flashcards${cardSummary.isReached ? '' : ' 🔒'}</div>
         <div class="text-muted">${cardSummary.isReached
           ? `${cardSummary.dueCount} due now · ${cardSummary.totalCount} total · ${cardSummary.reviewedCount} reviewed`
@@ -101,7 +100,7 @@ export function renderModuleHTML(module, progress, bundle, cardSummary, moduleAp
     </div>` : '';
 
   const modcheckSection = mc ? `
-    <div class="card card-sm flex justify-between items-center" style="${mcUnlocked ? 'cursor:pointer;' : 'opacity:0.45;'}" ${mcUnlocked ? `onclick="showModcheck('${module.id}')"` : ''}>
+    <div class="card card-sm flex justify-between items-center" style="${mcUnlocked ? 'cursor:pointer;' : 'opacity:0.75;'}" ${mcUnlocked ? `onclick="showModcheck('${module.id}')"` : ''}>
       <div>
         <div style="font-size:14px;font-weight:500">Module Check ${mcUnlocked ? '' : '🔒'}</div>
         <div class="text-muted">${mcUnlocked
@@ -129,7 +128,7 @@ export function renderModuleHTML(module, progress, bundle, cardSummary, moduleAp
         const locked = utils.isLessonLocked(l);
         const done   = !!progress.lessons[l.id];
         return `
-        <div class="card card-sm flex justify-between items-center" style="${locked ? 'opacity:0.45;cursor:default;' : 'cursor:pointer;'}" ${locked ? '' : `onclick="showLesson('${l.id}','${module.id}')"`}>
+        <div class="card card-sm flex justify-between items-center" style="${locked ? 'opacity:0.75;cursor:default;' : 'cursor:pointer;'}" ${locked ? '' : `onclick="showLesson('${l.id}','${module.id}')"`}>
           <div class="flex items-center gap-8">
             <div class="lesson-check ${done?'done':''}">${done?'✓':''}</div>
             <div>

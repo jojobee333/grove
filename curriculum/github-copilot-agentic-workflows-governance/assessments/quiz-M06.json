@@ -1,117 +1,265 @@
 {
   "id": "quiz-M06",
-  "type": "module",
-  "module": "M06",
-  "title": "Assessment: Shared Names, Different Meanings",
-  "generated": "2026-04-15",
+  "generated": "2026-12-19",
   "passing_score": 70,
+  "module": "M06",
+  "title": "Operating Agents Over Time Quiz",
+  "type": "module",
   "questions": [
     {
-      "id": "Q01",
+      "id": "M06-Q1",
       "type": "mcq",
-      "question": "What is the main lesson of the `AGENTS.md` contradiction?",
+      "question": "What is the estimated average cost of one Max-effort Copilot code review?",
       "options": {
-        "A": "The filename is invalid and should never be used",
-        "B": "A shared filename does not guarantee one cross-tool semantic contract",
-        "C": "GitHub and VS Code document exactly the same meaning",
-        "D": "Claude loads `AGENTS.md` natively in the same way everywhere"
-      },
-      "correct": "B",
-      "explanation": "The contradiction shows that a common filename can still have different precedence, loading, or semantic behavior across hosts. Shared naming is not proof of identical meaning.",
-      "lesson_ref": "L11",
-      "claim_ref": "C6",
-      "difficulty": "recall",
-      "concepts": [
-        "agents-md-semantics",
-        "behavioral-portability"
-      ]
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "question": "Why can convention drift be dangerous even when an artifact still loads successfully?",
-      "options": {
-        "A": "Because the artifact becomes unreadable to humans",
-        "B": "Because quiet semantic drift can change governance or context behavior without obvious failure",
-        "C": "Because file size always increases",
-        "D": "Because portability forces the tool offline"
-      },
-      "correct": "B",
-      "explanation": "The risky case is often silent drift: the artifact still appears to work, but precedence, scope, or role behavior changes in ways the team did not intend.",
-      "lesson_ref": "L12",
-      "claim_ref": "C7",
-      "difficulty": "comprehension",
-      "concepts": [
-        "convention-audit",
-        "artifact-portability",
-        "governance-layering",
-        "agents-md-semantics"
-      ]
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "question": "What should a compatibility note include for a shared artifact?",
-      "options": {
-        "A": "Only the artifact's filename",
-        "B": "Only a list of authors",
-        "C": "Its intended responsibility, host loading behavior, scope or precedence, and any ignored semantics",
-        "D": "A full copy of all source documents"
+        "A": "About $0.25",
+        "B": "About $1.50",
+        "C": "About $10",
+        "D": "About $100"
       },
       "correct": "C",
-      "explanation": "A good compatibility note records what the artifact controls and how each host interprets it, including any missing or ignored behavior.",
+      "explanation": "Estimates are $0.25 for Lite, $1.50 for Balanced and $10 for Max.",
       "lesson_ref": "L12",
-      "claim_ref": "C6",
-      "difficulty": "application",
+      "claim_ref": "C10",
+      "difficulty": "recall",
       "concepts": [
-        "convention-audit",
-        "artifact-portability",
-        "governance-layering",
-        "agents-md-semantics"
+        "c-review-cost"
+      ],
+      "bloom": "remember",
+      "atom": "A087",
+      "distractor_rationales": {
+        "A": "That is Lite.",
+        "B": "That is Balanced.",
+        "D": "That overstates Max."
+      },
+      "outcome_ids": [
+        "O6"
       ]
     },
     {
-      "id": "Q04",
-      "type": "short_answer",
-      "question": "List the first three steps of the course's repair checklist for cross-tool convention drift.",
-      "answer_key": {
-        "required_points": [
-          "Identify the artifact's intended responsibility",
-          "Record which host loads it natively versus partially",
-          "Record precedence and scope rules for each host"
-        ],
-        "full_credit": "Lists the first three steps accurately and in a way that shows why they matter",
-        "partial_credit": "Lists only one or two steps or gives them in overly vague terms"
+      "id": "M06-Q2",
+      "type": "mcq",
+      "question": "Why does code review cost scale with pushes rather than pull requests?",
+      "options": {
+        "A": "Pushes are billed as seats",
+        "B": "Only the first review is billed",
+        "C": "Reviews are free after the first",
+        "D": "Each additional review, including automatic reviews of new pushes, uses credits again"
       },
+      "correct": "D",
+      "explanation": "Repeated reviews consume credits again.",
       "lesson_ref": "L12",
-      "claim_ref": "C6/C7",
-      "difficulty": "application",
+      "claim_ref": "C10",
+      "difficulty": "comprehension",
       "concepts": [
-        "convention-audit",
-        "artifact-portability",
-        "governance-layering",
-        "agents-md-semantics"
+        "c-review-cost"
+      ],
+      "bloom": "understand",
+      "atom": "A090",
+      "distractor_rationales": {
+        "A": "Seats are separate.",
+        "B": "Every review uses credits.",
+        "C": "Later reviews are not free."
+      },
+      "outcome_ids": [
+        "O6"
       ]
     },
     {
-      "id": "Q05",
-      "type": "essay",
-      "prompt": "Your team wants to standardize one shared instruction-artifact convention across GitHub, VS Code, and Claude. Explain how you would do that without pretending the platforms interpret the same filename identically.",
-      "guidance": "Strong answers use host-specific compatibility notes, validation steps, and explicit documentation of load order or precedence rather than assuming the filename is enough.",
-      "rubric": {
-        "A": "Provides a realistic standardization process that acknowledges semantic drift and includes validation per host",
-        "B": "Advocates standardization but leaves host-specific checks incomplete",
-        "C": "Assumes one filename is sufficient proof of compatibility"
+      "id": "M06-Q3",
+      "type": "mcq",
+      "question": "You set a maximum review effort of Balanced. What does Adaptive do?",
+      "options": {
+        "A": "It never selects a level above Balanced",
+        "B": "It escalates to Max when needed",
+        "C": "It ignores the maximum",
+        "D": "It switches to Lite permanently"
       },
-      "lesson_ref": "L11-L12",
-      "claim_ref": "C6/C7",
+      "correct": "A",
+      "explanation": "Adaptive never exceeds the configured maximum.",
+      "lesson_ref": "L12",
+      "claim_ref": "C10",
+      "difficulty": "application",
+      "concepts": [
+        "c-review-cost"
+      ],
+      "bloom": "apply",
+      "atom": "A088",
+      "distractor_rationales": {
+        "B": "The maximum prevents Max.",
+        "C": "It respects the maximum.",
+        "D": "It may choose lower levels as needed, not only Lite."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M06-Q4",
+      "type": "mcq",
+      "question": "Who is billed for a shared Copilot automation compared with a personal one?",
+      "options": {
+        "A": "The creator for both",
+        "B": "The organization for shared; the creator for personal",
+        "C": "The organization for both",
+        "D": "GitHub for both"
+      },
+      "correct": "B",
+      "explanation": "Personal uses the creator's billing; shared uses Copilot identity and organization billing.",
+      "lesson_ref": "L12",
+      "claim_ref": "C10",
       "difficulty": "analysis",
       "concepts": [
-        "agents-md-semantics",
-        "behavioral-portability",
-        "convention-audit",
-        "artifact-portability",
-        "governance-layering"
+        "c-review-cost"
+      ],
+      "bloom": "analyze",
+      "atom": "A094",
+      "distractor_rationales": {
+        "A": "Shared is billed to the organization.",
+        "C": "Personal is billed to the creator.",
+        "D": "GitHub does not absorb the cost."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M06-Q5",
+      "type": "mcq",
+      "question": "A team uses Visual Studio and the cloud agent. Where should critical rules be duplicated?",
+      "options": {
+        "A": "In AGENTS.md only",
+        "B": "In a prompt file",
+        "C": "In the repo-wide .github/copilot-instructions.md",
+        "D": "In .github-private"
+      },
+      "correct": "C",
+      "explanation": "Visual Studio ignores AGENTS.md, so the repo-wide file is the shared denominator.",
+      "lesson_ref": "L13",
+      "claim_ref": "C11",
+      "difficulty": "application",
+      "concepts": [
+        "c-portability-change"
+      ],
+      "bloom": "apply",
+      "atom": "A100",
+      "distractor_rationales": {
+        "A": "Visual Studio would not read it.",
+        "B": "Prompt files are manual task entry points.",
+        "D": "That repository holds organization agents."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M06-Q6",
+      "type": "mcq",
+      "question": "Policies and billing changed several times in two months. What does this imply for governance documents?",
+      "options": {
+        "A": "Write them once and file them",
+        "B": "Avoid documenting policy",
+        "C": "Rely on blog posts alone",
+        "D": "Date every claim and re-verify on a schedule"
+      },
+      "correct": "D",
+      "explanation": "The documentation is not stable for a year.",
+      "lesson_ref": "L13",
+      "claim_ref": "C12",
+      "difficulty": "comprehension",
+      "concepts": [
+        "c-portability-change"
+      ],
+      "bloom": "understand",
+      "atom": "A103",
+      "distractor_rationales": {
+        "A": "A static document goes stale.",
+        "B": "Undocumented policy cannot be audited.",
+        "C": "Changelog and docs are both needed."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "M06-S1",
+      "type": "short_answer",
+      "question": "Estimate monthly code review cost for 400 pull requests at Balanced with 2 reviewed pushes each, and name one cap you would set.",
+      "lesson_ref": "L12",
+      "claim_ref": "C10",
+      "difficulty": "application",
+      "concepts": [
+        "c-review-cost"
+      ],
+      "bloom": "apply",
+      "atom": "A095",
+      "outcome_ids": [
+        "O6"
+      ],
+      "answer_key": {
+        "required_points": [
+          "800 reviews x $1.50 = $1,200",
+          "Cost scales with pushes",
+          "Sets a maximum review effort or automation credit limit"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Calculation and cap.",
+        "partial_credit": "Calculation only."
+      }
+    },
+    {
+      "id": "M06-S2",
+      "type": "short_answer",
+      "question": "Explain why AGENTS.md support listings do not guarantee identical behaviour and what you would test.",
+      "lesson_ref": "L13",
+      "claim_ref": "C11",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-portability-change"
+      ],
+      "bloom": "evaluate",
+      "atom": "A097",
+      "outcome_ids": [
+        "O6"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Format compatibility is not behavioural compatibility",
+          "Test per surface such as Visual Studio and VS Code",
+          "Duplicate critical rules and enforce them"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Explains the gap and a test plan.",
+        "partial_credit": "Explains the gap only."
+      }
+    },
+    {
+      "id": "M06-E1",
+      "type": "essay",
+      "question": "Evaluate whether the default Adaptive review effort is acceptable for your organization from January 14, 2027, and explain what settings you would change.",
+      "prompt": "Evaluate whether the default Adaptive review effort is acceptable for your organization from January 14, 2027, and explain what settings you would change.",
+      "guidance": "Use the per-review cost estimates and the push-based cost multiplier.",
+      "rubric": [
+        "Cites Lite, Balanced and Max estimates",
+        "Explains push-based scaling",
+        "Recommends a maximum effort or automation credit limit",
+        "Notes the date of change"
+      ],
+      "lesson_ref": "L12",
+      "claim_ref": "C10",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-review-cost"
+      ],
+      "bloom": "evaluate",
+      "atom": "A095",
+      "outcome_ids": [
+        "O6"
       ]
     }
   ]

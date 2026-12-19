@@ -51,12 +51,18 @@ function getConceptStruggleCounts(mistakeJournal, confidenceLog, recentSessionCo
  * @param {{ mistakeJournal?: object, confidenceLog?: object, recentSessionCount?: number }} opts
  * @returns {number}
  */
-export function scoreLesson(lesson, { mistakeJournal, confidenceLog, recentSessionCount = DEFAULT_RECENT_SESSION_COUNT } = {}) {
+export function scoreLesson(lesson, { mistakeJournal, confidenceLog, recentSessionCount = DEFAULT_RECENT_SESSION_COUNT, pretest = null } = {}) {
   const struggles = getConceptStruggleCounts(mistakeJournal, confidenceLog, recentSessionCount);
+  const gaps = new Set(pretest?.gaps ?? []);
+  const known = new Set(pretest?.known ?? []);
+  const concepts = lesson.teaches_concepts ?? [];
   let score = 0;
-  for (const conceptId of lesson.teaches_concepts ?? []) {
+  for (const conceptId of concepts) {
     score += struggles.get(conceptId) ?? 0;
+    if (gaps.has(conceptId)) score += 0.5;
   }
+  // Fully known (per diagnostic pretest) lessons sink to the end: lighter review
+  if (concepts.length && concepts.every(c => known.has(c))) score -= 1;
   return score;
 }
 
@@ -68,12 +74,12 @@ export function scoreLesson(lesson, { mistakeJournal, confidenceLog, recentSessi
  * @param {{ mistakeJournal?: object, confidenceLog?: object, recentSessionCount?: number }} opts
  * @returns {Array<object>} New sorted array (input not mutated)
  */
-export function reorderByStruggle(nextLessons, { mistakeJournal, confidenceLog, recentSessionCount = DEFAULT_RECENT_SESSION_COUNT } = {}) {
+export function reorderByStruggle(nextLessons, { mistakeJournal, confidenceLog, recentSessionCount = DEFAULT_RECENT_SESSION_COUNT, pretest = null } = {}) {
   if (!Array.isArray(nextLessons) || nextLessons.length <= 1) return nextLessons ?? [];
 
   // Stable sort: attach original index for tiebreaking
   return [...nextLessons]
-    .map((lesson, idx) => ({ lesson, idx, score: scoreLesson(lesson, { mistakeJournal, confidenceLog, recentSessionCount }) }))
+    .map((lesson, idx) => ({ lesson, idx, score: scoreLesson(lesson, { mistakeJournal, confidenceLog, recentSessionCount, pretest }) }))
     .sort((a, b) => b.score - a.score || a.idx - b.idx)
     .map(item => item.lesson);
 }

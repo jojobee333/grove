@@ -1,0 +1,119 @@
+{
+  "id": "code-challenge-M06",
+  "type": "module",
+  "module": "M06",
+  "title": "Coding Challenge: Beyond Examples: Mutation, Properties and the Suite",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "A live mutant that survives the test run points at a gap in the tests. Write `mutation_score(results)` where `results` is a list of the strings `'killed'` and `'survived'`. Return the percentage killed, rounded to one decimal place as a float. Return `0.0` for an empty list.\n\nExample: `mutation_score(['killed', 'killed', 'survived', 'killed'])` → `75.0`",
+      "starter_code": "def mutation_score(results):\n    \"\"\"Percentage of mutants killed, rounded to one decimal.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Three of four",
+          "input": "['killed', 'killed', 'survived', 'killed']",
+          "expected_output": "75.0",
+          "visibility": "visible"
+        },
+        {
+          "name": "All survive",
+          "input": "['survived', 'survived']",
+          "expected_output": "0.0",
+          "visibility": "visible"
+        },
+        {
+          "name": "Empty",
+          "input": "[]",
+          "expected_output": "0.0",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Rounding",
+          "input": "['killed', 'survived', 'survived']",
+          "expected_output": "33.3",
+          "visibility": "hidden"
+        },
+        {
+          "name": "All killed",
+          "input": "['killed'] * 3",
+          "expected_output": "100.0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "mutation-testing"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L11",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L10",
+        "L11"
+      ],
+      "outcome_ids": [
+        "O7"
+      ],
+      "atom": "A064"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "pytest's -m option selects tests by marker. Write `select_by_marker(spec)` where `spec` has `tests` (a dict of test name to list of markers) and `expr`, either a marker name such as `'slow'` or `'not NAME'`. Return the sorted list of test names that match.\n\nExample: tests `{'a': ['slow'], 'b': []}` with expr `'not slow'` → `['b']`",
+      "starter_code": "def select_by_marker(spec):\n    \"\"\"Return the sorted names of tests selected by spec['expr'].\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "Exclude slow",
+          "input": "{'tests': {'test_a': ['slow'], 'test_b': [], 'test_c': ['slow', 'db']}, 'expr': 'not slow'}",
+          "expected_output": "['test_b']",
+          "visibility": "visible"
+        },
+        {
+          "name": "Select db",
+          "input": "{'tests': {'test_a': ['slow'], 'test_b': [], 'test_c': ['slow', 'db']}, 'expr': 'db'}",
+          "expected_output": "['test_c']",
+          "visibility": "visible"
+        },
+        {
+          "name": "Select slow",
+          "input": "{'tests': {'test_c': ['slow', 'db'], 'test_a': ['slow']}, 'expr': 'slow'}",
+          "expected_output": "['test_a', 'test_c']",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Exclude db",
+          "input": "{'tests': {'test_a': ['slow'], 'test_b': [], 'test_c': ['db']}, 'expr': 'not db'}",
+          "expected_output": "['test_a', 'test_b']",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Nothing matches",
+          "input": "{'tests': {'t': []}, 'expr': 'slow'}",
+          "expected_output": "[]",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "markers",
+        "test-pyramid"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L12",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L04",
+        "L12"
+      ],
+      "outcome_ids": [
+        "O8"
+      ],
+      "atom": "A069"
+    }
+  ]
+}

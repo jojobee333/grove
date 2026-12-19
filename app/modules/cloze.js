@@ -23,9 +23,32 @@ export function parseClozeText(text) {
   let match;
   const re = new RegExp(BLANK_PATTERN.source, 'g');
   while ((match = re.exec(text)) !== null) {
-    blanks.push(match[1]);
+    blanks.push(parseBlank(match[1]).answer);
   }
   return blanks;
+}
+
+const ANKI_BLANK = /^c\d+::([\s\S]*?)(?:::([\s\S]*))?$/;
+
+/**
+ * Split raw blank content into answer/hint. Handles Anki-style `c1::answer::hint`
+ * and legacy plain `answer` blanks.
+ * @param {string} raw
+ * @returns {{ answer: string, hint: string, anki: boolean }}
+ */
+export function parseBlank(raw) {
+  const m = ANKI_BLANK.exec(raw);
+  if (!m) return { answer: raw, hint: '', anki: false };
+  return { answer: m[1], hint: m[2] ?? '', anki: true };
+}
+
+/**
+ * True when the text uses Anki-style {{cN::...}} deletions.
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function isAnkiCloze(text) {
+  return /\{\{c\d+::/.test(text ?? '');
 }
 
 /**
@@ -34,7 +57,11 @@ export function parseClozeText(text) {
  * @returns {string}
  */
 export function renderClozeQuestion(text) {
-  return text.replace(new RegExp(BLANK_PATTERN.source, 'g'), '_____');
+  return text.replace(new RegExp(BLANK_PATTERN.source, 'g'), (_, raw) => {
+    const b = parseBlank(raw);
+    if (!b.anki) return '_____';
+    return b.hint ? `[${b.hint}]` : '[...]';
+  });
 }
 
 /**
@@ -43,7 +70,7 @@ export function renderClozeQuestion(text) {
  * @returns {string}
  */
 export function renderClozeAnswer(text) {
-  return text.replace(new RegExp(BLANK_PATTERN.source, 'g'), (_, blank) => `[[${blank}]]`);
+  return text.replace(new RegExp(BLANK_PATTERN.source, 'g'), (_, raw) => `[[${parseBlank(raw).answer}]]`);
 }
 
 /**

@@ -1,0 +1,272 @@
+{
+  "id": "quiz-CUM2",
+  "module": "CUM2",
+  "title": "Cumulative Quiz: Modules 1 to 6",
+  "type": "cumulative",
+  "covers": "M01 M02 M03 M04 M05 M06",
+  "generated": "2026-12-19",
+  "passing_score": 70,
+  "questions": [
+    {
+      "id": "CUM2-Q1",
+      "type": "mcq",
+      "question": "During the green step you notice an elegant redesign. When should it happen?",
+      "options": {
+        "A": "In the refactor step, once all tests are green",
+        "B": "During the green step, together with the new behaviour",
+        "C": "Before writing the next failing test, without running tests",
+        "D": "Never; green code must stay unchanged"
+      },
+      "correct": "A",
+      "explanation": "The green step changes the code only until tests pass; improving the design is the refactor step.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "application",
+      "concepts": [
+        "red-green-refactor"
+      ],
+      "bloom": "apply",
+      "atom": "A004",
+      "distractor_rationales": {
+        "B": "Mixing steps breaks the loop.",
+        "C": "Refactoring needs the safety of tests.",
+        "D": "Refactoring is part of the loop."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "CUM2-Q2",
+      "type": "mcq",
+      "question": "After a test that used monkeypatch.setenv finishes, what is the state of the environment variable?",
+      "options": {
+        "A": "It stays set for the rest of the session",
+        "B": "It is restored automatically after the test function or fixture finishes",
+        "C": "It is deleted from the operating system permanently",
+        "D": "It is restored only if the test passed"
+      },
+      "correct": "B",
+      "explanation": "Every monkeypatch change is undone after the requesting test function or fixture finishes.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "comprehension",
+      "concepts": [
+        "test-isolation-tools"
+      ],
+      "bloom": "understand",
+      "atom": "A016",
+      "distractor_rationales": {
+        "A": "That would leak state.",
+        "C": "Changes are scoped to the test.",
+        "D": "Undo does not depend on the result."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "CUM2-Q3",
+      "type": "mcq",
+      "question": "With patch(..., autospec=True), what happens when your code calls the mock with arguments the real function would reject?",
+      "options": {
+        "A": "The call succeeds because mocks accept anything",
+        "B": "The call is ignored silently",
+        "C": "The mock rejects the call because it enforces the real signature",
+        "D": "The real function runs instead"
+      },
+      "correct": "C",
+      "explanation": "autospec=True makes the mock strict, so it matches the real function signature.",
+      "lesson_ref": "L06",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "mock-strictness"
+      ],
+      "bloom": "apply",
+      "atom": "A034",
+      "distractor_rationales": {
+        "A": "That is plain Mock behaviour.",
+        "B": "It is not ignored.",
+        "D": "Calling through is a different feature."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "CUM2-Q4",
+      "type": "mcq",
+      "question": "In Schlawack's Python practice, what do simple stubs and complex scenarios use?",
+      "options": {
+        "A": "Real databases for stubs and mocks for complex scenarios",
+        "B": "Only mock.patch in both cases",
+        "C": "Only integration tests in both cases",
+        "D": "The pretend library for simple stubs and verified fakes for more complex scenarios"
+      },
+      "correct": "D",
+      "explanation": "Use pretend for simple stubs and verified fakes for more complex scenarios.",
+      "lesson_ref": "L07",
+      "claim_ref": "C8",
+      "difficulty": "comprehension",
+      "concepts": [
+        "verified-fakes"
+      ],
+      "bloom": "understand",
+      "atom": "A041",
+      "distractor_rationales": {
+        "A": "That reverses the practice.",
+        "B": "Patching alone is not the practice.",
+        "C": "Integration tests are not the practice."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "CUM2-Q5",
+      "type": "mcq",
+      "question": "By default, which event loop does each pytest-asyncio test run in?",
+      "options": {
+        "A": "The loop of the function collector, the narrowest scope, giving the highest isolation",
+        "B": "One loop shared by the entire session",
+        "C": "A new process per test",
+        "D": "The loop of the module collector"
+      },
+      "correct": "A",
+      "explanation": "By default each test runs in the event loop provided by the function collector, giving the highest isolation.",
+      "lesson_ref": "L08",
+      "claim_ref": "C9",
+      "difficulty": "comprehension",
+      "concepts": [
+        "async-testing"
+      ],
+      "bloom": "understand",
+      "atom": "A048",
+      "distractor_rationales": {
+        "B": "A session loop would share state.",
+        "C": "Processes are not created.",
+        "D": "Module scope is wider than function scope."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "CUM2-Q6",
+      "type": "mcq",
+      "question": "Why does Feathers name his first characterization test x?",
+      "options": {
+        "A": "x is the required name in pytest",
+        "B": "He does not yet know what the formatText function will do",
+        "C": "It tests the variable x in the function",
+        "D": "It marks the test as expected to fail"
+      },
+      "correct": "B",
+      "explanation": "Feathers names the first test x because he does not yet know what the formatText function will do.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
+      "difficulty": "comprehension",
+      "concepts": [
+        "characterization-tests"
+      ],
+      "bloom": "understand",
+      "atom": "A053",
+      "distractor_rationales": {
+        "A": "pytest has no such rule.",
+        "C": "It is just a placeholder name.",
+        "D": "It is not an xfail marker."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "CUM2-Q7",
+      "type": "mcq",
+      "question": "How does coverage.py find missing branches?",
+      "options": {
+        "A": "It counts the number of if keywords",
+        "B": "It asks the tests to list their branches",
+        "C": "It compares measured transitions with the possible transitions found by static analysis",
+        "D": "It runs every function with random input"
+      },
+      "correct": "C",
+      "explanation": "coverage.py finds missing branches by comparing measured transitions with the possible transitions found by static analysis.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "comprehension",
+      "concepts": [
+        "branch-coverage"
+      ],
+      "bloom": "understand",
+      "atom": "A058",
+      "distractor_rationales": {
+        "A": "Counting keywords does not show what ran.",
+        "B": "Tests do not declare branches.",
+        "D": "Random input is Hypothesis."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "CUM2-Q8",
+      "type": "mcq",
+      "question": "How do you run a Hypothesis test?",
+      "options": {
+        "A": "With a separate hypothesis runner only",
+        "B": "By compiling it to a Hypothesis binary",
+        "C": "Only inside a CI environment",
+        "D": "Run it like any test; it is a regular Python function that pytest or unittest can run"
+      },
+      "correct": "D",
+      "explanation": "A Hypothesis test is a regular Python function, so pytest or unittest runs it in all the normal ways.",
+      "lesson_ref": "L11",
+      "claim_ref": "C13",
+      "difficulty": "comprehension",
+      "concepts": [
+        "property-based-testing"
+      ],
+      "bloom": "understand",
+      "atom": "A067",
+      "distractor_rationales": {
+        "A": "No special runner is needed.",
+        "B": "Nothing is compiled.",
+        "C": "It runs locally too."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "CUM2-Q9",
+      "type": "mcq",
+      "question": "In a detected CI environment, what does pytest change about its short test summary?",
+      "options": {
+        "A": "It no longer truncates the summary to the terminal size, so entire failure messages are shown",
+        "B": "It hides passing tests",
+        "C": "It truncates messages to 80 characters",
+        "D": "It stops reporting failures"
+      },
+      "correct": "A",
+      "explanation": "In a detected CI environment pytest no longer truncates the short test summary to the terminal size.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "comprehension",
+      "concepts": [
+        "ci-integration"
+      ],
+      "bloom": "understand",
+      "atom": "A074",
+      "distractor_rationales": {
+        "B": "Passing tests are not hidden.",
+        "C": "Truncation is removed.",
+        "D": "Failures are still reported."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    }
+  ]
+}

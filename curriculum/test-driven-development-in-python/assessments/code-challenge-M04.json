@@ -1,0 +1,106 @@
+{
+  "id": "code-challenge-M04",
+  "type": "module",
+  "module": "M04",
+  "title": "Coding Challenge: Boundaries and Shared State",
+  "challenges": [
+    {
+      "id": "CC01",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Business logic should depend on an adapter you own, so tests can use a fake. `RateSource` and `FakeRateSource` are provided. Write `convert(spec)` where `spec` has `amount`, `base`, `target` and `rates` (a dict keyed by `(base, target)`). Build a `FakeRateSource` from `rates`, ask it for the rate, and return `round(amount * rate, 2)`.\n\nExample: `convert({'amount': 100, 'base': 'EUR', 'target': 'USD', 'rates': {('EUR', 'USD'): 1.25}})` → `125.0`",
+      "starter_code": "class RateSource:\n    def rate(self, base, target):\n        raise NotImplementedError\n\nclass FakeRateSource(RateSource):\n    def __init__(self, rates):\n        self._rates = rates\n    def rate(self, base, target):\n        return self._rates[(base, target)]\n\ndef convert(spec):\n    \"\"\"Convert spec['amount'] using a FakeRateSource built from spec['rates'].\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "EUR to USD",
+          "input": "{'amount': 100, 'base': 'EUR', 'target': 'USD', 'rates': {('EUR', 'USD'): 1.25}}",
+          "expected_output": "125.0",
+          "visibility": "visible"
+        },
+        {
+          "name": "Discount rate",
+          "input": "{'amount': 40, 'base': 'USD', 'target': 'GBP', 'rates': {('USD', 'GBP'): 0.8}}",
+          "expected_output": "32.0",
+          "visibility": "visible"
+        },
+        {
+          "name": "Rounding",
+          "input": "{'amount': 10, 'base': 'A', 'target': 'B', 'rates': {('A', 'B'): 0.3333}}",
+          "expected_output": "3.33",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Several rates",
+          "input": "{'amount': 7.5, 'base': 'A', 'target': 'C', 'rates': {('A', 'B'): 2, ('A', 'C'): 1.2}}",
+          "expected_output": "9.0",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "own-the-boundary",
+        "verified-fakes"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 3,
+      "lesson_ref": "L07",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L06",
+        "L07"
+      ],
+      "outcome_ids": [
+        "O5"
+      ],
+      "atom": "A038"
+    },
+    {
+      "id": "CC02",
+      "type": "code-challenge",
+      "language": "python",
+      "prompt": "Injecting the clock avoids patching time. Write `is_expired(spec)` where `spec` has `issued` and `now` (tuples `(year, month, day, hour, minute)`) and `ttl_minutes`. Return `True` only when more than `ttl_minutes` have passed between `issued` and `now`.\n\nExample: issued 12:00, now 12:45, ttl 30 → `True`",
+      "starter_code": "from datetime import datetime, timedelta\n\ndef is_expired(spec):\n    \"\"\"True when now is more than ttl_minutes after issued.\"\"\"\n    pass\n",
+      "test_cases": [
+        {
+          "name": "After ttl",
+          "input": "{'issued': (2026, 1, 1, 12, 0), 'now': (2026, 1, 1, 12, 45), 'ttl_minutes': 30}",
+          "expected_output": "True",
+          "visibility": "visible"
+        },
+        {
+          "name": "Before ttl",
+          "input": "{'issued': (2026, 1, 1, 12, 0), 'now': (2026, 1, 1, 12, 29), 'ttl_minutes': 30}",
+          "expected_output": "False",
+          "visibility": "visible"
+        },
+        {
+          "name": "Exactly ttl",
+          "input": "{'issued': (2026, 1, 1, 12, 0), 'now': (2026, 1, 1, 12, 30), 'ttl_minutes': 30}",
+          "expected_output": "False",
+          "visibility": "hidden"
+        },
+        {
+          "name": "Across midnight",
+          "input": "{'issued': (2026, 1, 1, 23, 50), 'now': (2026, 1, 2, 0, 40), 'ttl_minutes': 30}",
+          "expected_output": "True",
+          "visibility": "hidden"
+        }
+      ],
+      "concepts": [
+        "time-and-state-isolation"
+      ],
+      "cognitive_level": "application",
+      "weight": 1,
+      "difficulty": 2,
+      "lesson_ref": "L08",
+      "pass_criteria": 0.75,
+      "remediation_lesson_ids": [
+        "L08"
+      ],
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A042"
+    }
+  ]
+}

@@ -201,3 +201,38 @@ for (const slug of SLUGS) {
     assert.ok(typeof entry.total_questions === 'number');
   });
 }
+
+// ── v3.1 / card v2 pass-through (runs the real bundler against a generated fixture) ──
+
+import { spawnSync } from 'node:child_process';
+import { rmSync } from 'node:fs';
+import { makeCourse, SLUG as V31 } from './fixtures/make-v31-course.mjs';
+
+test('bundler passes through v2 card fields, v3.1 course fields and the pretest', () => {
+  const root = resolve('tests/fixtures/.gen-bundle');
+  try {
+    makeCourse(root);
+    const r = spawnSync(process.execPath, [resolve('build-bundle.mjs'), V31], { cwd: root, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const bundle = JSON.parse(readFileSync(resolve(root, 'curriculum', V31, 'bundle.json'), 'utf8'));
+    assert.equal(bundle.version, '3.0');
+    assert.equal(bundle.pretest.kind, 'pretest');
+    assert.ok(!('pretest' in bundle.quizzes), 'pretest must not be bundled as a module quiz');
+    assert.ok(bundle.pretest.questions.every(q => Array.isArray(q.concepts) && q.concepts.length));
+    assert.equal(bundle.course.outcomes[0].id, 'O1');
+    assert.equal(bundle.course.study_plan.spacing, '1-3-7-14-30');
+    assert.ok(bundle.course.capstone.brief);
+    assert.equal(bundle.course.modules[1].entry_check.length, 3);
+    assert.ok(bundle.course.modules[0].overview.by_the_end.length >= 3);
+    const [cloze, app] = bundle.cards;
+    for (const k of ['guid', 'cloze', 'extra', 'atom', 'concept']) assert.ok(cloze[k], `cloze card lost ${k}`);
+    assert.deepEqual(cloze.concepts, ['ownership']);
+    assert.equal(cloze.cognitive_level, 'recall');
+    assert.equal(app.cognitive_level, 'application');
+    assert.equal(app.weight, 1.0);
+    const idx = JSON.parse(readFileSync(resolve(root, 'curriculum/index.json'), 'utf8'));
+    assert.equal(idx.courses[0].has_pretest, true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

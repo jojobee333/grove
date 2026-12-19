@@ -10,8 +10,13 @@
 
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join, resolve } from 'path';
+import { homedir } from 'os';
 
-const slug = process.argv[2];
+const args = process.argv.slice(2);
+const flagArgs = args.filter(a => a.startsWith('--'));
+const slug = args.find(a => !a.startsWith('--'));
+const atomsFlag = flagArgs.find(a => a.startsWith('--atoms='))?.slice('--atoms='.length);
+const noAtoms = flagArgs.includes('--no-atoms');
 if (!slug) {
   console.error('Usage: node scripts/validate-curriculum.mjs <course-slug>');
   process.exit(1);
@@ -27,6 +32,7 @@ console.log(`\nValidating curriculum: ${slug}`);
 console.log('─'.repeat(50));
 
 function readJSON(path) {
+  if (!existsSync(path)) return null;
   try { return JSON.parse(readFileSync(path, 'utf8')); }
   catch (e) {
     console.error(`  ✗ Failed to parse ${path.replace(base, slug)}: ${e.message}`);
@@ -278,6 +284,197 @@ if (!adaptiveRules) {
   if (maxReviews !== undefined && (typeof maxReviews !== 'number' || maxReviews < 1))
     err('review_policy.max_daily_reviews must be a positive integer');
   ok('adaptive-rules.json checked');
+}
+
+// ── v3.1 comprehensive-course checks ────────────────────────────────────────
+// New-format courses (schema_version 3.x with outcomes) get errors; legacy courses get warnings.
+const strict = /^3\.[1-9]/.test(String(course.schema_version ?? '')) || (course.outcomes?.length ?? 0) > 0;
+const finding = (msg) => (strict ? err(msg) : warn(msg));
+console.log(`\nv3.1 checks (${strict ? 'strict: new-format course' : 'legacy course: findings are warnings'})`);
+
+const BLOOM = ['remember', 'understand', 'apply', 'analyze', 'evaluate', 'create'];
+const modules = course.modules ?? [];
+const moduleIds = new Set(modules.map(m => m.id));
+const assessmentFiles = {};
+if (existsSync(assessmentsDir)) {
+  for (const file of readdirSync(assessmentsDir).filter(f => f.endsWith('.json'))) {
+    const data = readJSON(join(assessmentsDir, file));
+    if (data) assessmentFiles[file] = data;
+  }
+}
+const pretestData = assessmentFiles['pretest.json'] ?? null;
+const assessmentItems = Object.entries(assessmentFiles)
+  .flatMap(([f, d]) => (/code-challenge-/i.test(f) ? (d.challenges ?? []) : (d.questions ?? [])).map(q => ({ file: f, q })));
+
+function findCycle(nodes, edgesOf) {
+  const state = new Map();
+  const stack = [];
+  const visit = (n) => {
+    state.set(n, 1); stack.push(n);
+    for (const d of edgesOf(n)) {
+      if (!nodes.has(d)) continue;
+      if (state.get(d) === 1) return [...stack.slice(stack.indexOf(d)), d];
+      if (!state.has(d)) { const c = visit(d); if (c) return c; }
+    }
+    state.set(n, 2); stack.pop();
+    return null;
+  };
+  for (const n of nodes) if (!state.has(n)) { const c = visit(n); if (c) return c; }
+  return null;
+}
+
+// Prerequisite DAGs: lessons, concepts
+{
+  const lc = findCycle(new Set(Object.keys(allLessons)), id => allLessons[id].prerequisites ?? []);
+  if (lc) finding(`lesson prerequisite cycle: ${lc.join(' → ')}`);
+  const cc = findCycle(allConceptIds, id => (conceptsData?.concepts ?? []).find(c => c.id === id)?.depends_on ?? []);
+  if (cc) finding(`concept depends_on cycle: ${cc.join(' → ')}`);
+  if (!lc && !cc) ok('prerequisite graphs are acyclic');
+}
+
+// Outcomes → modules → lessons → assessment items
+const outcomes = course.outcomes ?? [];
+if (outcomes.length === 0) {
+  finding('no course outcomes defined (add outcomes[] with Bloom levels)');
+} else {
+  const outcomeIds = new Set();
+  const lessonsByOutcome = {};
+  for (const l of Object.values(allLessons)) for (const o of l.outcome_ids ?? []) (lessonsByOutcome[o] ??= new Set()).add(l.id);
+  for (const o of outcomes) {
+    if (!o.id || !o.text) { finding('outcome missing id or text'); continue; }
+    if (outcomeIds.has(o.id)) finding(`outcome ${o.id}: duplicate id`);
+    outcomeIds.add(o.id);
+    if (!BLOOM.includes(o.bloom)) finding(`outcome ${o.id}: bloom must be one of ${BLOOM.join('|')}`);
+    const mods = (o.modules ?? []).filter(m => moduleIds.has(m));
+    if (!mods.length) finding(`outcome ${o.id}: maps to no existing module`);
+    for (const m of o.modules ?? []) if (!moduleIds.has(m)) finding(`outcome ${o.id}: module "${m}" does not exist`);
+    const lessons = new Set([...(o.lessons ?? []), ...(lessonsByOutcome[o.id] ?? [])]);
+    for (const lid of lessons) if (!allLessons[lid]) finding(`outcome ${o.id}: lesson "${lid}" does not exist`);
+    if (![...lessons].some(l => allLessons[l])) finding(`outcome ${o.id}: maps to no lesson (set outcome.lessons or lesson.outcome_ids)`);
+    const covered = assessmentItems.some(({ q }) => (q.outcome_ids ?? []).includes(o.id) || lessons.has(q.lesson_ref));
+    if (!covered) finding(`outcome ${o.id}: no assessment item covers it (quiz/pretest item with outcome_ids or lesson_ref in its lessons)`);
+  }
+  for (const m of modules) {
+    for (const oid of m.outcome_ids ?? []) if (!outcomeIds.has(oid)) finding(`${m.id}: outcome_id "${oid}" does not exist`);
+  }
+  ok(`${outcomes.length} outcomes checked`);
+}
+
+// Module structure: overview, entry checks, projects
+if (strict) {
+  modules.forEach((m, i) => {
+    const by = m.overview?.by_the_end;
+    if (!Array.isArray(by) || by.length < 3 || by.length > 5) err(`${m.id}: overview.by_the_end must list 3-5 items`);
+    if (!m.overview?.why_it_matters) err(`${m.id}: overview.why_it_matters missing`);
+    if (i > 0 && (m.entry_check?.length ?? 0) !== 3) err(`${m.id}: entry_check must have exactly 3 retrieval questions`);
+    if (!m.module_project?.brief) warn(`${m.id}: module_project missing`);
+  });
+  if (!course.capstone?.brief || !course.capstone?.rubric?.length) err('capstone (title, brief, rubric, deliverables) missing or incomplete');
+  if (!course.study_plan?.spacing) err('study_plan.spacing missing (e.g. "1-3-7-14-30")');
+}
+
+// Atoms + lesson citations + lesson template
+function loadAtoms() {
+  const strataSlugs = [...new Set([
+    typeof course.strata === 'string' ? course.strata : course.strata?.slug,
+    slug,
+  ].filter(Boolean))];
+  const rel = '03-synthesis/atoms.json';
+  const roots = [
+    resolve(homedir(), '.copilot/skills/strata/research'),
+    resolve(process.cwd(), 'research'),
+    resolve(import.meta.dirname, '../research'),
+    resolve(import.meta.dirname, '../../vault/research'),
+    resolve('../../vault/research'),
+    resolve('../vault/research'),
+    resolve('../../../vault/research'),
+  ];
+  const candidates = [
+    ...(atomsFlag ? [resolve(atomsFlag)] : []),
+    join(base, 'atoms.json'),
+    ...strataSlugs.flatMap(s => roots.map(r => join(r, s, rel))),
+  ];
+  for (const c of candidates) if (existsSync(c)) { const d = readJSON(c); if (d?.atoms) return d.atoms; }
+  if (atomsFlag) err(`--atoms file not found or has no atoms[]: ${atomsFlag}`);
+  return null;
+}
+const atoms = loadAtoms();
+if (!atoms && strict && !noAtoms) err('atoms file not found (looked in the course folder, Strata research/<slug>/03-synthesis/atoms.json; pass --atoms=<path> or --no-atoms)');
+const atomIds = new Set((atoms ?? []).map(a => a.id));
+const REQUIRED_SECTIONS = ['why this matters', 'prior knowledge check', 'core idea', 'worked example', 'try it', 'common mistakes', 'retrieval practice', 'summary'];
+const lessonsDir = join(base, 'lessons');
+{
+  const uncited = [];
+  const missingSections = [];
+  const thin = [];
+  const files = existsSync(lessonsDir) ? readdirSync(lessonsDir) : [];
+  for (const lid of Object.keys(allLessons)) {
+    const f = files.find(x => x === `${lid}.md` || x.startsWith(`${lid}-`));
+    if (!f) { if (strict) err(`${lid}: lesson markdown file missing`); continue; }
+    const md = readFileSync(join(lessonsDir, f), 'utf8');
+    if (atoms) {
+      const cited = new Set([...(allLessons[lid].atoms ?? []), ...(md.match(/\bA\d{3,}\b/g) ?? [])]);
+      const valid = [...cited].filter(a => atomIds.has(a));
+      if (!valid.length) uncited.push(lid);
+      for (const a of cited) if (!atomIds.has(a) && /^A\d{3,}$/.test(a)) finding(`${lid}: cites unknown atom ${a}`);
+    }
+    if (strict) {
+      const h2 = (md.match(/^##\s+(.+)$/gm) ?? []).map(h => h.replace(/^##\s+/, '').toLowerCase());
+      const missing = REQUIRED_SECTIONS.filter(s => !h2.some(h => h.startsWith(s)));
+      if (missing.length) missingSections.push(`${lid} (${missing.join(', ')})`);
+      const words = (md.match(/\S+/g) ?? []).length;
+      if (words < 350) thin.push(`${lid} (${words}w)`);
+    }
+  }
+  if (atoms && uncited.length) finding(`${uncited.length} lesson(s) cite no valid atom id: ${uncited.slice(0, 8).join(', ')}${uncited.length > 8 ? '…' : ''}`);
+  if (!atoms) console.log(`  ℹ no atoms file found${noAtoms ? ' (--no-atoms)' : ''} — atom citation checks skipped`);
+  if (missingSections.length) err(`lessons missing template sections: ${missingSections.join('; ')}`);
+  if (thin.length) warn(`lessons under the 350-word floor: ${thin.join(', ')}`);
+  ok('lesson citations/template checked');
+}
+
+// Card v2 lint (scripts/lib/card-lint.mjs), skipped if the library is absent
+{
+  const lintPath = new URL('./lib/card-lint.mjs', import.meta.url);
+  if (!existsSync(lintPath)) {
+    console.log('  ℹ scripts/lib/card-lint.mjs not found — card lint skipped');
+  } else if (cards.length) {
+    const { lintDeck } = await import(lintPath.href);
+    const res = lintDeck(cards);
+    if (res.errors.length) {
+      if (strict) { for (const e of res.errors.slice(0, 20)) err(`card lint: ${e.card ?? ''} ${e.rule}: ${e.message}`); if (res.errors.length > 20) err(`card lint: …${res.errors.length - 20} more errors`); }
+      else warn(`card lint: ${res.errors.length} error(s) and ${res.warnings.length} warning(s) in legacy deck (run node scripts/lint-cards.mjs ${slug})`);
+    } else ok(`card lint clean (${res.warnings.length} warnings)`);
+    if (strict) {
+      for (const c of cards) {
+        if (!c.guid) err(`${c.id}: guid missing`);
+        if (atoms && (!c.atom || !atomIds.has(c.atom))) err(`${c.id}: atom "${c.atom}" not found in atoms.json`);
+      }
+    }
+  }
+}
+
+// Pretest ↔ concept coverage
+{
+  if (!pretestData) {
+    if (course.pretest || strict) finding(`pretest missing (${course.pretest ?? 'assessments/pretest.json'})`);
+    else warn('no pretest (assessments/pretest.json) — diagnostic skip/review disabled');
+  } else {
+    if (pretestData.kind !== 'pretest') finding('pretest.json: top-level kind must be "pretest"');
+    const covered = new Set();
+    for (const q of pretestData.questions ?? []) {
+      if (!q.concepts?.length) finding(`pretest/${q.id}: concepts[] required`);
+      for (const c of q.concepts ?? []) {
+        if (hasConceptGraph && !allConceptIds.has(c)) finding(`pretest/${q.id}: concept "${c}" not in concepts.json`);
+        covered.add(c);
+      }
+    }
+    for (const m of modules) {
+      const mc = new Set((m.lessons ?? []).flatMap(l => l.teaches_concepts ?? []));
+      if (mc.size && ![...mc].some(c => covered.has(c))) finding(`pretest covers no concept taught in ${m.id}`);
+    }
+    ok(`pretest checked (${pretestData.questions?.length ?? 0} items, ${covered.size} concepts)`);
+  }
 }
 
 // ── Summary ─────────────────────────────────────────────────────────────────

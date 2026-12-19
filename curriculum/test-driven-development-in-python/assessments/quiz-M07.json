@@ -2,201 +2,241 @@
   "id": "quiz-M07",
   "type": "module",
   "module": "M07",
-  "title": "Adopt TDD Without Overclaiming It — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: Design Effects and the Evidence",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M07-Q1",
       "type": "mcq",
+      "question": "Which three issues did Hansson raise with TDD?",
+      "options": {
+        "A": "Slow tests, missing coverage, and lack of tooling",
+        "B": "Cost, licensing, and tool support",
+        "C": "Confusion over definitions, test-induced damage from mock-driven architecture, and a red-green-refactor cycle that never worked for him",
+        "D": "Flaky tests, async code, and database state"
+      },
+      "correct": "C",
+      "explanation": "Hansson raised three issues: confusion over definitions, test-induced damage, and a cycle that never worked for him.",
+      "lesson_ref": "L13",
+      "claim_ref": "C16",
       "difficulty": "recall",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "What does the empirical evidence on TDD outcomes actually show?",
-      "options": {
-        "A": "TDD always improves quality and productivity",
-        "B": "The evidence is mixed and context-sensitive — effects depend on task, team skill, and practice quality",
-        "C": "TDD has no value",
-        "D": "Evidence is conclusive"
+      "concepts": [
+        "tdd-design-debate"
+      ],
+      "bloom": "remember",
+      "atom": "A077",
+      "distractor_rationales": {
+        "A": "Those are not his issues.",
+        "B": "Those are not his issues.",
+        "D": "Those are not his issues."
       },
-      "correct": "B",
-      "explanation": "The empirical evidence on TDD outcomes is mixed and context-sensitive. Effects appear highly sensitive to context, team skill, task complexity, and what outcome is being measured. This is a precise conclusion, not a weak one. (Traced to C8 and L13)"
+      "outcome_ids": [
+        "O9"
+      ]
     },
     {
-      "id": "Q02",
+      "id": "M07-Q2",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "What did the Tosun et al. (2017) industry experiment find?",
+      "question": "What is test-induced damage?",
       "options": {
-        "A": "TDD always wins",
-        "B": "No statistically significant difference in code quality between TDD and test-last; productivity effects were task-sensitive",
-        "C": "TDD is 10x better",
-        "D": "Testing is useless"
+        "A": "Tests that corrupt the database",
+        "B": "Slow tests that block deployment",
+        "C": "Test code that exceeds production code in size",
+        "D": "The critique that using mocks to drive architecture distorts production design for the sake of tests"
       },
-      "correct": "B",
-      "explanation": "Tosun et al. (2017): professional developers randomly assigned to TDD or test-last. Found NO statistically significant difference in code quality between groups. Productivity effects were task-sensitive: TDD slower on unfamiliar tasks. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "difficulty": "recall",
+      "correct": "D",
+      "explanation": "Test-induced damage is the critique that mock-driven architecture distorts production design.",
       "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "What did Santos et al. (2021) meta-analysis find?",
-      "options": {
-        "A": "TDD is always best",
-        "B": "Task characteristics (not the TDD/test-last label) were the dominant factor in predicting outcomes; novices slightly favored iterative test-last in some contexts",
-        "C": "Testing is harmful",
-        "D": "No studies exist"
-      },
-      "correct": "B",
-      "explanation": "Santos et al. (2021): family-of-experiments meta-analysis. Task characteristics were the dominant factor in predicting outcomes, not the TDD treatment itself. Novices slightly favored iterative test-last on quality in some contexts. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
+      "claim_ref": "C16",
       "difficulty": "comprehension",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "Why is the experimental evidence on TDD messier than advocates imply?",
-      "options": {
-        "A": "Researchers are biased",
-        "B": "Three reasons: (1) practice quality varies enormously between teams, (2) design/feedback benefits are hard to capture in short experiments, (3) studies use students/novices with constrained tasks",
-        "C": "Not enough funding",
-        "D": "TDD doesn't work"
+      "concepts": [
+        "tdd-design-debate"
+      ],
+      "bloom": "understand",
+      "atom": "A080",
+      "distractor_rationales": {
+        "A": "That is a data problem.",
+        "B": "That is a speed problem.",
+        "C": "Size is not the claim."
       },
-      "correct": "B",
-      "explanation": "Three reasons: (1) Practice varies (tight isolation vs loose mocks — both called 'TDD'). (2) Design/feedback benefits are hard to measure in controlled experiments. (3) Studies use students/novices with constrained tasks — hard to generalize to expert practitioners on production systems. (Traced to C8 and L13)"
+      "outcome_ids": [
+        "O9"
+      ]
     },
     {
-      "id": "Q05",
+      "id": "M07-Q3",
       "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "What is the difference between 'the evidence is mixed' and 'there is no evidence'?",
+      "question": "Why is it useful to distinguish TDD from self-testing code?",
       "options": {
-        "A": "No difference",
-        "B": "'Mixed evidence' means evidence exists — some studies show benefits, others show task-dependent tradeoffs; 'no evidence' would mean no studies at all",
-        "C": "Both mean TDD is bad",
-        "D": "Both mean TDD is good"
+        "A": "Confidence in the code can come from self-testing code reached by other routes, and TDD is one route",
+        "B": "They are identical, so the distinction is pedantic",
+        "C": "Self-testing code requires test-first order",
+        "D": "Only TDD produces trustworthy tests"
       },
-      "correct": "B",
-      "explanation": "'The evidence is mixed and context-dependent' is fundamentally different from 'there is no evidence.' Evidence exists — some studies show quality benefits, others show task-dependent productivity tradeoffs. Pattern: smaller controlled tasks → favorable results; complex realistic tasks → heterogeneous outcomes. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
+      "correct": "A",
+      "explanation": "TDD is often conflated with the confidence you get from self-testing code, although the two are distinct.",
       "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "According to Fowler, what is TDD's clearest value that controlled experiments might miss?",
-      "options": {
-        "A": "Speed",
-        "B": "Design and feedback — forcing earlier thinking about interfaces, raising the cost of bad coupling, keeping code change-ready",
-        "C": "Documentation",
-        "D": "Coverage"
-      },
-      "correct": "B",
-      "explanation": "Fowler: TDD's clearest benefits are at design and feedback level, not purely at defect level. TDD's value is in its effect on design decisions — forcing earlier thinking about interfaces, raising the cost of bad coupling, keeping code change-ready. Real but hard to capture in short controlled experiments. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "What should you do instead of quoting blanket outcome statistics to justify TDD?",
-      "options": {
-        "A": "Abandon TDD",
-        "B": "Measure locally: track defect rates, change failure frequency, refactoring confidence, test maintenance cost over time — build a local evidence base",
-        "C": "Trust vendor marketing",
-        "D": "Never adopt TDD"
-      },
-      "correct": "B",
-      "explanation": "Stop quoting blanket outcome statistics — evidence doesn't support that confidence. Instead, measure locally: track defect rates, change failure frequency, refactoring confidence, test maintenance cost over a meaningful period. Build a local evidence base rather than importing claims. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "Why is practice quality more important than the TDD label?",
-      "options": {
-        "A": "It's not",
-        "B": "A team that skips refactoring, uses loose mocks, and abandons test lists is not doing the same thing as a team with tight isolation and refactoring discipline — outcome studies can't control for this",
-        "C": "Labels are everything",
-        "D": "TDD is a myth"
-      },
-      "correct": "B",
-      "explanation": "Practice varies enormously. Team A: one test/function, skips refactoring, loose mocks. Team B: test lists, tight isolation, first-class refactoring. Both call it 'TDD' but are doing different things. Outcome studies can't control for practice quality. Distinguish practice quality from practice label. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "A manager asks you to justify TDD adoption by citing studies showing '50% fewer defects.' What should you say?",
-      "options": {
-        "A": "Cite the studies",
-        "B": "The empirical evidence is mixed and context-sensitive — blanket statistics aren't supported; instead, propose a local evaluation with real metrics",
-        "C": "Lie about the evidence",
-        "D": "Refuse to adopt TDD"
-      },
-      "correct": "B",
-      "explanation": "Stop quoting blanket statistics — evidence doesn't support that confidence. Instead: 'The evidence is mixed and context-dependent. I propose we evaluate locally by tracking defect rates, change failure frequency, and test maintenance cost over 6 months, then decide based on our own data.' (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q10",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "A team practices 'TDD' but skips refactoring and uses unconstrained mocks. Should you cite TDD outcome studies to judge their results?",
-      "options": {
-        "A": "Yes — TDD is TDD",
-        "B": "No — outcome studies about properly-practiced TDD are not relevant to this team's situation; practice quality is the gap",
-        "C": "Always cite studies",
-        "D": "TDD is perfect"
-      },
-      "correct": "B",
-      "explanation": "If the team calls itself TDD but skips refactoring, uses unconstrained mocks, and never revisits test list discipline — outcome studies about properly-practiced TDD are not relevant. Distinguish practice quality from practice label. Measure locally. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "A skeptic says 'the Tosun study shows TDD has no value.' How do you respond?",
-      "options": {
-        "A": "Agree completely",
-        "B": "Tosun found no significant quality difference in that context, but Fowler documents real design/feedback benefits; mixed evidence ≠ no value; evaluate locally",
-        "C": "Ignore the skeptic",
-        "D": "TDD always works"
-      },
-      "correct": "B",
-      "explanation": "Tosun found no significant quality difference in that context — but that's one study with professional developers on specific tasks. Fowler documents real design/feedback benefits. Mixed evidence doesn't mean no value. Right stance: local evaluation with real metrics, not global conviction from one experiment. (Traced to C8 and L13)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "claim_ref": "C16",
       "difficulty": "analysis",
-      "lesson_ref": "L13",
-      "claim_ref": "C8",
-      "question": "Two teams adopt TDD. Team A sees quality improvements and loves it. Team B sees no change and abandons it. What does the research suggest about this outcome?",
+      "concepts": [
+        "tdd-design-debate"
+      ],
+      "bloom": "evaluate",
+      "atom": "A079",
+      "distractor_rationales": {
+        "B": "They are distinct.",
+        "C": "Order is not required.",
+        "D": "TDD is one, not the only, way."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-Q4",
+      "type": "mcq",
+      "question": "What did the dissection study find about writing tests before production code?",
       "options": {
-        "A": "One team is lying",
-        "B": "Consistent with research: effects are highly context-sensitive — task characteristics, team skill, and practice quality are stronger predictors than the TDD label",
-        "C": "TDD is random",
-        "D": "Research is useless"
+        "A": "Test-first doubled quality in every case",
+        "B": "Sequencing, whether test or production code comes first, had no important influence on the measured outcomes",
+        "C": "Test-first always reduced productivity",
+        "D": "Sequencing was not measured"
       },
       "correct": "B",
-      "explanation": "This outcome is consistent with mixed, context-sensitive evidence. Task characteristics, team skill, and practice quality are more powerful predictors of outcome than the TDD/test-last label alone. Team A may have had better practice quality or more suitable tasks. Local measurement is the answer. (Traced to C8 and L13)"
+      "explanation": "Sequencing had no important influence on the measured outcomes.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "comprehension",
+      "concepts": [
+        "tdd-evidence"
+      ],
+      "bloom": "understand",
+      "atom": "A082",
+      "distractor_rationales": {
+        "A": "The study did not find that.",
+        "C": "The study did not find that.",
+        "D": "Sequencing was analysed."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-Q5",
+      "type": "mcq",
+      "question": "What do the dissection study's authors suggest may produce TDD's claimed benefits?",
+      "options": {
+        "A": "Higher coverage numbers",
+        "B": "The use of mocks",
+        "C": "Fine-grained steady steps that improve focus and flow, rather than the test-first dynamic",
+        "D": "Pair programming"
+      },
+      "correct": "C",
+      "explanation": "The claimed benefits may come from fine-grained steady steps that improve focus and flow, not from the test-first dynamic.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "analysis",
+      "concepts": [
+        "tdd-evidence"
+      ],
+      "bloom": "analyze",
+      "atom": "A083",
+      "distractor_rationales": {
+        "A": "Coverage is not named.",
+        "B": "Mocks are not named.",
+        "D": "Pairing is not named."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-Q6",
+      "type": "mcq",
+      "question": "According to the family-of-experiments authors, why is aggregating TDD results across studies untenable?",
+      "options": {
+        "A": "All TDD studies used identical methods",
+        "B": "Aggregation is illegal in empirical research",
+        "C": "TDD studies never report quality",
+        "D": "Each study has particular characteristics, such as method, participants and environment, on which the effect depends"
+      },
+      "correct": "D",
+      "explanation": "Because each study has particular characteristics, aggregating TDD results across studies is untenable.",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "analysis",
+      "concepts": [
+        "tdd-evidence"
+      ],
+      "bloom": "evaluate",
+      "atom": "A086",
+      "distractor_rationales": {
+        "A": "The studies differ.",
+        "B": "It is a validity concern, not a legal one.",
+        "C": "Quality is the usual outcome."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    },
+    {
+      "id": "M07-S1",
+      "type": "short_answer",
+      "question": "State Hansson's position and one counter-position, naming the source for each, and say which point you accept.",
+      "lesson_ref": "L13",
+      "claim_ref": "C16",
+      "difficulty": "analysis",
+      "concepts": [
+        "tdd-design-debate"
+      ],
+      "bloom": "evaluate",
+      "atom": "A078",
+      "outcome_ids": [
+        "O9"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Names Hansson and test-induced damage or confidence",
+          "Names the counter-position and its source",
+          "Gives your own reasoned stance"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "M07-S2",
+      "type": "short_answer",
+      "question": "What would you tell a team before mandating test-first, given what the dissection study found about sequencing and refactoring effort?",
+      "lesson_ref": "L14",
+      "claim_ref": "C17",
+      "difficulty": "analysis",
+      "concepts": [
+        "tdd-evidence"
+      ],
+      "bloom": "evaluate",
+      "atom": "A084",
+      "outcome_ids": [
+        "O9"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Sequencing had no important influence on outcomes",
+          "Refactoring effort was negatively associated with both outcomes",
+          "Context-dependent results mean decide locally"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
     }
   ]
 }

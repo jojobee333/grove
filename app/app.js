@@ -29,11 +29,17 @@ import { renderGlossaryHTML, renderApplicationsHTML, renderNotesHTML, renderMist
 import { renderModuleCardHTML, renderModuleHTML }               from './modules/views/lesson-views.js';
 import { renderPlanHTML }                                       from './modules/views/plan-view.js';
 import { initTheme, setTheme }                                  from './modules/theme-manager.js';
+import { initShell }                                           from './modules/views/shell-nav.js';
+import { mountCoursePicker }                                   from './modules/views/course-picker-view.js';
+import { cardsDueStatusHTML, getClozeSource }                from './modules/views/card-review-view.js';
+import { createLearningController }                              from './modules/learning-controller.js';
+import { gradeCard, effectiveQuality }                           from './modules/grading.js';
 import { renderSandboxView, saveVersion, loadVersion, listVersions, exportCode, importCode, clearSandbox } from './modules/sandbox.js';
 import {
   renderConfidenceOptions,
   renderCardView,
   flipCardLogic,
+  isAccidentalReveal,
   setCardConfidenceLogic,
   rateCardLogic,
   renderQuizView,
@@ -62,6 +68,14 @@ let practicalApplications = {};
 let glossary = [];
 let speedRound = { queue: [], current: 0, results: [], startMs: 0, cardStartMs: 0, timerInterval: null };
 let currentLessonId = null;
+
+const learning = createLearningController({
+  getState: () => ({ course, cards, progress, bundle, cardSession, concepts }),
+  save: saveProgress,
+  rerenderCards: renderCards,
+  renderCard,
+  renderPlan,
+});
 
 function countMojibakeMarkers(text) {
   if (!text) return 0;
@@ -167,6 +181,7 @@ function initFromBundle(data) {
   cardSession = { queue: [], current: 0, flipped: false, moduleId: null, label: '', confidence: null, lastCardCorrect: null };
   buildSidebar();
   showView('plan');
+  document.dispatchEvent(new CustomEvent('grove:course', { detail: { title: course?.title ?? '' } }));
   document.getElementById('course-meta').style.display = 'block';
   document.getElementById('load-prompt').style.display = 'none';
   const bundleBadge = document.getElementById('bundle-badge');
@@ -241,6 +256,7 @@ function computeNextSteps() {
   nextSteps.nextLessons = reorderByStruggle(nextSteps.nextLessons, {
     mistakeJournal: progress.mistakeJournal,
     confidenceLog:  progress.confidenceLog,
+    pretest:        progress.pretest,
   });
   return nextSteps;
 }
@@ -329,6 +345,7 @@ function updateConceptMasteryFromCodeChallenge(moduleId, challengeId, testsPasse
 function renderProgress() {
   const main = document.getElementById('main');
   main.innerHTML = renderProgressHTML(bundle, progress, concepts);
+  main.querySelector('.flex')?.insertAdjacentHTML('afterend', learning.outcomesHTML());
 }
 
 function renderPaths() {
@@ -758,7 +775,7 @@ function renderProjectsView() {
   if (projects.length === 0) {
     main.innerHTML = `
       <div class="empty-state">
-        <h2>No Projects Available</h2>
+        <h1>No Projects Available</h1>
         <p>Projects will appear here once added to the course bundle.</p>
       </div>
     `;
@@ -946,7 +963,7 @@ function renderPlan() {
   const confidenceSummary = summarizeConfidenceLog(progress.confidenceLog);
   const sessionPlan = buildSessionPlan(nextSteps);
 
-  m.innerHTML = renderPlanHTML(course, progress, bundle, sessionPlan, nextSteps, mistakeSummary, dueMistakes, confidenceSummary, renderModuleCard);
+  m.innerHTML = learning.planExtrasHTML() + renderPlanHTML(course, progress, bundle, sessionPlan, nextSteps, mistakeSummary, dueMistakes, confidenceSummary, renderModuleCard);
   updateOverallProgress();
 }
 
@@ -975,6 +992,7 @@ function renderModule(moduleId) {
     isLessonLocked,
     isModcheckUnlocked
   });
+  learning.decorateModule(m);
 }
 
 function renderApplicationsView(moduleId = null) {
@@ -1274,7 +1292,7 @@ function showLesson(lessonId, moduleId) {
       <div id="feynman-reveal" style="display:none" class="feynman-reveal"></div>
     </div>
   `;
-  if (bundle?.lessons?.[lessonId]) highlightLessonCode();
+  if (bundle?.lessons?.[lessonId]) { highlightLessonCode(); learning.decorateLesson(); }
   currentLessonId = lessonId;
   reapplyHighlights(lessonId);
   // Show the sticky notes panel trigger
@@ -1341,6 +1359,7 @@ function getModuleForLesson(lessonId) {
 
 function markDone(lessonId, moduleId) {
   progress.lessons[lessonId] = { date: new Date().toISOString() };
+  learning.markStudied();
   saveProgress();
   buildSidebar();
   updateOverallProgress();
@@ -1725,6 +1744,8 @@ function renderCards() {
         <span class="text-muted" style="font-size:12px">Exports tab-separated file with front, back, tags, and deck columns.</span>
       </div>
     </div>
+    ${learning.cardToolsHTML()}
+    ${cardsDueStatusHTML(reachedDue, cards)}
     <div class="card speed-round-banner">
       <div class="flex items-center" style="justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
@@ -1742,9 +1763,9 @@ function renderCards() {
 function startCardSession(moduleId, scope = 'due') {
   const summary = buildCardModuleSummaries({ course, cards, progress }).find(item => item.moduleId === moduleId);
   const dueQueue = getReviewableCards({ course, cards, progress, moduleId });
-  const queue = scope === 'all'
+  const queue = learning.buildSessionQueue(scope === 'all'
     ? (cards ?? []).filter(card => card.module === moduleId)
-    : dueQueue;
+    : dueQueue, { applyLimits: scope !== 'all' });
   if (!summary || !queue.length) {
     cardSession = { queue: [], current: 0, flipped: false, moduleId: null, label: '', confidence: null, lastCardCorrect: null };
     renderCards();
@@ -1752,7 +1773,7 @@ function startCardSession(moduleId, scope = 'due') {
   }
 
   cardSession = {
-    queue: [...queue].sort(() => Math.random() - 0.5),
+    queue,
     current: 0,
     flipped: false,
     moduleId,
@@ -1777,10 +1798,17 @@ function restartCardSession() {
 }
 
 function renderCard() {
-  renderCardView(cardSession, renderConfidenceOptions);
+  renderCardView(cardSession, renderConfidenceOptions, learning.cardViewContext());
 }
 
-function flipCard() {
+function skipCard() {
+  cardSession.current += 1;
+  cardSession.flipped = false;
+  renderCard();
+}
+
+function flipCard(ev) {
+  if (isAccidentalReveal(cardSession, ev)) return;
   flipCardLogic(cardSession);
 }
 
@@ -1788,8 +1816,12 @@ function setCardConfidence(level) {
   setCardConfidenceLogic(cardSession, level);
 }
 
-function rateCard(quality) {
-  const result = rateCardLogic(cardSession, quality, sm2Step);
+function rateCard(grade) {
+  const hintUsed = !!cardSession.hintUsed;
+  const quality = effectiveQuality(grade, hintUsed);
+  const wasNew = (cardSession.queue[cardSession.current]?.sr?.reviews ?? 0) === 0;
+  const result = rateCardLogic(cardSession, quality, (sr, q) => gradeCard(sr, q, { hintUsed }).sr);
+  learning.afterCardRated(wasNew);
   
   // Additional app-specific logic not in the extracted module
   const card = cardSession.queue[result.advance ? cardSession.current - 1 : cardSession.current];
@@ -2254,6 +2286,12 @@ function renderSpeedRoundCard() {
   const remSecs = Math.ceil(remaining / 1000);
   const timerText = `${Math.floor(remSecs / 60)}:${(remSecs % 60).toString().padStart(2, '0')}`;
 
+  const cloze = getClozeSource(card);
+  const questionHtml = cloze ? renderClozeQuestion(escapeHtml(cloze)) : (card.front ?? card.term ?? '');
+  const answerHtml = cloze
+    ? renderClozeAnswer(escapeHtml(cloze)).replace(/\[\[([^\]]*)\]\]/g, '<strong class="cloze-reveal">$1</strong>')
+    : (card.back ?? card.definition ?? '');
+
   main.innerHTML = `
     <div class="speed-round-header">
       <div class="speed-round-progress">Card ${current + 1} of ${queue.length}</div>
@@ -2261,17 +2299,21 @@ function renderSpeedRoundCard() {
     </div>
     <div class="card speed-round-question">
       <p class="speed-round-prompt">Question</p>
-      <h2 style="margin:0">${card.front ?? card.term ?? ''}</h2>
+      <h2 style="margin:0">${questionHtml}</h2>
     </div>
-    <div class="card speed-round-answer" style="margin-top:1rem;background:var(--card-bg);border:1px solid var(--border);padding:1rem;border-radius:8px">
+    <div class="card speed-round-answer" id="speed-answer" tabindex="-1" hidden style="margin-top:1rem;background:var(--card-bg);border:1px solid var(--border);padding:1rem;border-radius:8px">
       <p class="speed-round-prompt">Answer</p>
-      <div style="margin-top:0.5rem">${card.back ?? card.definition ?? ''}</div>
+      <div style="margin-top:0.5rem">${answerHtml}</div>
     </div>
-    <div class="speed-round-actions">
+    <div class="speed-round-actions" id="speed-reveal-row">
+      <button class="btn btn-primary" id="speed-reveal-btn" onclick="revealSpeedCard()">Show answer</button>
+    </div>
+    <div class="speed-round-actions" id="speed-grade-row" hidden>
       <button class="btn btn-danger" onclick="rateSpeedCard(false)">✗ Missed</button>
       <button class="btn btn-success" onclick="rateSpeedCard(true)">✓ Got it</button>
     </div>
   `;
+  document.getElementById('speed-reveal-btn')?.focus({ preventScroll: true });
 
   if (speedRound.timerInterval) clearInterval(speedRound.timerInterval);
   speedRound.timerInterval = setInterval(() => {
@@ -2286,6 +2328,13 @@ function renderSpeedRoundCard() {
     const s = Math.ceil(rem / 1000);
     el.textContent = `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`;
   }, 1000);
+}
+
+function revealSpeedCard() {
+  document.getElementById('speed-reveal-row')?.setAttribute('hidden', '');
+  document.getElementById('speed-answer')?.removeAttribute('hidden');
+  document.getElementById('speed-grade-row')?.removeAttribute('hidden');
+  document.getElementById('speed-answer')?.focus({ preventScroll: true });
 }
 
 function rateSpeedCard(correct) {
@@ -2547,30 +2596,51 @@ Object.assign(window, {
   submitQuiz, selectOption, renderCodeView, showChallenge,
   renderApplicationsView, showPracticalApplication,
   runChallengeTests, submitChallenge, renderCards, startCardSession, exportCardsForAnki,
-  resetCardSession, restartCardSession, flipCard,
+  resetCardSession, restartCardSession, flipCard, skipCard,
   rateCard, setCardConfidence, selectQuizConfidence, selectPath, loadCards, loadQuiz, loadLessonFile,
   exportNotes, filterNotes, renderMistakesView, openMistakeSource, resolveMistakeEntry,
   pomodoroStart, pomodoroPause, pomodoroReset, pomodoroSetMode, pomodoroToggleCollapse,
   saveFeynmanText, feynmanReveal,
-  startSpeedRound, renderSpeedRoundCard, rateSpeedCard, renderSpeedRoundResult,
+  startSpeedRound, renderSpeedRoundCard, rateSpeedCard, revealSpeedCard, renderSpeedRoundResult,
   applyHighlight, removeHighlightClick, toggleNotesPanel, toggleNotesDock,
   insertNoteFormat,
   toggleReflection,
   handleThemeChange: setTheme,  // Theme switcher
+  ...learning,
 });
 
 // ── KEYBOARD SHORTCUTS ───────────────────────────────────────
 document.addEventListener('keydown', e => {
+  const reviewing = document.getElementById('fc') && document.getElementById('nav-cards')?.classList.contains('active');
+  if (reviewing && e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('#tools-menu:not([hidden])')) {
+    const t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) {
+      t.blur();
+      const m = document.getElementById('main');
+      if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
+      return;
+    }
+    e.preventDefault();
+    resetCardSession();
+    return;
+  }
+  if (reviewing && e.key === 'Enter' && e.target.classList?.contains('cloze-input') && !cardSession.flipped) {
+    e.preventDefault();
+    flipCard(e);
+    return;
+  }
+  if (e.repeat && e.target?.id === 'reveal-btn') { e.preventDefault(); return; }
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.target.isContentEditable) return;
   const inCardsView = document.getElementById('nav-cards')?.classList.contains('active');
   const view = inCardsView ? 'cards' : 'other';
-  const action = mapKeyToCardAction(e.key, { view, flipped: cardSession.flipped });
+  const action = mapKeyToCardAction(e.key, { view, flipped: cardSession.flipped, fourButton: true });
   if (!action) return;
   e.preventDefault();
-  if (action === 'flip') flipCard();
+  if (action === 'flip') flipCard(e);
   else if (action === 'rate-hard') rateCard(1);
   else if (action === 'rate-okay') rateCard(3);
   else if (action === 'rate-easy') rateCard(5);
+  else if (action.startsWith('grade-')) rateCard(action.slice(6));
 });
 
 // ── SIDEBAR RESIZE ──────────────────────────────────────────
@@ -2617,6 +2687,7 @@ function initSidebarResize() {
 
 // ── STARTUP: auto-load from home page ─────────────────────
 initPomodoro();
+initShell(document);
 initNotesPanelDrag();
 initSidebarResize();
 
@@ -2625,46 +2696,9 @@ initSidebarResize();
   const slug   = params.get('course');
 
   if (!slug) {
-    // No course param — show an inline course picker from curriculum/index.json
     const main = document.getElementById('main');
     if (!main) return;
-    const indexUrl = new URL('../curriculum/index.json', window.location.href);
-    fetch(indexUrl)
-      .then(r => r.ok ? r.json() : null)
-      .then(index => {
-        if (!index || !index.courses || !index.courses.length) return; // no index, keep default screen
-        const cards = index.courses.map(c => {
-          const saved   = localStorage.getItem('grove_progress_' + c.slug);
-          const prog    = saved ? (() => { try { return JSON.parse(saved); } catch { return null; } })() : null;
-          const done    = prog ? Object.keys(prog.lessons || {}).length : 0;
-          const pct     = c.total_lessons ? Math.round(done / c.total_lessons * 100) : 0;
-          const hasProgress = done > 0;
-          const progressHtml = hasProgress
-            ? `<div style="display:flex;align-items:center;gap:8px;margin:0.5rem 0 0">
-                <div style="flex:1;height:5px;background:var(--border);border-radius:99px;overflow:hidden">
-                  <div style="width:${pct}%;height:100%;background:var(--accent);border-radius:99px"></div>
-                </div>
-                <span style="font-size:11px;color:var(--muted);min-width:30px;text-align:right">${pct}%</span>
-               </div>`
-            : '';
-          return `
-            <div class="card" style="display:flex;flex-direction:column;gap:0.4rem;cursor:pointer" onclick="window.location.search='?course=${encodeURIComponent(c.slug)}'">
-              <div style="font-size:14px;font-weight:600;line-height:1.3">${c.title}</div>
-              <div style="font-size:12px;color:var(--muted)">${c.description?.slice(0, 100)}${c.description?.length > 100 ? '…' : ''}</div>
-              <div style="font-size:11px;color:var(--muted)">${c.total_modules} modules · ${c.total_lessons} lessons · ${c.total_cards} cards</div>
-              ${progressHtml}
-            </div>`;
-        }).join('');
-        main.innerHTML = `
-          <div style="max-width:680px;margin:0 auto">
-            <h1 style="margin-bottom:1.25rem">Choose a course</h1>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem">${cards}</div>
-            <p style="margin-top:1.5rem;font-size:12px;color:var(--muted)">
-              Or <button class="btn" style="font-size:12px;padding:3px 10px" onclick="document.getElementById('file-input').click()">load a bundle.json</button> manually.
-            </p>
-          </div>`;
-      })
-      .catch(() => {}); // silently keep the default screen on failure
+    mountCoursePicker(main, { indexUrl: new URL('../curriculum/index.json', window.location.href) });
     return;
   }
 

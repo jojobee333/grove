@@ -1,125 +1,242 @@
 {
   "id": "quiz-M05",
-  "type": "module",
-  "module": "M05",
-  "title": "Assessment: Portability Has Sharp Edges",
-  "generated": "2026-04-15",
+  "generated": "2026-12-19",
   "passing_score": 70,
+  "module": "M05",
+  "title": "Enterprise Policy and Cost Quiz",
+  "type": "module",
   "questions": [
     {
-      "id": "Q01",
+      "id": "M05-Q1",
       "type": "mcq",
-      "question": "Why do skills have the strongest portability story in the course?",
+      "question": "What did the single Copilot in the cloud policy replace?",
       "options": {
-        "A": "Because they are always-on across every tool",
-        "B": "Because they are backed by a clearer specification and narrower responsibility",
-        "C": "Because they never depend on host behavior",
-        "D": "Because they replace MCP"
-      },
-      "correct": "B",
-      "explanation": "Skills are more portable because they are narrower in scope and supported by an open specification. That makes reuse more reliable than for host-specific agent behavior.",
-      "lesson_ref": "L09",
-      "claim_ref": "C5",
-      "difficulty": "recall",
-      "concepts": [
-        "artifact-portability",
-        "skill-portability",
-        "mcp",
-        "skill-layer",
-        "workflow-phases"
-      ]
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "question": "Which statement best captures structural portability?",
-      "options": {
-        "A": "The artifact behaves identically everywhere",
-        "B": "The artifact can be reused because its format or convention carries across tools",
-        "C": "The artifact can enforce host-native permissions",
-        "D": "The artifact does not need validation"
-      },
-      "correct": "B",
-      "explanation": "Structural portability is about reusable format or file shape. It does not guarantee the same runtime semantics in every host.",
-      "lesson_ref": "L10",
-      "claim_ref": "C5",
-      "difficulty": "comprehension",
-      "concepts": [
-        "behavioral-portability",
-        "artifact-portability",
-        "agent-layer",
-        "instruction-layer"
-      ]
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "question": "What does MCP most directly improve?",
-      "options": {
-        "A": "Cross-tool interoperability for tools and context access",
-        "B": "A universal instruction precedence model",
-        "C": "Guaranteed semantic equality for agents",
-        "D": "Automatic governance enforcement"
+        "A": "Three separate policies: GitHub.com chat, GitHub Mobile chat and assigning work to Copilot",
+        "B": "The MCP allowlist",
+        "C": "Content exclusion",
+        "D": "The budget policy"
       },
       "correct": "A",
-      "explanation": "MCP provides an open protocol for tools and context access. It helps interoperability, but it does not make every high-level artifact behave identically across hosts.",
-      "lesson_ref": "L09",
-      "claim_ref": "C5",
-      "difficulty": "application",
-      "concepts": [
-        "artifact-portability",
-        "skill-portability",
-        "mcp",
-        "skill-layer",
-        "workflow-phases"
-      ]
-    },
-    {
-      "id": "Q04",
-      "type": "short_answer",
-      "question": "Explain the difference between structural portability and behavioral portability, and say why the distinction matters in practice.",
-      "answer_key": {
-        "required_points": [
-          "Structural portability means the artifact can be reused or loaded across tools",
-          "Behavioral portability means the host interprets and executes it the same way",
-          "The distinction matters because reusable artifacts can still behave differently at runtime and therefore need validation"
-        ],
-        "full_credit": "Defines both terms correctly and explains the practical risk of skipping host-specific validation",
-        "partial_credit": "Defines one term correctly or misses the practical consequence"
-      },
+      "explanation": "One policy replaced three older ones.",
       "lesson_ref": "L10",
-      "claim_ref": "C5/C6",
-      "difficulty": "application",
+      "claim_ref": "C6",
+      "difficulty": "recall",
       "concepts": [
-        "behavioral-portability",
-        "artifact-portability",
-        "agent-layer",
-        "instruction-layer"
+        "c-enterprise-policy"
+      ],
+      "bloom": "remember",
+      "atom": "A054",
+      "distractor_rationales": {
+        "B": "The allowlist is part of managed settings.",
+        "C": "Exclusion is separate.",
+        "D": "Budgets are separate."
+      },
+      "outcome_ids": [
+        "O5"
       ]
     },
     {
-      "id": "Q05",
-      "type": "essay",
-      "prompt": "A team wants one shared artifact library for GitHub Copilot, VS Code, and Claude. Propose a portability strategy that uses standards-backed artifacts where possible and explains how you would validate behavior where semantics may drift.",
-      "guidance": "Strong answers prefer skills and MCP-backed patterns for reuse, distinguish structural from behavioral portability, and require per-host validation for agent or instruction semantics.",
-      "rubric": {
-        "A": "Builds a layered reuse strategy and clearly separates reusable structure from host-specific behavior validation",
-        "B": "Supports reuse but leaves validation steps vague",
-        "C": "Assumes shared files imply identical behavior"
+      "id": "M05-Q2",
+      "type": "mcq",
+      "question": "Which MCP control can match servers by stdio command?",
+      "options": {
+        "A": "The registry",
+        "B": "The managed-settings allowlist",
+        "C": "Content exclusion",
+        "D": "Rulesets"
       },
-      "lesson_ref": "L09-L10",
-      "claim_ref": "C5/C6",
+      "correct": "B",
+      "explanation": "The allowlist matches by name, URL or stdio command; the registry by name or ID.",
+      "lesson_ref": "L10",
+      "claim_ref": "C6",
+      "difficulty": "comprehension",
+      "concepts": [
+        "c-enterprise-policy"
+      ],
+      "bloom": "understand",
+      "atom": "A058",
+      "distractor_rationales": {
+        "A": "The registry matches by name or ID only.",
+        "C": "Exclusion is not an MCP control.",
+        "D": "Rulesets govern repositories."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M05-Q3",
+      "type": "mcq",
+      "question": "Managed settings require sandboxing and a user turns it off in their own settings. What happens?",
+      "options": {
+        "A": "The user setting wins",
+        "B": "Both apply and the session fails",
+        "C": "Managed settings take precedence, so sandboxing stays required",
+        "D": "Sandboxing is disabled after a restart"
+      },
+      "correct": "C",
+      "explanation": "Managed settings override user settings and startup options.",
+      "lesson_ref": "L10",
+      "claim_ref": "C6",
+      "difficulty": "application",
+      "concepts": [
+        "c-enterprise-policy"
+      ],
+      "bloom": "apply",
+      "atom": "A061",
+      "distractor_rationales": {
+        "A": "User settings cannot override managed ones.",
+        "B": "Precedence resolves the conflict.",
+        "D": "Startup options cannot turn it off either."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M05-Q4",
+      "type": "mcq",
+      "question": "Ten Business seats and five Enterprise seats give which included credit cap?",
+      "options": {
+        "A": "19,500 credits",
+        "B": "34,500 credits",
+        "C": "58,500 credits",
+        "D": "38,500 credits"
+      },
+      "correct": "D",
+      "explanation": "10 x 1,900 plus 5 x 3,900 equals 38,500.",
+      "lesson_ref": "L11",
+      "claim_ref": "C7",
+      "difficulty": "application",
+      "concepts": [
+        "c-ai-credits"
+      ],
+      "bloom": "apply",
+      "atom": "A070",
+      "distractor_rationales": {
+        "A": "That is only the Enterprise portion.",
+        "B": "That mixes up a seat count.",
+        "C": "That overstates the total."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M05-Q5",
+      "type": "mcq",
+      "question": "A user has a $50 cost center budget and a $5 user-level budget. Which applies?",
+      "options": {
+        "A": "The $5 user-level budget",
+        "B": "The $50 cost center budget",
+        "C": "The sum of $55",
+        "D": "Neither, because budgets cancel out"
+      },
+      "correct": "A",
+      "explanation": "The most specific user-level budget wins.",
+      "lesson_ref": "L11",
+      "claim_ref": "C7",
       "difficulty": "analysis",
       "concepts": [
-        "artifact-portability",
-        "skill-portability",
-        "mcp",
-        "skill-layer",
-        "workflow-phases",
-        "behavioral-portability",
-        "agent-layer",
-        "instruction-layer"
+        "c-ai-credits"
+      ],
+      "bloom": "analyze",
+      "atom": "A069",
+      "distractor_rationales": {
+        "B": "Cost center does not override user-level.",
+        "C": "Budgets are not added.",
+        "D": "They do not cancel."
+      },
+      "outcome_ids": [
+        "O5"
       ]
+    },
+    {
+      "id": "M05-Q6",
+      "type": "mcq",
+      "question": "What happens to unused pooled credits at month end?",
+      "options": {
+        "A": "They roll to next month",
+        "B": "They do not carry over and reset on the first",
+        "C": "They are refunded as cash",
+        "D": "They carry over for a year"
+      },
+      "correct": "B",
+      "explanation": "Pooled credits reset monthly.",
+      "lesson_ref": "L11",
+      "claim_ref": "C7",
+      "difficulty": "comprehension",
+      "concepts": [
+        "c-ai-credits"
+      ],
+      "bloom": "understand",
+      "atom": "A066",
+      "distractor_rationales": {
+        "A": "No carry-over exists.",
+        "C": "No refund is documented.",
+        "D": "No year-long carry-over exists."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M05-S1",
+      "type": "short_answer",
+      "question": "Recommend the managed-settings allowlist or the MCP registry for an enterprise, with reasons.",
+      "lesson_ref": "L10",
+      "claim_ref": "C6",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-enterprise-policy"
+      ],
+      "bloom": "evaluate",
+      "atom": "A059",
+      "outcome_ids": [
+        "O5"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Recommends the allowlist",
+          "Notes the registry is public preview and bypassable",
+          "Notes allowlist matches name, URL or stdio command"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Recommendation with two reasons.",
+        "partial_credit": "Recommendation without reasons."
+      }
+    },
+    {
+      "id": "M05-S2",
+      "type": "short_answer",
+      "question": "List the budgets you would create for a 50-seat team and why sandbox compute needs its own.",
+      "lesson_ref": "L11",
+      "claim_ref": "C7",
+      "difficulty": "application",
+      "concepts": [
+        "c-ai-credits"
+      ],
+      "bloom": "apply",
+      "atom": "A072",
+      "outcome_ids": [
+        "O5"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Mentions user, cost center, organization or enterprise levels",
+          "Notes sandbox compute is billed separately from model usage",
+          "Notes the most specific user-level budget wins"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Levels and separate sandbox budget.",
+        "partial_credit": "Levels only."
+      }
     }
   ]
 }

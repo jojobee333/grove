@@ -1,125 +1,242 @@
 {
   "id": "quiz-M02",
-  "type": "module",
-  "module": "M02",
-  "title": "Assessment: Context Economics and Token Pressure",
-  "generated": "2026-04-15",
+  "generated": "2026-12-19",
   "passing_score": 70,
+  "module": "M02",
+  "title": "The Customization Stack Quiz",
+  "type": "module",
   "questions": [
     {
-      "id": "Q01",
+      "id": "M02-Q1",
       "type": "mcq",
-      "question": "What is the main idea of progressive disclosure in this course?",
+      "question": "Which file is the repository-wide instruction file for Copilot?",
       "options": {
-        "A": "Hide most instructions permanently so the model never sees them",
-        "B": "Load lightweight metadata broadly and heavier resources only when relevant",
-        "C": "Give every session the same full prompt so behavior is consistent",
-        "D": "Replace skills with longer instructions"
+        "A": ".github/instructions/*.instructions.md",
+        "B": ".github/agents/instructions.md",
+        "C": ".github/copilot-instructions.md",
+        "D": "Only AGENTS.md"
       },
-      "correct": "B",
-      "explanation": "Progressive disclosure keeps always-on context small and loads more detailed material only when the task needs it. That is the shared pattern across skills and context-management guidance.",
+      "correct": "C",
+      "explanation": "Repository-wide instructions live in .github/copilot-instructions.md.",
       "lesson_ref": "L03",
-      "claim_ref": "C2",
+      "claim_ref": "C4",
       "difficulty": "recall",
       "concepts": [
-        "progressive-disclosure",
-        "context-budget",
-        "artifact-selection",
-        "skill-layer"
+        "c-instruction-layers"
+      ],
+      "bloom": "remember",
+      "atom": "A022",
+      "distractor_rationales": {
+        "A": "That is the path-specific form.",
+        "B": "No such file is documented.",
+        "D": "AGENTS.md is an agent file, a separate form."
+      },
+      "outcome_ids": [
+        "O2"
       ]
     },
     {
-      "id": "Q02",
+      "id": "M02-Q2",
       "type": "mcq",
-      "question": "Which kind of material usually belongs in the parent session after compaction?",
+      "question": "A team uses Visual Studio. Which instruction file will that client NOT read?",
       "options": {
-        "A": "Raw search logs and duplicate outputs",
-        "B": "Every intermediate exploration step",
-        "C": "Durable decisions, constraints, and compact evidence summaries",
-        "D": "Only the initial task prompt"
+        "A": ".github/copilot-instructions.md",
+        "B": "Path-specific .instructions.md files",
+        "C": "None, because it reads all three forms",
+        "D": "AGENTS.md"
       },
-      "correct": "C",
-      "explanation": "The parent session should preserve durable conclusions and constraints, not every noisy intermediate artifact. That keeps context stable and reusable across phases.",
-      "lesson_ref": "L04",
-      "claim_ref": "C2",
+      "correct": "D",
+      "explanation": "Visual Studio reads repo-wide and path-specific instructions only.",
+      "lesson_ref": "L03",
+      "claim_ref": "C4",
       "difficulty": "comprehension",
       "concepts": [
-        "context-compaction",
-        "context-isolation",
-        "subagent-layer",
-        "context-budget"
+        "c-instruction-layers"
+      ],
+      "bloom": "understand",
+      "atom": "A024",
+      "distractor_rationales": {
+        "A": "It reads the repo-wide file.",
+        "B": "It reads path-specific files.",
+        "C": "It does not read AGENTS.md."
+      },
+      "outcome_ids": [
+        "O2"
       ]
     },
     {
-      "id": "Q03",
+      "id": "M02-Q3",
       "type": "mcq",
-      "question": "Why is a subagent useful during broad exploration of a large codebase?",
+      "question": "A rule \"never edit infra/\" is in copilot-instructions.md and the agent edits infra/ once. What is the right conclusion?",
       "options": {
-        "A": "It makes the parent session remember more details",
-        "B": "It guarantees the final implementation is correct",
-        "C": "It isolates noisy search work and returns a higher-signal summary",
-        "D": "It turns instructions into enforcement controls"
+        "A": "Instructions are guidance, so add enforcement such as a hook or ruleset",
+        "B": "The file path is wrong",
+        "C": "Copilot has a bug that must be fixed before any change",
+        "D": "The rule should be repeated ten times in the file"
+      },
+      "correct": "A",
+      "explanation": "Models are non-deterministic, so instructions are not enforcement.",
+      "lesson_ref": "L03",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "c-instruction-layers"
+      ],
+      "bloom": "apply",
+      "atom": "A023",
+      "distractor_rationales": {
+        "B": "The documented path is correct.",
+        "C": "The behaviour is expected from guidance; no bug is implied.",
+        "D": "Repetition does not make a guideline enforceable."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "M02-Q4",
+      "type": "mcq",
+      "question": "Where are Copilot hook definitions stored?",
+      "options": {
+        "A": ".github/prompts/*.prompt.md",
+        "B": ".github/hooks/*.json",
+        "C": ".github/skills",
+        "D": ".github-private"
+      },
+      "correct": "B",
+      "explanation": "Hooks are JSON files under .github/hooks.",
+      "lesson_ref": "L04",
+      "claim_ref": "C5",
+      "difficulty": "recall",
+      "concepts": [
+        "c-custom-artifacts"
+      ],
+      "bloom": "remember",
+      "atom": "A012",
+      "distractor_rationales": {
+        "A": "That is where prompt files live.",
+        "C": "That is a skill location.",
+        "D": "That repository stores organization agents."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "M02-Q5",
+      "type": "mcq",
+      "question": "Which skill name is valid, assuming its directory has the same name?",
+      "options": {
+        "A": "Release_Notes",
+        "B": "-release-notes",
+        "C": "release-notes",
+        "D": "release--notes"
       },
       "correct": "C",
-      "explanation": "Subagent isolation keeps broad exploration from flooding the parent context. The parent session receives a focused result instead of carrying all the exploratory noise.",
+      "explanation": "Names use lowercase letters, numbers and hyphens, with no leading, trailing or consecutive hyphens.",
       "lesson_ref": "L04",
-      "claim_ref": "C8",
+      "claim_ref": "C5",
       "difficulty": "application",
       "concepts": [
-        "context-compaction",
-        "context-isolation",
-        "subagent-layer",
-        "context-budget"
+        "c-custom-artifacts"
+      ],
+      "bloom": "apply",
+      "atom": "A014",
+      "distractor_rationales": {
+        "A": "Uppercase letters and underscores are not allowed.",
+        "B": "A name may not start with a hyphen.",
+        "D": "Consecutive hyphens are not allowed."
+      },
+      "outcome_ids": [
+        "O2"
       ]
     },
     {
-      "id": "Q04",
-      "type": "short_answer",
-      "question": "Redesign a monolithic prompt into a more token-efficient workflow using one on-demand artifact and one isolated worker.",
-      "answer_key": {
-        "required_points": [
-          "Move phase-specific heavy material into an on-demand artifact such as a skill",
-          "Use an isolated worker such as a subagent for noisy exploration or broad search",
-          "Keep the parent thread focused on durable decisions and constraints"
-        ],
-        "full_credit": "Shows a concrete before/after workflow and explains why the redesign reduces context pressure",
-        "partial_credit": "Mentions skills or subagents without showing how the workflow changes"
+      "id": "M02-Q6",
+      "type": "mcq",
+      "question": "A custom subagent in the Copilot CLI ignores your repository testing rule. What is the most likely cause?",
+      "options": {
+        "A": "Subagents cannot read files",
+        "B": "The rule is in AGENTS.md, which the CLI never reads",
+        "C": "Hooks block subagents by default",
+        "D": "Repository instructions are not included for a custom subagent by default, so its profile must restate the rule"
       },
-      "lesson_ref": "L03-L04",
-      "claim_ref": "C2",
-      "difficulty": "application",
-      "concepts": [
-        "progressive-disclosure",
-        "context-budget",
-        "artifact-selection",
-        "skill-layer",
-        "context-compaction",
-        "context-isolation",
-        "subagent-layer"
-      ]
-    },
-    {
-      "id": "Q05",
-      "type": "essay",
-      "prompt": "A team insists on keeping one giant 'master prompt' for planning, implementation, and review because it feels safer. Evaluate that decision using the course's context-budget model and propose a staged alternative.",
-      "guidance": "Strong answers explain why always-on context competes for attention, how progressive disclosure reduces token waste, and why isolated workers improve signal quality.",
-      "rubric": {
-        "A": "Explains token-budget tradeoffs clearly and proposes a staged design with durable parent context plus on-demand loading",
-        "B": "Correctly criticizes the giant prompt but the alternative remains vague",
-        "C": "General argument against long prompts without applying the course model"
-      },
-      "lesson_ref": "L03-L04",
-      "claim_ref": "C2/C8",
+      "correct": "D",
+      "explanation": "In the CLI, repository instructions are not included for a custom subagent by default.",
+      "lesson_ref": "L04",
+      "claim_ref": "C5",
       "difficulty": "analysis",
       "concepts": [
-        "progressive-disclosure",
-        "context-budget",
-        "artifact-selection",
-        "skill-layer",
-        "context-compaction",
-        "context-isolation",
-        "subagent-layer"
+        "c-custom-artifacts"
+      ],
+      "bloom": "analyze",
+      "atom": "A019",
+      "distractor_rationales": {
+        "A": "Subagents can use tools; that is not the documented limitation.",
+        "B": "AGENTS.md is an instruction file the CLI can read.",
+        "C": "Hooks do not block subagents by default."
+      },
+      "outcome_ids": [
+        "O2"
       ]
+    },
+    {
+      "id": "M02-S1",
+      "type": "short_answer",
+      "question": "Describe a hook that blocks edits under infra/: the event, the file location and one limitation on the cloud agent.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "application",
+      "concepts": [
+        "c-custom-artifacts"
+      ],
+      "bloom": "apply",
+      "atom": "A028",
+      "outcome_ids": [
+        "O2"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Uses the preToolUse event",
+          "Places JSON under .github/hooks",
+          "Notes that the cloud agent supports only a subset of events"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Event and location only."
+      }
+    },
+    {
+      "id": "M02-S2",
+      "type": "short_answer",
+      "question": "Explain why organization instructions may not reach an IDE-only developer, and one mitigation.",
+      "lesson_ref": "L03",
+      "claim_ref": "C4",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-instruction-layers"
+      ],
+      "bloom": "analyze",
+      "atom": "A026",
+      "outcome_ids": [
+        "O2"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Local clients do not receive organization instructions",
+          "Mitigation: copy essential rules into the repo-wide instruction file",
+          "Notes instructions are guidance, so add enforcement for hard rules"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Cause and mitigation.",
+        "partial_credit": "Cause only."
+      }
     }
   ]
 }

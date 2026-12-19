@@ -1,121 +1,242 @@
 {
   "id": "quiz-M03",
-  "type": "module",
-  "module": "M03",
-  "title": "Assessment: Governance Is a Control Plane",
-  "generated": "2026-04-15",
+  "generated": "2026-12-19",
   "passing_score": 70,
+  "module": "M03",
+  "title": "Bounding and Enforcing the Agent Quiz",
+  "type": "module",
   "questions": [
     {
-      "id": "Q01",
+      "id": "M03-Q1",
       "type": "mcq",
-      "question": "What is the main governance distinction emphasized by this module?",
+      "question": "To which branches can the Copilot cloud agent push?",
       "options": {
-        "A": "Prompts are stricter than permission systems",
-        "B": "Behavior guidance and enforcement are different layers",
-        "C": "Hooks replace review responsibility",
-        "D": "Instructions are more portable than skills"
-      },
-      "correct": "B",
-      "explanation": "The module's core point is that prompts and instructions influence behavior, while actual enforcement comes from controls such as permissions, hooks, protected paths, and review systems.",
-      "lesson_ref": "L05",
-      "claim_ref": "C4",
-      "difficulty": "recall",
-      "concepts": [
-        "behavior-vs-enforcement",
-        "governance-layering",
-        "instruction-layer",
-        "agent-layer"
-      ]
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "question": "Which GitHub-oriented control is most closely associated with gating risky repository actions in the source set?",
-      "options": {
-        "A": "Hooks and review flow",
-        "B": "Compaction reinjection",
-        "C": "Prompt files",
-        "D": "Learning paths"
+        "A": "A copilot/ branch or the existing pull request branch",
+        "B": "Any branch the requester can write to",
+        "C": "Only main",
+        "D": "Only branches in forks"
       },
       "correct": "A",
-      "explanation": "The GitHub sources emphasize hooks, review responsibility, branch and repo constraints, and access management as real governance controls for risky actions.",
-      "lesson_ref": "L06",
-      "claim_ref": "C4",
+      "explanation": "It pushes only to a copilot/ branch or the existing pull request branch.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
+      "difficulty": "recall",
+      "concepts": [
+        "c-builtin-guardrails"
+      ],
+      "bloom": "remember",
+      "atom": "A034",
+      "distractor_rationales": {
+        "B": "It is restricted to the listed branches.",
+        "C": "It does not push to main.",
+        "D": "Forks are not the documented target."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q2",
+      "type": "mcq",
+      "question": "Who cannot approve a pull request that Copilot created at their request?",
+      "options": {
+        "A": "Any user with write access",
+        "B": "The person who asked Copilot to create it",
+        "C": "The repository owner only",
+        "D": "Nobody, because approvals are disabled for agent pull requests"
+      },
+      "correct": "B",
+      "explanation": "The requester cannot approve it, which enforces independent review.",
+      "lesson_ref": "L05",
+      "claim_ref": "C2",
       "difficulty": "comprehension",
       "concepts": [
-        "approval-hooks",
-        "auditability",
-        "governance-layering",
-        "behavior-vs-enforcement"
+        "c-builtin-guardrails"
+      ],
+      "bloom": "understand",
+      "atom": "A037",
+      "distractor_rationales": {
+        "A": "Other writers can review and approve.",
+        "C": "The owner is not singled out.",
+        "D": "Approvals exist; the requester is the one excluded."
+      },
+      "outcome_ids": [
+        "O3"
       ]
     },
     {
-      "id": "Q03",
+      "id": "M03-Q3",
       "type": "mcq",
-      "question": "Why is a policy weak if it lives only in a prompt?",
+      "question": "What does Copilot's hidden-character filtering leave exposed?",
       "options": {
-        "A": "Because prompts cannot be reused",
-        "B": "Because prompts are not readable by humans",
-        "C": "Because the policy depends on compliance instead of a constraining control boundary",
-        "D": "Because prompts cannot mention file paths"
+        "A": "Hidden Unicode instructions",
+        "B": "Comments from users without write access",
+        "C": "Visible malicious text from a trusted writer",
+        "D": "Agent secrets in cloud sandboxes"
       },
       "correct": "C",
-      "explanation": "A prompt can express the rule, but it does not create a real block, approval gate, or audit artifact by itself. That makes the workflow rely on compliance rather than enforceable constraint.",
+      "explanation": "The filter removes one concealment technique only.",
       "lesson_ref": "L05",
-      "claim_ref": "C4",
-      "difficulty": "application",
+      "claim_ref": "C2",
+      "difficulty": "analysis",
       "concepts": [
-        "behavior-vs-enforcement",
-        "governance-layering",
-        "instruction-layer",
-        "agent-layer"
+        "c-builtin-guardrails"
+      ],
+      "bloom": "analyze",
+      "atom": "A042",
+      "distractor_rationales": {
+        "A": "That is what the filter targets.",
+        "B": "Those comments are never shown to the agent.",
+        "D": "Secrets are a different topic from the filter."
+      },
+      "outcome_ids": [
+        "O3"
       ]
     },
     {
-      "id": "Q04",
-      "type": "short_answer",
-      "question": "Explain 'define policy once, implement enforcement per host' in your own words.",
-      "answer_key": {
-        "required_points": [
-          "Policy intent may be shared across tools",
-          "Enforcement primitives differ by host surface",
-          "A responsible workflow maps the same policy goal onto different product-native controls"
-        ],
-        "full_credit": "Clearly distinguishes shared policy intent from host-specific enforcement implementation",
-        "partial_credit": "Mentions different tools but does not explain why enforcement must vary"
+      "id": "M03-Q4",
+      "type": "mcq",
+      "question": "Which pairing best protects .github/agents from silent edits?",
+      "options": {
+        "A": "An instruction asking Copilot not to edit it",
+        "B": "A firewall allowlist entry",
+        "C": "Content exclusion of the folder",
+        "D": "CODEOWNERS plus the Require review from Code Owners rule"
       },
+      "correct": "D",
+      "explanation": "CODEOWNERS with required Code Owner review protects Copilot and MCP configuration.",
       "lesson_ref": "L06",
       "claim_ref": "C4",
       "difficulty": "application",
       "concepts": [
-        "approval-hooks",
-        "auditability",
-        "governance-layering",
-        "behavior-vs-enforcement"
+        "c-repo-enforcement"
+      ],
+      "bloom": "apply",
+      "atom": "A032",
+      "distractor_rationales": {
+        "A": "Instructions are guidance only.",
+        "B": "The firewall controls network access, not file edits.",
+        "C": "Exclusion limits Copilot features; it does not require review of edits."
+      },
+      "outcome_ids": [
+        "O3"
       ]
     },
     {
-      "id": "Q05",
-      "type": "essay",
-      "prompt": "Design a layered governance model for an agent workflow that edits infrastructure files. Explain what belongs in prompts or instructions and what must be enforced by product-native controls.",
-      "guidance": "Strong responses separate behavior guidance from permission, approval, hook, or protected-path enforcement and explain why the layers are independent.",
-      "rubric": {
-        "A": "Separates guidance from enforcement clearly and names realistic controls for risky actions",
-        "B": "Gets the general distinction right but leaves enforcement vague",
-        "C": "Treats prompts as the primary governance mechanism"
+      "id": "M03-Q5",
+      "type": "mcq",
+      "question": "The enterprise default workflow permission is read-only. What should you do for copilot-setup-steps.yml?",
+      "options": {
+        "A": "Set its permissions explicitly and keep them minimal",
+        "B": "Nothing, because the default sets Copilot's token",
+        "C": "Grant write permission for convenience",
+        "D": "Switch to long-lived self-hosted runners"
       },
-      "lesson_ref": "L05-L06",
-      "claim_ref": "C4",
+      "correct": "A",
+      "explanation": "The enterprise default does not change the token Copilot receives.",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "c-repo-enforcement"
+      ],
+      "bloom": "apply",
+      "atom": "A040",
+      "distractor_rationales": {
+        "B": "That default does not change Copilot's token.",
+        "C": "Write access increases risk.",
+        "D": "Ephemeral self-hosted runners are recommended, not long-lived ones."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-Q6",
+      "type": "mcq",
+      "question": "How does a GitHub agentic workflow normally write changes?",
+      "options": {
+        "A": "Through a contents: write token on the agent job",
+        "B": "Through sanitized safe outputs while the agent job stays read-only",
+        "C": "By pushing directly to main",
+        "D": "By editing the .lock.yml at runtime"
+      },
+      "correct": "B",
+      "explanation": "Safe outputs give writes without direct write access for the agent.",
+      "lesson_ref": "L07",
+      "claim_ref": "C13",
+      "difficulty": "comprehension",
+      "concepts": [
+        "c-agentic-workflows"
+      ],
+      "bloom": "understand",
+      "atom": "A047",
+      "distractor_rationales": {
+        "A": "Direct write permissions are possible but form a separate trust boundary.",
+        "C": "That bypasses review and is not the design.",
+        "D": "The compiled lock file is generated, not edited by the agent."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "M03-S1",
+      "type": "short_answer",
+      "question": "Draft a ruleset for agent-enabled repositories: its target, its rules and three CODEOWNERS paths.",
+      "lesson_ref": "L06",
+      "claim_ref": "C2",
+      "difficulty": "application",
+      "concepts": [
+        "c-repo-enforcement"
+      ],
+      "bloom": "apply",
+      "atom": "A041",
+      "outcome_ids": [
+        "O3"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Targets by a custom property such as ai-agents=enabled",
+          "Requires pull request, approval, checks and Code Owner review",
+          "Lists agent, hooks or workflow paths in CODEOWNERS"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "All three components.",
+        "partial_credit": "Target and rules."
+      }
+    },
+    {
+      "id": "M03-S2",
+      "type": "short_answer",
+      "question": "Explain why a custom job with write permission needs separate review in an agentic workflow.",
+      "lesson_ref": "L07",
+      "claim_ref": "C13",
       "difficulty": "analysis",
       "concepts": [
-        "behavior-vs-enforcement",
-        "governance-layering",
-        "instruction-layer",
-        "agent-layer",
-        "approval-hooks",
-        "auditability"
-      ]
+        "c-agentic-workflows"
+      ],
+      "bloom": "analyze",
+      "atom": "A049",
+      "outcome_ids": [
+        "O3"
+      ],
+      "answer_key": {
+        "required_points": [
+          "The default agent job is read-only with safe outputs",
+          "A write job forms a separate trust boundary",
+          "It must be reviewed on its own, for example with CODEOWNERS"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Explains trust boundary and review.",
+        "partial_credit": "States it is riskier without the boundary reasoning."
+      }
     }
   ]
 }

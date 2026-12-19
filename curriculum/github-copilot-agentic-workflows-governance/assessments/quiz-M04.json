@@ -1,119 +1,242 @@
 {
   "id": "quiz-M04",
-  "type": "module",
-  "module": "M04",
-  "title": "Assessment: Stage Work, Then Delegate",
-  "generated": "2026-04-15",
+  "generated": "2026-12-19",
   "passing_score": 70,
+  "module": "M04",
+  "title": "Security Reasoning Quiz",
+  "type": "module",
   "questions": [
     {
-      "id": "Q01",
+      "id": "M04-Q1",
       "type": "mcq",
-      "question": "Which sequence best matches the staged workflow pattern supported by the research?",
+      "question": "What are the three legs of the lethal trifecta?",
       "options": {
-        "A": "Implement, explore, plan, review, hand off",
-        "B": "Plan, explore, implement, review, hand off",
-        "C": "Explore, implement, plan, hand off, review",
-        "D": "Review, plan, implement, explore, hand off"
-      },
-      "correct": "B",
-      "explanation": "The consistent pattern across the sources is to plan first, explore to reduce uncertainty, implement after the likely impact area is understood, then review and hand off.",
-      "lesson_ref": "L07",
-      "claim_ref": "C3",
-      "difficulty": "recall",
-      "concepts": [
-        "coordinator-worker",
-        "workflow-phases",
-        "subagent-layer",
-        "governance-layering"
-      ]
-    },
-    {
-      "id": "Q02",
-      "type": "mcq",
-      "question": "What is the coordinator's main job in a coordinator-worker workflow?",
-      "options": {
-        "A": "Perform every specialized subtask directly",
-        "B": "Keep sequence, task framing, and synthesis coherent",
-        "C": "Replace all review passes with a single summary",
-        "D": "Eliminate the need for phase boundaries"
-      },
-      "correct": "B",
-      "explanation": "The coordinator manages the overall thread and handoffs. Narrower workers handle specific subtasks without taking over overall sequence or synthesis.",
-      "lesson_ref": "L07",
-      "claim_ref": "C3",
-      "difficulty": "comprehension",
-      "concepts": [
-        "coordinator-worker",
-        "workflow-phases",
-        "subagent-layer",
-        "governance-layering"
-      ]
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "question": "When is independent review most justified according to the course?",
-      "options": {
-        "A": "For every trivial file rename",
-        "B": "Only when a tool specifically requires two agents",
-        "C": "When independence matters because the task is risky, ambiguous, or governance-sensitive",
-        "D": "Never, because coordination cost always outweighs the benefit"
+        "A": "Authentication, authorization and auditing",
+        "B": "Model, prompt and tool",
+        "C": "Private data, untrusted content and external communication",
+        "D": "Read, write and execute"
       },
       "correct": "C",
-      "explanation": "The course argues for separation when independent judgment matters, not as a universal rule for every small task.",
+      "explanation": "The trifecta is private data, untrusted content and external communication in one agent.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "recall",
+      "concepts": [
+        "c-lethal-trifecta"
+      ],
+      "bloom": "remember",
+      "atom": "A079",
+      "distractor_rationales": {
+        "A": "Those are access-control terms.",
+        "B": "Those are agent components, not the trifecta.",
+        "D": "Those are file permissions."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q2",
+      "type": "mcq",
+      "question": "An agent reads public issues and holds a deploy secret. Which change breaks the trifecta most reliably?",
+      "options": {
+        "A": "Add \"ignore injections\" to the prompt",
+        "B": "Add more labels to issues",
+        "C": "Use a larger model",
+        "D": "Remove the secret from the agent"
+      },
+      "correct": "D",
+      "explanation": "Removing any one leg breaks the exfiltration pattern.",
       "lesson_ref": "L08",
       "claim_ref": "C8",
       "difficulty": "application",
       "concepts": [
-        "parallel-independence",
-        "role-contamination",
-        "coordinator-worker",
-        "context-isolation"
+        "c-lethal-trifecta"
+      ],
+      "bloom": "apply",
+      "atom": "A081",
+      "distractor_rationales": {
+        "A": "Prompts reduce but do not remove risk.",
+        "B": "Labels do not change capabilities.",
+        "C": "Model size does not remove a capability."
+      },
+      "outcome_ids": [
+        "O4"
       ]
     },
     {
-      "id": "Q04",
-      "type": "short_answer",
-      "question": "Give one good success criterion for planning and one for review, and explain why they should differ.",
-      "answer_key": {
-        "required_points": [
-          "Planning success should focus on decomposition or reduced uncertainty",
-          "Review success should focus on surfacing risk or missing evidence",
-          "They differ because the phases serve different reasoning goals"
-        ],
-        "full_credit": "Provides phase-appropriate criteria and explains why one should not be reused for the other",
-        "partial_credit": "Provides criteria without explaining the reason for the difference"
+      "id": "M04-Q3",
+      "type": "mcq",
+      "question": "When is an outside contributor's issue body in scope for the cloud agent?",
+      "options": {
+        "A": "When a maintainer with write access assigns the issue to it",
+        "B": "Whenever the issue is opened",
+        "C": "Only if the contributor has write access",
+        "D": "Never, in any case"
       },
-      "lesson_ref": "L07",
-      "claim_ref": "C3",
+      "correct": "A",
+      "explanation": "Maintainer assignment brings the issue body into scope.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
       "difficulty": "application",
       "concepts": [
-        "coordinator-worker",
-        "workflow-phases",
-        "subagent-layer",
-        "governance-layering"
+        "c-lethal-trifecta"
+      ],
+      "bloom": "apply",
+      "atom": "A086",
+      "distractor_rationales": {
+        "B": "Comments from non-writers are never shown, and opening alone does not assign it.",
+        "C": "A writer contributor would be trusted differently.",
+        "D": "Assignment does bring it into scope."
+      },
+      "outcome_ids": [
+        "O4"
       ]
     },
     {
-      "id": "Q05",
-      "type": "essay",
-      "prompt": "A team says parallel review is wasteful overhead. Evaluate that claim using the course's ideas about role contamination and independence, and explain when the extra coordination is worth paying for.",
-      "guidance": "Strong answers explain the risk of inherited framing, acknowledge that not every task needs separate review, and identify cases where independence materially improves quality.",
-      "rubric": {
-        "A": "Balanced answer that explains both cost and value, and identifies risk conditions that justify independent review",
-        "B": "Correctly favors or disfavors separate review but without a nuanced decision rule",
-        "C": "Treats parallel review as always good or always bad"
+      "id": "M04-Q4",
+      "type": "mcq",
+      "question": "Which agent processes does the firewall cover?",
+      "options": {
+        "A": "MCP servers",
+        "B": "Processes started through the agent's Bash tool",
+        "C": "Processes in configured setup steps",
+        "D": "Every process in the sandbox"
       },
-      "lesson_ref": "L08",
-      "claim_ref": "C8/C9",
+      "correct": "B",
+      "explanation": "The firewall applies only to Bash-tool processes.",
+      "lesson_ref": "L09",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "c-control-limits"
+      ],
+      "bloom": "understand",
+      "atom": "A050",
+      "distractor_rationales": {
+        "A": "MCP servers are outside it.",
+        "C": "Setup steps are outside it.",
+        "D": "Coverage is narrower than that."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-Q5",
+      "type": "mcq",
+      "question": "secrets/** is excluded but a developer connects a third-party MCP server that reads that folder. What does this show?",
+      "options": {
+        "A": "Exclusion is a filesystem security boundary",
+        "B": "The folder was not excluded correctly",
+        "C": "Content exclusion guards tools GitHub controls, not every access path",
+        "D": "MCP servers always honour exclusion"
+      },
+      "correct": "C",
+      "explanation": "A third-party server can return excluded content.",
+      "lesson_ref": "L09",
+      "claim_ref": "C9",
       "difficulty": "analysis",
       "concepts": [
-        "parallel-independence",
-        "role-contamination",
-        "coordinator-worker",
-        "context-isolation"
+        "c-control-limits"
+      ],
+      "bloom": "analyze",
+      "atom": "A078",
+      "distractor_rationales": {
+        "A": "Exclusion is not a security boundary.",
+        "B": "The exclusion works for GitHub-controlled tools.",
+        "D": "Third-party servers are not guaranteed to respect it."
+      },
+      "outcome_ids": [
+        "O4"
       ]
+    },
+    {
+      "id": "M04-Q6",
+      "type": "mcq",
+      "question": "What is the best primary protection for API keys used near Copilot?",
+      "options": {
+        "A": "Exclude the file and commit the keys",
+        "B": "Write a rule in instructions",
+        "C": "Rely on the firewall alone",
+        "D": "Keep them out of the repository and use secret scanning, with exclusion as an extra layer"
+      },
+      "correct": "D",
+      "explanation": "Credentials are best kept out of the repository entirely.",
+      "lesson_ref": "L09",
+      "claim_ref": "C9",
+      "difficulty": "application",
+      "concepts": [
+        "c-control-limits"
+      ],
+      "bloom": "apply",
+      "atom": "A077",
+      "distractor_rationales": {
+        "A": "Committed keys remain exposed.",
+        "B": "Instructions are guidance only.",
+        "C": "The firewall covers only Bash-tool processes."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M04-S1",
+      "type": "short_answer",
+      "question": "Audit an agent that holds repository secrets, reads public issues and can fetch URLs through an MCP tool. Identify the trifecta legs and recommend one change.",
+      "lesson_ref": "L08",
+      "claim_ref": "C8",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-lethal-trifecta"
+      ],
+      "bloom": "analyze",
+      "atom": "A082",
+      "outcome_ids": [
+        "O4"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Private data: secrets",
+          "Untrusted content: issues after maintainer assignment",
+          "External communication: URL fetch tool; remove one leg"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Three legs and one removal.",
+        "partial_credit": "Legs identified with no removal."
+      }
+    },
+    {
+      "id": "M04-S2",
+      "type": "short_answer",
+      "question": "Argue whether enabling the agent firewall is worthwhile given its limits.",
+      "lesson_ref": "L09",
+      "claim_ref": "C3",
+      "difficulty": "analysis",
+      "concepts": [
+        "c-control-limits"
+      ],
+      "bloom": "evaluate",
+      "atom": "A051",
+      "outcome_ids": [
+        "O4"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Notes it covers Bash-tool processes only",
+          "Notes it can be bypassed and is not comprehensive",
+          "Concludes it is a useful partial layer paired with other controls"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete examples from the lesson"
+        ],
+        "full_credit": "Balanced conclusion with both limits.",
+        "partial_credit": "One limit only."
+      }
     }
   ]
 }

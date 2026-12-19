@@ -19,6 +19,13 @@ Generated content files:
 - `curriculum/[topic-slug]/assessments/quiz-M01.json` through `quiz-M0N.json`.
 - `curriculum/[topic-slug]/assessments/modcheck-M01.json` through `modcheck-M0N.json`.
 
+v3.1 comprehensive-course files (additive; old courses stay valid):
+- `course.json` fields: `schema_version:"3.1"`, `outcomes`, `prerequisites_knowledge`, `pretest`, `capstone`, `study_plan`; per module `overview`, `outcome_ids`, `entry_check`, `module_project`; per lesson `atoms`, `outcome_ids` (see `schemas/course.schema.json`).
+- `curriculum/[topic-slug]/traceability.md` - outcome to module to lesson to assessment matrix.
+- `curriculum/[topic-slug]/atoms.json` - only when Strata has no `03-synthesis/atoms.json` (fallback).
+- `assessments/pretest.json` (`kind: pretest`), `assessments/quiz-CUM*.json` (cumulative), `assessments/quiz-final.json`.
+- `cards.json` uses schema `grove-cards/2` (guid, cloze, extra, atom, concept...); gate: `node scripts/lint-cards.mjs [slug]`.
+
 Adaptive v3 files:
 - `curriculum/[topic-slug]/concepts.json`.
 - `curriculum/[topic-slug]/learning-paths.json`.
@@ -40,7 +47,8 @@ Bundle output:
 8. Generate module retention checks after quizzes exist.
 9. Ensure `course.json` includes the required v3 lesson fields before adaptive artifact generation.
 10. Generate any missing adaptive v3 files.
-11. Run the bundler.
+11. Run `node scripts/lint-cards.mjs` then the single gate `node scripts/validate-curriculum.mjs [slug]` (new-format courses: errors; legacy: warnings).
+11b. Run the bundler (`bundle.pretest` and v2 card fields pass through), then `node scripts/anki-sync.mjs [slug] --dry-run`.
 12. Mark `state.json` complete and return the completion summary.
 
 ## Validation checklist

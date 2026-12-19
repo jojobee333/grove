@@ -1,0 +1,413 @@
+{
+  "kind": "pretest",
+  "module": "PRE",
+  "title": "Pretest: What do you already know?",
+  "questions": [
+    {
+      "id": "PRE-01",
+      "type": "mcq",
+      "question": "In the green step of test-driven development, how much production code should you write?",
+      "options": {
+        "A": "Only enough to make the new test and all previous tests pass",
+        "B": "The complete feature the whole test list describes",
+        "C": "Enough to also satisfy the next three tests on the list",
+        "D": "Whatever you think the final design needs, refactoring included"
+      },
+      "correct": "A",
+      "explanation": "The green step changes the code only until the new test and all earlier tests pass; design improvement belongs to the refactor step.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "recall",
+      "concepts": [
+        "red-green-refactor"
+      ],
+      "bloom": "remember",
+      "atom": "A004",
+      "distractor_rationales": {
+        "B": "Writing the whole feature skips the one-test-at-a-time rhythm.",
+        "C": "Looking ahead to later tests breaks the loop's small steps.",
+        "D": "Design clean-up is the refactor step, not the green step."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "PRE-02",
+      "type": "mcq",
+      "question": "How many items from the test list does canon TDD turn into a runnable test at one time?",
+      "options": {
+        "A": "All of them, to see the complete red bar",
+        "B": "Exactly one",
+        "C": "Two, one success case and one failure case",
+        "D": "As many as fit in a single test function"
+      },
+      "correct": "B",
+      "explanation": "Canon TDD turns exactly one list item into a concrete test at a time, never several at once.",
+      "lesson_ref": "L01",
+      "claim_ref": "C1",
+      "difficulty": "recall",
+      "concepts": [
+        "test-list"
+      ],
+      "bloom": "remember",
+      "atom": "A003",
+      "distractor_rationales": {
+        "A": "Writing every test first is a different, discouraged approach.",
+        "C": "The count is one, not a pair.",
+        "D": "Bundling cases into one function hides which behaviour failed."
+      },
+      "outcome_ids": [
+        "O1"
+      ]
+    },
+    {
+      "id": "PRE-03",
+      "type": "mcq",
+      "question": "After the first green test, a teammate extracts a generic helper from two similar blocks. What is the risk?",
+      "options": {
+        "A": "Extracting helpers is forbidden while any test is green",
+        "B": "Helpers make tests run slower than inline code",
+        "C": "Duplication is only a hint, so abstracting too soon can lock in the wrong shape",
+        "D": "Duplicated code is always required to stay until release"
+      },
+      "correct": "C",
+      "explanation": "Duplication is a hint and not a command to extract an abstraction, so abstracting too soon is a TDD mistake.",
+      "lesson_ref": "L02",
+      "claim_ref": "C2",
+      "difficulty": "comprehension",
+      "concepts": [
+        "refactoring-discipline"
+      ],
+      "bloom": "understand",
+      "atom": "A008",
+      "distractor_rationales": {
+        "A": "Refactoring is allowed while green; the issue is timing.",
+        "B": "Speed is not the concern.",
+        "D": "Duplication can be removed once the shape is clear."
+      },
+      "outcome_ids": [
+        "O2"
+      ]
+    },
+    {
+      "id": "PRE-04",
+      "type": "mcq",
+      "question": "How does pytest decide which fixture to pass to a test function?",
+      "options": {
+        "A": "By the order the fixtures appear in the file",
+        "B": "By a decorator on the test naming each fixture",
+        "C": "By the fixture's scope alone",
+        "D": "It matches the test function's parameter names to fixture names"
+      },
+      "correct": "D",
+      "explanation": "pytest reads a test function's parameter names, finds fixtures with the same names, and passes in what they return.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "comprehension",
+      "concepts": [
+        "pytest-fixtures"
+      ],
+      "bloom": "understand",
+      "atom": "A010",
+      "distractor_rationales": {
+        "A": "Order is irrelevant to matching.",
+        "B": "No per-test decorator is needed for ordinary fixtures.",
+        "C": "Scope controls lifetime, not matching."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "PRE-05",
+      "type": "mcq",
+      "question": "What does pytest.mark.parametrize do with a table of inputs and expected results?",
+      "options": {
+        "A": "Runs the same test once per row as separate test runs",
+        "B": "Merges all rows into one test with one combined assertion",
+        "C": "Generates random inputs near each row",
+        "D": "Skips rows that duplicate an earlier result"
+      },
+      "correct": "A",
+      "explanation": "Parametrize turns a table of inputs and expected results into separate test runs.",
+      "lesson_ref": "L03",
+      "claim_ref": "C3",
+      "difficulty": "recall",
+      "concepts": [
+        "parametrization"
+      ],
+      "bloom": "remember",
+      "atom": "A014",
+      "distractor_rationales": {
+        "B": "Each row is its own run, not a merged one.",
+        "C": "Random input generation is Hypothesis, not parametrize.",
+        "D": "No deduplication takes place."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "PRE-06",
+      "type": "mcq",
+      "question": "What happens to monkeypatch changes after the requesting test finishes?",
+      "options": {
+        "A": "They persist until the end of the test session",
+        "B": "They are undone automatically",
+        "C": "They persist until you call monkeypatch.reset() yourself",
+        "D": "They are kept for the next test in the same file"
+      },
+      "correct": "B",
+      "explanation": "Every monkeypatch change is undone after the requesting test function or fixture finishes.",
+      "lesson_ref": "L04",
+      "claim_ref": "C4",
+      "difficulty": "recall",
+      "concepts": [
+        "test-isolation-tools"
+      ],
+      "bloom": "remember",
+      "atom": "A016",
+      "distractor_rationales": {
+        "A": "Persisting changes would leak state between tests.",
+        "C": "No manual reset is required.",
+        "D": "Leaking into the next test is exactly what monkeypatch prevents."
+      },
+      "outcome_ids": [
+        "O3"
+      ]
+    },
+    {
+      "id": "PRE-07",
+      "type": "mcq",
+      "question": "Which kind of test double provides canned answers to calls made during the test?",
+      "options": {
+        "A": "A dummy",
+        "B": "A spy",
+        "C": "A stub",
+        "D": "A fake"
+      },
+      "correct": "C",
+      "explanation": "Stubs provide canned answers to calls made during the test.",
+      "lesson_ref": "L05",
+      "claim_ref": "C7",
+      "difficulty": "recall",
+      "concepts": [
+        "test-double-taxonomy"
+      ],
+      "bloom": "remember",
+      "atom": "A026",
+      "distractor_rationales": {
+        "A": "A dummy is passed around but never used.",
+        "B": "A spy is a stub that also records calls.",
+        "D": "A fake has a working implementation with a shortcut."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "PRE-08",
+      "type": "mcq",
+      "question": "What happens when code accesses an attribute that the class passed as spec does not have, on Mock(spec=Client)?",
+      "options": {
+        "A": "The attribute is created silently and returns another Mock",
+        "B": "The test is skipped",
+        "C": "The attribute returns None",
+        "D": "AttributeError is raised"
+      },
+      "correct": "D",
+      "explanation": "A mock built with a spec raises AttributeError for attributes or methods the spec does not have.",
+      "lesson_ref": "L06",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "mock-strictness"
+      ],
+      "bloom": "understand",
+      "atom": "A031",
+      "distractor_rationales": {
+        "A": "That is the lenient behaviour of a plain Mock.",
+        "B": "Specs do not skip tests.",
+        "C": "None is never returned for missing spec attributes."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "PRE-09",
+      "type": "mcq",
+      "question": "What does the rule \"Don't Mock What You Don't Own\" advise?",
+      "options": {
+        "A": "Use mocks to substitute your own objects, not third-party ones",
+        "B": "Never use mocks in any test",
+        "C": "Mock every class in your own application",
+        "D": "Only mock objects from the standard library"
+      },
+      "correct": "A",
+      "explanation": "Whenever you employ mock objects, you should use them to substitute your own objects, not third-party ones.",
+      "lesson_ref": "L07",
+      "claim_ref": "C8",
+      "difficulty": "recall",
+      "concepts": [
+        "own-the-boundary"
+      ],
+      "bloom": "remember",
+      "atom": "A036",
+      "distractor_rationales": {
+        "B": "The rule is about what to mock, not a ban on mocks.",
+        "C": "It points the other way: wrap and own the boundary.",
+        "D": "The standard library is not yours either."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "PRE-10",
+      "type": "mcq",
+      "question": "Why can mocking time be risky in concurrent code?",
+      "options": {
+        "A": "Mocked clocks always run backwards",
+        "B": "Time is global state, so threads and async functions are affected too",
+        "C": "Time cannot be mocked in Python",
+        "D": "It only affects the database server"
+      },
+      "correct": "B",
+      "explanation": "Time is global state; when you mock it, all concurrent threads or asynchronous functions are also affected.",
+      "lesson_ref": "L08",
+      "claim_ref": "C9",
+      "difficulty": "comprehension",
+      "concepts": [
+        "time-and-state-isolation"
+      ],
+      "bloom": "understand",
+      "atom": "A042",
+      "distractor_rationales": {
+        "A": "Direction depends on how you set the clock.",
+        "C": "Libraries can mock time.",
+        "D": "Freezing Python time does not change the database's clock."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "PRE-11",
+      "type": "mcq",
+      "question": "What does a characterization test record?",
+      "options": {
+        "A": "What the code should do according to a specification",
+        "B": "Which lines the code executes",
+        "C": "What the code actually does today",
+        "D": "Which bugs have been reported"
+      },
+      "correct": "C",
+      "explanation": "Characterization testing describes what legacy code actually does rather than judging whether it is correct.",
+      "lesson_ref": "L09",
+      "claim_ref": "C11",
+      "difficulty": "recall",
+      "concepts": [
+        "characterization-tests"
+      ],
+      "bloom": "remember",
+      "atom": "A051",
+      "distractor_rationales": {
+        "A": "That would be an ordinary specification test.",
+        "B": "That describes coverage measurement.",
+        "D": "Bug tracking is separate."
+      },
+      "outcome_ids": [
+        "O6"
+      ]
+    },
+    {
+      "id": "PRE-12",
+      "type": "mcq",
+      "question": "Why can 100% statement coverage still leave a branch untested?",
+      "options": {
+        "A": "Statement coverage ignores all if statements",
+        "B": "Coverage tools cannot read branches at all",
+        "C": "Branches are only counted in test files",
+        "D": "An if statement may have run only with its condition true, so the skipping jump never happened"
+      },
+      "correct": "D",
+      "explanation": "Statement coverage can show every line executed even though an if branch was never evaluated as false.",
+      "lesson_ref": "L10",
+      "claim_ref": "C12",
+      "difficulty": "comprehension",
+      "concepts": [
+        "coverage-limits"
+      ],
+      "bloom": "understand",
+      "atom": "A055",
+      "distractor_rationales": {
+        "A": "Lines inside the if count; the missing jump is what is invisible.",
+        "B": "Branch coverage exists for this purpose.",
+        "C": "Branches in source code are what is measured."
+      },
+      "outcome_ids": [
+        "O7"
+      ]
+    },
+    {
+      "id": "PRE-13",
+      "type": "mcq",
+      "question": "Which suite shape does the practical test pyramid recommend?",
+      "options": {
+        "A": "Many small fast unit tests and very few end-to-end tests",
+        "B": "Mostly end-to-end tests with a few unit tests",
+        "C": "Equal numbers of unit, service and end-to-end tests",
+        "D": "Only integration tests against a real database"
+      },
+      "correct": "A",
+      "explanation": "Write lots of small fast unit tests, some coarse-grained tests and very few high-level end-to-end tests.",
+      "lesson_ref": "L12",
+      "claim_ref": "C15",
+      "difficulty": "recall",
+      "concepts": [
+        "test-pyramid"
+      ],
+      "bloom": "remember",
+      "atom": "A069",
+      "distractor_rationales": {
+        "B": "That is the inverted pyramid anti-pattern.",
+        "C": "Proportions narrow toward the top.",
+        "D": "A suite of only integration tests would be slow."
+      },
+      "outcome_ids": [
+        "O8"
+      ]
+    },
+    {
+      "id": "PRE-14",
+      "type": "mcq",
+      "question": "How are test-driven development and self-testing code related?",
+      "options": {
+        "A": "They are the same thing under two names",
+        "B": "They are distinct: TDD is one way to reach the confidence that self-testing code gives",
+        "C": "Self-testing code requires strict test-first order",
+        "D": "TDD is the only way to get self-testing code"
+      },
+      "correct": "B",
+      "explanation": "TDD is often conflated with the confidence you get from self-testing code, although the two are distinct.",
+      "lesson_ref": "L13",
+      "claim_ref": "C16",
+      "difficulty": "comprehension",
+      "concepts": [
+        "tdd-design-debate"
+      ],
+      "bloom": "understand",
+      "atom": "A079",
+      "distractor_rationales": {
+        "A": "Conflating them is the common error.",
+        "C": "Order of writing is not what defines self-testing code.",
+        "D": "TDD is one, not the only, way."
+      },
+      "outcome_ids": [
+        "O9"
+      ]
+    }
+  ]
+}

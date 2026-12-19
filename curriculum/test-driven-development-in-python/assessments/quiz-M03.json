@@ -2,201 +2,241 @@
   "id": "quiz-M03",
   "type": "module",
   "module": "M03",
-  "title": "Choose the Right Python Testing Surface — Module Quiz",
-  "generated": "2026-06-18",
+  "title": "Assessment: Test Doubles and the Two Schools",
+  "generated": "2026-12-19",
   "passing_score": 70,
   "questions": [
     {
-      "id": "Q01",
+      "id": "M03-Q1",
       "type": "mcq",
+      "question": "Which test double records the calls it receives so the test can verify behaviour afterwards?",
+      "options": {
+        "A": "A dummy",
+        "B": "A stub",
+        "C": "A spy",
+        "D": "A fake"
+      },
+      "correct": "C",
+      "explanation": "A stub that also records the calls it receives is called a test spy.",
+      "lesson_ref": "L05",
+      "claim_ref": "C7",
       "difficulty": "recall",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What is the pragmatic default testing framework for modern Python TDD?",
-      "options": {
-        "A": "unittest",
-        "B": "pytest — reduces friction most consistently across common TDD workflow",
-        "C": "nose",
-        "D": "doctest"
+      "concepts": [
+        "test-double-taxonomy"
+      ],
+      "bloom": "remember",
+      "atom": "A027",
+      "distractor_rationales": {
+        "A": "A dummy is never used.",
+        "B": "A stub only returns canned answers.",
+        "D": "A fake has a working shortcut implementation."
       },
-      "correct": "B",
-      "explanation": "pytest is the pragmatic default for modern Python TDD. It reduces friction most consistently: plain test functions, fixture injection, parametrization, clear failure output for fast feedback. While unittest remains the baseline framework, pytest is more ergonomic for daily TDD work. (Traced to C3 and L05)"
+      "outcome_ids": [
+        "O4"
+      ]
     },
     {
-      "id": "Q02",
+      "id": "M03-Q2",
       "type": "mcq",
-      "difficulty": "recall",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What is pytest.mark.parametrize used for?",
+      "question": "An in-memory, dict-backed repository replaces a PostgreSQL repository in tests. Which kind of double is it?",
       "options": {
-        "A": "Skipping tests",
-        "B": "Expressing a behavioral family of cases with one test body, avoiding duplication",
-        "C": "Debugging",
-        "D": "Performance optimization"
+        "A": "A stub, because it returns canned answers",
+        "B": "A dummy, because it fills a parameter",
+        "C": "A spy, because it records calls",
+        "D": "A fake, because it has a working implementation that takes a shortcut"
       },
-      "correct": "B",
-      "explanation": "pytest.mark.parametrize expresses a whole family of cases with one test body. When a behavior applies to a family of inputs, parametrization keeps the family relationship explicit and the test file readable as the case list grows. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q03",
-      "type": "mcq",
-      "difficulty": "recall",
+      "correct": "D",
+      "explanation": "Fakes have working implementations but usually take a shortcut unsuitable for production, such as an in-memory database.",
       "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "Can pytest run unittest.TestCase test files?",
-      "options": {
-        "A": "No — completely incompatible",
-        "B": "Yes — pytest can run unittest.TestCase tests without modification, providing better error output",
-        "C": "Only with conversion",
-        "D": "Only in Python 2"
-      },
-      "correct": "B",
-      "explanation": "pytest can run unittest.TestCase test files without modification. Test discovery finds unittest tests and executes them, providing pytest's better error output and test selection. This makes adopting pytest as runner a zero-cost first step. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q04",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "Why does test framework ergonomics matter for TDD success?",
-      "options": {
-        "A": "It doesn't — any framework works",
-        "B": "TDD lives or dies at the moment when a developer decides whether to write the next test; the more expensive that decision is, the more often tests get skipped",
-        "C": "Only for beginners",
-        "D": "Only for performance"
-      },
-      "correct": "B",
-      "explanation": "TDD lives or dies when a developer decides whether to write a new test for an edge case. The more expensive that decision (syntactically, structurally, cognitively), the more often developers skip tests that would have driven better design. Ergonomics lower the cost of writing the next test. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q05",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What is the advantage of pytest's plain test functions over unittest's class-based tests?",
-      "options": {
-        "A": "Faster execution",
-        "B": "No required class hierarchy, no self. prefixes, less structural ceremony — lower cost to write the next test",
-        "C": "Better documentation",
-        "D": "More features"
-      },
-      "correct": "B",
-      "explanation": "pytest test is just a function — no required class, no import of assertion library, no ritual setup, no self. prefixes. This reduces structural ceremony and lowers the cost of writing the next test, which directly affects whether developers actually write it. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q06",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What does the pytest src/ layout prevent?",
-      "options": {
-        "A": "Import errors",
-        "B": "Tests accidentally importing uninstalled package from project root instead of installed one, causing tests to pass locally but fail after packaging",
-        "C": "Slow tests",
-        "D": "Merge conflicts"
-      },
-      "correct": "B",
-      "explanation": "src/ layout separates installed source from test code. This prevents tests from accidentally importing the uninstalled package from the project root instead of the installed one, which can cause tests to pass locally but fail after packaging. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q07",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What is the recommended pytest configuration for import mode?",
-      "options": {
-        "A": "prepend",
-        "B": "importlib — avoids confusing failures from sys.path manipulation or missing __init__.py files",
-        "C": "append",
-        "D": "No configuration needed"
-      },
-      "correct": "B",
-      "explanation": "addopts = '--import-mode=importlib' avoids a class of confusing failures where sys.path manipulation or missing __init__.py files cause test discovery to import the wrong version of a module. Makes test discovery more predictable. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q08",
-      "type": "mcq",
-      "difficulty": "comprehension",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "What is the pytest migration path for teams with existing unittest suites?",
-      "options": {
-        "A": "Rewrite everything immediately",
-        "B": "Adopt pytest as runner first (zero-cost, better output), then migrate structure incrementally as code is maintained",
-        "C": "Abandon unittest completely",
-        "D": "No migration path exists"
-      },
-      "correct": "B",
-      "explanation": "Adopting pytest as runner is typically a zero-cost first step — gains selection, filtering, and output improvements before rewriting a single test. Structural migration (TestCase → plain functions/fixtures) can happen incrementally as sections of the suite are maintained. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q09",
-      "type": "mcq",
+      "claim_ref": "C7",
       "difficulty": "application",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "You have 4 tests with identical structure but different inputs. What is the pytest approach?",
-      "options": {
-        "A": "Write 4 separate functions",
-        "B": "Use @pytest.mark.parametrize to express the family with one test body, making the relationship explicit",
-        "C": "Use a loop inside one test",
-        "D": "Use subtests"
+      "concepts": [
+        "test-double-taxonomy"
+      ],
+      "bloom": "apply",
+      "atom": "A025",
+      "distractor_rationales": {
+        "A": "A stub does not store state.",
+        "B": "A dummy is never used.",
+        "C": "Recording calls is not its defining feature."
       },
-      "correct": "B",
-      "explanation": "When 3-4 tests have identical structure with different inputs, @pytest.mark.parametrize expresses the whole family with one test body. This makes the family relationship explicit and keeps the test file readable as the case list grows. (Traced to C3 and L05)"
+      "outcome_ids": [
+        "O4"
+      ]
     },
     {
-      "id": "Q10",
+      "id": "M03-Q3",
       "type": "mcq",
-      "difficulty": "application",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "Tests pass locally but fail in CI with import errors. The project has no src/ folder. What is likely happening?",
+      "question": "What distinguishes a mockist TDDer from a classical one?",
       "options": {
-        "A": "CI is broken",
-        "B": "Tests are importing uninstalled package from project root locally; in CI (clean environment) the package doesn't exist in sys.path",
-        "C": "CI uses wrong Python version",
-        "D": "Network issues"
+        "A": "A mockist always uses a mock for objects with interesting behaviour; a classical TDDer uses real objects where possible",
+        "B": "A mockist avoids doubles; a classical TDDer mocks everything",
+        "C": "A mockist writes tests after the code; a classical TDDer writes them first",
+        "D": "A mockist uses only fakes; a classical TDDer uses only stubs"
       },
-      "correct": "B",
-      "explanation": "Without src/ layout, tests can accidentally import uninstalled package from project root (works locally because root is in sys.path). In CI with clean environment, package isn't in sys.path. src/ layout prevents this by separating installed source from test code. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q11",
-      "type": "mcq",
-      "difficulty": "application",
+      "correct": "A",
+      "explanation": "The classical style uses real objects if possible and a double if awkward; a mockist always uses a mock for any object with interesting behaviour.",
       "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "You run pytest and want to execute only one specific test function. What command?",
-      "options": {
-        "A": "pytest --single test_name",
-        "B": "pytest test_file.py::test_function_name",
-        "C": "pytest -k test_name",
-        "D": "pytest --only test_name"
-      },
-      "correct": "B",
-      "explanation": "pytest test_file.py::test_function_name runs a single specific test. The :: syntax selects specific tests within a file. This is one of pytest's test selection improvements mentioned in the research. (Traced to C3 and L05)"
-    },
-    {
-      "id": "Q12",
-      "type": "mcq",
+      "claim_ref": "C7",
       "difficulty": "analysis",
-      "lesson_ref": "L05",
-      "claim_ref": "C3",
-      "question": "A team has a large unittest suite. Developers complain test output is hard to read and they avoid writing new tests because of setup boilerplate. What is the incremental improvement path?",
+      "concepts": [
+        "classical-vs-mockist"
+      ],
+      "bloom": "analyze",
+      "atom": "A028",
+      "distractor_rationales": {
+        "B": "That reverses the schools.",
+        "C": "Both write tests first.",
+        "D": "Neither school is defined by one double type."
+      },
+      "outcome_ids": [
+        "O4"
+      ]
+    },
+    {
+      "id": "M03-Q4",
+      "type": "mcq",
+      "question": "A test using a plain Mock() asserts client.send_mesage.assert_called_once_with(1, 'hello') and passes despite a typo in the real method name. Why?",
       "options": {
-        "A": "Rewrite everything to pytest immediately",
-        "B": "Adopt pytest as runner for better output, then write new tests as pytest functions; migrate existing tests incrementally during maintenance",
-        "C": "Give up on testing",
-        "D": "Force developers to use unittest"
+        "A": "assert_called_once_with ignores method names",
+        "B": "A plain Mock accepts any attribute, so the misspelled name silently exists",
+        "C": "Mock compares names case-insensitively",
+        "D": "pytest rewrites the typo before running"
       },
       "correct": "B",
-      "explanation": "Zero-cost first step: adopt pytest as runner (runs unittest tests, provides better output). Write new tests as pytest functions (lower boilerplate). Migrate existing tests incrementally during maintenance. This respects existing investment while improving ergonomics. (Traced to C3 and L05)"
+      "explanation": "Mocks are slippery: a plain Mock accepts any attribute or call, so a misspelling still passes.",
+      "lesson_ref": "L06",
+      "claim_ref": "C5",
+      "difficulty": "analysis",
+      "concepts": [
+        "mock-strictness"
+      ],
+      "bloom": "analyze",
+      "atom": "A033",
+      "distractor_rationales": {
+        "A": "The assertion checks calls on that attribute, which exists on a plain Mock.",
+        "C": "No such matching occurs.",
+        "D": "pytest does not rewrite identifiers."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M03-Q5",
+      "type": "mcq",
+      "question": "@patch('m.a') sits above @patch('m.b') on a test method. Which argument is the mock for m.a?",
+      "options": {
+        "A": "The first argument, because decorators inject top-down",
+        "B": "Both, as a tuple in the first argument",
+        "C": "The second argument, because stacked decorators inject bottom-up",
+        "D": "Neither; patches are passed as keyword arguments"
+      },
+      "correct": "C",
+      "explanation": "Stacked patch decorators inject mocks in bottom-up order: the first decorator corresponds to the last argument.",
+      "lesson_ref": "L06",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "mock-strictness"
+      ],
+      "bloom": "apply",
+      "atom": "A035",
+      "distractor_rationales": {
+        "A": "That is the common misreading.",
+        "B": "Each patch gets its own argument.",
+        "D": "They are positional arguments."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M03-Q6",
+      "type": "mcq",
+      "question": "What does autospec=True add when you use mock.patch?",
+      "options": {
+        "A": "It makes the mock call through to the real function",
+        "B": "It records calls to a log file",
+        "C": "It disables assertion helpers",
+        "D": "It makes the mock strict and recursively applies a spec to new mocks obtained from it"
+      },
+      "correct": "D",
+      "explanation": "autospec=True makes the mock strict with spec=True and recursively applies a spec to any new mock you get from it.",
+      "lesson_ref": "L06",
+      "claim_ref": "C5",
+      "difficulty": "comprehension",
+      "concepts": [
+        "mock-strictness"
+      ],
+      "bloom": "understand",
+      "atom": "A034",
+      "distractor_rationales": {
+        "A": "Calling through is a different feature (wraps).",
+        "B": "No logging occurs.",
+        "C": "Assertion helpers remain available."
+      },
+      "outcome_ids": [
+        "O5"
+      ]
+    },
+    {
+      "id": "M03-S1",
+      "type": "short_answer",
+      "question": "Contrast a stub and a spy, and say which verification style each supports.",
+      "lesson_ref": "L05",
+      "claim_ref": "C7",
+      "difficulty": "analysis",
+      "concepts": [
+        "test-double-taxonomy"
+      ],
+      "bloom": "analyze",
+      "atom": "A027",
+      "outcome_ids": [
+        "O4"
+      ],
+      "answer_key": {
+        "required_points": [
+          "A stub returns canned answers",
+          "A spy also records calls",
+          "Stubs support checking state or results; spies support checking behaviour"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
+    },
+    {
+      "id": "M03-S2",
+      "type": "short_answer",
+      "question": "Why does a passing mock-based test not prove that the real service works, and what would you add?",
+      "lesson_ref": "L06",
+      "claim_ref": "C5",
+      "difficulty": "application",
+      "concepts": [
+        "mock-strictness"
+      ],
+      "bloom": "apply",
+      "atom": "A039",
+      "outcome_ids": [
+        "O5"
+      ],
+      "answer_key": {
+        "required_points": [
+          "Mock libraries at best check that the function signature matches",
+          "The real service's behaviour is not exercised",
+          "Add a test against a verified fake or the real service"
+        ],
+        "acceptable_variations": [
+          "Equivalent wording that names the same mechanism",
+          "Concrete Python examples"
+        ],
+        "full_credit": "All three points.",
+        "partial_credit": "Two points."
+      }
     }
   ]
 }

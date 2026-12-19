@@ -66,6 +66,14 @@ This writes `curriculum/<slug>/bundle.json`.
 
 ---
 
+## Learning features (optional bundle fields)
+
+- **Card review**: Anki-style cloze (`{{c1::x::hint}}`), extra/example/mnemonic after reveal, hint, Again/Hard/Good/Easy (keys 1-4), leech badge (4+ lapses), suspend, flag-as-bad-card, daily new/review limits, interleaved ordering, free-recall mode.
+- **Pretest** (`bundle.pretest`), **outcomes** (`course.outcomes`) and **module overviews** (`overview`, `entry_check`, `module_project`), plus a study planner with review forecast and streak.
+- **Anki export**: Flashcards view → "Export to Anki (.txt)" (Notes in Plain Text; types `Grove Basic` / `Grove Cloze`). For a real `.apkg` with automated import run `npm run anki:sync -- <slug>`.
+
+All fields are optional; older bundles keep working.
+
 ## Scripts
 
 ```sh

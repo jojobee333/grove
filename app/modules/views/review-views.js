@@ -6,7 +6,7 @@
 
 import { simpleMarkdown } from '../markdown.js';
 import { sm2Step } from '../sm2.js';
-import { parseClozeText, renderClozeQuestion, renderClozeAnswer, scoreClozeAnswer } from '../cloze.js';
+import { renderReviewCardHTML, revealCard, isMalformedCard, malformedCardHTML, sessionCompleteHTML } from './card-review-view.js';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -15,10 +15,6 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function formatCardText(value) {
-  return escapeHtml(value).replace(/\r\n|\r|\n/g, '<br>');
 }
 
 /**
@@ -53,83 +49,33 @@ export function renderConfidenceOptions(scope, id, selected = null) {
  * Render the current flashcard (standard or cloze)
  * Requires: cardSession state, simpleMarkdown, cloze helpers
  */
-export function renderCardView(cardSession, renderConfidenceOptionsFn) {
+export function renderCardView(cardSession, renderConfidenceOptionsFn, ctx = {}) {
   const main = document.getElementById('main');
   const { queue, current } = cardSession;
   if (current >= queue.length) {
-    main.innerHTML = `
-      <h1>Session complete</h1>
-      <div class="card" style="text-align:center;padding:2.5rem">
-        <h2>Well done!</h2>
-        <p>Reviewed ${queue.length} cards from ${cardSession.label || 'this module'}.</p>
-        <div class="btn-row" style="justify-content:center">
-          <button class="btn btn-primary mt-4" onclick="restartCardSession()">Review module again</button>
-          <button class="btn mt-4" onclick="resetCardSession()">Choose another module</button>
-        </div>
-      </div>
-    `;
+    main.innerHTML = sessionCompleteHTML(cardSession);
+    document.getElementById('restart-session-btn')?.focus();
     return;
   }
 
   const card = queue[current];
-
-  if (card.type === 'cloze') {
-    const blanks = parseClozeText(card.front);
-    const inputs = blanks.map((_, i) =>
-      `<input id="cloze-input-${i}" class="cloze-input" placeholder="blank ${i + 1}" autocomplete="off" spellcheck="false">`
-    ).join('');
-    main.innerHTML = `
-      <h1>Flashcards</h1>
-      <p class="text-muted" style="margin-bottom:0.75rem">${cardSession.label}</p>
-      <div class="fc-progress">${current + 1} of ${queue.length} due in this module</div>
-      ${renderConfidenceOptionsFn('card', card.id, cardSession.confidence)}
-      <div class="flashcard-wrap">
-        <div class="flashcard" id="fc" style="cursor:default">
-          <div class="fc-face" style="display:flex">
-            <div class="fc-label">Fill in the blank${blanks.length !== 1 ? 's' : ''}</div>
-            <div class="fc-text">${renderClozeQuestion(card.front)}</div>
-            <div class="fc-source">${card.module} · cloze</div>
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:center;gap:8px;margin-top:1rem" class="rating-row">
-        <button class="btn btn-primary" id="cloze-check-btn" onclick="flipCard()">Check answer</button>
-      </div>
-      <div id="rating-row" style="display:none" class="rating-row">
-        <button class="rating-btn hard" onclick="rateCard(1)">Hard</button>
-        <button class="rating-btn okay" onclick="rateCard(3)">Okay</button>
-        <button class="rating-btn easy" onclick="rateCard(5)">Easy</button>
-      </div>
-    `;
+  if (isMalformedCard(card)) {
+    main.innerHTML = malformedCardHTML(card, cardSession);
+    document.getElementById('skip-card-btn')?.focus();
     return;
   }
+  main.innerHTML = renderReviewCardHTML(card, cardSession, {
+    settings: ctx.settings,
+    meta: ctx.meta,
+    confidenceHTML: renderConfidenceOptionsFn('card', card.id, cardSession.confidence),
+  });
+  (document.getElementById('reveal-btn') ?? document.querySelector('.cloze-input'))?.focus({ preventScroll: true });
+  cardSession.shownAt = Date.now();
+}
 
-  // Standard card
-  main.innerHTML = `
-    <h1>Flashcards</h1>
-    <p class="text-muted" style="margin-bottom:0.75rem">${cardSession.label}</p>
-    <div class="fc-progress">${current + 1} of ${queue.length} due in this module</div>
-    ${renderConfidenceOptionsFn('card', card.id, cardSession.confidence)}
-    <div class="flashcard-wrap">
-      <div class="flashcard" id="fc" onclick="flipCard()">
-        <div class="fc-face">
-          <div class="fc-label">Question · click to reveal</div>
-          <div class="fc-text">${formatCardText(card.front)}</div>
-          <div class="fc-source">${escapeHtml(card.module)} · ${escapeHtml(card.type)}</div>
-        </div>
-        <div class="fc-face fc-back">
-          <div class="fc-label">Answer</div>
-          <div class="fc-text">${formatCardText(card.back)}</div>
-          <div class="fc-source">${escapeHtml(card.source_ref)}</div>
-        </div>
-      </div>
-    </div>
-    <div id="rating-row" style="display:none" class="rating-row">
-      <button class="rating-btn hard" onclick="rateCard(1)">Hard</button>
-      <button class="rating-btn okay" onclick="rateCard(3)">Okay</button>
-      <button class="rating-btn easy" onclick="rateCard(5)">Easy</button>
-    </div>
-  `;
+/** True for auto-repeat of a held key, which would otherwise reveal each new card instantly. */
+export function isAccidentalReveal(cardSession, ev) {
+  return !!ev?.repeat;
 }
 
 /**
@@ -137,52 +83,7 @@ export function renderCardView(cardSession, renderConfidenceOptionsFn) {
  * Handles both standard and cloze cards
  */
 export function flipCardLogic(cardSession) {
-  const card = cardSession.queue[cardSession.current];
-
-  // Cloze: score inputs, replace UI with answer feedback
-  if (card?.type === 'cloze') {
-    if (cardSession.flipped) return; // already scored
-    const blanks = parseClozeText(card.front);
-    const userAnswers = blanks.map((_, i) => {
-      const el = document.getElementById(`cloze-input-${i}`);
-      return el ? el.value : '';
-    });
-    const results = blanks.map((expected, i) => scoreClozeAnswer(userAnswers[i], expected));
-    const allCorrect = results.every(Boolean);
-
-    // Replace card face with scored answer view
-    const fc = document.getElementById('fc');
-    if (fc) {
-      const answered = renderClozeAnswer(card.front).replace(/\[\[([^\]]*)\]\]/g, (_, ans, offset, full) => {
-        const idx = (full.slice(0, offset).match(/\[\[/g) || []).length;
-        const ok = results[idx] ?? false;
-        return `<span style="color:${ok ? 'var(--accent)' : 'var(--danger)'}">[[${ans}]]</span>`;
-      });
-      fc.innerHTML = `
-        <div class="fc-face fc-back" style="display:flex">
-          <div class="fc-label">${allCorrect ? '✓ All correct' : 'Review the blanks'}</div>
-          <div class="fc-text">${answered}</div>
-          <div class="fc-source">${card.source_ref}</div>
-        </div>
-      `;
-    }
-
-    // Hide check button, show rating row
-    const checkBtn = document.getElementById('cloze-check-btn');
-    if (checkBtn) checkBtn.closest('.rating-row').style.display = 'none';
-    const rr = document.getElementById('rating-row');
-    if (rr) rr.style.display = 'flex';
-    cardSession.flipped = true;
-    cardSession.lastCardCorrect = allCorrect;
-    return;
-  }
-
-  // Standard card flip
-  const fc = document.getElementById('fc');
-  const rr = document.getElementById('rating-row');
-  if (fc) fc.classList.toggle('flipped');
-  if (rr) rr.style.display = 'flex';
-  cardSession.flipped = true;
+  revealCard(cardSession);
 }
 
 /**
@@ -218,6 +119,7 @@ export function rateCardLogic(cardSession, quality, sm2StepFn) {
   cardSession.confidence = null;
   cardSession.lastCardCorrect = null;
   cardSession.flipped = false;
+  cardSession.hintUsed = false;
 
   return result;
 }
