@@ -5,6 +5,7 @@
  */
 
 import { escapeHtml } from './card-review-view.js';
+import { downloadBackup, importBackupFile } from '../progress-backup.js';
 
 const num = n => (Number.isFinite(Number(n)) ? Number(n) : 0);
 
@@ -109,6 +110,16 @@ export function pickerListHTML(courses, storage) {
         <p class="state-title">No courses match your filter</p>
         <div class="btn-row"><button type="button" class="btn" data-action="clear-filter">Clear filter</button></div>
       </div>
+      <section class="backup-panel" aria-labelledby="backup-title">
+        <h2 id="backup-title" class="category-title">Your data</h2>
+        <p>Progress, notes and settings are stored in this browser only. Save a backup to move them to another device or keep them safe.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" data-action="export-progress">Download backup</button>
+          <button type="button" class="btn" data-action="import-progress">Restore from backup</button>
+          <input type="file" id="backup-input" accept="application/json,.json" hidden>
+        </div>
+        <p class="picker-status" id="backup-status" role="status" aria-live="polite"></p>
+      </section>
       <p class="picker-foot">Or ${LOAD_BTN.replace('class="btn"', 'class="btn btn-sm"')} manually.</p>
     </div>`;
 }
@@ -199,8 +210,31 @@ export async function mountCoursePicker(main, { indexUrl, fetchFn = fetch, stora
   };
   input.addEventListener('input', apply);
   chips.forEach(b => b.addEventListener('click', () => { category = b.dataset.category; apply(); }));
+  wireBackup(main, storage, () => { grid.innerHTML = courseGridHTML(filterCourses(courses, input.value, category), storage, !category); });
   wire(main, { clickLoad, onClear: () => { input.value = ''; category = ''; apply(); input.focus(); } });
   return 'populated';
+}
+
+function wireBackup(main, storage, onRestored) {
+  const status = main.querySelector('#backup-status');
+  const input = main.querySelector('#backup-input');
+  main.querySelector('[data-action="export-progress"]')?.addEventListener('click', () => {
+    downloadBackup(storage);
+    status.textContent = 'Backup downloaded.';
+  });
+  main.querySelector('[data-action="import-progress"]')?.addEventListener('click', () => input.click());
+  input?.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const n = await importBackupFile(storage, file);
+      status.textContent = `Restored ${n} items from ${file.name}.`;
+      onRestored();
+    } catch (err) {
+      status.textContent = err.message;
+    }
+    input.value = '';
+  });
 }
 
 function wire(main, { onRetry, clickLoad, onClear }) {
