@@ -86,6 +86,6 @@ Step 5: compare with a version that sorts first and scans neighbours. The sort a
 - Constants are hidden, so O(2n) and O(n) are the same class (A001, A007).
 - Growth rate dominates at scale: 25,000 times in the million-item example (A008).
 
-**Atoms**: A001, A002, A003, A004, A005, A006, A007, A008 · [Next](./L02-amortized-analysis.md) →
+**Atoms**: A001, A002, A003, A004, A005, A006, A007, A008 · [Next](./L18-first-match.md) →
 
 Go deeper: [S018 big o notation](../../research/algorithms-and-data-structures-foundations/01-sources/web/S018-big-o-notation.md) · [S010 analysis of algorithms](../../research/algorithms-and-data-structures-foundations/01-sources/web/S010-analysis-of-algorithms.md)

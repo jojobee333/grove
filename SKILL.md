@@ -27,6 +27,10 @@ curriculum that can be studied with or without an LLM.
   (your research)      (outline)      (content)    (recall)       (testing)
 ```
 
+For an existing course quiz refresh in Codex, follow
+`.agents/skills/grove-regenerate/SKILL.md` directly. It uses the Step 6a
+rubric and rebuilds only selected quizzes. Skip full course creation.
+
 ## Step 1 — Validate Strata input
 
 Look for the Strata project at `research/[topic-slug]/`.
@@ -131,9 +135,43 @@ Produces `curriculum/[topic-slug]/cards.json`.
 
 ## Step 6 — Generate assessments (invoke /grove-assess)
 
-Load `.github/skills/grove-assess/SKILL.md` and follow its instructions.
+If installed, use `.github/skills/grove-assess/SKILL.md` for course-specific instructions.
+Apply the following rules even when that companion is absent.
+
+### Step 6a — Write and challenge each assessment
+
+1. Map each module to a diagnostic concept. Write a pretest covering every module,
+   then use fresh scenarios for module, cumulative and final quizzes. Keep each
+   diagnostic focused on one concept because a correct answer can seed mastery.
+2. For at least half of each set, require a decision, prediction or diagnosis.
+   State the constraint that makes one answer best. Ask what happens if that
+   constraint changes. If the same choice is obviously right in every context,
+   rewrite the item. Keep prerequisite knowledge within the course.
+3. Draft the answer before the choices. Derive three alternatives from specific
+   mistakes such as solving a different bottleneck, applying a neighboring pattern
+   or assuming a missing guarantee. For each, explain why it fails here. Match
+   grammar, technical detail and scope. Remove silly alternatives, echoed wording,
+   giveaway qualifiers and extra explanation embedded in only the right choice.
+4. Hide the key and explanations. Solve from the stem, then try guessing from
+   the options alone. Keep uncertainty words consistent. If alternatives combine
+   two variables, offer symmetric combinations so the key cannot be reconstructed
+   from repeated halves. Make every choice address the same actors and outcomes.
+   Avoid copying a target verbatim into just one choice. Resolve ambiguity and rewrite any item solvable by style.
+   Shuffle each item's options independently at generation time, relabel A–D in
+   display order and remap the key and rationales together. Never rotate keys.
+5. In each JSON questions array use unique id, type "mcq", question, options
+   keyed A–D, correct (letter), explanation and distractor_rationales keyed by
+   the three wrong letters. Preserve lesson_ref, concepts, outcome_ids and source
+   references. For applied items use difficulty "application" and bloom "apply",
+   "analyze" or "evaluate". Follow the curriculum artifact contract for metadata.
+
+For example, replace “What is a timeout?” with “A connection succeeds but the
+server never replies. Which setting bounds the worker's wait?” Contrast a request
+deadline with a connection timeout, retry limit and queue limit. Each addresses
+a real failure mode, and only one bounds the active wait.
 
 Produces `curriculum/[topic-slug]/assessments/` with:
+- `pretest.json` (kind "pretest", module "PRE", title and questions)
 - `quiz-M*.json` (MCQ, all modes)
 - `reflect-M*.md` (short-answer reflections — generated for both modes)
 - `final-essay.md` (synthesis essay — generated for both modes)
@@ -167,7 +205,19 @@ Rules:
 
 ## Step 7 — Build the bundle
 
-After all content is generated, run the bundler to produce a single v3 bundle:
+Before bundling, run the following check on every new or revised MCQ file.
+For a new course run it on all files together to catch repeated prompts.
+For partial edits pass only the affected files. Fix failures and rerun before
+proceeding. For sets of six or more, the check flags a repeating key cycle,
+a key used over half the time, or a uniquely longest or shortest correct answer
+over 45% of the time. These are review thresholds. Check shorter sets manually
+and review reasoning even when the script passes. Never pad text to pass.
+
+```bash
+node scripts/check-assessments.mjs curriculum/[topic-slug]/assessments/{pretest,quiz-*}.json
+```
+
+Then run the bundler to produce a single v3 bundle:
 
 ```
 node build-bundle.mjs [topic-slug]
