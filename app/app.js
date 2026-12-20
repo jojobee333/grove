@@ -2694,6 +2694,15 @@ initSidebarResize();
   const params = new URLSearchParams(window.location.search);
   const slug   = params.get('course');
 
+  if (!slug && params.get('program') === 'engineering') {
+    const main = document.getElementById('main');
+    main.textContent = 'Opening Software Engineering Mastery…';
+    import('./modules/engineering-program.js')
+      .then(({ mountEngineering }) => mountEngineering(main))
+      .catch(() => { main.innerHTML = '<p>Program unavailable. <a href="?">Return to Grove</a></p>'; });
+    return;
+  }
+
   if (!slug) {
     const main = document.getElementById('main');
     if (!main) return;

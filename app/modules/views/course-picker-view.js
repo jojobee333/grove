@@ -171,6 +171,10 @@ export function pickerListHTML(courses, storage) {
           <input type="search" id="course-filter" class="input" placeholder="Search by title or topic" autocomplete="off">
         </div>
       </div>
+      <a class="eng-entry" href="?program=engineering">
+        <strong>Software Engineering Mastery →</strong>
+        <span>94 weeks · 3 hours per week · Python interviews and Java projects</span>
+      </a>
       <p class="picker-status" id="course-count" role="status" aria-live="polite">${courses.length} courses</p>
       ${categoryChipsHTML(courses)}
       <div id="course-grid">${courseGridHTML(courses, storage, true, courses)}</div>
