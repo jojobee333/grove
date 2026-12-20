@@ -1,0 +1,208 @@
+{
+  "id": "pretest",
+  "module": "PRE",
+  "title": "Six decisions before you begin",
+  "passing_score": 70,
+  "generated": "2026-12-19",
+  "questions": [
+    {
+      "id": "PRE-1",
+      "type": "mcq",
+      "question": "A venue sells row A seat 4 and row B seat 4 for show 9. Seat numbers restart in each row and show. Which key supports both rows and prevents a resale?",
+      "options": {
+        "A": "row, number",
+        "B": "show, row, number",
+        "C": "show, number",
+        "D": "show, row, buyer"
+      },
+      "correct": "B",
+      "explanation": "The physical seat and performance together identify a sale.",
+      "distractor_rationales": {
+        "A": "Two performances collide.",
+        "C": "Two rows collide.",
+        "D": "Changing the buyer allows resale."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C2",
+      "lesson_ref": "L01",
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A001",
+      "source_refs": [
+        "S002",
+        "S005"
+      ],
+      "concepts": [
+        "business-identity"
+      ]
+    },
+    {
+      "id": "PRE-2",
+      "type": "mcq",
+      "question": "A cold start erases every accepted booking. Which test directly exposes the defect?",
+      "options": {
+        "A": "Restart, write, query",
+        "B": "Write, read, retry",
+        "C": "Write, restart, query",
+        "D": "Write, retry, query"
+      },
+      "correct": "C",
+      "explanation": "The write must survive the process boundary.",
+      "distractor_rationales": {
+        "A": "No data predates the restart.",
+        "B": "The same memory can serve the read.",
+        "D": "Retrying within the process can pass."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L04",
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A007",
+      "source_refs": [
+        "S006",
+        "S007"
+      ],
+      "concepts": [
+        "query-planning"
+      ]
+    },
+    {
+      "id": "PRE-3",
+      "type": "mcq",
+      "question": "A database enforces a unique slot. Two fresh transactions see a free slot. A inserts then rolls back. B waits and inserts the same slot, then commits. Which bookings remain?",
+      "options": {
+        "A": "B alone",
+        "B": "Neither A nor B",
+        "C": "Both A and B",
+        "D": "A alone"
+      },
+      "correct": "A",
+      "explanation": "The rollback frees the key for B.",
+      "distractor_rationales": {
+        "B": "B committed successfully.",
+        "C": "The rollback removes A.",
+        "D": "A never committed."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L05",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A009",
+      "source_refs": [
+        "S006"
+      ],
+      "concepts": [
+        "concurrent-writes"
+      ]
+    },
+    {
+      "id": "PRE-4",
+      "type": "mcq",
+      "question": "A worker receives 90 jobs per second and completes 75 per second for 20 seconds. No jobs expire. How many more unfinished jobs are there?",
+      "options": {
+        "A": "1500 jobs",
+        "B": "300 jobs",
+        "C": "1800 jobs",
+        "D": "150 jobs"
+      },
+      "correct": "B",
+      "explanation": "Multiply the net rate of 15 by 20.",
+      "distractor_rationales": {
+        "A": "These are completions.",
+        "C": "These are arrivals.",
+        "D": "This counts ten seconds of growth."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C5",
+      "lesson_ref": "L07",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A013",
+      "source_refs": [
+        "S009"
+      ],
+      "concepts": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "PRE-5",
+      "type": "mcq",
+      "question": "A rollout still has version one processes selecting columns by name. Version two needs an optional label. Which first schema change preserves old inserts with explicit column lists?",
+      "options": {
+        "A": "Rename name to label",
+        "B": "Require label with no default",
+        "C": "Add nullable label",
+        "D": "Replace name with label"
+      },
+      "correct": "C",
+      "explanation": "Omitted labels can be null.",
+      "distractor_rationales": {
+        "A": "Existing references to name break.",
+        "B": "Old writers omit the required value.",
+        "D": "Existing readers lose name."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C5",
+      "lesson_ref": "L10",
+      "outcome_ids": [
+        "O5"
+      ],
+      "atom": "A019",
+      "source_refs": [
+        "S010",
+        "S002"
+      ],
+      "concepts": [
+        "safe-migration"
+      ]
+    },
+    {
+      "id": "PRE-6",
+      "type": "mcq",
+      "question": "A team claims fewer retries because of a code change. Request volume also fell by half. Which comparison best isolates the change?",
+      "options": {
+        "A": "Single post-release trace",
+        "B": "Raw daily retry counts",
+        "C": "Weekly peak retry totals",
+        "D": "Matched traffic replays"
+      },
+      "correct": "D",
+      "explanation": "Replay the same mix against both versions.",
+      "distractor_rationales": {
+        "A": "One trace has no baseline.",
+        "B": "Daily totals vary with traffic.",
+        "C": "Peak counts depend on demand."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C6",
+      "lesson_ref": "L12",
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A023",
+      "source_refs": [
+        "S001",
+        "S002",
+        "S012"
+      ],
+      "concepts": [
+        "ownership"
+      ]
+    }
+  ],
+  "type": "pretest",
+  "kind": "pretest"
+}

@@ -1,0 +1,398 @@
+{
+  "slug": "software-engineering-practicum",
+  "applications": [
+    {
+      "id": "APP-M01-01",
+      "module": "M01",
+      "title": "Define the contract before optimizing",
+      "summary": "A confirmed booking owns one seat for one show. The same seat label can occur at another show.",
+      "prompt": "Take the diagnostic. At [Spring Initializr](https://start.spring.io/) generate Maven, Java 17, Spring Boot, Spring Web. Unzip and run ./mvnw test (Windows PowerShell uses .\\mvnw.cmd test). In the generated package, write a JUnit test calling reserve twice on equal but separately constructed slots. Start with a stub returning true. See the second assertion fail. Implement Ledger. Add the other-show test, then change the key to seat alone and watch the test fail. Restore the pair. Record which test caught each mistake.",
+      "deliverable": "Show three results in sequence — true, false, true — and a passing Maven test run.",
+      "type": "project",
+      "difficulty": 2,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L01"
+      ],
+      "concepts": [
+        "business-identity"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot"
+      ],
+      "steps": [
+        "Take the diagnostic. At [Spring Initializr](https://start.spring.io/) generate Maven, Java 17, Spring Boot, Spring Web. Unzip and run ./mvnw test (Windows PowerShell uses .\\mvnw.cmd test). In the generated package, write a JUnit test calling reserve twice on equal but separately constructed slots. Start with a stub returning true. See the second assertion fail.",
+        "Implement Ledger. Add the other-show test, then change the key to seat alone and watch the test fail. Restore the pair. Record which test caught each mistake."
+      ],
+      "success_criteria": [
+        "Show three results in sequence — true, false, true — and a passing Maven test run.",
+        "Include theater in the key or give each performance a globally unique ID. Add a test that reuses both local fields."
+      ],
+      "extension_ideas": [
+        "Two theaters share local show numbers. Which part of the design changes?"
+      ]
+    },
+    {
+      "id": "APP-M01-02",
+      "module": "M01",
+      "title": "Separate policy from time and storage",
+      "summary": "A hold is active while now is strictly before expiresAt. A confirmed booking has no automatic expiry.",
+      "prompt": "Sketch FREE → HELD → CONFIRMED and HELD → FREE. Write table tests for one nanosecond before, exactly at and after expiry. Test a different owner attempting to confirm. Extract a BookingPolicy with explicit owner and time inputs. Keep holds as a separate domain exercise. The API in the next block sells directly. Review a diff that replaces isBefore with !isAfter and leave a comment with a failing input.",
+      "deliverable": "Run all cases without sleeping. Demonstrate that a confirmed seat stays occupied after the original hold expires.",
+      "type": "project",
+      "difficulty": 2,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L02"
+      ],
+      "concepts": [
+        "time-boundaries"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot"
+      ],
+      "steps": [
+        "Sketch FREE → HELD → CONFIRMED and HELD → FREE. Write table tests for one nanosecond before, exactly at and after expiry. Test a different owner attempting to confirm.",
+        "Extract a BookingPolicy with explicit owner and time inputs. Keep holds as a separate domain exercise. The API in the next block sells directly. Review a diff that replaces isBefore with !isAfter and leave a comment with a failing input."
+      ],
+      "success_criteria": [
+        "Run all cases without sleeping. Demonstrate that a confirmed seat stays occupied after the original hold expires.",
+        "Fix the clock at the deadline and reject the extension under the active-only rule. Verify the old deadline stays unchanged."
+      ],
+      "extension_ideas": [
+        "How would you test an extension granted exactly at expiry?"
+      ]
+    },
+    {
+      "id": "APP-M02-01",
+      "module": "M02",
+      "title": "Trace a request through Spring MVC",
+      "summary": "Transport validation and the business decision can fail independently. Translate each failure into an explicit response.",
+      "prompt": "Create a @RestController with a @PostMapping and @RequestBody record. Reject missing or nonpositive show numbers and blank labels. Trim labels and keep case significant. Use the ledger behind a service. Run ./mvnw spring-boot:run locally. For this single-process prototype use a synchronized reserve method on the one shared ledger so concurrent controller calls do not corrupt the set. Use MockMvc to send invalid JSON, whitespace, a valid request and its duplicate. Check the exact response status and verify invalid requests never reach the service. Trace one request from socket to response in a minute.",
+      "deliverable": "Save a repeatable 400, 201, 409 sequence for a fresh seat and a diagram showing the write boundary.",
+      "type": "project",
+      "difficulty": 3,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L03"
+      ],
+      "concepts": [
+        "http-contract"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot"
+      ],
+      "steps": [
+        "Create a @RestController with a @PostMapping and @RequestBody record. Reject missing or nonpositive show numbers and blank labels. Trim labels and keep case significant. Use the ledger behind a service. Run ./mvnw spring-boot:run locally. For this single-process prototype use a synchronized reserve method on the one shared ledger so concurrent controller calls do not corrupt the set.",
+        "Use MockMvc to send invalid JSON, whitespace, a valid request and its duplicate. Check the exact response status and verify invalid requests never reach the service. Trace one request from socket to response in a minute."
+      ],
+      "success_criteria": [
+        "Save a repeatable 400, 201, 409 sequence for a fresh seat and a diagram showing the write boundary.",
+        "It knows no timely reply arrived. The server could have committed, rolled back or never received the request."
+      ],
+      "extension_ideas": [
+        "A client times out after sending the body. What does it know about the write?"
+      ]
+    },
+    {
+      "id": "APP-M02-02",
+      "module": "M02",
+      "title": "Model durable data and inspect a query plan",
+      "summary": "A unique key protects a business rule. An index for a different read pattern must earn its write cost.",
+      "prompt": "Add Spring JDBC and the PostgreSQL driver using the same Initializr version. Configure a disposable local database with environment variables. Use JdbcTemplate with placeholders and a fixed demo buyer. Replace the in-memory write. Map the slot conflict to 409. Restart and retry. Use a separate SQL session to seed more buyers for the history experiment. Seed 10,000 distinct slots across 100 buyers. Capture EXPLAIN (ANALYZE, BUFFERS) on the SELECT before and after adding buyer_recent. Compare returned IDs, rows visited and sort work. Explain whether to keep the index.",
+      "deliverable": "Show a duplicate rejected after restart and two measured plans with identical results.",
+      "type": "project",
+      "difficulty": 3,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L04"
+      ],
+      "concepts": [
+        "query-planning"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Add Spring JDBC and the PostgreSQL driver using the same Initializr version. Configure a disposable local database with environment variables. Use JdbcTemplate with placeholders and a fixed demo buyer. Replace the in-memory write. Map the slot conflict to 409. Restart and retry. Use a separate SQL session to seed more buyers for the history experiment.",
+        "Seed 10,000 distinct slots across 100 buyers. Capture EXPLAIN (ANALYZE, BUFFERS) on the SELECT before and after adding buyer_recent. Compare returned IDs, rows visited and sort work. Explain whether to keep the index."
+      ],
+      "success_criteria": [
+        "Show a duplicate rejected after restart and two measured plans with identical results.",
+        "Buyer filtering loses selectivity. Ordering and the limit may still help. Measure the actual plan with that distribution."
+      ],
+      "extension_ideas": [
+        "What happens to the history query when almost all rows belong to one buyer?"
+      ]
+    },
+    {
+      "id": "APP-M03-01",
+      "module": "M03",
+      "title": "Reproduce a race for the last seat",
+      "summary": "Two successful availability reads do not reserve anything. The database must arbitrate conflicting writes.",
+      "prompt": "Use two SQL sessions on a fresh slot. Begin both transactions. Run both reads before writing. Insert in A, issue the insert in B, then commit A. Repeat with rollback on a different slot. In a Java integration test launch two calls on separate connections with a shared start latch. Bound the wait, collect both results and query the committed state. Repeat with distinct seats as a control.",
+      "deliverable": "Demonstrate one success and one conflict for a shared slot, two successes for separate slots and no hung threads.",
+      "type": "project",
+      "difficulty": 4,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L05"
+      ],
+      "concepts": [
+        "concurrent-writes"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Use two SQL sessions on a fresh slot. Begin both transactions. Run both reads before writing. Insert in A, issue the insert in B, then commit A. Repeat with rollback on a different slot.",
+        "In a Java integration test launch two calls on separate connections with a shared start latch. Bound the wait, collect both results and query the committed state. Repeat with distinct seats as a control."
+      ],
+      "success_criteria": [
+        "Demonstrate one success and one conflict for a shared slot, two successes for separate slots and no hung threads.",
+        "It misses independent commit visibility and contention between connections. Give each worker a real transaction."
+      ],
+      "extension_ideas": [
+        "What failure can a test using one shared transaction miss?"
+      ]
+    },
+    {
+      "id": "APP-M03-02",
+      "module": "M03",
+      "title": "Make a lost response safe to retry",
+      "summary": "A logical operation keeps one key across attempts. Bind that key to the caller and the original request.",
+      "prompt": "Add an Idempotency-Key header and a request table keyed by demo buyer and key. Use a transactional service. Save status and booking ID. Simulate dropping the first response in a test by discarding it after commit. Update earlier client tests to send distinct keys for independent purchases. Keep the buyer fixed for local practice. Replay the same request twice concurrently, then reuse the key for a changed seat. Inject an exception before commit and verify a later retry succeeds. Explain your chosen retention window.",
+      "deliverable": "Produce one booking ID across matching attempts, a rejected mismatch and no orphan claim after rollback.",
+      "type": "project",
+      "difficulty": 4,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L06"
+      ],
+      "concepts": [
+        "request-replay"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Add an Idempotency-Key header and a request table keyed by demo buyer and key. Use a transactional service. Save status and booking ID. Simulate dropping the first response in a test by discarding it after commit. Update earlier client tests to send distinct keys for independent purchases. Keep the buyer fixed for local practice.",
+        "Replay the same request twice concurrently, then reuse the key for a changed seat. Inject an exception before commit and verify a later retry succeeds. Explain your chosen retention window."
+      ],
+      "success_criteria": [
+        "Produce one booking ID across matching attempts, a rejected mismatch and no orphan claim after rollback.",
+        "After its record is removed, a late retry looks new. Bound the replay window and retain independent business constraints."
+      ],
+      "extension_ideas": [
+        "When can an expired key allow a second effect?"
+      ]
+    },
+    {
+      "id": "APP-M04-01",
+      "module": "M04",
+      "title": "Estimate peak load and bound waiting",
+      "summary": "Throughput measures completed work per unit time. In a stable system, average work in flight equals throughput times mean time in the system.",
+      "prompt": "Draw request threads, connection pool and database. Write down the units and expected bottleneck for a tenfold burst. Choose a queue bound and state what callers see when the bound is reached. Run a local bounded test of 100 requests at concurrency 1, 4 and 8 with fresh seats. Log completions, errors, elapsed time and pool wait if available. Calculate throughput. Change one limit, repeat and compare against your prediction. Give every call its own key. Use a fixed-size Java executor with one blocking HTTP call per task and a deadline on each call.",
+      "deliverable": "Record three measured rows, one prediction that could be wrong and a reason to reject or accept more traffic.",
+      "type": "project",
+      "difficulty": 5,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L07"
+      ],
+      "concepts": [
+        "capacity"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Draw request threads, connection pool and database. Write down the units and expected bottleneck for a tenfold burst. Choose a queue bound and state what callers see when the bound is reached.",
+        "Run a local bounded test of 100 requests at concurrency 1, 4 and 8 with fresh seats. Log completions, errors, elapsed time and pool wait if available. Calculate throughput. Change one limit, repeat and compare against your prediction. Give every call its own key. Use a fixed-size Java executor with one blocking HTTP call per task and a deadline on each call."
+      ],
+      "success_criteria": [
+        "Record three measured rows, one prediction that could be wrong and a reason to reject or accept more traffic.",
+        "Total connection demand is still 50 ms per request. Checkout frequency doubles and waiting may change."
+      ],
+      "extension_ideas": [
+        "If each request holds a connection twice for 25 ms each, what changes?"
+      ]
+    },
+    {
+      "id": "APP-M04-02",
+      "module": "M04",
+      "title": "Deliver notifications after commit",
+      "summary": "A booking and its pending notification can commit together. Delivery to a separate process can still happen more than once.",
+      "prompt": "Create outbox(event_id, booking_id, sent_at) with an event primary key and a unique booking ID for one confirmation per booking. Insert on new success inside the existing transaction. Force rollback and count both tables. Create an outbox row only when a new purchase wins. Preserve the original request result on replay. Write a manually invoked single worker and a separate fake inbox table. Commit the inbox change independently. Stop after delivery, restart and drain twice. Sketch a bounded retry policy for a permanently failing message.",
+      "deliverable": "Show zero pending events on rollback, one inbox row after redelivery and a sent timestamp after recovery.",
+      "type": "project",
+      "difficulty": 5,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L08"
+      ],
+      "concepts": [
+        "outbox"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Create outbox(event_id, booking_id, sent_at) with an event primary key and a unique booking ID for one confirmation per booking. Insert on new success inside the existing transaction. Force rollback and count both tables. Create an outbox row only when a new purchase wins. Preserve the original request result on replay.",
+        "Write a manually invoked single worker and a separate fake inbox table. Commit the inbox change independently. Stop after delivery, restart and drain twice. Sketch a bounded retry policy for a permanently failing message."
+      ],
+      "success_criteria": [
+        "Show zero pending events on rollback, one inbox row after redelivery and a sent timestamp after recovery.",
+        "Give each distinct event its own stable ID. Replace uniqueness on booking alone with an appropriate event identity."
+      ],
+      "extension_ideas": [
+        "Which identifier distinguishes a later cancellation from an earlier confirmation?"
+      ]
+    },
+    {
+      "id": "APP-M05-01",
+      "module": "M05",
+      "title": "Diagnose a slow sale",
+      "summary": "Measure user-visible delay, volume, errors and resource pressure over the same time window before assigning a cause.",
+      "prompt": "Add local timing around the service and repository. Record request ID, status and elapsed time. Keep buyer information out of the log. Use the load driver from the previous module and save a healthy sample. Add a test-only delay while holding a connection. Collect p50, p95, traffic, unexpected errors and pool pressure. Remove the delay and repeat. Write a five-line incident note with impact, timeline, hypothesis, disconfirming evidence and mitigation.",
+      "deliverable": "Present baseline, fault and recovery samples. Distinguish expected seat conflicts from unexpected failures.",
+      "type": "project",
+      "difficulty": 5,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L09"
+      ],
+      "concepts": [
+        "service-health"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Add local timing around the service and repository. Record request ID, status and elapsed time. Keep buyer information out of the log. Use the load driver from the previous module and save a healthy sample.",
+        "Add a test-only delay while holding a connection. Collect p50, p95, traffic, unexpected errors and pool pressure. Remove the delay and repeat. Write a five-line incident note with impact, timeline, hypothesis, disconfirming evidence and mitigation."
+      ],
+      "success_criteria": [
+        "Present baseline, fault and recovery samples. Distinguish expected seat conflicts from unexpected failures.",
+        "Measure checkout delay and SQL execution separately and correlate them by request ID."
+      ],
+      "extension_ideas": [
+        "What extra measurement distinguishes a slow query from waiting to start one?"
+      ]
+    },
+    {
+      "id": "APP-M05-02",
+      "module": "M05",
+      "title": "Ship a backward-compatible change",
+      "summary": "An older binary may still serve requests during rollout or after rollback. Test it against the expanded schema.",
+      "prompt": "Tag the old version locally. Add the migration and a JUnit integration test that runs the old INSERT with an explicit column list against the new schema. Read a legacy row with the new mapper. Add a clean-build check using ./mvnw verify and a disposable test database. Introduce a failing compatibility test to demonstrate a red build. Restore it. Rehearse reverting just the application while keeping new rows.",
+      "deliverable": "Show old-write/new-read and new-write/old-read results, a green build and a rollback trigger based on observed failures.",
+      "type": "project",
+      "difficulty": 5,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L10"
+      ],
+      "concepts": [
+        "safe-migration"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Tag the old version locally. Add the migration and a JUnit integration test that runs the old INSERT with an explicit column list against the new schema. Read a legacy row with the new mapper.",
+        "Add a clean-build check using ./mvnw verify and a disposable test database. Introduce a failing compatibility test to demonstrate a red build. Restore it. Rehearse reverting just the application while keeping new rows."
+      ],
+      "success_criteria": [
+        "Show old-write/new-read and new-write/old-read results, a green build and a rollback trigger based on observed failures.",
+        "After all supported writers supply it, backfill is complete, no nulls remain and the rollback version is compatible."
+      ],
+      "extension_ideas": [
+        "When is it safe to require channel without a default?"
+      ]
+    },
+    {
+      "id": "APP-M06-01",
+      "module": "M06",
+      "title": "Defend a design under changing constraints",
+      "summary": "State the consistency requirement per operation. A stale browsing result can be acceptable while a second successful sale is forbidden.",
+      "prompt": "Give a 35-minute design talk for the festival. Spend five minutes clarifying freshness and scale, five estimating, ten tracing reads and writes, ten on failure and five on tradeoffs. Draw one sequence including a cache miss. Change the requirement to all-or-nothing adjacent pairs. Decide where atomicity lives. Acquire both seats in consistent order in one transaction and roll back on any miss. Write a design decision record comparing one database with sharding by seat.",
+      "deliverable": "Show a rejected partial purchase, a cache outage fallback with a load bound and one measurable trigger for revisiting the design.",
+      "type": "project",
+      "difficulty": 5,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L11"
+      ],
+      "concepts": [
+        "consistency"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Give a 35-minute design talk for the festival. Spend five minutes clarifying freshness and scale, five estimating, ten tracing reads and writes, ten on failure and five on tradeoffs. Draw one sequence including a cache miss.",
+        "Change the requirement to all-or-nothing adjacent pairs. Decide where atomicity lives. Acquire both seats in consistent order in one transaction and roll back on any miss. Write a design decision record comparing one database with sharding by seat."
+      ],
+      "success_criteria": [
+        "Show a rejected partial purchase, a cache outage fallback with a load bound and one measurable trigger for revisiting the design.",
+        "A local transaction no longer covers the pair. Reconsider placement or specify a coordination protocol and its failure behavior."
+      ],
+      "extension_ideas": [
+        "What changes when two adjacent seats are on different shards?"
+      ]
+    },
+    {
+      "id": "APP-M06-02",
+      "module": "M06",
+      "title": "Run a mock loop and repair one weakness",
+      "summary": "Separate what you personally changed, what you measured and what remains uncertain. A repeat with a new constraint tests transfer.",
+      "prompt": "Design a lending service with unique copies, renewals and overdue reminders. Trace two simultaneous attempts to borrow one copy. Record two short ownership stories from real work or clearly labeled practice. Include a disagreement and a mistake. Review the service as a teammate and write one blocking comment and one optional improvement. Repeat your weakest exercise cold with a new input.",
+      "deliverable": "Save a timed attempt, design sketch, two truthful stories, review comments and a before/after score for the retry.",
+      "type": "project",
+      "difficulty": 5,
+      "estimated_minutes": 120,
+      "lesson_refs": [
+        "L12"
+      ],
+      "concepts": [
+        "ownership"
+      ],
+      "tools": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "steps": [
+        "Design a lending service with unique copies, renewals and overdue reminders. Trace two simultaneous attempts to borrow one copy.",
+        "Record two short ownership stories from real work or clearly labeled practice. Include a disagreement and a mistake. Review the service as a teammate and write one blocking comment and one optional improvement. Repeat your weakest exercise cold with a new input."
+      ],
+      "success_criteria": [
+        "Save a timed attempt, design sketch, two truthful stories, review comments and a before/after score for the retry.",
+        "Report the regression, the control and the rollback decision. Explain which assumption the result challenged."
+      ],
+      "extension_ideas": [
+        "What if your measured result got worse?"
+      ]
+    }
+  ]
+}

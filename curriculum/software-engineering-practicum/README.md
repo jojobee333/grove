@@ -1,12 +1,18 @@
 # Backend Engineering Practicum · From Coding to System Design
 
-**Course map for review · 24 weeks · 3 hours each week · 72 hours total**
+**Self-paced course · 24 weeks · 3 hours each week · 72 hours total**
 
 Target a mid-level backend role. Build a local Spring Boot booking service while practicing Python interviews. The [research report](../../research/software-engineering-practicum/04-output/report.md) explains why the plan includes implementation, operation, review and communication.
 
+## Open in Grove
+
+Download [bundle.json](bundle.json) using GitHub’s raw download button. Open [Grove](https://jojobee333.github.io/grove/app/) and choose **Load bundle.json**. Take the diagnostic, open M01 and start L01. Each 360-minute block includes six one-hour sessions over two weeks. The reading takes about 15 minutes.
+
+Use **Code challenges** for Python. Use a local IDE for the Spring Boot project. Open **Reflections** for written prompts and scoring guidance. Take the midpoint after M03 and the final after M06 under **Assessments**. If your deployed version lists only module quizzes, run the branch locally from the repository root with `python -m http.server 8000 --bind 127.0.0.1` and open [the local app](http://127.0.0.1:8000/app/).
+
 ## Your first hour
 
-Spend 10 minutes listing valid results for two identical seats at different shows. Spend 30 minutes solving Two Sum from scratch in Python with two loops. Use the last 20 minutes to try a dictionary and explain why checking for a partner before insertion matters. Test [3, 3] and [3] with target 6.
+Spend 15 minutes on the diagnostic and the first booking example. Spend 25 minutes solving Two Sum from scratch in Python with two loops. Use the last 20 minutes to try a dictionary and explain why checking for a partner before insertion matters. Test [3, 3] and [3] with target 6.
 
 ## Weekly rhythm
 
@@ -24,7 +30,7 @@ A green test can hide a misunderstanding about which seats overlap.
 
 ### Define the contract before optimizing
 
-**Python · Hash lookup** — `pair(nums, target)` — Return indices [i,j] with i < j whose integers sum to target. Prefer the smallest j, then smallest i. Return [] if absent.
+**Python · Hash lookup** — `pair(data)` — Input is a tuple (nums, target). Return indices [i,j] with i < j whose integers sum to target. Prefer the smallest j, then smallest i. Return [] if absent.
 
 - **Week 1** — Take the diagnostic. At [Spring Initializr](https://start.spring.io/) generate Maven, Java 17, Spring Boot, Spring Web. Unzip and run ./mvnw test (Windows PowerShell uses .\mvnw.cmd test). In the generated package, write a JUnit test calling reserve twice on equal but separately constructed slots. Start with a stub returning true. See the second assertion fail.
 - **Week 2** — Implement Ledger. Add the other-show test, then change the key to seat alone and watch the test fail. Restore the pair. Record which test caught each mistake.
@@ -56,7 +62,7 @@ HTTP responses and durable records must tell the same story.
 
 ### Model durable data and inspect a query plan
 
-**Python · Binary search** — `first_at_least(ids, key)` — Return the first index with value >= key in a sorted ascending list of integers. Return len(ids) if absent.
+**Python · Binary search** — `first_at_least(data)` — Input is a tuple (ids, key). Return the first index with value >= key in a sorted ascending list of integers. Return len(ids) if absent.
 
 - **Week 7** — Add Spring JDBC and the PostgreSQL driver using the same Initializr version. Configure a disposable local database with environment variables. Use JdbcTemplate with placeholders and a fixed demo buyer. Replace the in-memory write. Map the slot conflict to 409. Restart and retry.
 - **Week 8** — Seed 10,000 distinct slots across 100 buyers. Capture EXPLAIN (ANALYZE, BUFFERS) on the SELECT before and after adding buyer_recent. Compare returned IDs, rows visited and sort work. Explain whether to keep the index.
@@ -80,7 +86,7 @@ Two clients can each see a free seat. A client can also miss the reply after win
 
 ### Make a lost response safe to retry
 
-**Python · Recent positions** — `repeat(keys, k)` — Return whether equal integer keys occur at distinct positions at most k indices apart. k is nonnegative.
+**Python · Recent positions** — `repeat(data)` — Input is a tuple (keys, k). Return whether equal integer keys occur at distinct positions at most k indices apart. k is nonnegative.
 
 - **Week 11** — Add an Idempotency-Key header and a request table keyed by demo buyer and key. Use a transactional service. Save status and booking ID. Simulate dropping the first response in a test by discarding it after commit.
 - **Week 12** — Replay the same request twice concurrently, then reuse the key for a changed seat. Inject an exception before commit and verify a later retry succeeds. Explain your chosen retention window.
@@ -96,7 +102,7 @@ A sale can overload a small service even when average traffic looks safe.
 
 ### Estimate peak load and bound waiting
 
-**Python · Sliding window** — `peak(times, width)` — For sorted integer arrival times and positive integer width, return the maximum number in any half-open window [t,t+width). Count duplicates.
+**Python · Sliding window** — `peak(data)` — Input is a tuple (times, width). For sorted integer arrival times and positive integer width, return the maximum number in any half-open window [t,t+width). Count duplicates.
 
 - **Week 13** — Draw request threads, connection pool and database. Write down the units and expected bottleneck for a tenfold burst. Choose a queue bound and state what callers see when the bound is reached.
 - **Week 14** — Run a local bounded test of 100 requests at concurrency 1, 4 and 8 with fresh seats. Log completions, errors, elapsed time and pool wait if available. Calculate throughput. Change one limit, repeat and compare against your prediction.
@@ -104,7 +110,7 @@ A sale can overload a small service even when average traffic looks safe.
 
 ### Deliver notifications after commit
 
-**Python · Breadth-first search** — `hops(graph, start, goal)` — Given directed adjacency lists indexed from zero and valid start and goal, return fewest edges or -1 if unreachable.
+**Python · Breadth-first search** — `hops(data)` — Input is a tuple (graph, start, goal). Given directed adjacency lists indexed from zero and valid start and goal, return fewest edges or -1 if unreachable.
 
 - **Week 15** — Create outbox(event_id, booking_id, sent_at) with an event primary key and a unique booking ID for one confirmation per booking. Insert on new success inside the existing transaction. Force rollback and count both tables.
 - **Week 16** — Write a manually invoked single worker and a separate fake inbox table. Commit the inbox change independently. Stop after delivery, restart and drain twice. Sketch a bounded retry policy for a permanently failing message.
@@ -120,7 +126,7 @@ A release is only useful if you can tell when it hurts customers and recover.
 
 ### Diagnose a slow sale
 
-**Python · Heap** — `kth(values, k)` — Return the kth largest integer including duplicates. Assume 1 <= k <= len(values).
+**Python · Heap** — `kth(data)` — Input is a tuple (values, k). Return the kth largest integer including duplicates. Assume 1 <= k <= len(values).
 
 - **Week 17** — Add local timing around the service and repository. Record request ID, status and elapsed time. Keep buyer information out of the log. Use the load driver from the previous module and save a healthy sample.
 - **Week 18** — Add a test-only delay while holding a connection. Collect p50, p95, traffic, unexpected errors and pool pressure. Remove the delay and repeat. Write a five-line incident note with impact, timeline, hypothesis, disconfirming evidence and mitigation.
@@ -128,7 +134,7 @@ A release is only useful if you can tell when it hurts customers and recover.
 
 ### Ship a backward-compatible change
 
-**Python · Topological order** — `possible(n, edges)` — Can all n migrations numbered 0 to n-1 run? Each distinct [a,b] requires a before b. Return a boolean.
+**Python · Topological order** — `possible(data)` — Input is a tuple (n, edges). Can all n migrations numbered 0 to n-1 run? Each distinct [a,b] requires a before b. Return a boolean.
 
 - **Week 19** — Tag the old version locally. Add the migration and a JUnit integration test that runs the old INSERT with an explicit column list against the new schema. Read a legacy row with the new mapper.
 - **Week 20** — Add a clean-build check using ./mvnw verify and a disposable test database. Introduce a failing compatibility test to demonstrate a red build. Restore it. Rehearse reverting just the application while keeping new rows.
@@ -169,3 +175,15 @@ Score each area separately. Give yourself 0 for missing evidence, 1 for completi
 - Operations — compare a baseline, a fault and recovery using measured data.
 - Design — defend the source of truth, estimate load and adapt to a new constraint.
 - Communication — explain personal decisions, a rejected alternative and evidence without inventing results.
+
+## Verify your implementations
+
+After an independent attempt, compare [simple baselines](practice/baselines.py) with [optimized implementations](practice/solutions.py). The inputs for functions taking data are tuples, so use `pair(([3, 3], 6))`. In a checkout, run `python -B practice/check.py` from this course directory. The tests use only the Python standard library. The slow recursive baseline skips the largest example.
+
+## Review log
+
+Keep a row per attempt. Record an actual measurement or failing example. Use the final two columns to plan your next cold attempt.
+
+| Date | Task | Baseline | Change | Evidence | Open question | Retry date |
+|---|---|---|---|---|---|---|
+| | | | | | | |

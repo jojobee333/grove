@@ -1,0 +1,207 @@
+{
+  "id": "quiz-CUM01",
+  "module": "CUM01",
+  "title": "Midpoint · From the web request to a committed sale",
+  "passing_score": 70,
+  "generated": "2026-12-19",
+  "questions": [
+    {
+      "id": "CUM01-1",
+      "type": "mcq",
+      "question": "A ledger keyed by seat alone processes (1,A), (2,A), (1,B). Which outputs does the faulty ledger produce?",
+      "options": {
+        "A": "yes, yes, yes",
+        "B": "yes, no, yes",
+        "C": "yes, no, no",
+        "D": "yes, yes, no"
+      },
+      "correct": "B",
+      "explanation": "The second A collides and B is new.",
+      "distractor_rationales": {
+        "A": "This uses the correct composite identity.",
+        "C": "B does not collide with A.",
+        "D": "The duplicate appears second."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C2",
+      "lesson_ref": "L01",
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A001",
+      "source_refs": [
+        "S002",
+        "S005"
+      ],
+      "concepts": [
+        "business-identity"
+      ]
+    },
+    {
+      "id": "CUM01-2",
+      "type": "mcq",
+      "question": "A web test checks only that a duplicate returns a 4xx response. Which bug can pass this test?",
+      "options": {
+        "A": "A duplicate returns 302",
+        "B": "A duplicate returns 201",
+        "C": "A duplicate returns 500",
+        "D": "A duplicate returns 400"
+      },
+      "correct": "D",
+      "explanation": "400 passes a broad check despite the 409 contract.",
+      "distractor_rationales": {
+        "A": "302 is a redirect.",
+        "B": "201 is outside the checked range.",
+        "C": "500 is a server error."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C2",
+      "lesson_ref": "L03",
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A005",
+      "source_refs": [
+        "S005",
+        "S006"
+      ],
+      "concepts": [
+        "http-contract"
+      ]
+    },
+    {
+      "id": "CUM01-3",
+      "type": "mcq",
+      "question": "A history query runs faster after adding an index but returns fewer records. Which check should precede reporting a speedup?",
+      "options": {
+        "A": "Compare sort counts",
+        "B": "Compare buffer hits",
+        "C": "Compare index sizes",
+        "D": "Compare matching IDs"
+      },
+      "correct": "D",
+      "explanation": "Different output invalidates the comparison.",
+      "distractor_rationales": {
+        "A": "Plan shape does not prove identical outputs.",
+        "B": "Cache data cannot show equivalent results.",
+        "C": "Storage cost is separate from row correctness."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L04",
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A007",
+      "source_refs": [
+        "S006",
+        "S007"
+      ],
+      "concepts": [
+        "query-planning"
+      ]
+    },
+    {
+      "id": "CUM01-4",
+      "type": "mcq",
+      "question": "One transaction inserts a slot then commits while a second waits to insert it using ON CONFLICT DO NOTHING RETURNING id. With no deletes, what does the second statement return?",
+      "options": {
+        "A": "A new booking ID",
+        "B": "Zero rows",
+        "C": "The original ID",
+        "D": "A row holding null"
+      },
+      "correct": "B",
+      "explanation": "The conflicting insert writes nothing, so there is no returned row.",
+      "distractor_rationales": {
+        "A": "Uniqueness blocks another sale.",
+        "C": "The statement does not select the existing record.",
+        "D": "An empty result has no null placeholder."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L05",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A009",
+      "source_refs": [
+        "S006"
+      ],
+      "concepts": [
+        "concurrent-writes"
+      ]
+    },
+    {
+      "id": "CUM01-5",
+      "type": "mcq",
+      "question": "Ada successfully books A under K. Bea independently uses K for free B. Keys are scoped by caller. What result should Bea see?",
+      "options": {
+        "A": "An occupied-seat error",
+        "B": "A new booking for B",
+        "C": "A mismatch rejection",
+        "D": "A replay of Ada’s A"
+      },
+      "correct": "B",
+      "explanation": "Bea has a separate key namespace and B is free.",
+      "distractor_rationales": {
+        "A": "A and B are distinct.",
+        "C": "The previous payload belonged to another caller.",
+        "D": "Replay applies within one caller."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C4",
+      "lesson_ref": "L06",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A011",
+      "source_refs": [
+        "S004",
+        "S006"
+      ],
+      "concepts": [
+        "request-replay"
+      ]
+    },
+    {
+      "id": "CUM01-6",
+      "type": "mcq",
+      "question": "A hold deadline is 100. The decision uses a single captured time of 99. The response leaves at 101. Under decision-time policy, which reading determines eligibility?",
+      "options": {
+        "A": "100",
+        "B": "101",
+        "C": "99",
+        "D": "102"
+      },
+      "correct": "C",
+      "explanation": "The captured decision time is the input.",
+      "distractor_rationales": {
+        "A": "The deadline is the comparison threshold.",
+        "B": "Response time is outside the decision.",
+        "D": "No reading at 102 is specified."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C2",
+      "lesson_ref": "L02",
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A003",
+      "source_refs": [
+        "S002",
+        "S005"
+      ],
+      "concepts": [
+        "time-boundaries"
+      ]
+    }
+  ],
+  "type": "cumulative"
+}

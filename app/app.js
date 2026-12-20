@@ -2,7 +2,7 @@ import { simpleMarkdown }                                       from './modules/
 import { sm2Step }                                              from './modules/sm2.js';
 import { getJSON, setJSON }                                     from './modules/storage.js';
 import { masteryFromQuiz, masteryFromCard, masteryFromCodeChallenge } from './modules/mastery.js';
-import { computeQuizScore }                                     from './modules/quiz.js';
+import { computeQuizScore, assessmentEntries }                  from './modules/quiz.js';
 import { isModcheckUnlocked as _isModcheckUnlocked, submitModcheckLogic } from './modules/modcheck.js';
 import { moduleProgress as _moduleProgress, isLessonLocked as _isLessonLocked } from './modules/progress-utils.js';
 import { computeNextSteps as _computeNextSteps }                from './modules/planner.js';
@@ -168,7 +168,7 @@ function initFromBundle(data) {
   practicalApplications = data.practicalApplications || {};
   glossary = data.glossary || [];
   // Pre-populate assessments so no per-module file loading is needed
-  Object.assign(assessments, data.quizzes || {});
+  assessments = { ...data.quizzes };
   loadProgress();
   // Initialize SR on all cards and merge saved state
   cards = (data.cards || []).map(rawCard => {
@@ -203,7 +203,7 @@ function initFromBundle(data) {
   const nmistakes = document.getElementById('nav-mistakes');
   if (nmistakes) nmistakes.style.display = '';
   const nassessments = document.getElementById('nav-assessments');
-  const hasAssessments = (course.modules || []).some(m => m.has_assessment);
+  const hasAssessments = assessmentEntries(course, data.quizzes).length > 0;
   if (nassessments) nassessments.style.display = hasAssessments ? '' : 'none';
 
   // Academic mode nav
@@ -607,8 +607,7 @@ function initSandboxInteractivity() {
 function renderAssessments() {
   const main = document.getElementById('main');
   
-  // Get all modules with assessments
-  const modulesWithAssessments = (course.modules || []).filter(m => m.has_assessment);
+  const modulesWithAssessments = assessmentEntries(course, bundle?.quizzes);
   
   let html = '<h1>Assessments</h1>';
   
@@ -621,7 +620,7 @@ function renderAssessments() {
       
       html += `
         <div class="card" style="margin-bottom: 1rem">
-          <h3>${m.title}</h3>
+          <h3>${escapeHtml(m.title)}</h3>
           <div class="text-muted" style="margin-bottom: 0.5rem">${status}</div>
           <button class="btn btn-primary" onclick="promptQuiz('${m.id}')">
             ${quizProgress ? 'Retake' : 'Take quiz'}
@@ -733,7 +732,7 @@ function updateOverallProgress() {
 
 // ── VIEWS ──────────────────────────────────────────────────
 function showView(view) {
-  ['plan','cards','code','applications','notes','mistakes','progress','paths','glossary','syllabus','reflections','sandbox','projects'].forEach(v => {
+  ['plan','cards','code','applications','notes','mistakes','progress','paths','glossary','assessments','syllabus','reflections','sandbox','projects'].forEach(v => {
     const el = document.getElementById('nav-' + v);
     if (el) el.classList.toggle('active', v === view);
   });

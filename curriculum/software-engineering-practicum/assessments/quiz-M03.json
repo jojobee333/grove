@@ -1,0 +1,171 @@
+{
+  "id": "quiz-M03",
+  "module": "M03",
+  "title": "Handle contention and ambiguous outcomes",
+  "passing_score": 70,
+  "generated": "2026-12-19",
+  "questions": [
+    {
+      "id": "M03-1",
+      "type": "mcq",
+      "question": "At time 5 how many half-open bookings are active among [1,5), [2,7), [5,9), [5,6)?",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "3",
+        "D": "2"
+      },
+      "correct": "C",
+      "explanation": "The last three cover five.",
+      "distractor_rationales": {
+        "A": "The first booking has ended.",
+        "B": "New arrivals count immediately.",
+        "D": "Both starts at five count along with the earlier survivor."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C1",
+      "lesson_ref": "L05",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A010",
+      "source_refs": [
+        "S011"
+      ],
+      "concepts": [
+        "sweep-line"
+      ]
+    },
+    {
+      "id": "M03-2",
+      "type": "mcq",
+      "question": "A caller reuses a completed purchase key but changes the seat. What does the replay policy do?",
+      "options": {
+        "A": "Return the old seat",
+        "B": "Cancel the old booking",
+        "C": "Reserve the new seat",
+        "D": "Reject the change"
+      },
+      "correct": "D",
+      "explanation": "One key must stay bound to its original input.",
+      "distractor_rationales": {
+        "A": "Silent replay hides a changed purchase.",
+        "B": "No cancellation was requested.",
+        "C": "A second purchase needs a fresh key."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C4",
+      "lesson_ref": "L06",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A011",
+      "source_refs": [
+        "S004",
+        "S006"
+      ],
+      "concepts": [
+        "request-replay"
+      ]
+    },
+    {
+      "id": "M03-3",
+      "type": "mcq",
+      "question": "Which schedule tests a stale availability read by both buyers?",
+      "options": {
+        "A": "Sell A, read B, read A, sell B",
+        "B": "Read B, sell B, read A, sell A",
+        "C": "Read A, sell A, read B, sell B",
+        "D": "Read A, read B, sell A, sell B"
+      },
+      "correct": "D",
+      "explanation": "Both reads precede either committed sale attempt.",
+      "distractor_rationales": {
+        "A": "Both reads happen after A sells.",
+        "B": "A reads after B sells.",
+        "C": "B reads after A sells."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L05",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A009",
+      "source_refs": [
+        "S006"
+      ],
+      "concepts": [
+        "concurrent-writes"
+      ]
+    },
+    {
+      "id": "M03-4",
+      "type": "mcq",
+      "question": "A test holds both workers just after their inserts until both have reached a barrier. One insert waits on the other transaction. What unblocks the test while retaining contention?",
+      "options": {
+        "A": "Synchronize before committing",
+        "B": "Synchronize before writing",
+        "C": "Reuse a single transaction",
+        "D": "Increase the pool by one"
+      },
+      "correct": "B",
+      "explanation": "A start gate allows either winner to commit.",
+      "distractor_rationales": {
+        "A": "Reading results also depends on the blocked insert finishing.",
+        "C": "This removes independent commit behavior.",
+        "D": "The wait is on a row conflict."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L05",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A009",
+      "source_refs": [
+        "S006"
+      ],
+      "concepts": [
+        "concurrent-writes"
+      ]
+    },
+    {
+      "id": "M03-5",
+      "type": "mcq",
+      "question": "For keys [8, 1, 8, 8] and k of 1, at which index does the first qualifying repeat end?",
+      "options": {
+        "A": "Index 0",
+        "B": "Index 3",
+        "C": "Index 2",
+        "D": "Index 1"
+      },
+      "correct": "B",
+      "explanation": "The final two entries are adjacent and equal.",
+      "distractor_rationales": {
+        "A": "There is no previous position.",
+        "C": "The gap back to zero exceeds one.",
+        "D": "The key is new."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C1",
+      "lesson_ref": "L06",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A012",
+      "source_refs": [
+        "S011"
+      ],
+      "concepts": [
+        "recent-positions"
+      ]
+    }
+  ],
+  "type": "module"
+}
