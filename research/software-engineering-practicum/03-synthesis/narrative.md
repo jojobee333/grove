@@ -1,0 +1,7 @@
+A candidate needs to make reasoning visible. Amazon describes a mix of coding, design and behavioral evaluation. Microsoft also emphasizes technical problem solving and design (S001, S012). A short algorithm drill can expose how someone chooses a representation and tests it (S011). The same question reappears when the developer must choose a durable identity for a seat. A test that checks a resale but misses the next show can pass for the wrong reason (S002, S005).
+
+Move that decision across a process boundary. A database can reject a second booking even if both clients observed a free seat. A lost reply opens a different question about whether the original request succeeded. Record the operation identity and outcome together. Use the query plan to understand read cost separately from write correctness (S004, S006, S007).
+
+A notification adds another boundary. The outbox preserves pending work, while a duplicate consumer call still needs a safe outcome (S008). Load can make delays and retries amplify one another. Measure what the user experiences, locate the saturated resource and repeat the experiment with one change (S003, S009).
+
+Finally, review the feature from the perspective of an older client and a teammate responsible for rollback (S002, S010). Defend the design under a changed requirement and describe one result with real evidence. A strong quiz result alone leaves these abilities unmeasured.

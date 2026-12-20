@@ -1,0 +1,1225 @@
+{
+  "schema_version": "3.1",
+  "slug": "software-engineering-practicum",
+  "topic": "Backend Engineering Practicum · From Coding to System Design",
+  "generated": "2026-12-19",
+  "generated_at": "2026-12-19T00:00:00Z",
+  "strata": "software-engineering-practicum",
+  "learner": {
+    "goal": "apply",
+    "background": "intermediate",
+    "session_time_min": 60,
+    "sessions_per_week": 3,
+    "course_mode": "self-paced",
+    "course_level": null,
+    "credit_hours": null,
+    "term_weeks": null,
+    "prior_knowledge": [
+      "Write small Python functions",
+      "Use Java classes and basic SQL",
+      "Run a local build and use Git"
+    ]
+  },
+  "summary": "Build a Spring Boot reservation service and practice Python interviews in three one-hour sessions a week. Test races, rehearse incidents and defend a design.",
+  "total_lessons": 12,
+  "total_estimated_hours": 72,
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Specify and test a reservation and justify the algorithm choices in both drills.",
+      "bloom": "analyze",
+      "modules": [
+        "M01"
+      ],
+      "lessons": [
+        "L01",
+        "L02"
+      ],
+      "atoms": [
+        "A001",
+        "A002",
+        "A003",
+        "A004"
+      ]
+    },
+    {
+      "id": "O2",
+      "text": "Deliver an API and persist its data and justify the algorithm choices in both drills.",
+      "bloom": "create",
+      "modules": [
+        "M02"
+      ],
+      "lessons": [
+        "L03",
+        "L04"
+      ],
+      "atoms": [
+        "A005",
+        "A006",
+        "A007",
+        "A008"
+      ]
+    },
+    {
+      "id": "O3",
+      "text": "Handle contention and ambiguous outcomes and justify the algorithm choices in both drills.",
+      "bloom": "analyze",
+      "modules": [
+        "M03"
+      ],
+      "lessons": [
+        "L05",
+        "L06"
+      ],
+      "atoms": [
+        "A009",
+        "A010",
+        "A011",
+        "A012"
+      ]
+    },
+    {
+      "id": "O4",
+      "text": "Design for load and partial failure and justify the algorithm choices in both drills.",
+      "bloom": "create",
+      "modules": [
+        "M04"
+      ],
+      "lessons": [
+        "L07",
+        "L08"
+      ],
+      "atoms": [
+        "A013",
+        "A014",
+        "A015",
+        "A016"
+      ]
+    },
+    {
+      "id": "O5",
+      "text": "Operate and change the service and justify the algorithm choices in both drills.",
+      "bloom": "analyze",
+      "modules": [
+        "M05"
+      ],
+      "lessons": [
+        "L09",
+        "L10"
+      ],
+      "atoms": [
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ]
+    },
+    {
+      "id": "O6",
+      "text": "Demonstrate independent ownership and justify the algorithm choices in both drills.",
+      "bloom": "create",
+      "modules": [
+        "M06"
+      ],
+      "lessons": [
+        "L11",
+        "L12"
+      ],
+      "atoms": [
+        "A021",
+        "A022",
+        "A023",
+        "A024"
+      ]
+    }
+  ],
+  "prerequisites_knowledge": [
+    "Write small Python functions",
+    "Use Java classes and basic SQL",
+    "Run a local build and use Git"
+  ],
+  "pretest": "assessments/pretest.json",
+  "capstone": {
+    "title": "Own a ticket reservation service",
+    "brief": "Demonstrate a booking under contention, recover from a lost response and defend an adjacent-seat extension. Transfer the design to library lending.",
+    "rubric": [
+      "Coding — solve a changed prompt, test edge cases and justify time and space.",
+      "Correctness — reproduce a race, a lost response and duplicate delivery with assertions.",
+      "Operations — compare a baseline, a fault and recovery using measured data.",
+      "Design — defend the source of truth, estimate load and adapt to a new constraint.",
+      "Communication — explain personal decisions, a rejected alternative and evidence without inventing results."
+    ],
+    "deliverables": [
+      "Contract tests and a reviewable Java change",
+      "A running API, schema and measured query",
+      "A race test and a retry transcript",
+      "A capacity estimate and a recoverable event flow",
+      "A measured fault drill and a tested rollout plan",
+      "A design recording, coding run and evidence-based ownership story"
+    ]
+  },
+  "study_plan": {
+    "weekly_hours": 3,
+    "spacing": "1-3-7-14-30",
+    "interleave": true,
+    "pretest_first": true,
+    "weeks": [
+      {
+        "week": 1,
+        "lessons": [
+          "L01"
+        ],
+        "reviews": [],
+        "interleave_from": [],
+        "project": "Take the diagnostic. At [Spring Initializr](https://start.spring.io/) generate Maven, Java 17, Spring Boot, Spring Web. Unzip and run ./mvnw test (Windows PowerShell uses .\\mvnw.cmd test). In the generated package, write a JUnit test calling reserve twice on equal but separately constructed slots. Start with a stub returning true. See the second assertion fail.",
+        "practice": "pair(nums, target)",
+        "minutes": 180
+      },
+      {
+        "week": 2,
+        "lessons": [],
+        "reviews": [
+          "L01"
+        ],
+        "interleave_from": [],
+        "project": "Implement Ledger. Add the other-show test, then change the key to seat alone and watch the test fail. Restore the pair. Record which test caught each mistake.",
+        "practice": "pair(nums, target)",
+        "minutes": 180
+      },
+      {
+        "week": 3,
+        "lessons": [
+          "L02"
+        ],
+        "reviews": [
+          "L01"
+        ],
+        "interleave_from": [],
+        "project": "Sketch FREE → HELD → CONFIRMED and HELD → FREE. Write table tests for one nanosecond before, exactly at and after expiry. Test a different owner attempting to confirm.",
+        "practice": "almost(s)",
+        "minutes": 180
+      },
+      {
+        "week": 4,
+        "lessons": [],
+        "reviews": [
+          "L02"
+        ],
+        "interleave_from": [],
+        "project": "Extract a BookingPolicy with explicit owner and time inputs. Keep holds as a separate domain exercise. The API in the next block sells directly. Review a diff that replaces isBefore with !isAfter and leave a comment with a failing input.",
+        "practice": "almost(s)",
+        "minutes": 180
+      },
+      {
+        "week": 5,
+        "lessons": [
+          "L03"
+        ],
+        "reviews": [
+          "L02"
+        ],
+        "interleave_from": [],
+        "project": "Create a @RestController with a @PostMapping and @RequestBody record. Reject missing or nonpositive show numbers and blank labels. Trim labels and keep case significant. Use the ledger behind a service. Run ./mvnw spring-boot:run locally.",
+        "practice": "balanced(s)",
+        "minutes": 180
+      },
+      {
+        "week": 6,
+        "lessons": [],
+        "reviews": [
+          "L03"
+        ],
+        "interleave_from": [],
+        "project": "Use MockMvc to send invalid JSON, whitespace, a valid request and its duplicate. Check the exact response status and verify invalid requests never reach the service. Trace one request from socket to response in a minute.",
+        "practice": "balanced(s)",
+        "minutes": 180
+      },
+      {
+        "week": 7,
+        "lessons": [
+          "L04"
+        ],
+        "reviews": [
+          "L03"
+        ],
+        "interleave_from": [
+          "L01"
+        ],
+        "project": "Add Spring JDBC and the PostgreSQL driver using the same Initializr version. Configure a disposable local database with environment variables. Use JdbcTemplate with placeholders and a fixed demo buyer. Replace the in-memory write. Map the slot conflict to 409. Restart and retry.",
+        "practice": "first_at_least(ids, key)",
+        "minutes": 180
+      },
+      {
+        "week": 8,
+        "lessons": [],
+        "reviews": [
+          "L04"
+        ],
+        "interleave_from": [
+          "L01"
+        ],
+        "project": "Seed 10,000 distinct slots across 100 buyers. Capture EXPLAIN (ANALYZE, BUFFERS) on the SELECT before and after adding buyer_recent. Compare returned IDs, rows visited and sort work. Explain whether to keep the index.",
+        "practice": "first_at_least(ids, key)",
+        "minutes": 180
+      },
+      {
+        "week": 9,
+        "lessons": [
+          "L05"
+        ],
+        "reviews": [
+          "L04"
+        ],
+        "interleave_from": [
+          "L02"
+        ],
+        "project": "Use two SQL sessions on a fresh slot. Begin both transactions. Run both reads before writing. Insert in A, issue the insert in B, then commit A. Repeat with rollback on a different slot.",
+        "practice": "rooms(intervals)",
+        "minutes": 180
+      },
+      {
+        "week": 10,
+        "lessons": [],
+        "reviews": [
+          "L05"
+        ],
+        "interleave_from": [
+          "L02"
+        ],
+        "project": "In a Java integration test launch two calls on separate connections with a shared start latch. Bound the wait, collect both results and query the committed state. Repeat with distinct seats as a control.",
+        "practice": "rooms(intervals)",
+        "minutes": 180
+      },
+      {
+        "week": 11,
+        "lessons": [
+          "L06"
+        ],
+        "reviews": [
+          "L05"
+        ],
+        "interleave_from": [
+          "L03"
+        ],
+        "project": "Add an Idempotency-Key header and a request table keyed by demo buyer and key. Use a transactional service. Save status and booking ID. Simulate dropping the first response in a test by discarding it after commit.",
+        "practice": "repeat(keys, k)",
+        "minutes": 180
+      },
+      {
+        "week": 12,
+        "lessons": [],
+        "reviews": [
+          "L06"
+        ],
+        "interleave_from": [
+          "L03"
+        ],
+        "project": "Replay the same request twice concurrently, then reuse the key for a changed seat. Inject an exception before commit and verify a later retry succeeds. Explain your chosen retention window.",
+        "practice": "repeat(keys, k)",
+        "minutes": 180
+      },
+      {
+        "week": 13,
+        "lessons": [
+          "L07"
+        ],
+        "reviews": [
+          "L06"
+        ],
+        "interleave_from": [
+          "L04"
+        ],
+        "project": "Draw request threads, connection pool and database. Write down the units and expected bottleneck for a tenfold burst. Choose a queue bound and state what callers see when the bound is reached.",
+        "practice": "peak(times, width)",
+        "minutes": 180
+      },
+      {
+        "week": 14,
+        "lessons": [],
+        "reviews": [
+          "L07"
+        ],
+        "interleave_from": [
+          "L04"
+        ],
+        "project": "Run a local bounded test of 100 requests at concurrency 1, 4 and 8 with fresh seats. Log completions, errors, elapsed time and pool wait if available. Calculate throughput. Change one limit, repeat and compare against your prediction.",
+        "practice": "peak(times, width)",
+        "minutes": 180
+      },
+      {
+        "week": 15,
+        "lessons": [
+          "L08"
+        ],
+        "reviews": [
+          "L07"
+        ],
+        "interleave_from": [
+          "L05"
+        ],
+        "project": "Create outbox(event_id, booking_id, sent_at) with an event primary key and a unique booking ID for one confirmation per booking. Insert on new success inside the existing transaction. Force rollback and count both tables.",
+        "practice": "hops(graph, start, goal)",
+        "minutes": 180
+      },
+      {
+        "week": 16,
+        "lessons": [],
+        "reviews": [
+          "L08"
+        ],
+        "interleave_from": [
+          "L05"
+        ],
+        "project": "Write a manually invoked single worker and a separate fake inbox table. Commit the inbox change independently. Stop after delivery, restart and drain twice. Sketch a bounded retry policy for a permanently failing message.",
+        "practice": "hops(graph, start, goal)",
+        "minutes": 180
+      },
+      {
+        "week": 17,
+        "lessons": [
+          "L09"
+        ],
+        "reviews": [
+          "L08"
+        ],
+        "interleave_from": [
+          "L06"
+        ],
+        "project": "Add local timing around the service and repository. Record request ID, status and elapsed time. Keep buyer information out of the log. Use the load driver from the previous module and save a healthy sample.",
+        "practice": "kth(values, k)",
+        "minutes": 180
+      },
+      {
+        "week": 18,
+        "lessons": [],
+        "reviews": [
+          "L09"
+        ],
+        "interleave_from": [
+          "L06"
+        ],
+        "project": "Add a test-only delay while holding a connection. Collect p50, p95, traffic, unexpected errors and pool pressure. Remove the delay and repeat. Write a five-line incident note with impact, timeline, hypothesis, disconfirming evidence and mitigation.",
+        "practice": "kth(values, k)",
+        "minutes": 180
+      },
+      {
+        "week": 19,
+        "lessons": [
+          "L10"
+        ],
+        "reviews": [
+          "L09"
+        ],
+        "interleave_from": [
+          "L07"
+        ],
+        "project": "Tag the old version locally. Add the migration and a JUnit integration test that runs the old INSERT with an explicit column list against the new schema. Read a legacy row with the new mapper.",
+        "practice": "possible(n, edges)",
+        "minutes": 180
+      },
+      {
+        "week": 20,
+        "lessons": [],
+        "reviews": [
+          "L10"
+        ],
+        "interleave_from": [
+          "L07"
+        ],
+        "project": "Add a clean-build check using ./mvnw verify and a disposable test database. Introduce a failing compatibility test to demonstrate a red build. Restore it. Rehearse reverting just the application while keeping new rows.",
+        "practice": "possible(n, edges)",
+        "minutes": 180
+      },
+      {
+        "week": 21,
+        "lessons": [
+          "L11"
+        ],
+        "reviews": [
+          "L10"
+        ],
+        "interleave_from": [
+          "L08"
+        ],
+        "project": "Give a 35-minute design talk for the festival. Spend five minutes clarifying freshness and scale, five estimating, ten tracing reads and writes, ten on failure and five on tradeoffs. Draw one sequence including a cache miss.",
+        "practice": "depth(tree)",
+        "minutes": 180
+      },
+      {
+        "week": 22,
+        "lessons": [],
+        "reviews": [
+          "L11"
+        ],
+        "interleave_from": [
+          "L08"
+        ],
+        "project": "Change the requirement to all-or-nothing adjacent pairs. Decide where atomicity lives. Acquire both seats in consistent order in one transaction and roll back on any miss. Write a design decision record comparing one database with sharding by seat.",
+        "practice": "depth(tree)",
+        "minutes": 180
+      },
+      {
+        "week": 23,
+        "lessons": [
+          "L12"
+        ],
+        "reviews": [
+          "L11"
+        ],
+        "interleave_from": [
+          "L09"
+        ],
+        "project": "Run a 45-minute Python mock without hints. Use the final drill, then change the allowed steps to 1 and 3. Spend 15 minutes scoring correctness and clarity. In the project hour, design a library lending service with unique copies, renewals and overdue reminders.",
+        "practice": "ways(n)",
+        "minutes": 180
+      },
+      {
+        "week": 24,
+        "lessons": [],
+        "reviews": [
+          "L12"
+        ],
+        "interleave_from": [
+          "L09"
+        ],
+        "project": "Record two short ownership stories from real work or clearly labeled practice. Include a disagreement and a mistake. Review the service as a teammate and write one blocking comment and one optional improvement. Repeat your weakest exercise cold with a new input.",
+        "practice": "ways(n)",
+        "minutes": 180
+      }
+    ]
+  },
+  "learning_plan": {
+    "milestone_lessons": [
+      "L02",
+      "L04",
+      "L06",
+      "L08",
+      "L10",
+      "L12"
+    ],
+    "weekly_hours": 3
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Specify and test a reservation",
+      "description": "A green test can hide a misunderstanding about which seats overlap.",
+      "objectives": [
+        "Define the contract before optimizing",
+        "Separate policy from time and storage",
+        "Implement and analyze pair(nums, target) and almost(s) in Python."
+      ],
+      "overview": {
+        "why_it_matters": "A green test can hide a misunderstanding about which seats overlap.",
+        "by_the_end": [
+          "Define the contract before optimizing",
+          "Separate policy from time and storage",
+          "Implement and analyze pair(nums, target) and almost(s) in Python."
+        ]
+      },
+      "outcome_ids": [
+        "O1"
+      ],
+      "lessons": [
+        {
+          "id": "L01",
+          "title": "Define the contract before optimizing",
+          "description": "Weeks 1–2 · Hash lookup in Python. A confirmed booking owns one seat for one show. The same seat label can occur at another show.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A001",
+            "A002"
+          ],
+          "outcome_ids": [
+            "O1"
+          ],
+          "prerequisites": [],
+          "teaches_concepts": [
+            "business-identity",
+            "hash-lookup"
+          ],
+          "reinforces_concepts": [],
+          "mastery_threshold": 0.8,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        },
+        {
+          "id": "L02",
+          "title": "Separate policy from time and storage",
+          "description": "Weeks 3–4 · Two pointers in Python. A hold is active while now is strictly before expiresAt. A confirmed booking has no automatic expiry.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A003",
+            "A004"
+          ],
+          "outcome_ids": [
+            "O1"
+          ],
+          "prerequisites": [
+            "L01"
+          ],
+          "teaches_concepts": [
+            "time-boundaries",
+            "two-pointers"
+          ],
+          "reinforces_concepts": [
+            "business-identity",
+            "hash-lookup"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        }
+      ],
+      "assessment": "assessments/quiz-M01.json",
+      "entry_check": [],
+      "module_project": {
+        "title": "Contract tests and a reviewable Java change",
+        "brief": "Implement Ledger. Add the other-show test, then change the key to seat alone and watch the test fail. Restore the pair. Record which test caught each mistake. Extract a BookingPolicy with explicit owner and time inputs. Keep holds as a separate domain exercise. The API in the next block sells directly. Review a diff that replaces isBefore with !isAfter and leave a comment with a failing input.",
+        "deliverable": "Contract tests and a reviewable Java change",
+        "success_criteria": [
+          "Show three results in sequence — true, false, true — and a passing Maven test run.",
+          "Run all cases without sleeping. Demonstrate that a confirmed seat stays occupied after the original hold expires."
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "title": "Deliver an API and persist its data",
+      "description": "HTTP responses and durable records must tell the same story.",
+      "objectives": [
+        "Trace a request through Spring MVC",
+        "Model durable data and inspect a query plan",
+        "Implement and analyze balanced(s) and first_at_least(ids, key) in Python."
+      ],
+      "overview": {
+        "why_it_matters": "HTTP responses and durable records must tell the same story.",
+        "by_the_end": [
+          "Trace a request through Spring MVC",
+          "Model durable data and inspect a query plan",
+          "Implement and analyze balanced(s) and first_at_least(ids, key) in Python."
+        ]
+      },
+      "outcome_ids": [
+        "O2"
+      ],
+      "lessons": [
+        {
+          "id": "L03",
+          "title": "Trace a request through Spring MVC",
+          "description": "Weeks 5–6 · Stack in Python. Transport validation and the business decision can fail independently. Translate each failure into an explicit response.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A005",
+            "A006"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "prerequisites": [
+            "L02"
+          ],
+          "teaches_concepts": [
+            "http-contract",
+            "stack"
+          ],
+          "reinforces_concepts": [
+            "time-boundaries",
+            "two-pointers"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        },
+        {
+          "id": "L04",
+          "title": "Model durable data and inspect a query plan",
+          "description": "Weeks 7–8 · Binary search in Python. A unique key protects a business rule. An index for a different read pattern must earn its write cost.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A007",
+            "A008"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "prerequisites": [
+            "L03"
+          ],
+          "teaches_concepts": [
+            "query-planning",
+            "binary-search"
+          ],
+          "reinforces_concepts": [
+            "http-contract",
+            "stack"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        }
+      ],
+      "assessment": "assessments/quiz-M02.json",
+      "entry_check": [
+        {
+          "q": "Two theaters share local show numbers. Which part of the design changes?",
+          "a": "Include theater in the key or give each performance a globally unique ID. Add a test that reuses both local fields."
+        },
+        {
+          "q": "How would you test an extension granted exactly at expiry?",
+          "a": "Fix the clock at the deadline and reject the extension under the active-only rule. Verify the old deadline stays unchanged."
+        },
+        {
+          "q": "How would you improve the baseline for almost(s)?",
+          "a": "At the first mismatch, only deleting one of the two ends can fix that pair. Check both remaining ranges with pointers. O(n) time, O(1) extra space."
+        }
+      ],
+      "module_project": {
+        "title": "A running API, schema and measured query",
+        "brief": "Use MockMvc to send invalid JSON, whitespace, a valid request and its duplicate. Check the exact response status and verify invalid requests never reach the service. Trace one request from socket to response in a minute. Seed 10,000 distinct slots across 100 buyers. Capture EXPLAIN (ANALYZE, BUFFERS) on the SELECT before and after adding buyer_recent. Compare returned IDs, rows visited and sort work. Explain whether to keep the index.",
+        "deliverable": "A running API, schema and measured query",
+        "success_criteria": [
+          "Save a repeatable 400, 201, 409 sequence for a fresh seat and a diagram showing the write boundary.",
+          "Show a duplicate rejected after restart and two measured plans with identical results."
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "title": "Handle contention and ambiguous outcomes",
+      "description": "Two clients can each see a free seat. A client can also miss the reply after winning it.",
+      "objectives": [
+        "Reproduce a race for the last seat",
+        "Make a lost response safe to retry",
+        "Implement and analyze rooms(intervals) and repeat(keys, k) in Python."
+      ],
+      "overview": {
+        "why_it_matters": "Two clients can each see a free seat. A client can also miss the reply after winning it.",
+        "by_the_end": [
+          "Reproduce a race for the last seat",
+          "Make a lost response safe to retry",
+          "Implement and analyze rooms(intervals) and repeat(keys, k) in Python."
+        ]
+      },
+      "outcome_ids": [
+        "O3"
+      ],
+      "lessons": [
+        {
+          "id": "L05",
+          "title": "Reproduce a race for the last seat",
+          "description": "Weeks 9–10 · Sweep line in Python. Two successful availability reads do not reserve anything. The database must arbitrate conflicting writes.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A009",
+            "A010"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "prerequisites": [
+            "L04"
+          ],
+          "teaches_concepts": [
+            "concurrent-writes",
+            "sweep-line"
+          ],
+          "reinforces_concepts": [
+            "query-planning",
+            "binary-search"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 4,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        },
+        {
+          "id": "L06",
+          "title": "Make a lost response safe to retry",
+          "description": "Weeks 11–12 · Recent positions in Python. A logical operation keeps one key across attempts. Bind that key to the caller and the original request.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A011",
+            "A012"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "prerequisites": [
+            "L05"
+          ],
+          "teaches_concepts": [
+            "request-replay",
+            "recent-positions"
+          ],
+          "reinforces_concepts": [
+            "concurrent-writes",
+            "sweep-line"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 4,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        }
+      ],
+      "assessment": "assessments/quiz-M03.json",
+      "entry_check": [
+        {
+          "q": "A client times out after sending the body. What does it know about the write?",
+          "a": "It knows no timely reply arrived. The server could have committed, rolled back or never received the request."
+        },
+        {
+          "q": "What happens to the history query when almost all rows belong to one buyer?",
+          "a": "Buyer filtering loses selectivity. Ordering and the limit may still help. Measure the actual plan with that distribution."
+        },
+        {
+          "q": "How would you improve the baseline for first_at_least(ids, key)?",
+          "a": "Maintain a half-open range. Keep equality on the high side so duplicates lead to the first qualifying position. O(log n) time and O(1) space."
+        }
+      ],
+      "module_project": {
+        "title": "A race test and a retry transcript",
+        "brief": "In a Java integration test launch two calls on separate connections with a shared start latch. Bound the wait, collect both results and query the committed state. Repeat with distinct seats as a control. Replay the same request twice concurrently, then reuse the key for a changed seat. Inject an exception before commit and verify a later retry succeeds. Explain your chosen retention window.",
+        "deliverable": "A race test and a retry transcript",
+        "success_criteria": [
+          "Demonstrate one success and one conflict for a shared slot, two successes for separate slots and no hung threads.",
+          "Produce one booking ID across matching attempts, a rejected mismatch and no orphan claim after rollback."
+        ]
+      }
+    },
+    {
+      "id": "M04",
+      "title": "Design for load and partial failure",
+      "description": "A sale can overload a small service even when average traffic looks safe.",
+      "objectives": [
+        "Estimate peak load and bound waiting",
+        "Deliver notifications after commit",
+        "Implement and analyze peak(times, width) and hops(graph, start, goal) in Python."
+      ],
+      "overview": {
+        "why_it_matters": "A sale can overload a small service even when average traffic looks safe.",
+        "by_the_end": [
+          "Estimate peak load and bound waiting",
+          "Deliver notifications after commit",
+          "Implement and analyze peak(times, width) and hops(graph, start, goal) in Python."
+        ]
+      },
+      "outcome_ids": [
+        "O4"
+      ],
+      "lessons": [
+        {
+          "id": "L07",
+          "title": "Estimate peak load and bound waiting",
+          "description": "Weeks 13–14 · Sliding window in Python. Throughput measures completed work per unit time. In a stable system, average work in flight equals throughput times mean time in the system.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A013",
+            "A014"
+          ],
+          "outcome_ids": [
+            "O4"
+          ],
+          "prerequisites": [
+            "L06"
+          ],
+          "teaches_concepts": [
+            "capacity",
+            "sliding-window"
+          ],
+          "reinforces_concepts": [
+            "request-replay",
+            "recent-positions"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 5,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        },
+        {
+          "id": "L08",
+          "title": "Deliver notifications after commit",
+          "description": "Weeks 15–16 · Breadth-first search in Python. A booking and its pending notification can commit together. Delivery to a separate process can still happen more than once.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A015",
+            "A016"
+          ],
+          "outcome_ids": [
+            "O4"
+          ],
+          "prerequisites": [
+            "L07"
+          ],
+          "teaches_concepts": [
+            "outbox",
+            "breadth-first-search"
+          ],
+          "reinforces_concepts": [
+            "capacity",
+            "sliding-window"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 5,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        }
+      ],
+      "assessment": "assessments/quiz-M04.json",
+      "entry_check": [
+        {
+          "q": "What failure can a test using one shared transaction miss?",
+          "a": "It misses independent commit visibility and contention between connections. Give each worker a real transaction."
+        },
+        {
+          "q": "When can an expired key allow a second effect?",
+          "a": "After its record is removed, a late retry looks new. Bound the replay window and retain independent business constraints."
+        },
+        {
+          "q": "How would you improve the baseline for repeat(keys, k)?",
+          "a": "Remember the latest position per key. If the nearest previous match is too far away then older ones cannot qualify. Expected O(n) time and O(n) space."
+        }
+      ],
+      "module_project": {
+        "title": "A capacity estimate and a recoverable event flow",
+        "brief": "Run a local bounded test of 100 requests at concurrency 1, 4 and 8 with fresh seats. Log completions, errors, elapsed time and pool wait if available. Calculate throughput. Change one limit, repeat and compare against your prediction. Write a manually invoked single worker and a separate fake inbox table. Commit the inbox change independently. Stop after delivery, restart and drain twice. Sketch a bounded retry policy for a permanently failing message.",
+        "deliverable": "A capacity estimate and a recoverable event flow",
+        "success_criteria": [
+          "Record three measured rows, one prediction that could be wrong and a reason to reject or accept more traffic.",
+          "Show zero pending events on rollback, one inbox row after redelivery and a sent timestamp after recovery."
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "title": "Operate and change the service",
+      "description": "A release is only useful if you can tell when it hurts customers and recover.",
+      "objectives": [
+        "Diagnose a slow sale",
+        "Ship a backward-compatible change",
+        "Implement and analyze kth(values, k) and possible(n, edges) in Python."
+      ],
+      "overview": {
+        "why_it_matters": "A release is only useful if you can tell when it hurts customers and recover.",
+        "by_the_end": [
+          "Diagnose a slow sale",
+          "Ship a backward-compatible change",
+          "Implement and analyze kth(values, k) and possible(n, edges) in Python."
+        ]
+      },
+      "outcome_ids": [
+        "O5"
+      ],
+      "lessons": [
+        {
+          "id": "L09",
+          "title": "Diagnose a slow sale",
+          "description": "Weeks 17–18 · Heap in Python. Measure user-visible delay, volume, errors and resource pressure over the same time window before assigning a cause.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A017",
+            "A018"
+          ],
+          "outcome_ids": [
+            "O5"
+          ],
+          "prerequisites": [
+            "L08"
+          ],
+          "teaches_concepts": [
+            "service-health",
+            "heap"
+          ],
+          "reinforces_concepts": [
+            "outbox",
+            "breadth-first-search"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 5,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        },
+        {
+          "id": "L10",
+          "title": "Ship a backward-compatible change",
+          "description": "Weeks 19–20 · Topological order in Python. An older binary may still serve requests during rollout or after rollback. Test it against the expanded schema.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A019",
+            "A020"
+          ],
+          "outcome_ids": [
+            "O5"
+          ],
+          "prerequisites": [
+            "L09"
+          ],
+          "teaches_concepts": [
+            "safe-migration",
+            "topological-order"
+          ],
+          "reinforces_concepts": [
+            "service-health",
+            "heap"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 5,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        }
+      ],
+      "assessment": "assessments/quiz-M05.json",
+      "entry_check": [
+        {
+          "q": "If each request holds a connection twice for 25 ms each, what changes?",
+          "a": "Total connection demand is still 50 ms per request. Checkout frequency doubles and waiting may change."
+        },
+        {
+          "q": "Which identifier distinguishes a later cancellation from an earlier confirmation?",
+          "a": "Give each distinct event its own stable ID. Replace uniqueness on booking alone with an appropriate event identity."
+        },
+        {
+          "q": "How would you improve the baseline for hops(graph, start, goal)?",
+          "a": "Breadth-first search visits vertices in distance order. Mark each vertex when queued so cycles terminate. O(V+E) time and O(V) extra space."
+        }
+      ],
+      "module_project": {
+        "title": "A measured fault drill and a tested rollout plan",
+        "brief": "Add a test-only delay while holding a connection. Collect p50, p95, traffic, unexpected errors and pool pressure. Remove the delay and repeat. Write a five-line incident note with impact, timeline, hypothesis, disconfirming evidence and mitigation. Add a clean-build check using ./mvnw verify and a disposable test database. Introduce a failing compatibility test to demonstrate a red build. Restore it. Rehearse reverting just the application while keeping new rows.",
+        "deliverable": "A measured fault drill and a tested rollout plan",
+        "success_criteria": [
+          "Present baseline, fault and recovery samples. Distinguish expected seat conflicts from unexpected failures.",
+          "Show old-write/new-read and new-write/old-read results, a green build and a rollback trigger based on observed failures."
+        ]
+      }
+    },
+    {
+      "id": "M06",
+      "title": "Demonstrate independent ownership",
+      "description": "An unfamiliar requirement tests whether you can transfer the reasoning to a different system.",
+      "objectives": [
+        "Defend a design under changing constraints",
+        "Run a mock loop and repair one weakness",
+        "Implement and analyze depth(tree) and ways(n) in Python."
+      ],
+      "overview": {
+        "why_it_matters": "An unfamiliar requirement tests whether you can transfer the reasoning to a different system.",
+        "by_the_end": [
+          "Defend a design under changing constraints",
+          "Run a mock loop and repair one weakness",
+          "Implement and analyze depth(tree) and ways(n) in Python."
+        ]
+      },
+      "outcome_ids": [
+        "O6"
+      ],
+      "lessons": [
+        {
+          "id": "L11",
+          "title": "Defend a design under changing constraints",
+          "description": "Weeks 21–22 · Tree traversal in Python. State the consistency requirement per operation. A stale browsing result can be acceptable while a second successful sale is forbidden.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A021",
+            "A022"
+          ],
+          "outcome_ids": [
+            "O6"
+          ],
+          "prerequisites": [
+            "L10"
+          ],
+          "teaches_concepts": [
+            "consistency",
+            "tree-traversal"
+          ],
+          "reinforces_concepts": [
+            "safe-migration",
+            "topological-order"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 5,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        },
+        {
+          "id": "L12",
+          "title": "Run a mock loop and repair one weakness",
+          "description": "Weeks 23–24 · Dynamic programming in Python. Separate what you personally changed, what you measured and what remains uncertain. A repeat with a new constraint tests transfer.",
+          "type": "core",
+          "estimated_minutes": 360,
+          "atoms": [
+            "A023",
+            "A024"
+          ],
+          "outcome_ids": [
+            "O6"
+          ],
+          "prerequisites": [
+            "L11"
+          ],
+          "teaches_concepts": [
+            "ownership",
+            "dynamic-programming"
+          ],
+          "reinforces_concepts": [
+            "consistency",
+            "tree-traversal"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 5,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ]
+        }
+      ],
+      "assessment": "assessments/quiz-M06.json",
+      "entry_check": [
+        {
+          "q": "What extra measurement distinguishes a slow query from waiting to start one?",
+          "a": "Measure checkout delay and SQL execution separately and correlate them by request ID."
+        },
+        {
+          "q": "When is it safe to require channel without a default?",
+          "a": "After all supported writers supply it, backfill is complete, no nulls remain and the rollback version is compatible."
+        },
+        {
+          "q": "How would you improve the baseline for possible(n, edges)?",
+          "a": "Count incoming edges. Remove ready nodes and decrement their successors. Fewer than n processed means a cycle. O(n+E) time and space."
+        }
+      ],
+      "module_project": {
+        "title": "A design recording, coding run and evidence-based ownership story",
+        "brief": "Change the requirement to all-or-nothing adjacent pairs. Decide where atomicity lives. Acquire both seats in consistent order in one transaction and roll back on any miss. Write a design decision record comparing one database with sharding by seat. Record two short ownership stories from real work or clearly labeled practice. Include a disagreement and a mistake. Review the service as a teammate and write one blocking comment and one optional improvement. Repeat your weakest exercise cold with a new input.",
+        "deliverable": "A design recording, coding run and evidence-based ownership story",
+        "success_criteria": [
+          "Show a rejected partial purchase, a cache outage fallback with a load bound and one measurable trigger for revisiting the design.",
+          "Save a timed attempt, design sketch, two truthful stories, review comments and a before/after score for the retry."
+        ]
+      }
+    }
+  ],
+  "scope": {
+    "level": "intermediate",
+    "estimated_hours": 72,
+    "covers": [
+      "Specify and test a reservation",
+      "Deliver an API and persist its data",
+      "Handle contention and ambiguous outcomes",
+      "Design for load and partial failure",
+      "Operate and change the service",
+      "Demonstrate independent ownership"
+    ],
+    "assumes": [
+      "Write small Python functions",
+      "Use Java classes and basic SQL",
+      "Run a local build and use Git"
+    ],
+    "does_not_cover": [
+      {
+        "topic": "First introduction to algorithms",
+        "covered_in": "algorithms-and-data-structures-foundations"
+      },
+      {
+        "topic": "Security fundamentals",
+        "covered_in": "security-foundations"
+      }
+    ]
+  },
+  "category": "Software Engineering",
+  "tags": [
+    "Java",
+    "Spring Boot",
+    "Python",
+    "SQL",
+    "System Design",
+    "Interview Prep"
+  ],
+  "prerequisites": []
+}
