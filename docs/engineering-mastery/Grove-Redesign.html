@@ -1,0 +1,2337 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grove | Software Engineering Mastery · Design plan</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f6f6ef;color:#203b34;font:16px/1.6 system-ui,sans-serif}main{max-width:1380px;margin:auto;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;padding:24px}
+nav{position:sticky;top:24px;align-self:start;display:grid;gap:2px}a{color:#08644e;text-underline-offset:3px}nav a{padding:9px;text-decoration:none;font-size:14px;font-weight:600;border-radius:8px}nav a:hover,nav a:focus{background:#dcebe1}nav span,.cap{font:600 12px/1.6 monospace;letter-spacing:1.4px;color:#427264}nav b{font:bold 32px Georgia;margin:6px 8px 18px}article{min-width:0}header,section{border-radius:18px;padding:clamp(20px,4vw,54px);margin-bottom:20px}section{background:#fff;border:1px solid #dde5db}header{background:#123e35;color:white}header .cap{color:#c6dfbd}header h1{font-size:clamp(38px,5vw,74px);max-width:800px;letter-spacing:-1px}header p{max-width:580px;color:#e0eee6}.stats{display:flex;flex-wrap:wrap;gap:25px;border-top:1px solid #548075;padding-top:18px;margin-top:28px}.stats b{display:block;color:#ffdda0;font:36px Georgia}.stats span{font-size:14px}
+h1,h2,summary{font:normal 36px/1.15 Georgia,serif;margin:12px 0 22px}h2,summary{font-size:26px;margin-top:36px}summary{cursor:pointer;margin:0;color:#075e4b}details{border-top:1px solid #c5d8cc;padding:22px 0}blockquote{background:#f3f6ec;border-left:4px solid #d09b49;margin:20px 0;padding:10px 24px}li{margin:8px 0}code,pre{font-size:14px;overflow-wrap:anywhere;background:#edf3ed}pre{white-space:pre-wrap;padding:16px}.scroll{overflow:auto;margin:18px 0 32px}table{border-collapse:collapse;font-size:14px;line-height:1.5;width:100%;min-width:590px;text-align:left}th,td{padding:11px 12px;border-bottom:1px solid #dce5dc;vertical-align:top}th{background:#225748;color:white;font-weight:600}td:first-child{font-weight:600}tr:nth-child(even){background:#f4f8f4}#part08 table,#part07 table{min-width:700px}#part08 td:last-child{min-width:230px}#part08 .scroll:last-child{max-height:75vh}thead{position:sticky;top:0}a,td{overflow-wrap:break-word}
+@media(max-width:900px){main{display:block;padding:10px}nav{position:static;display:flex;flex-wrap:wrap;gap:0;margin-bottom:12px}nav b{width:100%;margin-bottom:5px}nav a{font-size:13px;padding:6px}section{padding:18px}h1{font-size:30px}}
+@media print{main{display:block;padding:0}nav{display:none}section,header{break-before:page;border:none;color:black;background:white;padding:0}header p,header .cap,.stats b{color:black}body{font-size:10pt;background:white}table,#part08 table,#part07 table{font-size:8pt;min-width:0}td,th{padding:4px}th{color:black;background:#ddd}tr{break-inside:avoid}#part08 .scroll:last-child,.scroll{max-height:none;overflow:visible}thead{position:static}}
+</style></head><body><main><nav aria-label="Contents"><b>Grove</b><a href="#part01"><span>01</span> Start here</a><a href="#part02"><span>02</span> Learner experience</a><a href="#part03"><span>03</span> 13 course briefs</a><a href="#part04"><span>04</span> Pilot lessons</a><a href="#part05"><span>05</span> Course production</a><a href="#part06"><span>06</span> Application design</a><a href="#part07"><span>07</span> Delivery backlog</a><a href="#part08"><span>08</span> 94-week map</a><a href="#part09"><span>09</span> Evidence</a></nav><article><header><div class="cap">DESIGN PROPOSAL &nbsp; / &nbsp; DEC 2026</div><h1>Software Engineering Mastery</h1><p>A path from tracing a Python loop to defending a production design. A plan for building the courses and the Grove experience around them.</p><div class="stats"><span><b>13</b>courses</span><span><b>55</b>modules</span><span><b>132</b>study weeks</span><span><b>3</b>hours per week</span></div></header><section id="part01"><div class="cap">SECTION 01</div><h1>What to build first</h1><p><strong>Decision draft · 19 December 2026 · No production changes.</strong> Target an independent mid-level backend engineer who can solve unfamiliar Python problems, ship and operate a Java/Spring Boot service, and explain design tradeoffs. Use evidence from this work to prepare for selective software engineering interviews and build toward architecture responsibilities. A study record alone cannot certify seniority or hiring readiness.</p>
+<p><strong>Start with one learner journey.</strong> Open Grove from a saved practicum link. Find the full program. Select Two Sum. Learn why lookup must precede insertion, write a solution from memory, see a counterexample, then return seven days later for a different problem. Pick up the correct week without searching or repeating completed work. Make this journey work before commissioning the whole catalog.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Proposed scope</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Learning path</td>
+<td>13 curriculum units. Adapt six from existing courses or selected modules. Commission seven dedicated courses. Keep standalone courses accessible.</td>
+</tr>
+<tr class="even">
+<td>Time</td>
+<td>132 study weeks × 3 hours = 396 hours, about 30 months before breaks. The previous plan allowed 282 hours. The extra 114 hours are a planning allowance for instruction, practice and review. Validate with timed pilots.</td>
+</tr>
+<tr class="odd">
+<td>Delivery</td>
+<td>Preserve the current 94-week edition and all 100 Python exercises. Release the new edition in independently usable batches. No automatic move between editions.</td>
+</tr>
+<tr class="even">
+<td>First checkpoint</td>
+<td>Compare two navigation prototypes with realistic lesson content. Walk through one coding problem, one systems lesson and one Java lab before approving production work.</td>
+</tr>
+<tr class="odd">
+<td>Constraints</td>
+<td>Static GitHub Pages, local learning history, synthetic project data, no required cloud spending. No paid backend, account system or remote Java executor in the initial release.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="first-iteration--design-and-evidence-only">First iteration — design and evidence only</h2>
+<ol type="1">
+<li><strong>Reproduce the missing link</strong> on an old controlled browser profile and a clean profile. Record the returned shell version for the catalog, practicum and program. Preserve local state.</li>
+<li><strong>Make a content map</strong> for the three pilots. Identify prerequisites, claims, lesson text, exercise, grading method, remediation and a delayed problem. Mark unsupported claims for research.</li>
+<li><strong>Compare two clickable drafts</strong> using the same material. A has a prominent Programs link and the current sidebar. B has a resume screen and program context above every assigned lesson. Test both on desktop and mobile.</li>
+<li><strong>Walk through the drafts with the learner.</strong> Ask the learner to find the program from the practicum, explain what to do next, open a lesson and return to the original week. Record wrong turns and time. Stop and revise any path requiring a direct URL or verbal directions.</li>
+<li><strong>Decide whether to build.</strong> Bring the walkthrough, timed workload, prototype choice and migration sample to the learner. Authorize only the first working slice. Backlog items N1, I1, M1, P1 and P2 describe this sequence.</li>
+</ol>
+<h2 id="why-this-plan-changes-the-current-experience">Why this plan changes the current experience</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Evidence</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The program references 73 different lessons across 11 courses in 83 weeks. Eleven weeks use external guides. The reference is usually collapsed below the coding task.</td>
+<td>Put the teaching and a worked example before independent work. Give each external week an in-app lesson and keep the source for deeper study.</td>
+</tr>
+<tr class="even">
+<td>The practicum contains 12 lessons, 60 cards, six module quizzes, one cumulative quiz and a final. All 48 questions across those eight quizzes are multiple choice. Written prompts are separate.</td>
+<td>Preserve the useful material. Require code and explanations in the same assessment journey, with independent scores for each.</td>
+</tr>
+<tr class="odd">
+<td>The original Week 51 assigns practicum L04 before L01 at Week 55. An entire practicum lesson carries 360 minutes of activities.</td>
+<td>Teach SQL with a provided dataset before Spring. Map selected tasks and minutes explicitly. Never assign six hours on top of a three-hour week.</td>
+</tr>
+<tr class="even">
+<td>Of 451 lesson entries across the 22 indexed bundles, 19 have empty bodies, all in low-level design L39–L57. Only L01–L38 have source lessons in that folder.</td>
+<td>Mark missing entries unavailable, audit the original outline, and repair them before claiming the full design course is complete. None of the 83 existing internal assignments references an empty body.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/jojobee333/grove/pull/8">PR #8</a> shipped a sidebar. The practicum displayed it, while the previously visited program page twice showed only the bundle prompt in the navigation area.</td>
+<td>Test cached upgrades separately from placement. A persistent manual-import prompt on the program route is also a rendering issue. The exact cause in the learner's browser is unknown.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="part02"><div class="cap">SECTION 02</div><h1>Product design</h1><h2 id="four-destinations-one-next-action">Four destinations, one next action</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Screen</th>
+<th>What appears first</th>
+<th>Primary action</th>
+<th>Secondary and recovery paths</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Home</td>
+<td>Current program, next activity, minutes, due review and last saved state</td>
+<td>Continue the exact activity</td>
+<td>First visit shows Start or placement. A missed week resumes without accumulating extra assignments.</td>
+</tr>
+<tr class="even">
+<td>Programs</td>
+<td>Software Engineering Mastery, edition, current course, evidence and next milestone</td>
+<td>Open roadmap</td>
+<td>Preview all 13 units, see prerequisite reasons, switch to legacy edition.</td>
+</tr>
+<tr class="odd">
+<td>Courses</td>
+<td>Search, filters, course cards, relationship to program</td>
+<td>Open standalone course</td>
+<td>Link assigned lessons back to their program. Show incomplete availability honestly.</td>
+</tr>
+<tr class="even">
+<td>Practice</td>
+<td>Due retries, coding, cards, written checks and mock history</td>
+<td>Start the most relevant review</td>
+<td>Filter by skill and status. Empty queue offers an unseen optional challenge.</td>
+</tr>
+<tr class="odd">
+<td>Week</td>
+<td>Outcome, prerequisites and three time-boxed sessions. Current task expanded.</td>
+<td>Start or resume session</td>
+<td>View phase map or return to course. Show existing notes and time left.</td>
+</tr>
+<tr class="even">
+<td>Lesson</td>
+<td>Breadcrumb, objective, short prediction, concrete example, explanation, guided exercise</td>
+<td>Try independently</td>
+<td>Reveal graduated hints on request. Offer a precise retry and retain work on errors.</td>
+</tr>
+<tr class="odd">
+<td>Evidence</td>
+<td>Test output, artifact link or text, rubric, assistance used and review date</td>
+<td>Save evidence</td>
+<td>Local-only status, export, retry, restore. Explain storage failures before leaving.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Desktop.</strong> Reserve the top bar for Home, Programs, Courses and Practice. Show the current course or phase in the left rail and keep the wide reading area for the task. Move infrequent import and export controls into Tools. Preserve keyboard and theme controls. On a standalone course, display “Used in Software Engineering Mastery” only when the mapping is real.</p>
+<p><strong>Mobile.</strong> Keep a labelled Programs shortcut visible outside the drawer. Use the drawer for the full course outline, with Escape, focus return and a visible close control. Stack instructions, editor and tests. Let code scroll horizontally inside its panel. The page itself must fit at 320 px. Test keyboard navigation, 200% zoom, visible focus, touch targets and status announcements.</p>
+<p><strong>Avoid duplicate navigation.</strong> Reuse the existing program entry above the course grid. Keep the current course filters scoped to courses. Pin a clear return action to the exact originating week on related content, including links opened in a new tab. A standalone visit offers “View program” and does not invent a prior week.</p>
+<h2 id="example-screen-copy-for-the-draft">Example screen copy for the draft</h2>
+<blockquote>
+<p><strong>Software Engineering Mastery / Algorithm optimization / Two Sum</strong></p>
+<p><strong>Find two purchases that reach a target</strong> · Session 1 of 3 · 60 min</p>
+<p>Return two different original positions. When several answers work, choose the earliest second position, then the earliest first one.</p>
+<p><strong>Predict</strong> · What should happen with a single 3 and a target of 6?</p>
+<p><strong>Next action</strong> · Trace the exhaustive search</p>
+<p>Later this week · Build the one-pass version · Solve a changed requirement</p>
+<p>Evidence · No independent attempt yet</p>
+</blockquote>
+<p>The response is hidden until the learner commits a prediction or explicitly asks to see it. A learner who needs a hint can still finish practice. A separate fresh attempt earns independent evidence. Keep the example, code, test failure and retry close together.</p>
+<h2 id="progress-with-a-clear-meaning">Progress with a clear meaning</h2>
+<p>Track four separate facts. <strong>Activity</strong> records what was opened or finished. <strong>Demonstration</strong> records work against a rubric. <strong>Retention</strong> records later independent success. <strong>Readiness</strong> summarizes performance across unfamiliar interviews. Never average them into a single percentage.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>State change</th>
+<th>Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Open, save, resume</td>
+<td>New → in progress</td>
+<td>Activity ID and draft saved locally. No completion from reading alone.</td>
+</tr>
+<tr class="even">
+<td>Ask for help</td>
+<td>In progress → guided</td>
+<td>Record highest hint or solution seen. Keep earlier independent attempts unchanged.</td>
+</tr>
+<tr class="odd">
+<td>Submit</td>
+<td>Attempt → needs work, guided pass or independent pass</td>
+<td>Reproducible output, explanation and changed case. Tag automated, self-reported or peer-reviewed evidence separately.</td>
+</tr>
+<tr class="even">
+<td>Revisit</td>
+<td>Pass → due after 7 days → retained or retry</td>
+<td>Fresh variant, no revealed answer. A miss assigns a targeted example and another attempt. Sample again after 30 days.</td>
+</tr>
+<tr class="odd">
+<td>Finish unit</td>
+<td>Ready to advance or review recommended</td>
+<td>Pass the unit transfer task and explain a limitation. Allow preview ahead and record overrides separately.</td>
+</tr>
+<tr class="even">
+<td>Interview rehearsal</td>
+<td>Practice → two distinct scored loops</td>
+<td>Use the rubric below. Keep incomplete dimensions visible and keep a history of previous attempts.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Weekly rhythm.</strong> Three 60-minute blocks cover teaching, implementation and independent review. Count setup, tests, reading, cards and feedback in the 180 minutes. During weeks 35–124, use 30 minutes of the third block every other week for a fresh Python task, including a test and explanation. This gives 45 maintenance slots inside the budget. Move the slot within that fortnight if a pilot or transfer demonstration needs the full block. A lab with a fresh independent Python task may fulfill the slot. Put due work first. When a session overruns, carry work forward and drop optional enrichment. Never compress two weeks into the next one. A diagnostic can shorten a unit only when an unseen practical task and explanation both succeed.</p>
+<h2 id="interview-and-on-the-job-evidence">Interview and on-the-job evidence</h2>
+<p>Use 0 for absent or incorrect evidence, 1 for supported or incomplete work and 2 for an independent result that survives a follow-up. Record the prompt, time, help, output and one improvement. An independent mock requires fresh material. A self-score is provisional.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>What earns 2</th>
+<th>If it falls short</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coding</td>
+<td>In 40 minutes, clarify input, produce correct Python, test edge cases and explain both baseline and improved cost.</td>
+<td>Return to the failed invariant in C02–03.</td>
+</tr>
+<tr class="even">
+<td>Testing</td>
+<td>Demonstrate a red test, minimal fix, passing control and a changed requirement.</td>
+<td>Rebuild one C05 regression and rerun it on a new defect.</td>
+</tr>
+<tr class="odd">
+<td>Design</td>
+<td>In 45 minutes, estimate demand with units, name the authority for data, trace failure and compare alternatives.</td>
+<td>Redesign a C09–10 service under a different constraint.</td>
+</tr>
+<tr class="even">
+<td>Operations</td>
+<td>Use measurements to distinguish two hypotheses, recover safely and verify the result.</td>
+<td>Run a C11 incident drill with a different stimulus.</td>
+</tr>
+<tr class="odd">
+<td>Communication</td>
+<td>State an actual contribution, result and uncertainty. Defend the decision under questioning.</td>
+<td>Rehearse C12 with a peer and revise the decision record.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aim for two consecutive distinct loops scoring 2 in every dimension. Split each loop across three sessions and include feedback in the same budget. Seek external feedback before treating self-scores as reliable. Use genuine experience stories and label simulations. Keep employer code and confidential data out of the project.</p>
+</section><section id="part03"><div class="cap">SECTION 03</div><h1>Course construction briefs</h1><p>The proposed path takes <strong>132 study weeks or 396 hours</strong>. Each module below includes teaching, practice and review. Use the final session of each course for an unfamiliar problem and the first review slot next course for a delayed retry. Leave the final retention check pending until at least seven days after the last mock. Use a subsequent maintenance session outside the 396-hour course estimate. If a learner needs more time, move the finish date. Keep the weekly ceiling at three hours.</p>
+<p>Six adaptations reuse selected lessons and exercises. Seven new dedicated courses require their own research, teaching sequence and assessments even when a related lesson exists. The schedule counts the selected work once. It does not require completing all the original bundles alongside the new path.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Course</th>
+<th>Scope</th>
+<th style="text-align: right;">Study weeks</th>
+<th style="text-align: right;">Hours</th>
+<th>Prerequisites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C01</td>
+<td>Python fundamentals</td>
+<td>Adapt</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>C02</td>
+<td>Data structures and algorithms</td>
+<td>Adapt</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">36</td>
+<td>C01</td>
+</tr>
+<tr class="odd">
+<td>C03</td>
+<td>Algorithm optimization</td>
+<td>Adapt</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">48</td>
+<td>C02</td>
+</tr>
+<tr class="even">
+<td>C04</td>
+<td>Operating systems and networks</td>
+<td>New</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">30</td>
+<td>C01</td>
+</tr>
+<tr class="odd">
+<td>C05</td>
+<td>Clean code and testing</td>
+<td>Adapt</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">24</td>
+<td>C02</td>
+</tr>
+<tr class="even">
+<td>C06</td>
+<td>Low-level design</td>
+<td>Adapt</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">24</td>
+<td>C05</td>
+</tr>
+<tr class="odd">
+<td>C07</td>
+<td>Relational databases</td>
+<td>New</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">36</td>
+<td>C04, C06</td>
+</tr>
+<tr class="even">
+<td>C08</td>
+<td>Java and Spring Boot backend</td>
+<td>Adapt</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">42</td>
+<td>C06, C07</td>
+</tr>
+<tr class="odd">
+<td>C09</td>
+<td>Distributed systems</td>
+<td>New</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">30</td>
+<td>C08</td>
+</tr>
+<tr class="even">
+<td>C10</td>
+<td>System design</td>
+<td>New</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">30</td>
+<td>C09</td>
+</tr>
+<tr class="odd">
+<td>C11</td>
+<td>Operations, cloud and security</td>
+<td>New</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">36</td>
+<td>C08, C10</td>
+</tr>
+<tr class="even">
+<td>C12</td>
+<td>Engineering ownership</td>
+<td>New</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+<td>C11</td>
+</tr>
+<tr class="odd">
+<td>C13</td>
+<td>Interview practicum</td>
+<td>New</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">24</td>
+<td>C03, C12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sources.</strong> Lesson IDs belong to the named source course. Python refers to Python Scripting Best Practices, Foundations to Algorithms and Data Structures Foundations, Interviews to Coding Algorithms Technical Interviews, and Practicum to the original Backend Engineering Practicum. Patterns means Comprehensive Low-Level System Design Patterns, Enterprise means Enterprise Application Architecture Patterns Under Pressure, and Styles means Architectural Styles for Software Systems. Validate content, links and examples again before import. In the inspected Patterns bundle L39–L57 have empty lesson bodies. Exclude them from required reading until restored and verified.</p>
+<p><strong>Project continuity.</strong> Use synthetic shows, seats and reservations throughout. Keep the Python work as small independent exercises and executable examples. Start the persistent Java project in C05, add persistence in C07, connect the HTTP API in C08, then operate it in C09–C12. Ship a working starter checkpoint with each project module so a missed week cannot block the next lab. Require the learner to explain any borrowed checkpoint before receiving credit.</p>
+<details open><summary>C01 · Python fundamentals</summary>
+<p>Adapt Python L01, L02, L03, L05 and L09. Add a beginner route through values, loops, tracing and tests before packaging. Let an experienced learner attempt the exit exercise first.</p>
+<ol type="1">
+<li><strong>Read a running program · 2 weeks.</strong> Trace variables through a first-match scan. Return the first matching index or None. Compare predictions for index zero, duplicates and empty input with actual results.</li>
+<li><strong>Functions and ownership · 2 weeks.</strong> Parse a row of seat identifiers. Demonstrate an aliasing bug by mutating a shared list and write a test showing that the repaired function leaves its input unchanged.</li>
+<li><strong>Reproducible tools · 2 weeks.</strong> Convert the parser into an importable module with a command-line entry point. Provide a clean setup transcript, a failing-input example and a repeatable test command.</li>
+</ol>
+<p><strong>Transfer check.</strong> Change the scan to find the last available seat. Explain why a truthiness check loses index zero. Reproduce the result from a clean terminal.</p>
+</details><details open><summary>C02 · Data structures and algorithms</summary>
+<p>Adapt Foundations L01, L03–L10 and L18–L23. Add visual traces and operation counts before introducing library shortcuts. Start every puzzle with the simplest correct procedure.</p>
+<ol type="1">
+<li><strong>Sequences and strings · 2 weeks.</strong> Compare palindrome reversal with inward pointers. Draw pointer positions for odd and even lengths and account for copied data.</li>
+<li><strong>Links and work queues · 2 weeks.</strong> Reverse a linked list, match brackets with a stack and serve a waitlist with a deque. Trace a broken link and an underflow.</li>
+<li><strong>Hashing and identity · 3 weeks.</strong> Detect duplicates, find the first unique symbol and solve Two Sum. Compare nested loops and a complement map on a single valid pair. Preserve original positions. Reserve multiple-pair tie rules and indexed sorting for C03.</li>
+<li><strong>Ordered retrieval · 2 weeks.</strong> Trace insertion into a skewed tree and use a heap for a priority waitlist. Compare worst-case search paths and specify a tie rule.</li>
+<li><strong>Reachability · 3 weeks.</strong> Represent venue rooms as a graph. Trace breadth-first and depth-first exploration with cycles and unreachable rooms. Recover one shortest unweighted route.</li>
+</ol>
+<p><strong>Transfer check.</strong> Given a stream of seat requests, report the earliest repeated request within the previous k events. Demonstrate eviction and explain how memory depends on k.</p>
+</details><details open><summary>C03 · Algorithm optimization</summary>
+<p>Adapt Interviews L07–L17, L24–L28 and L31, plus Foundations L15–L16. Add counterexamples, small exhaustive oracles and comparisons without pattern labels. Revisit C02 solutions under changed constraints.</p>
+<ol type="1">
+<li><strong>Repeated range work · 3 weeks.</strong> Begin with the C03 Two Sum pilot on repeated complement searches. Optimize repeated totals with prefix sums. Find a counterexample to a shrinking-window rule when negative values enter the input.</li>
+<li><strong>Ordering and search · 3 weeks.</strong> Merge overlapping intervals, locate the first feasible capacity by binary search and retain the busiest k shows with a heap. State the invariant before coding.</li>
+<li><strong>Traversal choices · 3 weeks.</strong> Schedule dependent jobs, detect cycles and compare hop counts with weighted travel times. Trace a case where breadth-first order gives the wrong cost.</li>
+<li><strong>Search and pruning · 3 weeks.</strong> Enumerate seat groups, eliminate equivalent candidates and prove that a proposed pruning rule preserves the answer on small instances.</li>
+<li><strong>Dynamic programming · 4 weeks.</strong> Solve a selection problem with recursion, memoization and tabulation. Record states touched, peak storage and a reconstruction of the chosen items.</li>
+</ol>
+<p><strong>Transfer check.</strong> Solve an unlabeled optimization problem against a brute-force oracle. Explain one discarded optimization, its counterexample and the input size at which extra storage becomes a constraint.</p>
+</details><details open><summary>C04 · Operating systems and networks</summary>
+<p>Build an internal sequence for legacy weeks 24–26 and 29. Use Security Foundations L07 and Styles L05 for context. Add Linux process, memory, file and HTTP labs with provided traces and a local simulator.</p>
+<ol type="1">
+<li><strong>Processes and scheduling · 3 weeks.</strong> Interleave two simulated seat claims by hand. Reproduce a lost update with a controlled schedule, protect the operation and explain what remains unsafe across processes.</li>
+<li><strong>Memory and persistence · 2 weeks.</strong> Draw stack frames and shared heap objects. Follow a buffered write through a simulated crash and identify what was actually durable.</li>
+<li><strong>Request travel · 3 weeks.</strong> Annotate a supplied DNS, connection and HTTP timeline. Separate setup time, server processing and client waiting. Predict what the caller knows when a reply disappears.</li>
+<li><strong>Resource limits · 2 weeks.</strong> Run a bounded local queue with a slow worker. Compare queue depth, throughput and tail latency before and after a worker-count change.</li>
+</ol>
+<p><strong>Transfer check.</strong> Use an unfamiliar timeline and queue sample to distinguish resource starvation from slow network setup. Name the next observation that could disprove the diagnosis.</p>
+</details><details open><summary>C05 · Clean code and testing</summary>
+<p>Adapt Test-Driven Development in Python L01, L03, L07, L09 and L11, plus Clean Code Mastery L03 and L12. Author a Python-to-Java bridge with Java records, equality, collections, package layout, Maven wrapper and JUnit.</p>
+<ol type="1">
+<li><strong>Test a contract · 2 weeks.</strong> Convert the seat rule into examples in Python. Make each new assertion fail for the intended reason before changing behavior.</li>
+<li><strong>Port the rule · 2 weeks.</strong> Build a plain Java ledger using a show-and-seat key. Run the same examples in JUnit, including distinct objects with equal values.</li>
+<li><strong>Change safely · 2 weeks.</strong> Characterize a legacy price calculation, isolate the clock and extract one policy. Compare the diff against the original behavior.</li>
+<li><strong>Test the tests · 2 weeks.</strong> Remove the show ID, reverse an expiry boundary and observe which tests fail. Replace one brittle mock with a contract-tested fake.</li>
+</ol>
+<p><strong>Transfer check.</strong> Refactor an unfamiliar cancellation function while keeping behavior fixed. Then implement one new cancellation rule as a separate change with a failing regression test.</p>
+</details><details open><summary>C06 · Low-level design</summary>
+<p>Adapt Patterns L12, L24, L25 and L33–L35 with Enterprise L04 and L22. Add design exercises where the best answer can be a small function. Carry forward the Java ledger.</p>
+<ol type="1">
+<li><strong>States and invariants · 2 weeks.</strong> Model available, held, confirmed and expired seats. Submit a transition table with rejected transitions and boundary tests.</li>
+<li><strong>Policy under change · 2 weeks.</strong> Add different hold durations for two venues. Compare a conditional and an injected policy against a third venue requirement.</li>
+<li><strong>Boundaries · 2 weeks.</strong> Define repository and clock interfaces. Run one contract suite against two in-memory implementations and expose a disagreement.</li>
+<li><strong>Design review · 2 weeks.</strong> Trace a group reservation through the application service. Identify where all-or-nothing behavior belongs and remove an abstraction without a client.</li>
+</ol>
+<p><strong>Transfer check.</strong> Add venue-specific cancellation deadlines without changing unrelated storage code. Defend one design choice and show a test that would fail if the boundary leaked.</p>
+</details><details open><summary>C07 · Relational databases</summary>
+<p>Build native lessons for weeks 48–50 using Practicum L04–L05 as later cases and Enterprise L13–L15 as integration references. Supply a disposable local PostgreSQL database, deterministic seed, two-session scripts and reset instructions.</p>
+<ol type="1">
+<li><strong>Model integrity · 2 weeks.</strong> Translate the Java key into relational constraints. Test two shows with the same seat label and reject duplicate active claims.</li>
+<li><strong>Query correctly · 3 weeks.</strong> Join shows and bookings, preserve empty shows, aggregate occupancy and rank sales with windows. Verify row counts against hand-calculated fixtures.</li>
+<li><strong>Choose an index · 2 weeks.</strong> Compare plans for sales history before and after an index on a representative dataset. Check result equivalence and discuss write cost.</li>
+<li><strong>Transactions and isolation · 3 weeks.</strong> Race two sessions for the last seat. Force a failure during a two-seat purchase and prove both claims roll back.</li>
+<li><strong>Schema evolution · 2 weeks.</strong> Add a nullable venue field, backfill in batches and validate counts. Demonstrate old and new readers against the same fixture.</li>
+</ol>
+<p><strong>Transfer check.</strong> Deliver an atomic seat swap with a forced failure between writes. Show database state before and after, explain lock ordering and identify a retryable failure.</p>
+</details><details open><summary>C08 · Java and Spring Boot backend</summary>
+<p>Adapt Practicum L01–L06 and L10. Convert the old multiweek lessons into short linked labs. Reuse C05–C07 artifacts rather than repeating setup. Add request validation, error translation and integration fixtures.</p>
+<ol type="1">
+<li><strong>Request to domain · 3 weeks.</strong> Connect a Spring MVC controller to the reservation service. Test valid, malformed and conflicting requests with observable HTTP responses.</li>
+<li><strong>Durable writes · 3 weeks.</strong> Implement the repository against PostgreSQL. Run the C06 contract suite, restart the service and prove a booking survives.</li>
+<li><strong>Concurrent holds · 3 weeks.</strong> Exercise two competing clients and a controlled expiry clock. Assert exactly one winner under a forced interleaving.</li>
+<li><strong>Safe retries · 3 weeks.</strong> Drop a response after commit. Replay the same request key, then change the payload under that key. Demonstrate a stable result and a rejected mismatch.</li>
+<li><strong>Release candidate · 2 weeks.</strong> Document the API, automate a clean build and run old-client compatibility checks after a schema change.</li>
+</ol>
+<p><strong>Transfer check.</strong> Add a group reservation endpoint. Prove an unavailable seat cannot leave a partial purchase and a replay cannot create a second group. Explain the Java transaction boundary.</p>
+</details><details open><summary>C09 · Distributed systems</summary>
+<p>Build from Practicum L08, Styles L09, L12–L13 and L16. Add executable failure schedules using local workers. Introduce a separate process only where the experiment requires it.</p>
+<ol type="1">
+<li><strong>Partial failure · 2 weeks.</strong> Classify requests as known success, known failure or unknown outcome from client and server traces. Set bounded retries within a deadline.</li>
+<li><strong>Durable events · 3 weeks.</strong> Store notification intent with the sale. Stop the publisher before and after delivery. Replay without duplicating the consumer's recorded effect.</li>
+<li><strong>Staleness and ordering · 3 weeks.</strong> Deliver updates out of order to a seat projection. Show where stale reads are tolerable and keep purchase decisions on the authoritative write path.</li>
+<li><strong>Recovery · 2 weeks.</strong> Reconcile missing notifications and isolate a repeatedly failing event. Compare counts before and after a replay.</li>
+</ol>
+<p><strong>Transfer check.</strong> Handle a cancellation that arrives before a sale notification. Demonstrate a defined final state and document remaining limits for external side effects.</p>
+</details><details open><summary>C10 · System design</summary>
+<p>Build an interview and architecture studio from Styles L02, L06–L08, L14–L15 and Practicum L07, L11. Require measurable constraints, an alternative and a revision after feedback.</p>
+<ol type="1">
+<li><strong>Size the workload · 2 weeks.</strong> Estimate ticket-release traffic, storage and peak concurrency. Provide units, a sensitivity table and a stated uncertainty.</li>
+<li><strong>Design the baseline · 3 weeks.</strong> Draw read and write paths for a modular service. Identify data ownership, bottlenecks and the condition for splitting a component.</li>
+<li><strong>Handle a hot event · 3 weeks.</strong> Compare queueing, admission limits and cache placement. Explain how overselling is prevented when the display is stale.</li>
+<li><strong>Plan a migration · 2 weeks.</strong> Write a decision record with rollout, observability and rollback criteria. Revise it when demand or cost assumptions change.</li>
+</ol>
+<p><strong>Transfer check.</strong> Design an unfamiliar appointment service aloud. Adapt to a new availability requirement mid-session and quantify the impact of the revision.</p>
+</details><details open><summary>C11 · Operations, cloud and security</summary>
+<p>Build native material for weeks 75–76 and 78–79 with Practicum L09–L10 and Styles L17. Provide local containers, mock cloud inventories and synthetic logs. A paid cloud account is unnecessary.</p>
+<ol type="1">
+<li><strong>Package and release · 2 weeks.</strong> Build a repeatable service image. Run a health check and roll back a broken configuration against a local fixture.</li>
+<li><strong>Map infrastructure · 2 weeks.</strong> Place compute, network, database, secrets and logs on a deployment diagram. Identify one cost driver and one failure boundary.</li>
+<li><strong>Enforce ownership · 3 weeks.</strong> Implement access checks with two synthetic customer identities. Test cross-account denial, unchanged stored data and logs without sensitive payloads.</li>
+<li><strong>Operate against objectives · 3 weeks.</strong> Specify a success indicator and time window. Calculate a remaining error budget, investigate slow requests and verify recovery with measurements.</li>
+<li><strong>Restore service · 2 weeks.</strong> Restore a synthetic backup into an isolated database. Compare booking counts and invariants, record elapsed time and identify lost writes.</li>
+</ol>
+<p><strong>Transfer check.</strong> Given partial telemetry after a release, choose rollback or investigation. Demonstrate recovery and identify the evidence required before reopening writes.</p>
+</details><details open><summary>C12 · Engineering ownership</summary>
+<p>Build a delivery course from Styles L14, Clean Code Mastery L14 and Practicum L11–L12. Add realistic review packets, changing stakeholder requests and incident communication.</p>
+<ol type="1">
+<li><strong>Scope a change · 2 weeks.</strong> Turn a vague request for accessible seating into clarifying questions, user-visible criteria, dependencies and a reversible first release.</li>
+<li><strong>Review and negotiate · 2 weeks.</strong> Review a supplied diff with one correctness issue and one style disagreement. Prioritize feedback, provide a reproducer and revise after a counterargument.</li>
+<li><strong>Lead recovery · 2 weeks.</strong> Write an incident update and a blameless review. Assign each follow-up an owner, a validation step and a due date.</li>
+</ol>
+<p><strong>Transfer check.</strong> Deliver a three-minute briefing to a nontechnical audience, then defend the same decision to an engineer. Label simulated outcomes honestly and separate them from real work experience.</p>
+</details><details open><summary>C13 · Interview practicum</summary>
+<p>Build independent assessment sessions using Interviews L03 and Practicum L12 as preparation. Reserve unseen prompts, follow-ups and evaluator notes outside the practice bank. Use Python for coding and the Java project for technical depth.</p>
+<ol type="1">
+<li><strong>Cold coding · 2 weeks.</strong> Solve unlabeled tasks while explaining requirements, a correct baseline, optimization and tests. Record when help was used.</li>
+<li><strong>Design and debugging · 2 weeks.</strong> Sketch an unfamiliar system, respond to a constraint change and diagnose a supplied incident trace. Score reasoning separately from presentation.</li>
+<li><strong>Project and behavior · 2 weeks.</strong> Prepare concise examples of ownership, disagreement and a mistake with a verifiable outcome. Distinguish team results from individual contributions.</li>
+<li><strong>Two independent loops · 2 weeks.</strong> Run one loop per week. Block one uses 40 minutes for coding, 15 for a red/green regression and 5 for feedback. Block two uses 45 minutes for design and 15 for feedback. Block three uses 25 minutes for incident response, 20 for project defense and 15 for debrief. Change all prompts for the second loop. Use peer feedback where available and label solo scoring.</li>
+</ol>
+<p><strong>Transfer check.</strong> Require independent evidence in each of coding, testing, design, operations and communication across both loops. A missed dimension earns targeted practice and a fresh attempt. Course completion alone makes no hiring prediction.</p>
+</details></section><section id="part04"><div class="cap">SECTION 04</div><h1>Three pilot walkthroughs</h1><p>Week numbers identify the old program for migration. Each pilot occupies one 180-minute week in the proposed sequence. These are design specifications. Reserve the first ten minutes of the following week's first session for the delayed check, replacing that session's warm-up. A failed transfer uses the next scheduled practice block and moves later work out.</p>
+<p><strong>Dashboard.</strong> Show the next session, duration, prerequisite, a one-sentence goal and one primary action. Return from a lesson to that session with its draft and evidence intact. Separate “visited”, “passed tests”, “explained independently” and “retained after seven days”. Show which evidence is still missing.</p>
+<p><strong>Course.</strong> Open the exact native lesson with its teaching visible. The learner predicts before revealing a trace, edits a starter, sees the smallest failing input, and explains the correction. Keep the worked solution and scoring key closed until the attempt. A transfer prompt needs a fresh instance, unseen by the learner. The examples below are reviewer fixtures. Public browser exercises support practice, so obtain independent feedback for interview-readiness claims.</p>
+<details open><summary>C03 · Two Sum · legacy week 11</summary>
+<p><strong>Entry.</strong> Can trace a loop and look up a dictionary key. Reuse Algorithms and Data Structures Foundations L23 for its single-pair case. The program runner adds multiple valid pairs and requires the earliest finishing pair, breaking ties by earliest first index. Teach this contract change explicitly.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Session</th>
+<th>Minutes and activity</th>
+<th>Saved result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Find a correct baseline</td>
+<td>10 recall complements, 15 predict and trace, 25 implement nested loops in Python, 10 test edge cases</td>
+<td>Failing example for the wrong loop order and a corrected baseline</td>
+</tr>
+<tr class="even">
+<td>2. Remove repeated work</td>
+<td>10 reproduce baseline, 15 trace sorted pairs, 25 implement an earliest-index dictionary, 10 compare costs</td>
+<td>Annotated trace, implementation and complexity argument</td>
+</tr>
+<tr class="odd">
+<td>3. Defend the choice</td>
+<td>10 reconstruct the invariant, 25 solve a changed rule alone, 15 compare with exhaustive search, 10 explain and schedule retry</td>
+<td>Independent variant and recorded reasoning</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Teaching excerpt.</strong> With [1,2,3,4] and target 5, the outermost sorted values give [0,3]. Yet index 2 already completed [1,2]. Scanning each second index j in ascending order prioritizes the first completion. For each j, the baseline tries earlier i in ascending order. A dictionary replaces that inner scan. Just before reading 3, it holds 1 → 0 and 2 → 1. The missing amount is 2, so return [1,2]. Lookup precedes insertion to prevent self-use. Retain the first position of each value to break ties.</p>
+<p><strong>Review key.</strong> [3] at 6 gives [], [3,3] gives [0,1], and [1,1,5] at 6 gives [0,2]. Compare quadratic time and constant extra space with expected linear time and linear extra space. Sorting indexed pairs costs O(n log n) time and O(n) extra space for the pairs. Its ordinary first hit suffices for L23's unique solution. For an ordered alternative under the new rule, binary-search the first matching complement in sorted (value, index) pairs for each original j, accepting only an index below j.</p>
+<p><strong>Transfer.</strong> Prefer the latest i for the earliest j. A correct solution now overwrites stored positions, giving [1,2] on the duplicate-ones case. Require unchanged inputs, agreement with an independent brute-force oracle and a verbal explanation of both tie rules. If either rule fails, trace three duplicates before retrying. At seven days use a fresh stream of amounts with negatives.</p>
+</details><details open><summary>C04 · Threads and scheduling · legacy week 24</summary>
+<p><strong>Entry.</strong> Can trace shared mutable state. Author a native lesson using the existing OSTEP reference after verifying the relevant chapter. Supply a local Python harness with two workers, timed waits, explicit joins and failure reporting. Keep the browser exercise on overlapping intervals separate from the local experiment.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Session</th>
+<th>Minutes and activity</th>
+<th>Saved result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Predict a schedule</td>
+<td>10 recall mutable state, 15 trace a timeline, 25 implement peak overlap, 10 check ties</td>
+<td>Timeline and Python test results</td>
+</tr>
+<tr class="even">
+<td>2. Reproduce a lost update</td>
+<td>10 inspect the harness, 15 predict reads and writes, 20 force the race, 15 explain the trace</td>
+<td>Two reads, two writes and final counter</td>
+</tr>
+<tr class="odd">
+<td>3. Protect the invariant</td>
+<td>10 recall the race, 20 repair the critical section, 15 run repeated checks, 10 solve a transfer, 5 record retry</td>
+<td>Local run log, lock scope and transfer explanation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Teaching excerpt.</strong> Two intervals [1,3) and [3,7) peak at one active worker because the first has ended when the second starts. Process exits before entries at equal times. With [1,5), [2,4) and [3,7), all three overlap at 3. A timeline shows when work can overlap. To show that an update can disappear, trace the values read and written.</p>
+<p><strong>Review key.</strong> Start at zero. A reads 0 and B reads 0. Both pause at a two-party barrier after reading. Once released, each writes its saved value plus one. The joined result is 1. A lock around only the write still allows stale reads. Remove the interposed barrier for the repair and guard the entire read–modify–write with the same lock. Waiting for the second worker while holding that lock prevents its arrival. Require 2 on each of 20 fresh paired runs, treat any timeout as failure, and ask why the shared lock serializes the update. Repetition alone cannot prove correctness.</p>
+<p><strong>Transfer.</strong> Give two workers one remaining ticket. Ask where to protect the availability check and decrement. Require exactly one success, zero remaining and a counterexample to checking outside the lock. If the learner relies on sleep timing, return to the deterministic trace. After seven days request a new interleaving for three deposits.</p>
+</details><details open><summary>C08 · Reserve a seat · legacy week 55</summary>
+<p><strong>Entry.</strong> Can write a Java value object and a JUnit assertion. Provide a tested Spring Boot starter with Spring Web and a Maven wrapper. Count setup in session 2. If the environment fails, route to a setup repair block and retain the Python pass separately.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Session</th>
+<th>Minutes and activity</th>
+<th>Saved result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Model identity</td>
+<td>10 recall composite keys, 15 trace seat claims, 25 implement Python checks, 10 explain duplicate behavior</td>
+<td>Python results for program problem 55</td>
+</tr>
+<tr class="even">
+<td>2. Drive the Java implementation with a test</td>
+<td>15 run starter tests, 10 read the selected practicum excerpt, 15 reproduce failure, 20 implement and rerun</td>
+<td>Local failing and passing test output</td>
+</tr>
+<tr class="odd">
+<td>3. Challenge the design</td>
+<td>10 predict a faulty key, 15 introduce it, 10 restore and retest, 15 handle a new constraint, 10 explain limits and schedule retry</td>
+<td>Mutation evidence, independent test and restored code</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Teaching excerpt.</strong> The first claim for show 7, seat B4 succeeds. A second request constructs a different Java object for that same slot. It must lose. A customer at show 8 may still reserve B4. A Java record with both fields supplies value equality. A set of these records can answer whether this exact slot was newly added. Its guarantees here cover one single-threaded process before restart.</p>
+<p><strong>Review key.</strong> Python [[1,2],[1,2],[2,2]] yields [True, False, True]. In Java an always-success stub fails the second assertion. A set keyed by seat alone produces true, false, false and fails the third. Restore the composite key and obtain true, false, true with separate instances. Require a local Maven test report or observed rerun alongside the Python pass. Keep pasted output labeled learner-reported until reviewed.</p>
+<p><strong>Transfer.</strong> Two theaters reuse show numbers. Require an independent test that fails with the old key, passes with tenant-scoped identity and still rejects duplicates within one theater. If it fails, contrast object identity with business identity. Revisit with reused seat numbers across rows after seven days.</p>
+<p><strong>Workload reconciliation.</strong> Practicum L01 allocates six hours over two weeks and also includes a Two Sum exercise. This pilot extracts only its reservation example, tests and mutation. Credit prior C03 evidence for the overlapping algorithm objective only after a matching check. Keep the original standalone lesson available and leave its full completion untouched. Allocate remaining independent project work, including a clean rebuild and review, in a subsequent budgeted C08 session. Record each reused activity once in the schedule.</p>
+</details></section><section id="part05"><div class="cap">SECTION 05</div><h1>How to build the curriculum</h1><h2 id="commissioning-sequence">Commissioning sequence</h2>
+<p>Keep legacy week numbers as provenance. Assign new activities to stable IDs. The new 132-week allocation is a budget by module. A 132-row publication calendar comes after timing the pilots. A move between units must preserve the source reference and must never grant a second completion.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Build batch</th>
+<th>Proposed study window</th>
+<th>What to commission</th>
+<th>Exit demonstration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A · Prototypes</td>
+<td>Included in later units</td>
+<td>C03 Two Sum, C04 scheduling, C08 reservations. Use supplied prerequisites for the walkthrough.</td>
+<td>Predict, implement, diagnose a failure, return to the right week and solve an unseen variant.</td>
+</tr>
+<tr class="even">
+<td>B · Foundations</td>
+<td>1–34</td>
+<td>C01–03. Inventory all 100 existing problems by skill, difficulty, solution family, quality of tests and duplicates. Keep six reserves separate from ordinary practice.</td>
+<td>From a blank editor, solve a changed problem and justify when a slower solution is appropriate.</td>
+</tr>
+<tr class="odd">
+<td>C · Systems and code</td>
+<td>35–60</td>
+<td>C04–06. Teach processes, memory and networking. Introduce Java testing and design. Repair the design catalog independently.</td>
+<td>Reproduce a concurrency failure and defend a small refactoring in review.</td>
+</tr>
+<tr class="even">
+<td>D · Persistence and API</td>
+<td>61–86</td>
+<td>C07–08. Provide starter data, SQL fixtures and a runnable reservation service.</td>
+<td>Two competing bookings yield one sale. A test proves which constraint protects it.</td>
+</tr>
+<tr class="odd">
+<td>E · Scale and operations</td>
+<td>87–118</td>
+<td>C09–11. Add delivery, capacity, failure, safety and recovery exercises.</td>
+<td>Explain a measured bottleneck, handle a duplicate and prove recovery.</td>
+</tr>
+<tr class="even">
+<td>F · Ownership and interviews</td>
+<td>119–132</td>
+<td>C12–13. Assemble defensible decisions, feedback and genuinely new mock prompts.</td>
+<td>Present a project review, handle objections and score two independent mock loops.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Production pacing.</strong> First publish one reviewed module at a time in a preview. Record research, authoring, review, lab setup and rework hours separately for the three pilots. Use their observed ranges to estimate remaining effort by module type. Build time and study time are different. Keep at least the next complete module ready before inviting ongoing enrollment. If the next module is unavailable, show its status and a useful review choice.</p>
+<h2 id="close-all-11-external-reading-gaps">Close all 11 external-reading gaps</h2>
+<p>A title scan found adjacent material in other courses. Inspect the actual text and prerequisites before reuse. In particular, a Python scheduling chapter and a heap data structure lesson do not establish thread scheduling or process memory coverage.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Legacy week</th>
+<th>Native teaching deliverable</th>
+<th>Practical check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>24</td>
+<td>C04 scheduling, shared state and critical sections. Compare Rust L25 for transferable concepts.</td>
+<td>Reconstruct a lost update and show the repair.</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>C04 call frames, references, heap objects and lifetimes</td>
+<td>Draw the aliases before and after a mutation.</td>
+</tr>
+<tr class="odd">
+<td>26</td>
+<td>C04 buffering, writes and persistence. Inspect Python L12.</td>
+<td>Explain which data could be lost at three interruption points.</td>
+</tr>
+<tr class="even">
+<td>29</td>
+<td>C04 HTTP methods, status and safe retry. Inspect TypeScript/JavaScript L26.</td>
+<td>Diagnose a lost response and decide whether retry is safe.</td>
+</tr>
+<tr class="odd">
+<td>48</td>
+<td>C07 atomic transfers, paired updates and rollback. Compare Enterprise L15.</td>
+<td>Force a failure halfway and verify both balances.</td>
+</tr>
+<tr class="even">
+<td>49</td>
+<td>C07 join cardinality, aggregation and absent rows</td>
+<td>Detect a duplicated total and preserve shows with zero bookings.</td>
+</tr>
+<tr class="odd">
+<td>50</td>
+<td>C07 partitions, ordering and window frames</td>
+<td>Explain two different running totals with tied timestamps.</td>
+</tr>
+<tr class="even">
+<td>75</td>
+<td>C11 reproducible releases and rollback</td>
+<td>Rebuild and restore a previous local release with a smoke test.</td>
+</tr>
+<tr class="odd">
+<td>76</td>
+<td>C11 cloud resources, identity, cost and data boundaries</td>
+<td>Map the service to a provider-neutral deployment and remove one dependency.</td>
+</tr>
+<tr class="even">
+<td>78</td>
+<td>C11 object authorization using two synthetic tenants. Inspect Meridian Rebuild L22.</td>
+<td>Demonstrate permitted access and denied cross-tenant access in local integration tests.</td>
+</tr>
+<tr class="odd">
+<td>79</td>
+<td>C11 service objectives, indicators and alerting. Compare Styles L17.</td>
+<td>Calculate a budget from request counts and interpret a short failure spike.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authoring-rules-and-quality-gates">Authoring rules and quality gates</h2>
+<ol type="1">
+<li><strong>Establish research provenance.</strong> For each new course, record scope, outcomes and evidence needed. Check the Strata source inventory, themes, synthesis claims, narrative, final report and complete state. Reuse substantiated claims with their original source IDs. Send gaps through research and synthesis review. Observe the applicable approval step before finalization. Never label a missing source complete.</li>
+<li><strong>Map the course.</strong> Give each module an observable outcome, dependencies, estimated reading and hands-on minutes, concepts, misconceptions, assessment targets and a transfer test. Validate the graph for cycles. Pin a version of shared material. Use the smallest reusable excerpt that meets the outcome.</li>
+<li><strong>Teach one module at a time.</strong> Follow the <a href="https://github.com/jojobee333/grove/blob/e64fdcd71a28ab43f22f56550276ace376279536/grove-lessons/SKILL.md">lesson guide</a>. A 15-minute reading targets 600–800 words and one worked example. A 30-minute lesson targets 1,000–1,500 words and two examples. Check actual reading time. Include motivation, a prediction, the reasoning behind each step, an error trace, guided practice, a changed constraint and a closed-book check. Treat repeated scaffolding as layout, never as a substitute for instruction.</li>
+<li><strong>Build practice alongside teaching.</strong> For algorithms supply the simplest correct baseline, alternatives only when meaningful, time and space arguments, a correctness invariant, tests for empty, singleton, duplicate and adversarial cases where applicable, and an unseen variant. Cross-check optimized code against a small exhaustive oracle. For Java provide a local starter, test command, expected red and green output, one deliberate mutation and recovery instructions. Keep cloud exercises local or simulated.</li>
+<li><strong>Assess different kinds of knowledge.</strong> Target 5–8 application-heavy cards per practical lesson. Use one diagnostic concept per module, 3–5 retention checks per module, 5–8 MCQs and 2–3 keyed short answers per module quiz, plus an optional discussion. Plan 10–15 MCQs, 3–5 written questions and 1–2 essays for the final. Use a cumulative review and a graded practical task. If a renderer lacks written input, present a linked response with rubric in the same flow and exclude ungraded work from automatic MCQ scores. Preserve useful existing reflections.</li>
+<li><strong>Challenge answer patterns.</strong> For each MCQ record the misconception behind every distractor, the decisive fact, source claim and remediation lesson. Have a reviewer first inspect options alone, then independently solve the full question. Reject distinguishable keys, ambiguous wording and repeated distractor tricks. Run the repository checker across the whole set. Shuffle with stable option IDs and verify feedback remains attached. A high quiz score alone cannot satisfy an implementation outcome.</li>
+<li><strong>Build, inspect and release.</strong> Use the course source as authoritative. Regenerate bundles, check counts and links, open lessons and tests in the rendered app, run clean-start labs, time the sessions and conduct an independent subject review. Reject blanks, placeholders, orphaned references, solution leakage and unsupported claims. Remediate one module before scaling. Preserve exports and import compatibility.</li>
+</ol>
+<p>Proposed commands for a future authoring branch, run from the Grove root after the sources exist. The example slug identifies an existing course. Confirm the generated diff stays in scope.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">slug</span><span class="op">=</span>software-engineering-practicum</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/lint-cards.mjs <span class="st">&quot;</span><span class="va">$slug</span><span class="st">&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/check-assessments.mjs <span class="st">&quot;curriculum/</span><span class="va">$slug</span><span class="st">/assessments/pretest.json&quot;</span> <span class="st">&quot;curriculum/</span><span class="va">$slug</span><span class="st">/assessments&quot;</span>/quiz-<span class="pp">*</span>.json</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> build-bundle.mjs <span class="st">&quot;</span><span class="va">$slug</span><span class="st">&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/validate-curriculum.mjs <span class="st">&quot;</span><span class="va">$slug</span><span class="st">&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--test</span> tests/engineering-program.test.mjs tests/practicum-assessments.test.mjs</span></code></pre></div>
+<p>The existing tests cover legacy behavior. Add separate edition, migration, rendered content, accessibility and update tests. Keep old tests passing against the original edition.</p>
+</section><section id="part06"><div class="cap">SECTION 06</div><h1>Application and data design</h1><h2 id="compare-delivery-choices">Compare delivery choices</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Choice</th>
+<th>Learner impact</th>
+<th>Cost, trust and reversal</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Add links and more assignments to the existing dashboard</td>
+<td>Quick discovery improvement. Teaching, grading and progress remain split.</td>
+<td>Small change, simple rollback, likely duplicate content later.</td>
+<td>Keep the deployed link. Use this layout as the comparison.</td>
+</tr>
+<tr class="even">
+<td>Versioned program over native Grove lessons</td>
+<td>One guided journey, existing course tools and portable evidence.</td>
+<td>Requires reliable references and progress mapping. Static hosting stays viable. Roll back by switching edition.</td>
+<td>Preferred if the pilot demonstrates continuity and safe upgrades.</td>
+</tr>
+<tr class="odd">
+<td>Replace the reader or move to a hosted learning platform</td>
+<td>Potential shared accounts and remote grading.</td>
+<td>Larger rewrite, identity and data handling, higher operating cost and migration risk.</td>
+<td>Defer until a measured need such as cross-device sync justifies it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="proposed-contracts">Proposed contracts</h2>
+<ul>
+<li><strong>Catalog and routes.</strong> Keep existing course and program URLs functional. Add an edition selector and validated activity IDs. Example proposed link <code>?program=engineering&amp;edition=2&amp;activity=two-sum-trace</code>. A course link may carry a validated program return ID. Unknown or conflicting inputs show a recoverable chooser. Never accept an arbitrary redirect URL.</li>
+<li><strong>Program manifest.</strong> A versioned file alongside the legacy program lists course references, stable outcome IDs, prerequisites, ordered sessions, activity IDs, minute estimates, lesson or excerpt references, challenge IDs, assessment IDs and fallback instructions. An edition can reference the same course many times. A repeated asset has one owner and many references.</li>
+<li><strong>Course assets.</strong> Maintain each native course's source, bundle, notes, cards, quizzes and labs. Six adaptations can use tracks inside existing bundles. Seven new courses get separate slugs after the reuse check. A content build validates references, editions, nonempty text, rubrics, time budgets and asset hashes before publishing.</li>
+<li><strong>Rendering.</strong> Resolve the route, load a compatible manifest, then the referenced bundle, and mount the exact lesson in the shared reader. Replace the default bundle prompt with the proper page state. On a missing lesson show its title, reason, retry and alternative. Reject obsolete responses after rapid navigation. Keep original standalone progress semantics.</li>
+<li><strong>Practice.</strong> Browser Python offers examples, public tests and a time limit. Preserve an editable draft if the runtime fails. Offer local test instructions offline. Java and SQL run locally with disposable fixtures. Never execute submitted code on a server in this scope. A visible solution or public check cannot certify an unseen attempt.</li>
+<li><strong>Evidence.</strong> Key records by edition, stable activity ID and attempt ID, with a separate immutable content revision. Store draft, assistance, status, evidence type, timestamp, review date and rubric. A retry appends history. Track concept-level review separately from standalone course completion. Export contains the schema version. Acknowledge saves only after successful persistence.</li>
+</ul>
+<h2 id="migration-and-rollback">Migration and rollback</h2>
+<ol type="1">
+<li>Export a representative backup with notes, drafts, due dates, completed weeks, phase demonstrations, cards and both mock scores. Snapshot the existing <code>grove_engineering_mastery_v1</code> record and course progress. Use synthetic data.</li>
+<li>Create an explicit crosswalk from old week <strong>and problem</strong> numbers to stable activity IDs, including reserve problems 95–100. The week register below is a curriculum map. A machine-readable migration map is still required. Split and merged activities carry provenance. Unmapped work remains readable in the old edition.</li>
+<li>Preview counts before opt-in. Import into a new namespace, verify counts and hashes, then switch the active edition. Keep legacy self-assessments labelled as such. Repeating an import must produce no duplicates. If storage is full, the backup is corrupt or versions conflict, leave original work intact and show the recovery route.</li>
+<li>Keep the previous manifest, assets and reader available during rollout. A rollback switches the default back, preserving both sets of work and a new-edition export. Do not silently overwrite newer work from another tab or clear browser data.</li>
+</ol>
+<h2 id="deployment-diagnosis">Deployment diagnosis</h2>
+<p>The current service worker treats course data as network-first and the shell as stale-while-revalidate. A cached document may differ by query. Its activation handler also deletes caches outside the current name. Test under HTTPS with an active worker, first installing the prior edition and visiting each URL. Record which response came from cache, the release identifier and which scripts actually loaded.</p>
+<p>Compare network-first navigation with a versioned offline fallback against a staged update prompt. Keep document, modules and manifest compatible during slow updates. Scope cleanup to obsolete Grove caches. Never delete unrelated caches on the same origin. Verify a previously cached lesson without a network connection and give an explicit offline state for uncached material. Test both a clean profile and a returning one after Pages deployment. A successful build is one prerequisite for release acceptance.</p>
+</section><section id="part07"><div class="cap">SECTION 07</div><h1>Delivery backlog and decision gates</h1><p><strong>How to use this list.</strong> Points compare development uncertainty. One point is a bounded decision, two a focused investigation, three a cross-component behavior, five a working slice with multiple failure modes. They do not predict calendar time. Only N1 and I1 are ready to begin as investigations. P2 approves the first working slice and its supporting infrastructure. Demonstrate T1 to the learner before extending it to T2 and T3. Each later item waits for its dependencies and relevant approval. P2 is the explicit boundary between draft design and implementation.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Requirement and owner</th>
+<th>Sources</th>
+<th>Coverage and release evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 · Find and resume learning · product designer</td>
+<td>E1 E2</td>
+<td>N1, P1–2, B2–3. Unaided walkthrough and route tests.</td>
+</tr>
+<tr class="even">
+<td>R2 · Complete native teaching · curriculum lead</td>
+<td>E1 E3 E4</td>
+<td>I1, B1, L1–2, T1–3, C01–13. Content inspection and executable transfer task.</td>
+</tr>
+<tr class="odd">
+<td>R3 · Trustworthy assessment · reviewer</td>
+<td>E1 E3 E4</td>
+<td>A1–3 and Q1. Blind review, scoring and delayed tests.</td>
+</tr>
+<tr class="even">
+<td>R4 · Preserve work · application engineer</td>
+<td>E2 E3</td>
+<td>M1–3. Snapshot comparison, failed writes and restore rehearsal.</td>
+</tr>
+<tr class="odd">
+<td>R5 · Consistent delivery · release engineer</td>
+<td>E2</td>
+<td>B4 and G2. Controlled upgrade, offline and rollback records.</td>
+</tr>
+<tr class="even">
+<td>R6 · Scope and workload · learner</td>
+<td>E1 E4</td>
+<td>D1 and G1. Timed sessions, review and release choice.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sequence.</strong> N1 and I1 can run together. After I1, start P1, the migration analysis M1 and the L1 inventory. P2 unlocks implementation. B1 and B2 join at B3. A1 and M3 join at A2, which enables T1. After the T1 demonstration and learner agreement, T2 and T3 can run in parallel. D1 also waits for offline delivery and rubric support. Q1 joins at G1 before G2. This is the dependency chain, not a commitment to a ship date.</p>
+<p><strong>Ownership and scope.</strong> Product design owns discoverability and the learner walkthrough. Application engineering owns the reader, storage and offline boundaries. Curriculum authors own the native modules and starter artifacts. An independent reviewer evaluates claims, distractors and unseen transfer tasks. These are proposed roles, not assigned personnel. Keep external publishing, migration and changes to unrelated content outside the design iteration.</p>
+<h2 id="work-items">Work items</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Kind</th>
+<th style="text-align: right;">Points</th>
+<th>After</th>
+<th>Goal</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td>Spike</td>
+<td style="text-align: right;">2</td>
+<td>-</td>
+<td>R1</td>
+<td>Compare cached and fresh navigation</td>
+</tr>
+<tr class="even">
+<td>I1</td>
+<td>Spike</td>
+<td style="text-align: right;">3</td>
+<td>-</td>
+<td>R2</td>
+<td>Inventory pilot assets and prerequisites</td>
+</tr>
+<tr class="odd">
+<td>M1</td>
+<td>Spike</td>
+<td style="text-align: right;">3</td>
+<td>I1</td>
+<td>R4</td>
+<td>Model upgrade using synthetic history</td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>I1</td>
+<td>R1</td>
+<td>Compare two navigation drafts</td>
+</tr>
+<tr class="odd">
+<td>P2</td>
+<td>Decision</td>
+<td style="text-align: right;">1</td>
+<td>N1 P1 M1</td>
+<td>R1</td>
+<td>Learner walkthrough and direction</td>
+</tr>
+<tr class="even">
+<td>B1</td>
+<td>Enabler</td>
+<td style="text-align: right;">3</td>
+<td>P2</td>
+<td>R2</td>
+<td>Build a versioned activity manifest validator</td>
+</tr>
+<tr class="odd">
+<td>B2</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>P2</td>
+<td>R1</td>
+<td>Implement the selected shell</td>
+</tr>
+<tr class="even">
+<td>B3</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>B1 B2</td>
+<td>R1</td>
+<td>Open and return to one exact lesson</td>
+</tr>
+<tr class="odd">
+<td>B4</td>
+<td>Enabler</td>
+<td style="text-align: right;">5</td>
+<td>N1 P2</td>
+<td>R5</td>
+<td>Deliver compatible offline releases</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td>Enabler</td>
+<td style="text-align: right;">5</td>
+<td>M1 B1</td>
+<td>R4</td>
+<td>Implement opt-in migration and restore</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>M2 B3</td>
+<td>R4</td>
+<td>Resume a draft and resolve conflicts</td>
+</tr>
+<tr class="even">
+<td>A1</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>B1</td>
+<td>R3</td>
+<td>Run a mixed assessment</td>
+</tr>
+<tr class="odd">
+<td>A2</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>A1 M3</td>
+<td>R3</td>
+<td>Connect help, evidence and delayed review</td>
+</tr>
+<tr class="even">
+<td>A3</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>A2</td>
+<td>R3</td>
+<td>Show readiness across separate dimensions</td>
+</tr>
+<tr class="odd">
+<td>T1</td>
+<td>Story</td>
+<td style="text-align: right;">5</td>
+<td>B3 A2</td>
+<td>R2</td>
+<td>Teach and test the C03 pilot</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>Story</td>
+<td style="text-align: right;">5</td>
+<td>T1</td>
+<td>R2</td>
+<td>Replace the external C04 pilot</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>Story</td>
+<td style="text-align: right;">5</td>
+<td>T1</td>
+<td>R2</td>
+<td>Connect the C08 local project pilot</td>
+</tr>
+<tr class="even">
+<td>D1</td>
+<td>Decision</td>
+<td style="text-align: right;">2</td>
+<td>T2 T3 B4 A3</td>
+<td>R6</td>
+<td>Review the complete pilot experience</td>
+</tr>
+<tr class="odd">
+<td>L1</td>
+<td>Spike</td>
+<td style="text-align: right;">2</td>
+<td>I1</td>
+<td>R2</td>
+<td>Reconcile design lessons L39–L57</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>Enabler</td>
+<td style="text-align: right;">3</td>
+<td>L1 B1</td>
+<td>R2</td>
+<td>Reject incomplete published lessons</td>
+</tr>
+<tr class="odd">
+<td>Q1</td>
+<td>Enabler</td>
+<td style="text-align: right;">3</td>
+<td>B1 A1</td>
+<td>R3</td>
+<td>Check new content in CI</td>
+</tr>
+<tr class="even">
+<td>G1</td>
+<td>Decision</td>
+<td style="text-align: right;">2</td>
+<td>D1 Q1</td>
+<td>R6</td>
+<td>Approve an opt-in preview release</td>
+</tr>
+<tr class="odd">
+<td>G2</td>
+<td>Story</td>
+<td style="text-align: right;">3</td>
+<td>G1</td>
+<td>R5</td>
+<td>Verify the released preview</td>
+</tr>
+<tr class="even">
+<td>C01</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2</td>
+<td>R2</td>
+<td>Adapt · Python fundamentals</td>
+</tr>
+<tr class="odd">
+<td>C02</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C01</td>
+<td>R2</td>
+<td>Adapt · Data structures and algorithms</td>
+</tr>
+<tr class="even">
+<td>C03</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C02</td>
+<td>R2</td>
+<td>Adapt · Algorithm optimization</td>
+</tr>
+<tr class="odd">
+<td>C04</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C01</td>
+<td>R2</td>
+<td>New · Operating systems and networks</td>
+</tr>
+<tr class="even">
+<td>C05</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C02</td>
+<td>R2</td>
+<td>Adapt · Clean code and testing</td>
+</tr>
+<tr class="odd">
+<td>C06</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C05 L2</td>
+<td>R2</td>
+<td>Adapt · Low-level design</td>
+</tr>
+<tr class="even">
+<td>C07</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C04 C06</td>
+<td>R2</td>
+<td>New · Relational databases</td>
+</tr>
+<tr class="odd">
+<td>C08</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C06 C07</td>
+<td>R2</td>
+<td>Adapt · Java and Spring Boot backend</td>
+</tr>
+<tr class="even">
+<td>C09</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C08</td>
+<td>R2</td>
+<td>New · Distributed systems</td>
+</tr>
+<tr class="odd">
+<td>C10</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C09</td>
+<td>R2</td>
+<td>New · System design</td>
+</tr>
+<tr class="even">
+<td>C11</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C08 C10</td>
+<td>R2</td>
+<td>New · Operations, cloud and security</td>
+</tr>
+<tr class="odd">
+<td>C12</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C11</td>
+<td>R2</td>
+<td>New · Engineering ownership</td>
+</tr>
+<tr class="even">
+<td>C13</td>
+<td>Epic</td>
+<td style="text-align: right;">—</td>
+<td>G2 C03 C12</td>
+<td>R2</td>
+<td>New · Interview practicum</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="observable-acceptance-tests">Observable acceptance tests</h2>
+<p>Each row defines two distinct checks. Run at the version under review and retain the fixture, expected and observed result. Capture UI traces for navigation, state diffs for storage, execution logs for labs and reviewer notes for teaching. Each course row inherits its named transfer task in section 03. None of these future acceptance tests is marked passed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>A · Expected path</th>
+<th>B · Boundary or recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td>N1.A · Capture prior and current versions at all three URLs on HTTPS with worker control</td>
+<td>N1.B · Repeat offline and after reconnect. Record missing links and unrelated cache survival</td>
+</tr>
+<tr class="even">
+<td>I1</td>
+<td>I1.A · Resolve every pilot outcome to text, tests, source and available setup minutes</td>
+<td>I1.B · Flag blank, unsupported or over-budget dependencies before authoring</td>
+</tr>
+<tr class="odd">
+<td>M1</td>
+<td>M1.A · Reconcile old week 11, 55 and reserve problem 100 with drafts, scores, retries and notes</td>
+<td>M1.B · Demonstrate split and merged outcomes retain source IDs without awarding mastery</td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>P1.A · From practicum reach the correct program within two actions and identify the next task at 375 and 1280 px</td>
+<td>P1.B · Open an unrelated course and confirm it does not claim membership</td>
+</tr>
+<tr class="odd">
+<td>P2</td>
+<td>P2.A · Record unaided results for all three draft journeys, workload estimates, migration sample and learner approval of the exact first slice</td>
+<td>P2.B · If navigation requires prompting, or any sample loses history, revise before production work</td>
+</tr>
+<tr class="even">
+<td>B1</td>
+<td>B1.A · Resolve one program activity to its exact nonempty lesson, test, rubric and duration</td>
+<td>B1.B · Reject duplicate IDs, cycles, orphan lessons, incompatible revisions and weeks above 180 minutes</td>
+</tr>
+<tr class="odd">
+<td>B2</td>
+<td>B2.A · At 320, 375, 899, 900 and 1280 px navigate by keyboard and touch with visible focus</td>
+<td>B2.B · Escape restores focus. Zoom does not obscure navigation or show the manual import prompt by default</td>
+</tr>
+<tr class="even">
+<td>B3</td>
+<td>B3.A · From week 55 with week 1 unfinished open L01 in a new tab and return to 55</td>
+<td>B3.B · Unknown week, removed ID or conflicting query offers recovery without changing completion</td>
+</tr>
+<tr class="odd">
+<td>B4</td>
+<td>B4.A · Install old shell, then update online. Detect and recover from stale HTML on each query URL</td>
+<td>B4.B · Interrupt asset download and open offline. Serve prior compatible version or explicit unavailable state. Keep other caches</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td>M2.A · Preview and import 94 weeks and 100 problem slots twice. Compare notes, cards, phase gates, scores and counts</td>
+<td>M2.B · Corruption, quota failure or unsupported schema leaves original backup and active edition intact</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>M3.A · Close after saving, reopen the exact activity and compare content and return ID</td>
+<td>M3.B · Open a stale second tab. Offer both drafts and prevent silent overwrite or false saved status</td>
+</tr>
+<tr class="even">
+<td>A1</td>
+<td>A1.A · Answer MCQs and a keyed explanation. Persist distinct automatic and self-reviewed results</td>
+<td>A1.B · Blank prose never earns credit. Reordering options preserves the explanation and answer key</td>
+</tr>
+<tr class="odd">
+<td>A2</td>
+<td>A2.A · Pass independently, advance clock seven days, complete unseen variant and save retention state</td>
+<td>A2.B · Reveal solution before submit or fail the variant. Preserve history and assign practice without credit for independence</td>
+</tr>
+<tr class="even">
+<td>A3</td>
+<td>A3.A · Require two consecutive fresh loops with all five scores at 2. Flag self-only results as provisional and final retention as pending until day seven</td>
+<td>A3.B · A single weak dimension or repeated prompt blocks the readiness recommendation while retaining attempt history</td>
+</tr>
+<tr class="odd">
+<td>T1</td>
+<td>T1.A · Run the full three-session storyboard including multiple valid pairs and complexity explanation</td>
+<td>T1.B · Wrong tie rule gets a counterexample. Recover a draft after runtime failure. Demonstrate to the learner and record agreement before extending</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>T2.A · Run the controlled interleaving and verify the repaired section plus transfer result</td>
+<td>T2.B · Timeout is inconclusive. A write-only lock fails the counterexample without hanging the lesson</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>T3.A · Observe a failing JUnit assertion, green run, mutation and restoration independently of Python results</td>
+<td>T3.B · Missing Java tooling shows setup recovery. Pasted evidence is self-reported and cannot count as runtime verification</td>
+</tr>
+<tr class="even">
+<td>D1</td>
+<td>D1.A · Time all nine sessions, collect one delayed attempt per pilot, verify save, restore and accessibility on preview</td>
+<td>D1.B · If any pilot exceeds 180 minutes or needs hidden prerequisites, reduce scope and retest before scaling</td>
+</tr>
+<tr class="odd">
+<td>L1</td>
+<td>L1.A · Identify source and promised outcomes for each of the 19 entries and disposition dependencies</td>
+<td>L1.B · Quarantine empty bodies and preserve references for existing learners. Never silently renumber lessons</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>L2.A · A nonempty approved source renders in preview. Track each unresolved ID explicitly</td>
+<td>L2.B · A whitespace body, missing source or placeholder blocks full-course release</td>
+</tr>
+<tr class="odd">
+<td>Q1</td>
+<td>Q1.A · Validate a clean fixture, export and import. Compare source, index and rendered counts</td>
+<td>Q1.B · Fail a deliberately broken claim, answer cue, empty lesson and detached written rubric with actionable paths</td>
+</tr>
+<tr class="even">
+<td>G1</td>
+<td>G1.A · Verify learner signoff, version indicator, recovery path and published preview assets</td>
+<td>G1.B · Any lost work, broken link or unsupported success state stops rollout</td>
+</tr>
+<tr class="odd">
+<td>G2</td>
+<td>G2.A · Test clean and upgraded profiles on deployed Pages. Record exact revision, active worker and successful resume</td>
+<td>G2.B · Simulate rollback on staging and confirm both edition exports remain available</td>
+</tr>
+<tr class="even">
+<td>C01</td>
+<td>C01.A · Complete all 3 modules and the transfer check in §03</td>
+<td>C01.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="odd">
+<td>C02</td>
+<td>C02.A · Complete all 5 modules and the transfer check in §03</td>
+<td>C02.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="even">
+<td>C03</td>
+<td>C03.A · Complete all 5 modules and the transfer check in §03</td>
+<td>C03.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="odd">
+<td>C04</td>
+<td>C04.A · Complete all 4 modules and the transfer check in §03</td>
+<td>C04.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="even">
+<td>C05</td>
+<td>C05.A · Complete all 4 modules and the transfer check in §03</td>
+<td>C05.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="odd">
+<td>C06</td>
+<td>C06.A · Complete all 4 modules and the transfer check in §03</td>
+<td>C06.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="even">
+<td>C07</td>
+<td>C07.A · Complete all 5 modules and the transfer check in §03</td>
+<td>C07.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="odd">
+<td>C08</td>
+<td>C08.A · Complete all 5 modules and the transfer check in §03</td>
+<td>C08.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="even">
+<td>C09</td>
+<td>C09.A · Complete all 4 modules and the transfer check in §03</td>
+<td>C09.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="odd">
+<td>C10</td>
+<td>C10.A · Complete all 4 modules and the transfer check in §03</td>
+<td>C10.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="even">
+<td>C11</td>
+<td>C11.A · Complete all 5 modules and the transfer check in §03</td>
+<td>C11.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="odd">
+<td>C12</td>
+<td>C12.A · Complete all 3 modules and the transfer check in §03</td>
+<td>C12.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+<tr class="even">
+<td>C13</td>
+<td>C13.A · Complete all 4 modules and the transfer check in §03</td>
+<td>C13.B · Fail one changed case and verify targeted remediation and preserved progress</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-decisions-and-refinement-limits">Open decisions and refinement limits</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Decision owner</th>
+<th>Evidence required</th>
+<th>If unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Learner at P2</td>
+<td>Compare visible program navigation with the resume-first draft. Require a successful return without an explanation.</td>
+<td>Keep the existing edition. Revise the draft and repeat the failed step.</td>
+</tr>
+<tr class="even">
+<td>Engineer at B4</td>
+<td>Compare release version and fetch behavior online, offline and on a delayed connection.</td>
+<td>Keep old assets and block rollout of incompatible content.</td>
+</tr>
+<tr class="odd">
+<td>Curriculum lead at L1</td>
+<td>Check each missing lesson against the original map, research and inbound references.</td>
+<td>Keep it unavailable. Restore with reviewed material or publish a documented retirement and replacement.</td>
+</tr>
+<tr class="even">
+<td>Learner at D1</td>
+<td>Confirm the planned depth fits the three sessions, including setup and feedback.</td>
+<td>Expand calendar length or remove optional work. Keep 180 minutes per week.</td>
+</tr>
+<tr class="odd">
+<td>Learner at G1</td>
+<td>Verify export, restoration and what existing accomplishments will mean.</td>
+<td>Preserve the old path as default.</td>
+</tr>
+<tr class="even">
+<td>Reviewer for each course</td>
+<td>Inspect fresh examples, source coverage, lab prerequisites, independent tests and observed completion time.</td>
+<td>Keep the module in preview until the problem is corrected.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 55 module rows in the CSV are development candidates, not fully authored lesson specifications. The first module in each unit inherits the course dependencies. Each later module depends on the previous one. A course closes only after all of its modules and its transfer task pass. For each module, split research, source writing, runnable examples, assessment and review into testable stories when the prior module and timing data are available. Reuse the pilot checks where applicable. Do not assume a module is ready simply because it has a title.</p>
+<p><strong>Definition of done for one module.</strong> A learner can open it from the program and the course, learn without an external tutorial, reproduce the worked case, make and diagnose a mistake, complete an unseen variant, save evidence, return for a delayed check and recover a draft after reload. Require a review record and exact revision. Fail publication if the promised lesson is blank or the stated outcome has no matching test.</p>
+</section><section id="part08"><div class="cap">SECTION 08</div><h1>Legacy coverage register</h1><p>These numbers identify existing weeks. They preserve the source of each activity even when its new position changes. Each destination is a proposed teaching home. W references point to the old sequence. Keep the original activity and evidence IDs during migration.</p>
+<p>Of 94 weeks, 83 point to 73 distinct, nonempty Grove lesson records in 11 bundles. The other 11 use external guides. Prioritize internal instruction for weeks 24–26, 29, 48–50, 75–76 and 78–79. Search the rest of the catalog for reusable material before writing any replacement. A valid link establishes availability only.</p>
+<p><strong>Retain</strong> 35 · <strong>Resequence</strong> 8 · <strong>Deepen</strong> 40 · <strong>Author</strong> 11</p>
+<p>Retain keeps the task subject to review. Resequence changes prerequisites or timing. Deepen adds explanation, practice or stronger evidence. Author supplies an in-app lesson for an externally guided week. Each check below is proposed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Existing course slug</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PY</td>
+<td><code>python-scripting-best-practices</code></td>
+</tr>
+<tr class="even">
+<td>DS</td>
+<td><code>algorithms-and-data-structures-foundations</code></td>
+</tr>
+<tr class="odd">
+<td>ALG</td>
+<td><code>coding-algorithms-technical-interviews</code></td>
+</tr>
+<tr class="even">
+<td>SEC</td>
+<td><code>security-foundations</code></td>
+</tr>
+<tr class="odd">
+<td>TDD</td>
+<td><code>test-driven-development-in-python</code></td>
+</tr>
+<tr class="even">
+<td>CLEAN</td>
+<td><code>clean-code-mastery</code></td>
+</tr>
+<tr class="odd">
+<td>AI</td>
+<td><code>github-copilot-agentic-workflows-governance</code></td>
+</tr>
+<tr class="even">
+<td>LLD</td>
+<td><code>comprehensive-low-level-system-design-patterns</code></td>
+</tr>
+<tr class="odd">
+<td>EAA</td>
+<td><code>enterprise-application-architecture-patterns-under-pressure</code></td>
+</tr>
+<tr class="even">
+<td>LAB</td>
+<td><code>software-engineering-practicum</code></td>
+</tr>
+<tr class="odd">
+<td>ARCH</td>
+<td><code>architectural-styles-for-software-systems</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Old week</th>
+<th>Activity</th>
+<th>Reading</th>
+<th>Destination</th>
+<th>Action</th>
+<th>Learning check or gap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>A reproducible start</td>
+<td>PY L01</td>
+<td>C01</td>
+<td>Retain</td>
+<td>Import silently, run the demo and reproduce tests in a fresh shell.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Count the work</td>
+<td>DS L01</td>
+<td>C02</td>
+<td>Retain</td>
+<td>Count comparisons for first, last and missing matches at two sizes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Occasional expensive writes</td>
+<td>DS L02</td>
+<td>C02</td>
+<td>Resequence</td>
+<td>Teach list operations first, then compare cumulative copies for two growth rules.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Build a sequence</td>
+<td>DS L03</td>
+<td>C02</td>
+<td>Resequence</td>
+<td>Introduce capacity before W03. Test append, pop and negative indices.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Make failure observable</td>
+<td>PY L06</td>
+<td>C01</td>
+<td>Resequence</td>
+<td>Follow W01 with a pipe test separating valid data from diagnostics.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Defend an invariant</td>
+<td>DS L15</td>
+<td>C02</td>
+<td>Deepen</td>
+<td>Check both sortedness and preservation of duplicates after each pass.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Two pointers</td>
+<td>DS L19</td>
+<td>C02</td>
+<td>Deepen</td>
+<td>Compare reversed copies with two pointers on odd, even and empty strings.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Links and ownership</td>
+<td>DS L04</td>
+<td>C02</td>
+<td>Retain</td>
+<td>Drain and refill a queue without retaining the detached tail.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Stacks and queues</td>
+<td>DS L05</td>
+<td>C02</td>
+<td>Retain</td>
+<td>Prove a fresh action clears redo after undo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>Hash buckets</td>
+<td>DS L06</td>
+<td>C02</td>
+<td>Retain</td>
+<td>Force three collisions and update one key without losing neighbors.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>Two Sum</td>
+<td>DS L23</td>
+<td>C03</td>
+<td>Deepen</td>
+<td>Compare loops, sorted pairs and lookup. For [1,2,3,4] targeting 5, require [1,2] by earliest end then start.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>Sliding windows</td>
+<td>ALG L08</td>
+<td>C03</td>
+<td>Retain</td>
+<td>Trace a third category entering and the last copy of one leaving.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td>Prefix sums</td>
+<td>ALG L09</td>
+<td>C03</td>
+<td>Retain</td>
+<td>Verify every half-open range against direct summation, including empty ranges.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td>Binary search</td>
+<td>DS L13</td>
+<td>C02</td>
+<td>Resequence</td>
+<td>Teach bounds before optimized searches. Trace all-equal and missing values.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td>Search trees</td>
+<td>DS L08</td>
+<td>C02</td>
+<td>Deepen</td>
+<td>Add a recursion trace before comparing heights under sorted and shuffled inserts.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td>Priority queues</td>
+<td>ALG L16</td>
+<td>C02</td>
+<td>Deepen</td>
+<td>Teach the heap invariant before testing streaming top-k against sorting.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td>Shortest hops</td>
+<td>ALG L12</td>
+<td>C03</td>
+<td>Deepen</td>
+<td>Introduce adjacency lists first. Recover a shortest path despite a cycle.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td>Depth first search</td>
+<td>ALG L13</td>
+<td>C03</td>
+<td>Retain</td>
+<td>Distinguish a directed diamond from a cycle using the active path.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td>Dependency ordering</td>
+<td>ALG L14</td>
+<td>C03</td>
+<td>Deepen</td>
+<td>Separate cyclic nodes from their blocked dependents and independent work.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td>Backtracking</td>
+<td>ALG L31</td>
+<td>C03</td>
+<td>Retain</td>
+<td>Show a pruned branch and verify solution counts by exhaustive enumeration.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td>Memoization</td>
+<td>ALG L25</td>
+<td>C03</td>
+<td>Retain</td>
+<td>Count recursive calls with and without memoization and explain the zero case.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td>Dynamic programming</td>
+<td>ALG L27</td>
+<td>C03</td>
+<td>Deepen</td>
+<td>Recover chosen shifts and show why a rolling score loses the path.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td>Processes and streams</td>
+<td>PY L11</td>
+<td>C04</td>
+<td>Deepen</td>
+<td>Explain process boundaries, then distinguish timeout from failed exit.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td>Threads and scheduling</td>
+<td>External · OSTEP</td>
+<td>C04</td>
+<td>Author</td>
+<td>Trace two workers losing an update, then protect the full update and retest.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td>Stack, heap and memory</td>
+<td>External · OSTEP</td>
+<td>C04</td>
+<td>Author</td>
+<td>Contrast stack depth with tracked heap allocations on the same traversal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td>Disk and buffering</td>
+<td>External · OSTEP</td>
+<td>C04</td>
+<td>Author</td>
+<td>Trace buffered writes, flush and sync. Separate reopening evidence from crash durability.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td>Name resolution</td>
+<td>SEC L07</td>
+<td>C04</td>
+<td>Deepen</td>
+<td>Contrast local name lookup with recursive resolution and connection failure.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td>TCP streams</td>
+<td>SEC L04</td>
+<td>C04</td>
+<td>Deepen</td>
+<td>Add byte framing beyond the handshake. Reassemble split lines and reject a truncated record.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td>HTTP semantics</td>
+<td>External · MDN</td>
+<td>C04</td>
+<td>Author</td>
+<td>Trace a local request through success, missing resource and unsupported method.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td>Deadline budgets</td>
+<td>PY L09</td>
+<td>C04</td>
+<td>Retain</td>
+<td>Exhaust the shared deadline in the queue and prove work never starts.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td>Red, green, refactor</td>
+<td>TDD L01</td>
+<td>C05</td>
+<td>Retain</td>
+<td>Record failing debit test, passing implementation and behavior-preserving cleanup.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32</td>
+<td>Boundary tables</td>
+<td>TDD L03</td>
+<td>C05</td>
+<td>Retain</td>
+<td>Mutate the zero boundary and identify which table row detects it.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">33</td>
+<td>Doubles with purpose</td>
+<td>TDD L05</td>
+<td>C05</td>
+<td>Deepen</td>
+<td>Distinguish a fake receipt failure from a real transaction rollback.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34</td>
+<td>Time as input</td>
+<td>TDD L08</td>
+<td>C05</td>
+<td>Retain</td>
+<td>Check a month boundary using an injected clock and explicit zone.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">35</td>
+<td>Reasons to change</td>
+<td>CLEAN L03</td>
+<td>C05</td>
+<td>Retain</td>
+<td>Change statement format without modifying validation or posting.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">36</td>
+<td>Characterization</td>
+<td>TDD L09</td>
+<td>C05</td>
+<td>Retain</td>
+<td>Preserve a surprising CSV behavior with a fixture before refactoring.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">37</td>
+<td>Properties and mutations</td>
+<td>TDD L11</td>
+<td>C05</td>
+<td>Deepen</td>
+<td>Shrink the smallest transaction sequence that detects a reversed sign.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">38</td>
+<td>Review AI-generated code</td>
+<td>AI L12</td>
+<td>C05</td>
+<td>Deepen</td>
+<td>Supply a flawed patch for offline review and require an independent failing test.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">39</td>
+<td>Domain vocabulary</td>
+<td>LLD L02</td>
+<td>C06</td>
+<td>Deepen</td>
+<td>Model ticket identity and reject two active tickets for one space.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td>Price policies</td>
+<td>LLD L25</td>
+<td>C06</td>
+<td>Retain</td>
+<td>Test one hour and one second beyond after swapping price policies.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">41</td>
+<td>State transitions</td>
+<td>LLD L24</td>
+<td>C06</td>
+<td>Retain</td>
+<td>Assert rejected transitions preserve ticket state.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">42</td>
+<td>Vendor adapters</td>
+<td>LLD L13</td>
+<td>C06</td>
+<td>Retain</td>
+<td>Convert vendor amounts and prove declines preserve the domain contract.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">43</td>
+<td>Notifications</td>
+<td>LLD L23</td>
+<td>C06</td>
+<td>Deepen</td>
+<td>Define whether receipt failure can undo a closed ticket and test the decision.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">44</td>
+<td>Repositories</td>
+<td>EAA L14</td>
+<td>C06</td>
+<td>Retain</td>
+<td>Run a repository contract and name one guarantee an in-memory fake lacks.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">45</td>
+<td>Cost of indirection</td>
+<td>EAA L22</td>
+<td>C06</td>
+<td>Retain</td>
+<td>Remove one forwarding layer and defend another with a concrete change.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">46</td>
+<td>Design review</td>
+<td>LLD L02</td>
+<td>C06</td>
+<td>Deepen</td>
+<td>Use a new floor rule to test the earlier model under an unfamiliar constraint.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">47</td>
+<td>Model identities</td>
+<td>EAA L13</td>
+<td>C07</td>
+<td>Deepen</td>
+<td>Teach keys before object mapping. Reject an orphan movement in SQL.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">48</td>
+<td>Atomic transfers</td>
+<td>External · PostgreSQL</td>
+<td>C07</td>
+<td>Author</td>
+<td>Fail the credit after the debit and prove rolling back preserves both balances.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">49</td>
+<td>Joins and aggregation</td>
+<td>External · PostgreSQL</td>
+<td>C07</td>
+<td>Author</td>
+<td>Retain inactive accounts with a left join and expose a misplaced filter.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50</td>
+<td>Window functions</td>
+<td>External · PostgreSQL</td>
+<td>C07</td>
+<td>Author</td>
+<td>Break tied timestamps deterministically and reconcile final balances with grouped sums.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">51</td>
+<td>Query plans</td>
+<td>LAB L04</td>
+<td>C07</td>
+<td>Resequence</td>
+<td>Use movement data before Spring. Compare query plans with identical result IDs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52</td>
+<td>Isolation</td>
+<td>LAB L05</td>
+<td>C07</td>
+<td>Resequence</td>
+<td>Run two SQL sessions before the service lab and contrast commit with rollback.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">53</td>
+<td>Deadlocks and order</td>
+<td>EAA L15</td>
+<td>C07</td>
+<td>Deepen</td>
+<td>Add a lock-order trace and identify locks outside the ordering argument.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">54</td>
+<td>Migration rehearsal</td>
+<td>LAB L10</td>
+<td>C07</td>
+<td>Resequence</td>
+<td>Rehearse old and new SQL readers during a backfill before application rollout.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">55</td>
+<td>Reserve a seat</td>
+<td>LAB L01</td>
+<td>C08</td>
+<td>Deepen</td>
+<td>Build the Java slot model, remove show from the key and identify the failing test.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">56</td>
+<td>Holds and clocks</td>
+<td>LAB L02</td>
+<td>C08</td>
+<td>Retain</td>
+<td>Test exact expiry and protect a confirmed seat from replacement.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">57</td>
+<td>Public contract</td>
+<td>LAB L03</td>
+<td>C08</td>
+<td>Deepen</td>
+<td>Trace a request to persistence and prove invalid input makes zero writes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">58</td>
+<td>Persist the write</td>
+<td>LAB L04</td>
+<td>C08</td>
+<td>Deepen</td>
+<td>Move from W51 SQL to Spring JDBC. Restart and check duplicate rejection.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">59</td>
+<td>Concurrency test</td>
+<td>LAB L05</td>
+<td>C08</td>
+<td>Deepen</td>
+<td>Repeat W52 through two API calls. Expect one committed sale and one conflict.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60</td>
+<td>Replay semantics</td>
+<td>LAB L06</td>
+<td>C08</td>
+<td>Retain</td>
+<td>Lose the reply, retry the same key, then change the payload to force rejection.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">61</td>
+<td>URL shortener</td>
+<td>ARCH L03</td>
+<td>C08</td>
+<td>Deepen</td>
+<td>Apply the API pattern to aliases with duplicate and missing-key tests.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">62</td>
+<td>Ports and adapters</td>
+<td>ARCH L04</td>
+<td>C08</td>
+<td>Retain</td>
+<td>Bound collision retries and run the same contract on two repository adapters.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">63</td>
+<td>Demand model</td>
+<td>LAB L07</td>
+<td>C10</td>
+<td>Resequence</td>
+<td>Use after worker lifecycle lessons. Derive mean concurrency and measure burst headroom.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">64</td>
+<td>Service boundaries</td>
+<td>ARCH L06</td>
+<td>C09</td>
+<td>Retain</td>
+<td>Assign table ownership and identify a failure isolated by splitting services.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">65</td>
+<td>Outbox</td>
+<td>LAB L08</td>
+<td>C09</td>
+<td>Deepen</td>
+<td>Roll back both sale and event, then drain a committed event after restart.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">66</td>
+<td>Repeated delivery</td>
+<td>ARCH L09</td>
+<td>C09</td>
+<td>Retain</td>
+<td>Redeliver after lost acknowledgment and count one visible confirmation.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">67</td>
+<td>Retry budgets</td>
+<td>ARCH L16</td>
+<td>C09</td>
+<td>Retain</td>
+<td>Distinguish terminal failures from time-limited retries on transient errors.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">68</td>
+<td>Stale reads</td>
+<td>ARCH L12</td>
+<td>C09</td>
+<td>Deepen</td>
+<td>Use a stale seat map and prove the authoritative writer rejects a duplicate sale.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">69</td>
+<td>Hot keys</td>
+<td>LAB L11</td>
+<td>C10</td>
+<td>Deepen</td>
+<td>Model a hot alias under cache loss and bound requests reaching the origin.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">70</td>
+<td>Compensation</td>
+<td>ARCH L13</td>
+<td>C09</td>
+<td>Retain</td>
+<td>Repeat compensation safely and identify when human reconciliation is needed.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">71</td>
+<td>Schedule work</td>
+<td>PY L15</td>
+<td>C09</td>
+<td>Deepen</td>
+<td>Race two claims for a due job and identify the crash recovery gap.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">72</td>
+<td>Lease expiry</td>
+<td>ARCH L12</td>
+<td>C09</td>
+<td>Deepen</td>
+<td>Add fencing beyond consistency theory and reject a stale worker after reassignment.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">73</td>
+<td>Backpressure</td>
+<td>LAB L07</td>
+<td>C10</td>
+<td>Deepen</td>
+<td>Reconcile admitted, completed, queued and rejected jobs under sustained overload.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">74</td>
+<td>Architecture defense</td>
+<td>ARCH L14</td>
+<td>C10</td>
+<td>Retain</td>
+<td>Defend the delivery design at ten times the load and define a measurable reversal trigger.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">75</td>
+<td>Package a release</td>
+<td>External · Docker</td>
+<td>C11</td>
+<td>Author</td>
+<td>Recreate a container from one image and locate durable state outside it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">76</td>
+<td>Map cloud resources</td>
+<td>External · AWS</td>
+<td>C11</td>
+<td>Author</td>
+<td>Diagram zone loss and cost drivers without provisioning resources.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">77</td>
+<td>Least privilege</td>
+<td>SEC L28</td>
+<td>C11</td>
+<td>Deepen</td>
+<td>Verify delivery updates succeed while seat and price updates fail for the worker.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">78</td>
+<td>Object authorization</td>
+<td>External · OWASP</td>
+<td>C11</td>
+<td>Author</td>
+<td>Exercise owner, non-owner and unauthenticated reads using synthetic bookings.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">79</td>
+<td>Service objectives</td>
+<td>External · Google SRE</td>
+<td>C11</td>
+<td>Author</td>
+<td>Define eligible outcomes first, then compute the budget for 2,000 attempts at 99.5%.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">80</td>
+<td>Incident drill</td>
+<td>LAB L09</td>
+<td>C11</td>
+<td>Retain</td>
+<td>Diagnose a pool wait increase and rule out one competing cause with a measurement.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">81</td>
+<td>Release pipeline</td>
+<td>TDD L12</td>
+<td>C11</td>
+<td>Deepen</td>
+<td>Apply the CI lesson to Java. Block a broken build and show a repaired rerun.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">82</td>
+<td>Restore rehearsal</td>
+<td>LAB L10</td>
+<td>C11</td>
+<td>Deepen</td>
+<td>Separate restore from migration. Measure recovery time and reconcile restored totals.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">83</td>
+<td>Clarify ambiguous scope</td>
+<td>ARCH L02</td>
+<td>C12</td>
+<td>Retain</td>
+<td>Turn a vague latency request into a workload, target and explicit tradeoff.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">84</td>
+<td>AI-assisted implementation</td>
+<td>AI L03</td>
+<td>C12</td>
+<td>Deepen</td>
+<td>Apply a synthetic change and explain each accepted line without assistance.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">85</td>
+<td>Peer review</td>
+<td>CLEAN L14</td>
+<td>C12</td>
+<td>Deepen</td>
+<td>Distinguish a blocking defect from a style comment using a counterexample.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">86</td>
+<td>Ownership stories</td>
+<td>LAB L12</td>
+<td>C12</td>
+<td>Deepen</td>
+<td>Separate personal actions from team outcomes in three evidence-backed stories.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">87</td>
+<td>Mock A • coding</td>
+<td>ALG L03</td>
+<td>C13</td>
+<td>Retain</td>
+<td>Record an unseen timed coding attempt and score reasoning before revealing answers.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">88</td>
+<td>Mock A • design</td>
+<td>LAB L11</td>
+<td>C13</td>
+<td>Retain</td>
+<td>Revise a lending design after a branch disconnects during the interview.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">89</td>
+<td>Mock A • implementation</td>
+<td>LLD L37</td>
+<td>C13</td>
+<td>Deepen</td>
+<td>Force the final seat to conflict and demonstrate zero partial reservations.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">90</td>
+<td>Mock A • debrief</td>
+<td>LAB L12</td>
+<td>C13</td>
+<td>Retain</td>
+<td>Identify the weakest dimension and require a new test for the repair.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">91</td>
+<td>Mock B • coding</td>
+<td>ALG L27</td>
+<td>C13</td>
+<td>Deepen</td>
+<td>Draw a different unseen family and hide topic cues until after timed submission.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">92</td>
+<td>Mock B • design</td>
+<td>ARCH L17</td>
+<td>C13</td>
+<td>Deepen</td>
+<td>Add time-zone changes, duplicate delivery and worker failure to the design review.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">93</td>
+<td>Mock B • implementation</td>
+<td>EAA L27</td>
+<td>C13</td>
+<td>Deepen</td>
+<td>Race acceptance against expiry and replay a lost reply without two outcomes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">94</td>
+<td>Final defense</td>
+<td>ARCH L14</td>
+<td>C13</td>
+<td>Retain</td>
+<td>Reproduce the service from a clean checkout and schedule fresh attempts for weak dimensions.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="part09"><div class="cap">SECTION 09</div><h1>Evidence and catalog inventory</h1><p><strong>E1 · Learner brief.</strong> Three hours per week, Python interviews and Java/Spring Boot project, improved course depth and credible assessment. The immediate authorization is planning. The 132 weeks, sequencing, navigation choices, rubric thresholds and supporting tools are proposals.</p>
+<p><strong>E2 · Repository snapshot.</strong> <a href="https://github.com/jojobee333/grove/tree/e64fdcd71a28ab43f22f56550276ace376279536">Grove e64fdcd</a> and <a href="https://github.com/jojobee333/grove/actions/runs/50578124885">Pages deployment</a>. Inspect <code>app/index.html</code>, <code>app/app.js</code>, <code>app/sw.js</code>, <code>app/modules/engineering-program.js</code>, <code>app/modules/views/course-picker-view.js</code> and <code>app/modules/views/shell-nav.js</code>. Live observations are limited to the earlier desktop browser check. No new design has been implemented or tested with learners.</p>
+<p><strong>E3 · Content snapshot.</strong> <a href="https://github.com/jojobee333/grove/tree/e64fdcd71a28ab43f22f56550276ace376279536/curriculum">Curriculum</a>. Read the catalog and all indexed bundles. The test fixture is excluded. Counted lesson bodies by strict emptiness after trimming whitespace and checked declared lesson IDs exist. The count checks presence, not lesson quality. The 94-week crosswalk uses the current program data. Confirm references before publication.</p>
+<p><strong>E4 · Authoring requirements.</strong> <a href="https://github.com/jojobee333/grove/blob/e64fdcd71a28ab43f22f56550276ace376279536/SKILL.md">Grove</a>, <a href="https://github.com/jojobee333/grove/blob/e64fdcd71a28ab43f22f56550276ace376279536/grove-cards/SKILL.md">cards</a>, <a href="https://github.com/jojobee333/grove/blob/e64fdcd71a28ab43f22f56550276ace376279536/grove-assess/SKILL.md">assessments</a> and <a href="https://github.com/jojobee333/strata">Strata</a>. Resolve the actual guide locations at authoring time. The root workflow refers to some companion guides under a different directory. Quiz refresh alone cannot create a complete course.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Indexed bundle</th>
+<th style="text-align: right;">Modules</th>
+<th style="text-align: right;">Lesson entries</th>
+<th style="text-align: right;">Blank</th>
+<th style="text-align: right;">Cards</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>algorithms-and-data-structures-foundations</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">129</td>
+</tr>
+<tr class="even">
+<td>architectural-styles-for-software-systems</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">122</td>
+</tr>
+<tr class="odd">
+<td>clean-code-mastery</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr class="even">
+<td>coding-algorithms-technical-interviews</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr class="odd">
+<td>comprehensive-low-level-system-design-patterns</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td>enterprise-application-architecture-patterns-under-pressure</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr class="odd">
+<td>github-copilot-agentic-workflows-governance</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr class="even">
+<td>meridian-rebuild-playbook</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr class="odd">
+<td>meridian-tech-stack-mastery</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">97</td>
+</tr>
+<tr class="even">
+<td>options-automation</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="odd">
+<td>options-fundamentals</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td>options-strategies</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="odd">
+<td>python-scripting-best-practices</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">123</td>
+</tr>
+<tr class="even">
+<td>qualitative-analysis</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="odd">
+<td>qualitative-research-foundations</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr class="even">
+<td>quant-finance-foundations</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">148</td>
+</tr>
+<tr class="odd">
+<td>quant-finance-trading</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td>rust-for-programmers</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr class="odd">
+<td>security-foundations</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr class="even">
+<td>software-engineering-practicum</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="odd">
+<td>test-driven-development-in-python</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr class="even">
+<td>typescript-javascript-course</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">156</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exclusions.</strong> No rewrite of unrelated courses. No promise to remediate every existing quiz in this release. The quality checks apply to all new and revised material, starting with the pilots. No deployments, new issues, edited course content or changes to learner data were made in this planning pass.</p>
+</section></article></main></body></html>
