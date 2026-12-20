@@ -85,6 +85,6 @@ Step 5: but the push that triggered the copy at size 4 cost 5 operations on its 
 - Resizing arrays give O(1) amortized push through a geometric series (A011, A012, A013).
 - Spikes remain, so it is no per-call guarantee (A015).
 
-**Atoms**: A009, A010, A011, A012, A013, A014, A015, A016 · ← [Previous](./L01-cost-models-and-big-o.md) · [Next](./L03-python-lists-as-dynamic-arrays.md) →
+**Atoms**: A009, A010, A011, A012, A013, A014, A015, A016 · ← [Previous](./L18-first-match.md) · [Next](./L03-python-lists-as-dynamic-arrays.md) →
 
 Go deeper: [S019 amortized analysis](../../research/algorithms-and-data-structures-foundations/01-sources/web/S019-amortized-analysis.md) · [S010 analysis of algorithms](../../research/algorithms-and-data-structures-foundations/01-sources/web/S010-analysis-of-algorithms.md) · [S001 time complexity builtins](../../research/algorithms-and-data-structures-foundations/01-sources/web/S001-time-complexity-builtins.md)

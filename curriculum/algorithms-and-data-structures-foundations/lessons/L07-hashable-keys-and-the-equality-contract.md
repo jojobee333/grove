@@ -87,6 +87,6 @@ Step 5: to key a dict by a list of numbers, use `tuple(L)` (A053).
 - `__eq__` without `__hash__` makes a class unhashable (A049).
 - Hash over the fields compared by `__eq__`, and keep keys immutable (A048, A050, A051, A053).
 
-**Atoms**: A047, A048, A049, A050, A051, A052, A053 · ← [Previous](./L06-hash-tables.md) · [Next](./L08-binary-search-trees.md) →
+**Atoms**: A047, A048, A049, A050, A051, A052, A053 · ← [Previous](./L23-two-sum.md) · [Next](./L08-binary-search-trees.md) →
 
 Go deeper: [S008 datamodel hash](../../research/algorithms-and-data-structures-foundations/01-sources/web/S008-datamodel-hash.md) · [S002 design faq lists dicts](../../research/algorithms-and-data-structures-foundations/01-sources/web/S002-design-faq-lists-dicts.md)

@@ -84,6 +84,6 @@ Step 5: `3 in jobs` still scans every item, so membership is linear (A037).
 - Lists are poor queues; deque gives amortized O(1) at both ends (A033, A034, A038).
 - Bounded deques drop from the opposite end; middle operations remain linear (A036, A037).
 
-**Atoms**: A032, A033, A034, A035, A036, A037, A038 · ← [Previous](./L04-linked-lists.md) · [Next](./L06-hash-tables.md) →
+**Atoms**: A032, A033, A034, A035, A036, A037, A038 · ← [Previous](./L04-linked-lists.md) · [Next](./L20-bracket-stack.md) →
 
 Go deeper: [S003 collections deque](../../research/algorithms-and-data-structures-foundations/01-sources/web/S003-collections-deque.md) · [S001 time complexity builtins](../../research/algorithms-and-data-structures-foundations/01-sources/web/S001-time-complexity-builtins.md) · [S011 stacks and queues](../../research/algorithms-and-data-structures-foundations/01-sources/web/S011-stacks-and-queues.md)

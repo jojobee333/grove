@@ -88,6 +88,6 @@ Step 5: each `Node` is a separate object plus a reference, so memory per item is
 - Constant-time changes at a known node; O(k) to reach position k (A025–A027).
 - Arrays usually win on cache and memory, so deques beat linked queues (A028, A029).
 
-**Atoms**: A025, A026, A027, A028, A029, A030, A031 · ← [Previous](./L03-python-lists-as-dynamic-arrays.md) · [Next](./L05-stacks-queues-and-deques.md) →
+**Atoms**: A025, A026, A027, A028, A029, A030, A031 · ← [Previous](./L19-palindrome.md) · [Next](./L05-stacks-queues-and-deques.md) →
 
 Go deeper: [S011 stacks and queues](../../research/algorithms-and-data-structures-foundations/01-sources/web/S011-stacks-and-queues.md) · [S023 std linkedlist](../../research/algorithms-and-data-structures-foundations/01-sources/web/S023-std-linkedlist.md) · [S024 arraydeque](../../research/algorithms-and-data-structures-foundations/01-sources/web/S024-arraydeque.md)

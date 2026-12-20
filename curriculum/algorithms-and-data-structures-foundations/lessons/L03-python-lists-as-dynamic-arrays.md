@@ -81,6 +81,6 @@ Step 5: reading `front[500000]` is still O(1), because contiguity gives constant
 - Over-allocation of about 12.5 percent gives amortized O(1) append (A019, A021, A023).
 - The front is the expensive end: O(n - k) per insert or delete (A022, A024).
 
-**Atoms**: A017, A018, A019, A020, A021, A022, A023, A024 · ← [Previous](./L02-amortized-analysis.md) · [Next](./L04-linked-lists.md) →
+**Atoms**: A017, A018, A019, A020, A021, A022, A023, A024 · ← [Previous](./L02-amortized-analysis.md) · [Next](./L19-palindrome.md) →
 
 Go deeper: [S002 design faq lists dicts](../../research/algorithms-and-data-structures-foundations/01-sources/web/S002-design-faq-lists-dicts.md) · [S007 listobject growth](../../research/algorithms-and-data-structures-foundations/01-sources/web/S007-listobject-growth.md) · [S001 time complexity builtins](../../research/algorithms-and-data-structures-foundations/01-sources/web/S001-time-complexity-builtins.md)

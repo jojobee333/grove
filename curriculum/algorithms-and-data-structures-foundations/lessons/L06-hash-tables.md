@@ -87,6 +87,6 @@ Step 5: if all keys shared hash 3, every lookup would walk past all earlier keys
 - Load factor must stay below 1 with open addressing (A042).
 - O(1) is an average-case result resting on good spreading; the worst case is O(n) (A043–A045).
 
-**Atoms**: A039, A040, A041, A042, A043, A044, A045, A046 · ← [Previous](./L05-stacks-queues-and-deques.md) · [Next](./L07-hashable-keys-and-the-equality-contract.md) →
+**Atoms**: A039, A040, A041, A042, A043, A044, A045, A046 · ← [Previous](./L20-bracket-stack.md) · [Next](./L21-duplicate-set.md) →
 
 Go deeper: [S012 hash tables](../../research/algorithms-and-data-structures-foundations/01-sources/web/S012-hash-tables.md) · [S001 time complexity builtins](../../research/algorithms-and-data-structures-foundations/01-sources/web/S001-time-complexity-builtins.md)

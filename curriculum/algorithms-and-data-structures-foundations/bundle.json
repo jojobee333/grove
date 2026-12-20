@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "slug": "algorithms-and-data-structures-foundations",
-  "bundled": "2026-12-19T20:34:05.242Z",
+  "bundled": "2026-12-20T01:58:40.127Z",
   "course": {
     "schema_version": "3.1",
     "topic": "Algorithms and Data Structures Foundations",
@@ -14,9 +14,9 @@
       "background": "intermediate",
       "session_time_min": 30
     },
-    "summary": "Learn the core data structures and algorithms behind everyday programming, with Python examples. You will count costs with Big-O and amortized analysis, predict how lists, linked lists, deques, hash tables, trees, heaps and graphs behave, compare sorting and searching algorithms, read recurrences, handle recursion limits, argue correctness with loop invariants, and judge what asymptotic bounds hide when you choose a structure.",
-    "total_lessons": 17,
-    "total_estimated_hours": 7.7,
+    "summary": "Practice Python from brute force to faster solutions with palindrome, Two Sum, brackets and frequency maps. Then explore trees, graphs, sorting and correctness.",
+    "total_lessons": 23,
+    "total_estimated_hours": 10.3,
     "outcomes": [
       {
         "id": "O1",
@@ -27,6 +27,7 @@
         ],
         "lessons": [
           "L01",
+          "L18",
           "L02"
         ],
         "atoms": [
@@ -57,8 +58,10 @@
         ],
         "lessons": [
           "L03",
+          "L19",
           "L04",
-          "L05"
+          "L05",
+          "L20"
         ],
         "atoms": [
           "A017",
@@ -87,13 +90,16 @@
       },
       {
         "id": "O3",
-        "text": "Explain how hash tables work and write __eq__ and __hash__ for a dict key",
+        "text": "Explain hash tables, implement hashable keys and use sets and dictionaries for membership, counts and index lookup",
         "bloom": "apply",
         "modules": [
           "M03"
         ],
         "lessons": [
           "L06",
+          "L21",
+          "L22",
+          "L23",
           "L07"
         ],
         "atoms": [
@@ -287,7 +293,7 @@
     "prerequisites_knowledge": [
       "Basic programming in any language (variables, loops, functions)",
       "Comfort reading short Python programs",
-      "Lists, dictionaries and classes at an introductory level"
+      "Basic indexing and function calls. The practice path introduces sets and dictionaries. Classes are useful for the linked-list exercises."
     ],
     "pretest": "assessments/pretest.json",
     "capstone": {
@@ -327,8 +333,8 @@
           "week": 1,
           "lessons": [
             "L01",
-            "L02",
-            "L03"
+            "L18",
+            "L02"
           ],
           "reviews": [],
           "interleave_from": []
@@ -336,35 +342,65 @@
         {
           "week": 2,
           "lessons": [
-            "L04",
-            "L05",
-            "L06"
+            "L03",
+            "L19",
+            "L04"
           ],
           "reviews": [
             "L01",
-            "L02"
+            "L18"
+          ],
+          "interleave_from": [
+            "M01"
+          ]
+        },
+        {
+          "week": 3,
+          "lessons": [
+            "L05",
+            "L20",
+            "L06"
+          ],
+          "reviews": [
+            "L03",
+            "L19"
           ],
           "interleave_from": [
             "M02"
           ]
         },
         {
-          "week": 3,
+          "week": 4,
+          "lessons": [
+            "L21",
+            "L22",
+            "L23"
+          ],
+          "reviews": [
+            "L05",
+            "L20"
+          ],
+          "interleave_from": [
+            "M02"
+          ]
+        },
+        {
+          "week": 5,
           "lessons": [
             "L07",
             "L08",
             "L09"
           ],
           "reviews": [
-            "L04",
-            "L05"
+            "L21",
+            "L22"
           ],
           "interleave_from": [
             "M03"
           ]
         },
         {
-          "week": 4,
+          "week": 6,
           "lessons": [
             "L10",
             "L11",
@@ -375,11 +411,12 @@
             "L08"
           ],
           "interleave_from": [
+            "M03",
             "M04"
           ]
         },
         {
-          "week": 5,
+          "week": 7,
           "lessons": [
             "L13",
             "L14",
@@ -390,11 +427,12 @@
             "L11"
           ],
           "interleave_from": [
+            "M04",
             "M05"
           ]
         },
         {
-          "week": 6,
+          "week": 8,
           "lessons": [
             "L16",
             "L17"
@@ -404,7 +442,7 @@
             "L14"
           ],
           "interleave_from": [
-            "M06"
+            "M05"
           ]
         }
       ]
@@ -413,20 +451,21 @@
       {
         "id": "M01",
         "title": "Measuring Cost",
-        "description": "Learn to count operations, state Big-O bounds and reason about amortized cost.",
+        "description": "Learn to count operations, state Big-O bounds and reason about amortized cost. Find the first match and compare memory use.",
         "strata_theme": "Theme 1",
         "objectives": [
           "Reduce a cost expression to a Big-O bound",
-          "Explain why resizing arrays give amortized O(1) appends"
+          "Explain why resizing arrays give amortized O(1) appends",
+          "Find the first match and compare memory use."
         ],
         "overview": {
           "why_it_matters": "Every later choice in this course is a cost comparison. Without a shared way to count work you can only argue from taste, so this module gives you the vocabulary and the habit of naming the operation you count.",
           "by_the_end": [
-            "Pick a cost model and count basic operations",
-            "State the Big-O of a cost expression",
-            "Explain what tilde notation keeps",
-            "Compute the copies in a doubling array",
-            "Say what amortized cost does and does not promise"
+            "Choose a cost model and count operations",
+            "Bound a cost expression and interpret tilde notation",
+            "Trace the first match and explain early exit",
+            "Compute copies in a doubling array",
+            "Distinguish amortized cost from one expensive operation"
           ]
         },
         "outcome_ids": [
@@ -483,6 +522,38 @@
             ]
           },
           {
+            "id": "L18",
+            "title": "Find the first match",
+            "type": "core",
+            "estimated_minutes": 20,
+            "description": "Trace a list by index and stop when the first match is certain.",
+            "strata_claim": "C1",
+            "atoms": [
+              "A004"
+            ],
+            "outcome_ids": [
+              "O1"
+            ],
+            "prerequisites": [
+              "L01"
+            ],
+            "teaches_concepts": [
+              "first-match"
+            ],
+            "reinforces_concepts": [
+              "big-o-cost-model"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 1,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
             "id": "L02",
             "title": "Amortized Analysis",
             "type": "core",
@@ -526,20 +597,21 @@
       {
         "id": "M02",
         "title": "Sequences in Memory",
-        "description": "Compare Python lists, linked lists, stacks, queues and deques by how they sit in memory.",
+        "description": "Compare Python lists, linked lists, stacks, queues and deques by how they sit in memory. Trace palindrome checks and validate nested brackets.",
         "strata_theme": "Theme 2",
         "objectives": [
           "Predict the cost of list operations from their array layout",
-          "Choose between list, linked list and deque for stack and queue work"
+          "Choose between list, linked list and deque for stack and queue work",
+          "Trace palindrome checks and validate nested brackets."
         ],
         "overview": {
           "why_it_matters": "Most programs spend their time moving items through sequences. Knowing which operations touch every element, and which touch one, lets you avoid quadratic loops hidden in innocent-looking calls.",
           "by_the_end": [
-            "Explain why list indexing is O(1)",
-            "Say what front insertion costs on a list",
-            "Build a linked-list stack from nodes",
-            "Use deque for both ends in constant time",
-            "Describe what maxlen does"
+            "Explain list indexing and front insertion costs",
+            "Compare three palindrome solutions",
+            "Build a stack from linked nodes",
+            "Validate nesting with a stack",
+            "Use a deque at both ends and predict maxlen behavior"
           ]
         },
         "outcome_ids": [
@@ -606,6 +678,38 @@
             ],
             "reinforces_concepts": [
               "amortized-analysis"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L19",
+            "title": "Palindrome",
+            "type": "core",
+            "estimated_minutes": 30,
+            "description": "Compare three ways to read a string backward or check it in place.",
+            "strata_claim": "C3",
+            "atoms": [
+              "A018"
+            ],
+            "outcome_ids": [
+              "O2"
+            ],
+            "prerequisites": [
+              "L03"
+            ],
+            "teaches_concepts": [
+              "palindrome"
+            ],
+            "reinforces_concepts": [
+              "dynamic-arrays"
             ],
             "mastery_threshold": 0.8,
             "difficulty": 2,
@@ -693,26 +797,59 @@
               7,
               14
             ]
+          },
+          {
+            "id": "L20",
+            "title": "Balanced brackets",
+            "type": "core",
+            "estimated_minutes": 25,
+            "description": "Use a list as a stack to recognize properly nested brackets.",
+            "strata_claim": "C5",
+            "atoms": [
+              "A032"
+            ],
+            "outcome_ids": [
+              "O2"
+            ],
+            "prerequisites": [
+              "L05"
+            ],
+            "teaches_concepts": [
+              "bracket-stack"
+            ],
+            "reinforces_concepts": [
+              "stacks-queues-deques"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
           }
         ]
       },
       {
         "id": "M03",
         "title": "Hashing",
-        "description": "Understand hash tables, collisions and the equality contract behind dict and set keys.",
+        "description": "Understand hash tables, collisions and the equality contract behind dict and set keys. Use sets and dictionaries for duplicates, frequencies and Two Sum.",
         "strata_theme": "Theme 3",
         "objectives": [
           "Trace insertion and lookup with linear probing",
-          "Write __eq__ and __hash__ that agree"
+          "Write __eq__ and __hash__ that agree",
+          "Use sets and dictionaries for duplicates, frequencies and Two Sum."
         ],
         "overview": {
           "why_it_matters": "Dicts and sets are the most used structures in Python. Their speed rests on assumptions about hashing, and broken keys fail silently, so you need to know exactly what the contract is.",
           "by_the_end": [
-            "Explain how a hash maps a key to a slot",
-            "Trace linear probing by hand",
-            "State when lookup is O(n)",
-            "Write a hashable value class",
-            "Explain why mutating a key breaks a dict"
+            "Trace collisions and explain lookup costs",
+            "Use a set to detect duplicates",
+            "Count occurrences with a dictionary",
+            "Solve Two Sum three ways and justify each tradeoff",
+            "Implement hashable keys and explain the risk of mutation"
           ]
         },
         "outcome_ids": [
@@ -782,6 +919,102 @@
             ],
             "mastery_threshold": 0.8,
             "difficulty": 3,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L21",
+            "title": "Detect duplicates",
+            "type": "core",
+            "estimated_minutes": 25,
+            "description": "Choose among pair comparison, sorting and set membership.",
+            "strata_claim": "C6",
+            "atoms": [
+              "A043"
+            ],
+            "outcome_ids": [
+              "O3"
+            ],
+            "prerequisites": [
+              "L06"
+            ],
+            "teaches_concepts": [
+              "duplicate-set"
+            ],
+            "reinforces_concepts": [
+              "hash-tables"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L22",
+            "title": "First unique character",
+            "type": "core",
+            "estimated_minutes": 25,
+            "description": "Build a frequency dictionary and scan the original string for the earliest unique character.",
+            "strata_claim": "C6",
+            "atoms": [
+              "A045"
+            ],
+            "outcome_ids": [
+              "O3"
+            ],
+            "prerequisites": [
+              "L21"
+            ],
+            "teaches_concepts": [
+              "frequency-map"
+            ],
+            "reinforces_concepts": [
+              "hash-tables"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
+            "unlock_rule": "all_prerequisites_mastered",
+            "review_after_days": [
+              1,
+              3,
+              7,
+              14
+            ]
+          },
+          {
+            "id": "L23",
+            "title": "Two Sum",
+            "type": "core",
+            "estimated_minutes": 30,
+            "description": "Find two original indices by exhaustive search, sorted pointers and a complement dictionary.",
+            "strata_claim": "C6",
+            "atoms": [
+              "A045"
+            ],
+            "outcome_ids": [
+              "O3"
+            ],
+            "prerequisites": [
+              "L22"
+            ],
+            "teaches_concepts": [
+              "two-sum"
+            ],
+            "reinforces_concepts": [
+              "hash-tables"
+            ],
+            "mastery_threshold": 0.8,
+            "difficulty": 2,
             "unlock_rule": "all_prerequisites_mastered",
             "review_after_days": [
               1,
@@ -1463,8 +1696,9 @@
     ],
     "scope": {
       "level": "intermediate",
-      "estimated_hours": 7.7,
+      "estimated_hours": 10.3,
       "covers": [
+        "Beginner scans, strings, two pointers, stacks, sets, counting and complement lookup",
         "Cost models, Big-O notation and amortized analysis",
         "Python lists as dynamic arrays, linked lists, stacks, queues and deques",
         "Hash tables, hashability and the __eq__/__hash__ contract",
@@ -1476,7 +1710,7 @@
       ],
       "does_not_cover": [
         {
-          "topic": "Interview pattern recognition (two pointers, sliding window, prefix sums, monotonic stack)",
+          "topic": "Advanced interview drills with sliding windows, prefix sums and monotonic stacks",
           "covered_in": "coding-algorithms-technical-interviews"
         },
         {
@@ -1516,7 +1750,9 @@
       "algorithms",
       "data-structures",
       "python",
-      "big-o"
+      "big-o",
+      "beginner-practice",
+      "two-pointers"
     ],
     "prerequisites": []
   },
@@ -1532,13 +1768,19 @@
     ]
   },
   "lessons": {
-    "L01": "# Cost Models and Big-O\n\n**Module**: M01 · Measuring Cost · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O1 · **Atoms**: A001, A002, A003, A004, A005, A006, A007, A008\n\n## Why this matters\r\nTwo programs can give the same answer and differ by a factor of 25,000 in running time. Before you can choose a data structure or an algorithm you need a way to say how much work it does and how that work grows with the input. This lesson gives you that vocabulary: cost models and Big-O. It supports outcome O1.\r\n\r\n## Prior knowledge check\r\n1. Name a loop you have written that visits every item of a list once.\r\n2. If a list doubles in length, what happens to the number of iterations of that loop?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Any single `for item in items` loop, for example summing a list.\r\n2. The number of iterations doubles. The work grows in step with the input size, which is the idea Big-O captures.\r\n</details>\r\n\r\n## Core idea\r\nTo compare algorithms fairly, first pick a basic operation to count. A cost model names that operation, such as array accesses, so that different algorithms are measured on the same footing (A004). Total running time is then the sum, over every statement, of its cost times the number of times it executes (A005).\r\n\r\nCounts like N^3/6 + N^2 + N are tedious. When N is large the leading term dominates, so tilde notation keeps only that term and reads the count as ~N^3/6, because the ratio of the two approaches 1 as N grows (A006).\r\n\r\nBig-O goes one step further. To state a bound, choose the simplest function that bounds the cost and drop constant factors and lower-order terms (A003). Behind the notation sits an unspecified multiplier: the bound only says some finite constant exists, not what its value is (A001). When the cost is a sum of terms, the fastest-growing term sets the order, so 9 log n + 5 (log n)^4 + 3 n^2 + 2 n^3 is O(n^3) (A002).\r\n\r\nDropping constants has a consequence that surprises beginners: O(2n) is not slower than O(n). Both are O(n) because constant factors are omitted (A007). Big-O describes how cost scales, not how many milliseconds a run takes.\r\n\r\nGrowth rates matter enormously at scale. For N = 1,000,000 numbers, checking all pairs takes about 5 x 10^11 steps, while sorting first and then searching takes about 2 x 10^7 steps, a gap of roughly 25,000 times (A008).\r\n\r\n## Worked example\r\nIllustrative: count the comparisons made by this function.\r\n\r\n```python\r\ndef has_duplicate(items):\r\n    n = len(items)\r\n    for i in range(n):\r\n        for j in range(i + 1, n):\r\n            if items[i] == items[j]:\r\n                return True\r\n    return False\r\n```\r\n\r\nStep 1: choose the basic operation, the comparison `items[i] == items[j]` (A004).\r\n\r\nStep 2: in the worst case no duplicate exists. The inner loop runs n-1, then n-2, down to 0 times, so the count is n(n-1)/2 = n^2/2 - n/2 (A005).\r\n\r\nStep 3: in tilde notation that is ~n^2/2 (A006).\r\n\r\nStep 4: drop the constant 1/2 and the lower-order term: the function is O(n^2) in the worst case (A003). The 1/2 vanished because of the unspecified multiplier (A001).\r\n\r\nStep 5: compare with a version that sorts first and scans neighbours. The sort and the scan together grow like n log n, so at a million items the gap is the 25,000 times of (A008).\r\n\r\n## Try it\r\n1. One blank. The fastest-growing term of 4n^3 + 100n^2 + 7 sets the order, so the function is O(____) (A002).\r\n2. Two blanks. To state a bound, pick the ____ function that bounds the cost and omit ____ factors and lower-order terms (A003).\r\n3. Fresh problem. A teammate says \"my O(2n) loop is twice as slow as your O(n) loop, so the notation is wrong\". Reply in one sentence (A007).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. n^3.\r\n2. Simplest; constant.\r\n3. \"Both are O(n): Big-O omits constants, so it tells us the growth rate, not that one loop is exactly twice the other (A007, A001).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"O(2n) is slower than O(n).\"** Constant factors are omitted, so both are O(n) (A007).\r\n- **\"Big-O tells me the exact value of the constant.\"** It only promises that some finite constant exists (A001).\r\n- **\"Keep every term for accuracy.\"** The fastest-growing term sets the order (A002).\r\n- **\"Count seconds, not operations.\"** A cost model fixes the operation to count so that comparisons are fair (A004).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does a cost model name?\r\n2. (Why) Why does the tilde notation drop the lower-order terms of N^3/6 + N^2 + N?\r\n3. (Apply) A function does 3n^2 + 50n + 9 steps. State its Big-O and one reason the 50n term is ignored.\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. The basic operation to count, for example array accesses (A004).\r\n2. As N grows, the ratio of the whole count to N^3/6 approaches 1 (A006).\r\n3. O(n^2); the fastest-growing term sets the order and constants are omitted (A002, A003).\r\n</details>\r\n\r\n## Summary & links\r\n- A cost model fixes what to count; running time sums cost times frequency (A004, A005).\r\n- Tilde keeps the leading term; Big-O keeps the simplest bounding function (A006, A003).\r\n- Constants are hidden, so O(2n) and O(n) are the same class (A001, A007).\r\n- Growth rate dominates at scale: 25,000 times in the million-item example (A008).\n\n**Atoms**: A001, A002, A003, A004, A005, A006, A007, A008 · [Next](./L02-amortized-analysis.md) →\n\nGo deeper: [S018 big o notation](https://en.wikipedia.org/wiki/Big_O_notation) · [S010 analysis of algorithms](https://algs4.cs.princeton.edu/14analysis/)\n",
-    "L02": "# Amortized Analysis\n\n**Module**: M01 · Measuring Cost · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O1 · **Atoms**: A009, A010, A011, A012, A013, A014, A015, A016\n\n## Why this matters\r\nPython's `list.append` is called \"O(1)\", yet one call occasionally copies the whole list. Amortized analysis is the tool that reconciles those two facts, and it is the reason dynamic arrays, hash tables and deques are practical. It supports outcome O1.\r\n\r\n## Prior knowledge check\r\n1. What does the Big-O of an operation describe?\r\n2. If a worst-case single step costs n but happens rarely, would you still call the algorithm slow?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. How its cost grows with input size, ignoring constants (A003).\r\n2. Not necessarily; it depends on how often the expensive step happens, which is what amortization measures.\r\n</details>\r\n\r\n## Core idea\r\nAmortized cost spreads the price of an occasional expensive operation over the many cheap operations that follow it, because the expensive case cannot recur for a long time (A009). It is a guarantee about a whole sequence: amortized analysis gives a worst-case bound on the total cost of any sequence of operations, not on each single operation (A010).\r\n\r\nThat is different from an average over random inputs. Amortized cost needs no assumption about the input; it holds for the worst-case sequence (A016).\r\n\r\nThe classic mechanism is resizing. When a dynamic array fills, it copies its items into a bigger array. The copies happen in steps whose sizes form a geometric series summing to O(n), so n pushes cost O(n) in total and each push averages O(1) (A011). Starting from empty, any sequence of N pushes on a resizing-array stack takes time proportional to N, even though a single push may copy the whole array (A012).\r\n\r\nThere are three standard ways to prove such a bound. The aggregate method divides the total cost of n operations by n, the accounting method charges cheap operations extra credit, and the potential method stores prepaid work in the data structure state (A014).\r\n\r\nAmortization has a limit. An amortized O(1) bound still allows one single operation to cost O(n), so it gives no per-operation guarantee for latency-sensitive code (A015).\r\n\r\n## Worked example\r\nIllustrative: push 8 items into an array that starts at capacity 1 and doubles when full.\r\n\r\n```python\r\ncapacity, size, copies = 1, 0, 0\r\nfor _ in range(8):\r\n    if size == capacity:\r\n        copies += size      # copy every item into a bigger array\r\n        capacity *= 2\r\n    size += 1               # the write itself\r\nprint(copies)               # 7\r\n```\r\n\r\nStep 1: resizes happen at sizes 1, 2 and 4, copying 1 + 2 + 4 = 7 items (A013).\r\n\r\nStep 2: add the 8 writes. The total is 15 operations for 8 pushes, under 2 operations per push (A013).\r\n\r\nStep 3: that is the aggregate method: total cost divided by the number of operations (A014).\r\n\r\nStep 4: the copy sizes are a geometric series, so for any n the copy total stays below about 2n and each push averages O(1) (A011, A012).\r\n\r\nStep 5: but the push that triggered the copy at size 4 cost 5 operations on its own. Averaged cost does not remove that spike (A015).\r\n\r\n## Try it\r\n1. One blank. A sequence of N pushes on a resizing array takes time proportional to ____ (A012).\r\n2. Two blanks. The ____ method divides total cost by n, while the ____ method stores prepaid work in the data structure state (A014).\r\n3. Fresh problem. A real-time audio loop must finish every call in 1 ms. Is an amortized O(1) append safe to use inside it? Answer in one sentence (A015).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. N.\r\n2. Aggregate; potential.\r\n3. \"Not by amortization alone: one append can still copy the whole array and cost O(n) (A015).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Amortized means average over random inputs.\"** It holds for the worst-case sequence and needs no input assumption (A016).\r\n- **\"Amortized O(1) means every call is O(1).\"** A single call may cost O(n) (A015).\r\n- **\"Resizing makes n pushes cost n^2.\"** The copy sizes form a geometric series summing to O(n) (A011).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does amortized analysis bound?\r\n2. (Why) Why do n pushes into a doubling array cost O(n) in total?\r\n3. (Apply) Pushing 8 items with doubling from capacity 1 copies how many items during resizes?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. The total cost of any sequence of operations, spread over its operations (A010).\r\n2. The resize copies form a geometric series that sums to O(n) (A011).\r\n3. 1 + 2 + 4 = 7 (A013).\r\n</details>\r\n\r\n## Summary & links\r\n- Amortized cost spreads rare expensive steps over the cheap ones (A009, A010).\r\n- It is a worst-case sequence guarantee, not an average over inputs (A016).\r\n- Resizing arrays give O(1) amortized push through a geometric series (A011, A012, A013).\r\n- Spikes remain, so it is no per-call guarantee (A015).\n\n**Atoms**: A009, A010, A011, A012, A013, A014, A015, A016 · ← [Previous](./L01-cost-models-and-big-o.md) · [Next](./L03-python-lists-as-dynamic-arrays.md) →\n\nGo deeper: [S019 amortized analysis](https://en.wikipedia.org/wiki/Amortized_analysis) · [S010 analysis of algorithms](https://algs4.cs.princeton.edu/14analysis/) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html)\n",
-    "L03": "# Python Lists as Dynamic Arrays\n\n**Module**: M02 · Sequences in Memory · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O2 · **Atoms**: A017, A018, A019, A020, A021, A022, A023, A024\n\n## Why this matters\r\nThe Python list is the structure you reach for first. Knowing that it is a contiguous array of references tells you which operations are cheap, which are expensive and why. It supports outcome O2.\r\n\r\n## Prior knowledge check\r\n1. What does amortized O(1) mean for an append?\r\n2. If a structure keeps its items side by side in memory, which access should be fast?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Any sequence of appends costs O(1) per append on average, though one append may be expensive (A009, A015).\r\n2. Reading an item by position, because its address follows from the index.\r\n</details>\r\n\r\n## Core idea\r\nA CPython list is a variable-length array of references, not a linked list of nodes (A017). Because the array is contiguous, indexing `a[i]` costs the same for every list length and every index (A018).\r\n\r\nAppending stays cheap because CPython over-allocates capacity in proportion to the list length, so most appends find room already waiting (A019). Observed capacities step through 0, 4, 8, 16, 24, 32, 40, 52, 64, 76 and so on (A020). The new capacity is about newsize + newsize/8 + 6, rounded down to a multiple of 4, which is growth of roughly 12.5 percent rather than doubling (A021). Lists do not double when full; the mild proportional growth is still enough for amortized linear time over many appends (A023). These constants are an implementation detail and can change between versions, so rely on the guarantee, not the numbers.\r\n\r\nThe other side of contiguity is that the front is expensive. Inserting or deleting at index k moves every later element, so it costs O(n - k), and operations near the front are the worst (A022).\r\n\r\nThe gap becomes dramatic in a loop. Calling `l.insert(0, x)` one million times moves about n^2/2 elements in total, while `l.append(x)` one million times moves about n (A024).\r\n\r\n## Worked example\r\nIllustrative: build the same list two ways.\r\n\r\n```python\r\nimport sys\r\nl, sizes = [], set()\r\nfor i in range(40):\r\n    l.append(i)\r\n    sizes.add(sys.getsizeof(l))\r\nprint(sorted(sizes))      # a handful of distinct sizes, not 40\r\n```\r\n\r\nStep 1: 40 appends show only a handful of distinct allocated sizes, because capacity jumps in steps such as 4, 8, 16, 24, 32, 40 (A020).\r\n\r\nStep 2: the jumps are proportional to the length, so most appends need no reallocation (A019).\r\n\r\nStep 3: now compare `front = []` filled with `front.insert(0, i)` for n items. Each insert moves all current items, so the total is 0 + 1 + ... + (n-1), about n^2/2 moves (A022, A024).\r\n\r\nStep 4: `back.append(i)` for n items moves about n items in total, which is amortized O(1) per append (A024, A023).\r\n\r\nStep 5: reading `front[500000]` is still O(1), because contiguity gives constant-time indexing (A018).\r\n\r\n## Try it\r\n1. One blank. CPython's list capacity grows by roughly ____ percent, not by doubling (A021).\r\n2. Two blanks. Inserting at index k of a list costs O(____) because every ____ element moves (A022).\r\n3. Fresh problem. Write one sentence explaining why `l[i]` takes the same time for index 0 and index 900,000 (A018).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. 12.5.\r\n2. n - k; later.\r\n3. \"The list is a contiguous array of references, so the position of element i is computed directly (A017, A018).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"A Python list is a linked list.\"** It is a contiguous array of references (A017).\r\n- **\"Lists double when full.\"** CPython uses mild proportional growth (A023).\r\n- **\"Inserting at the front is as cheap as appending.\"** It moves every other element (A022).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does a CPython list store?\r\n2. (Why) Why can most appends skip reallocation?\r\n3. (Apply) Roughly how many element moves do a million `insert(0, x)` calls cause?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. A variable-length array of references (A017).\r\n2. Capacity was over-allocated in proportion to the length (A019).\r\n3. About n^2/2, versus about n for appends (A024).\r\n</details>\r\n\r\n## Summary & links\r\n- A list is a contiguous array of references with O(1) indexing (A017, A018).\r\n- Over-allocation of about 12.5 percent gives amortized O(1) append (A019, A021, A023).\r\n- The front is the expensive end: O(n - k) per insert or delete (A022, A024).\n\n**Atoms**: A017, A018, A019, A020, A021, A022, A023, A024 · ← [Previous](./L02-amortized-analysis.md) · [Next](./L04-linked-lists.md) →\n\nGo deeper: [S002 design faq lists dicts](https://docs.python.org/3/faq/design.html) · [S007 listobject growth](https://raw.githubusercontent.com/python/cpython/main/Objects/listobject.c) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html)\n",
-    "L04": "# Linked Lists\n\n**Module**: M02 · Sequences in Memory · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O2 · **Atoms**: A025, A026, A027, A028, A029, A030, A031\n\n## Why this matters\r\nLinked lists dominate textbooks and rarely appear in production Python. Understanding why, and what a linked list actually buys you, sharpens every later choice between structures. It supports outcome O2.\r\n\r\n## Prior knowledge check\r\n1. Why is inserting at the front of a Python list O(n)?\r\n2. What does a Python list store for each element?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Every later element must move (A022).\r\n2. A reference to the object (A017).\r\n</details>\r\n\r\n## Core idea\r\nA singly linked list is a chain of nodes. In Python you build one by hand with a Node object holding a value and a next reference; Python lists are not built this way (A030). Believing that a Python list is a linked list is wrong: it is a contiguous array of references (A031).\r\n\r\nThe strength of a linked list is the constant-time change at a known position. A linked-list stack keeps its top at the front of the list, referenced by one variable, so no traversal is needed (A025). To push, add a node at the beginning; to pop, remove the first node. Each is a constant-time pointer change (A026).\r\n\r\nA doubly linked list adds a previous reference and gives constant-time push and pop at both ends. Reaching the k-th element still costs O(k), because nodes must be followed one by one (A027).\r\n\r\nSo why are linked lists rarely best? Array-based containers are usually faster and smaller, because contiguous data uses the CPU cache well and avoids a pointer and an allocation per element (A028). A resizable-array deque is likely to beat a linked list used as a queue (A029). Use a linked list when you hold a node and need to splice around it, not as a general sequence.\r\n\r\n## Worked example\r\nIllustrative: a linked-list stack.\r\n\r\n```python\r\nclass Node:\r\n    def __init__(self, value, next=None):\r\n        self.value, self.next = value, next\r\n\r\nclass Stack:\r\n    def __init__(self):\r\n        self.top = None\r\n    def push(self, v):\r\n        self.top = Node(v, self.top)\r\n    def pop(self):\r\n        node = self.top\r\n        self.top = node.next\r\n        return node.value\r\n```\r\n\r\nStep 1: `Stack` keeps the top in one variable, the front of the chain (A025).\r\n\r\nStep 2: `push(1)`, `push(2)`, `push(3)` build 3 -> 2 -> 1; each push adds a node at the beginning in constant time (A026).\r\n\r\nStep 3: `pop()` removes the first node, returning 3 and leaving 2 -> 1, again a constant-time pointer change (A026).\r\n\r\nStep 4: now ask for the 2nd item from the top. You must follow `next` once per step, so reaching position k costs O(k) (A027).\r\n\r\nStep 5: each `Node` is a separate object plus a reference, so memory per item is larger than the one reference an array would hold (A028).\r\n\r\n## Try it\r\n1. One blank. A linked-list stack keeps its top at the ____ of the list (A025).\r\n2. Two blanks. A doubly linked list gives constant-time push and pop at both ____, but reaching the k-th element costs O(____) (A027).\r\n3. Fresh problem. Explain in one sentence why a deque built on a resizable array is usually preferred to a linked list for a queue (A028, A029).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. Front.\r\n2. Ends; k.\r\n3. \"Contiguous arrays use the cache well and avoid a pointer and an allocation per element (A028, A029).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Python lists are linked lists.\"** They are contiguous arrays of references (A031).\r\n- **\"Linked lists give O(1) access to any item.\"** Only to a known node; position k costs O(k) (A027).\r\n- **\"Constant time means fastest.\"** Cache behaviour and allocations decide practice (A028).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does a hand-built Python linked-list node hold?\r\n2. (Why) Why does a linked-list stack need no traversal for push or pop?\r\n3. (Apply) You need the 100th node of a linked list. What is the cost?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. A value and a next reference (A030).\r\n2. The top is referenced by one variable at the front (A025, A026).\r\n3. O(k), here 100 steps (A027).\r\n</details>\r\n\r\n## Summary & links\r\n- A linked list is nodes joined by references; Python lists are arrays instead (A030, A031).\r\n- Constant-time changes at a known node; O(k) to reach position k (A025–A027).\r\n- Arrays usually win on cache and memory, so deques beat linked queues (A028, A029).\n\n**Atoms**: A025, A026, A027, A028, A029, A030, A031 · ← [Previous](./L03-python-lists-as-dynamic-arrays.md) · [Next](./L05-stacks-queues-and-deques.md) →\n\nGo deeper: [S011 stacks and queues](https://algs4.cs.princeton.edu/13stacks/) · [S023 std linkedlist](https://doc.rust-lang.org/std/collections/struct.LinkedList.html) · [S024 arraydeque](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html)\n",
-    "L05": "# Stacks, Queues and Deques\n\n**Module**: M02 · Sequences in Memory · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O2 · **Atoms**: A032, A033, A034, A035, A036, A037, A038\n\n## Why this matters\r\nStacks, queues and deques are not data layouts but promises about removal order. Choosing the right one, and the right Python container to implement it, is the difference between O(1) and O(n) per operation. It supports outcome O2.\r\n\r\n## Prior knowledge check\r\n1. What does `list.insert(0, x)` cost?\r\n2. What makes a resizing array's push amortized O(1)?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. O(n), because every other element moves (A022).\r\n2. The resize copies form a geometric series that sums to O(n) (A011).\r\n</details>\r\n\r\n## Core idea\r\nA stack removes the most recently added item and a queue removes the oldest. A deque, a double-ended queue, generalizes both (A032). These are interfaces; what matters for cost is what sits beneath them.\r\n\r\nOn a Python list, `list.pop(0)` and `list.insert(0, v)` cost O(n) because every other element must move (A033). A list is therefore a fine stack (append and pop at the right end) but a poor queue. Use `collections.deque` when you must add or remove at both ends, with `append`, `appendleft`, `pop` and `popleft` (A034).\r\n\r\nA resizing-array stack shows how care with resizing preserves the bound. It doubles its array when full and halves it only when it is one-quarter full, so alternating push and pop cannot trigger repeated resizing (A035). Array-backed deque operations at the ends run in amortized constant time, because occasionally the array is copied into a larger one (A038).\r\n\r\nA deque can also be bounded. A deque with `maxlen=3` that receives 1, 2, 3 and 4 ends as `deque([2, 3, 4], maxlen=3)`, because adding 4 discarded 1 from the opposite end (A036).\r\n\r\nOnly the ends are cheap. Searching a deque with `in` or `remove(x)` is linear (A037).\r\n\r\n## Worked example\r\nIllustrative: a first-in first-out work queue.\r\n\r\n```python\r\nfrom collections import deque\r\n\r\njobs = deque()\r\nfor name in [\"a\", \"b\", \"c\"]:\r\n    jobs.append(name)         # enqueue at the right\r\nwhile jobs:\r\n    print(jobs.popleft())     # dequeue from the left: a, b, c\r\n```\r\n\r\nStep 1: `append` adds at the right end and `popleft` removes from the left, so the oldest item leaves first, which is queue order (A032, A034).\r\n\r\nStep 2: both operations are amortized constant time on the array-backed deque (A038).\r\n\r\nStep 3: the list version `jobs.pop(0)` would move every remaining element on each dequeue, O(n) each (A033).\r\n\r\nStep 4: a sliding window of the last 3 values is `deque(maxlen=3)`; feeding 1, 2, 3, 4 leaves `deque([2, 3, 4], maxlen=3)` (A036).\r\n\r\nStep 5: `3 in jobs` still scans every item, so membership is linear (A037).\r\n\r\n## Try it\r\n1. One blank. The deque methods for working at the left end are `appendleft` and ____ (A034).\r\n2. Two blanks. A resizing-array stack doubles when full and halves only when it is ____ full (A035).\r\n3. Fresh problem. Which removal order does a queue use, and which a stack? Answer in one line (A032).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. `popleft`.\r\n2. One-quarter.\r\n3. \"Queue: oldest first; stack: most recent first (A032).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"`list.pop(0)` is a queue operation, so it is cheap.\"** It costs O(n) (A033).\r\n- **\"A deque is fast everywhere.\"** Only the ends; `in` and `remove` are linear (A037).\r\n- **\"Halve the array as soon as it is half empty.\"** That can thrash; wait until one-quarter full (A035).\r\n\r\n## Retrieval practice\r\n1. (Recall) What is a deque?\r\n2. (Why) Why does halving at one-quarter full avoid repeated resizing?\r\n3. (Apply) Which container would you use for a FIFO work queue and which method removes the next job?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. A double-ended queue that generalizes stack and queue (A032).\r\n2. Alternating push and pop cannot keep crossing a resize boundary (A035).\r\n3. `collections.deque` with `popleft` (A034).\r\n</details>\r\n\r\n## Summary & links\r\n- Stack, queue and deque are removal orders (A032).\r\n- Lists are poor queues; deque gives amortized O(1) at both ends (A033, A034, A038).\r\n- Bounded deques drop from the opposite end; middle operations remain linear (A036, A037).\n\n**Atoms**: A032, A033, A034, A035, A036, A037, A038 · ← [Previous](./L04-linked-lists.md) · [Next](./L06-hash-tables.md) →\n\nGo deeper: [S003 collections deque](https://docs.python.org/3/library/collections.html) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html) · [S011 stacks and queues](https://algs4.cs.princeton.edu/13stacks/)\n",
-    "L06": "# Hash Tables\n\n**Module**: M03 · Hashing · **Type**: core · **Estimated time**: 30 min\n**Outcomes**: O3 · **Atoms**: A039, A040, A041, A042, A043, A044, A045, A046\n\n## Why this matters\r\nDictionaries and sets underlie most Python programs. They are fast because of a hash table, and knowing the mechanism explains both the usual O(1) and the rare O(n). It supports outcome O3.\r\n\r\n## Prior knowledge check\r\n1. Why is indexing a list O(1)?\r\n2. What does \"average-case\" promise that \"worst-case\" does not?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. The array is contiguous, so a position maps directly to an address (A018).\r\n2. Average-case describes typical behaviour under assumptions; worst-case bounds the bad inputs (A113).\r\n</details>\r\n\r\n## Core idea\r\nA hash function converts a key into an array index in the range 0 to M-1 (A039). Different keys can land on the same index, which is a collision, so every hash table needs a collision-resolution strategy (A040).\r\n\r\nOne strategy is linear probing. On a collision, check the next table slot and repeat until you find the key (a hit) or an empty slot (a miss) (A041). The load factor is the number of stored keys divided by the table size, and with open addressing it must stay below 1 (A042).\r\n\r\nWhy lookups are expected to take constant time rests on an assumption: the hash function spreads keys uniformly over the table (A043). Python documents dict costs as average-case figures that assume a hash function robust enough to keep collisions uncommon (A045). If every key hashes to the same value, operations that are usually O(1) take O(n) (A044).\r\n\r\nNote that Python's real dict uses its own open-addressing design; this lesson teaches the general mechanism with the textbook scheme, which is enough to explain the cost classes.\r\n\r\n## Worked example\r\nIllustrative: a table with 8 slots using linear probing.\r\n\r\n```python\r\nM = 8\r\ntable = [None] * M\r\n\r\ndef put(key, h):\r\n    i = h % M\r\n    while table[i] is not None:\r\n        i = (i + 1) % M\r\n    table[i] = key\r\n\r\nfor key, h in [(\"a\", 3), (\"b\", 3), (\"c\", 4)]:\r\n    put(key, h)\r\nprint(table)   # [None, None, None, 'a', 'b', 'c', None, None]\r\n```\r\n\r\nStep 1: key \"a\" has hash 3 and slot 3 is empty, so it goes there (A039).\r\n\r\nStep 2: key \"b\" also hashes to 3, a collision (A040). Slot 3 is taken, so probe slot 4, which is free (A041).\r\n\r\nStep 3: key \"c\" hashes to 4. Slot 4 is now occupied by \"b\", so it moves to slot 5. The result matches slots 3, 4, 5 (A046).\r\n\r\nStep 4: the load factor is 3 stored keys divided by 8 slots, 0.375, safely below 1 (A042).\r\n\r\nStep 5: if all keys shared hash 3, every lookup would walk past all earlier keys, which is the O(n) worst case (A044).\r\n\r\n## Try it\r\n1. One blank. The number of stored keys divided by the table size is called the ____ (A042).\r\n2. Two blanks. A hash function maps a key to an index from 0 to ____, and two keys sharing an index is a ____ (A039, A040).\r\n3. Fresh problem. Explain in one sentence why a dict lookup is O(1) on average but O(n) in the worst case (A043, A044).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. Load factor.\r\n2. M-1; collision.\r\n3. \"It is constant when the hash spreads keys uniformly; if all keys collide, lookups must scan them all (A043, A044).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Hash lookups are always O(1).\"** The documented O(1) is an average-case figure (A045).\r\n- **\"Collisions can be ignored.\"** Every table needs a collision strategy (A040).\r\n- **\"Load factor can reach 1 with probing.\"** With open addressing it must stay below 1 (A042).\r\n\r\n## Retrieval practice\r\n1. (Recall) What is a collision?\r\n2. (Why) What assumption makes expected lookup constant?\r\n3. (Apply) With 8 slots and linear probing, where do keys with hashes 3, 3, 4 end up?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Two different keys hashing to the same index (A040).\r\n2. The hash function spreads keys uniformly (A043).\r\n3. Slots 3, 4 and 5 (A046).\r\n</details>\r\n\r\n## Summary & links\r\n- A hash function maps keys to indexes; collisions need resolution (A039–A041).\r\n- Load factor must stay below 1 with open addressing (A042).\r\n- O(1) is an average-case result resting on good spreading; the worst case is O(n) (A043–A045).\n\n**Atoms**: A039, A040, A041, A042, A043, A044, A045, A046 · ← [Previous](./L05-stacks-queues-and-deques.md) · [Next](./L07-hashable-keys-and-the-equality-contract.md) →\n\nGo deeper: [S012 hash tables](https://algs4.cs.princeton.edu/34hash/) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html)\n",
-    "L07": "# Hashable Keys and the Equality Contract\n\n**Module**: M03 · Hashing · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O3 · **Atoms**: A047, A048, A049, A050, A051, A052, A053\n\n## Why this matters\r\nA dict can only find a key again if the key's hash stays the same and equal keys hash alike. Breaking either rule gives bugs that look like missing data. This lesson states the contract Python expects from hashable keys. It supports outcome O3.\r\n\r\n## Prior knowledge check\r\n1. What does a dict do after hashing a key to a slot?\r\n2. What happens to a key's slot if its hash changes?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. It compares keys to confirm a match, since collisions are possible (A040).\r\n2. The key is no longer found where it was stored.\r\n</details>\r\n\r\n## Core idea\r\nObjects that compare equal must have the same hash value. This is the one property `__hash__` must satisfy (A047). The reverse does not hold: equal hashes do not imply equal objects, because different keys may share a hash, so a dict still compares keys with `==` after finding a slot (A052).\r\n\r\nA mutable class that defines `__eq__` should not define `__hash__`, because a changing hash would leave its object in the wrong bucket (A048). Python enforces part of this: a class that defines `__eq__` without `__hash__` gets `__hash__` set to `None`, so its instances raise `TypeError` when used as dict keys or set members (A049).\r\n\r\nThe danger of mutation is concrete. If a mutable key changed after insertion, its hash would change and neither the old nor the new value would be found in the dict (A050).\r\n\r\nWhen you do want value-based hashing, write `__hash__` as `hash((self.a, self.b))` over exactly the fields that `__eq__` compares (A051).\r\n\r\nA list cannot be a dict key, but `tuple(L)` can, because a tuple of immutable items has a stable hash (A053).\r\n\r\n## Worked example\r\nIllustrative: a frozen point used as a key.\r\n\r\n```python\r\nclass Point:\r\n    def __init__(self, x, y):\r\n        self.x, self.y = x, y\r\n    def __eq__(self, other):\r\n        return (self.x, self.y) == (other.x, other.y)\r\n    def __hash__(self):\r\n        return hash((self.x, self.y))\r\n\r\nvisited = {Point(1, 2)}\r\nprint(Point(1, 2) in visited)   # True\r\n```\r\n\r\nStep 1: `__eq__` compares x and y, so `__hash__` hashes exactly those two fields (A051).\r\n\r\nStep 2: two equal points get equal hashes, satisfying the contract (A047).\r\n\r\nStep 3: remove `__hash__` and Python sets it to None; `{Point(1, 2)}` then raises `TypeError` (A049).\r\n\r\nStep 4: mutate `p.x` after inserting `p` into a set. The hash changes, so `p in s` can answer False for an item that is present (A050).\r\n\r\nStep 5: to key a dict by a list of numbers, use `tuple(L)` (A053).\r\n\r\n## Try it\r\n1. One blank. Equal objects must have equal ____ values (A047).\r\n2. Two blanks. A class that defines `__eq__` without `__hash__` gets `__hash__` set to ____, so using it as a key raises ____ (A049).\r\n3. Fresh problem. Two different strings share a hash. Does the dict treat them as the same key? Answer in one sentence (A052).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. Hash.\r\n2. None; TypeError.\r\n3. \"No: after finding the slot it still compares keys with `==`, so equal hashes do not imply equal objects (A052).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Equal hashes mean equal keys.\"** The dict checks equality too (A052).\r\n- **\"Mutable objects make fine keys if I am careful.\"** A changed hash loses the entry (A050).\r\n- **\"Define `__eq__` and keep default hashing.\"** Python makes the class unhashable (A049).\r\n\r\n## Retrieval practice\r\n1. (Recall) What is the one property `__hash__` must satisfy?\r\n2. (Why) Why is mutating a key after insertion dangerous?\r\n3. (Apply) Write the `__hash__` for a class whose `__eq__` compares `name` and `year`.\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Equal objects have the same hash (A047).\r\n2. Its hash changes, so the dict cannot find it (A050).\r\n3. `return hash((self.name, self.year))` (A051).\r\n</details>\r\n\r\n## Summary & links\r\n- Equal objects need equal hashes; the converse is false (A047, A052).\r\n- `__eq__` without `__hash__` makes a class unhashable (A049).\r\n- Hash over the fields compared by `__eq__`, and keep keys immutable (A048, A050, A051, A053).\n\n**Atoms**: A047, A048, A049, A050, A051, A052, A053 · ← [Previous](./L06-hash-tables.md) · [Next](./L08-binary-search-trees.md) →\n\nGo deeper: [S008 datamodel hash](https://docs.python.org/3/reference/datamodel.html) · [S002 design faq lists dicts](https://docs.python.org/3/faq/design.html)\n",
+    "L01": "# Cost Models and Big-O\n\n**Module**: M01 · Measuring Cost · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O1 · **Atoms**: A001, A002, A003, A004, A005, A006, A007, A008\n\n## Why this matters\r\nTwo programs can give the same answer and differ by a factor of 25,000 in running time. Before you can choose a data structure or an algorithm you need a way to say how much work it does and how that work grows with the input. This lesson gives you that vocabulary: cost models and Big-O. It supports outcome O1.\r\n\r\n## Prior knowledge check\r\n1. Name a loop you have written that visits every item of a list once.\r\n2. If a list doubles in length, what happens to the number of iterations of that loop?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Any single `for item in items` loop, for example summing a list.\r\n2. The number of iterations doubles. The work grows in step with the input size, which is the idea Big-O captures.\r\n</details>\r\n\r\n## Core idea\r\nTo compare algorithms fairly, first pick a basic operation to count. A cost model names that operation, such as array accesses, so that different algorithms are measured on the same footing (A004). Total running time is then the sum, over every statement, of its cost times the number of times it executes (A005).\r\n\r\nCounts like N^3/6 + N^2 + N are tedious. When N is large the leading term dominates, so tilde notation keeps only that term and reads the count as ~N^3/6, because the ratio of the two approaches 1 as N grows (A006).\r\n\r\nBig-O goes one step further. To state a bound, choose the simplest function that bounds the cost and drop constant factors and lower-order terms (A003). Behind the notation sits an unspecified multiplier: the bound only says some finite constant exists, not what its value is (A001). When the cost is a sum of terms, the fastest-growing term sets the order, so 9 log n + 5 (log n)^4 + 3 n^2 + 2 n^3 is O(n^3) (A002).\r\n\r\nDropping constants has a consequence that surprises beginners: O(2n) is not slower than O(n). Both are O(n) because constant factors are omitted (A007). Big-O describes how cost scales, not how many milliseconds a run takes.\r\n\r\nGrowth rates matter enormously at scale. For N = 1,000,000 numbers, checking all pairs takes about 5 x 10^11 steps, while sorting first and then searching takes about 2 x 10^7 steps, a gap of roughly 25,000 times (A008).\r\n\r\n## Worked example\r\nIllustrative: count the comparisons made by this function.\r\n\r\n```python\r\ndef has_duplicate(items):\r\n    n = len(items)\r\n    for i in range(n):\r\n        for j in range(i + 1, n):\r\n            if items[i] == items[j]:\r\n                return True\r\n    return False\r\n```\r\n\r\nStep 1: choose the basic operation, the comparison `items[i] == items[j]` (A004).\r\n\r\nStep 2: in the worst case no duplicate exists. The inner loop runs n-1, then n-2, down to 0 times, so the count is n(n-1)/2 = n^2/2 - n/2 (A005).\r\n\r\nStep 3: in tilde notation that is ~n^2/2 (A006).\r\n\r\nStep 4: drop the constant 1/2 and the lower-order term: the function is O(n^2) in the worst case (A003). The 1/2 vanished because of the unspecified multiplier (A001).\r\n\r\nStep 5: compare with a version that sorts first and scans neighbours. The sort and the scan together grow like n log n, so at a million items the gap is the 25,000 times of (A008).\r\n\r\n## Try it\r\n1. One blank. The fastest-growing term of 4n^3 + 100n^2 + 7 sets the order, so the function is O(____) (A002).\r\n2. Two blanks. To state a bound, pick the ____ function that bounds the cost and omit ____ factors and lower-order terms (A003).\r\n3. Fresh problem. A teammate says \"my O(2n) loop is twice as slow as your O(n) loop, so the notation is wrong\". Reply in one sentence (A007).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. n^3.\r\n2. Simplest; constant.\r\n3. \"Both are O(n): Big-O omits constants, so it tells us the growth rate, not that one loop is exactly twice the other (A007, A001).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"O(2n) is slower than O(n).\"** Constant factors are omitted, so both are O(n) (A007).\r\n- **\"Big-O tells me the exact value of the constant.\"** It only promises that some finite constant exists (A001).\r\n- **\"Keep every term for accuracy.\"** The fastest-growing term sets the order (A002).\r\n- **\"Count seconds, not operations.\"** A cost model fixes the operation to count so that comparisons are fair (A004).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does a cost model name?\r\n2. (Why) Why does the tilde notation drop the lower-order terms of N^3/6 + N^2 + N?\r\n3. (Apply) A function does 3n^2 + 50n + 9 steps. State its Big-O and one reason the 50n term is ignored.\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. The basic operation to count, for example array accesses (A004).\r\n2. As N grows, the ratio of the whole count to N^3/6 approaches 1 (A006).\r\n3. O(n^2); the fastest-growing term sets the order and constants are omitted (A002, A003).\r\n</details>\r\n\r\n## Summary & links\r\n- A cost model fixes what to count; running time sums cost times frequency (A004, A005).\r\n- Tilde keeps the leading term; Big-O keeps the simplest bounding function (A006, A003).\r\n- Constants are hidden, so O(2n) and O(n) are the same class (A001, A007).\r\n- Growth rate dominates at scale: 25,000 times in the million-item example (A008).\n\n**Atoms**: A001, A002, A003, A004, A005, A006, A007, A008 · [Next](./L18-first-match.md) →\n\nGo deeper: [S018 big o notation](https://en.wikipedia.org/wiki/Big_O_notation) · [S010 analysis of algorithms](https://algs4.cs.princeton.edu/14analysis/)\n",
+    "L18": "# Find the first match\n\n**Module**: M01 · Measuring Cost · **Estimated time**: 20 min\n\n**Practice** · O1 · Builds on L01 (A004)\n\n## Why this matters\n\nTrace a list by index and stop when the first match is certain. A support agent needs the first failed request in a log. A list keeps arrival order, and the index tells you where to start investigating.\n\n## Prior knowledge check\n\nIf a list contains three entries, which indexes can you read? They are 0, 1 and 2. Python counts from zero. The length is one past the last valid index.\n\n## Core idea\n\n**How to practice.** Start with one small input. Write the simplest correct loop. Circle the work that repeats or the data you could discard. Make one change, then try the same examples again. Count work as the input grows. Extra space means storage beyond the input and the required answer.\n\n| What must you remember? | Python tool | First use |\n|---|---|---|\n| An ordered row of values | list | first match |\n| Characters in order | str | palindrome |\n| The most recent unfinished item | list as a stack | brackets |\n| Whether a value has appeared | set | duplicates |\n| A count or position for a key | dict | first unique and Two Sum |\n\nA list stores values in order and permits duplicates. In `for i, value in enumerate(items)`, each step gives you both a position and the value stored there. For a first-match search, the crucial fact at the top of the loop is that no earlier position matched. Once equality holds, nothing to the right can give a smaller index.\n\n## Worked example\n\nLook for 7 in [4, 7, 7, 3]. Start with a pencil and hide the entries you have not visited.\n\n| Index | Value | Collect every match | Stop early |\n|---|---|---|---|\n| 0 | 4 | [] | continue |\n| 1 | 7 | [1] | return 1 |\n| 2 | 7 | [1, 2] | done |\n| 3 | 3 | [1, 2] | done |\n\nBoth methods return 1. One reads four values, the other reads two. If 7 is absent, both must inspect all four. This is why a useful improvement can leave the worst-case Big-O unchanged.\n\n## Try it\n\nOpen **Code challenges → Measuring Cost**. Start with **P18A**. Write a solution from the examples, run the visible tests, then submit all tests. Each level has its own editor. Tests check the result. To check your approach, name the repeated operation and count the extra items your solution stores.\n\nGiven a list of integers and a target integer, return the first matching zero-based index or -1 if absent. Leave the list unchanged.\n\n### P18A · Collect positions\n\nStore each matching index. After scanning, read the first stored index if there is one.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef first_all(items, target):\n    matches = []\n    for i, value in enumerate(items):\n        if value == target:\n            matches.append(i)\n    return matches[0] if matches else -1\n```\n\nO(n) time and O(n) worst-case extra space when every value matches.\n\n</details>\n\n### P18B · Early return\n\nReturn as soon as you can prove you have the earliest position. Use no second list.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef first_match(items, target):\n    for i, value in enumerate(items):\n        if value == target:\n            return i\n    return -1\n```\n\nO(n) worst-case time, O(1) best-case time for a first-position hit, and O(1) extra space.\n\n</details>\n\n## Common mistakes\n\nReturning -1 inside the loop after the first mismatch loses later matches. A match at index 0 is valid even though zero is false in a Python condition. Check a returned index against -1 explicitly.\n\n## Retrieval practice\n\n1. Why can a first-match search return on equality?\n\n2. When does a first-match scan inspect the entire list?\n\n<details><summary>Check your reasoning</summary>\n\n1. Every earlier position has already failed the comparison.\n\n2. When the target is absent or first occurs at the last index.\n\n</details>\n\n## Summary & links\n\nO(n) worst-case time, O(1) best-case time for a first-position hit, and O(1) extra space.\n\n| Approach | Time (worst unless marked) | Extra space |\n|---|---|---|\n| Collect positions | O(n) | O(n) |\n| Early return | O(n) | O(1) |\n\n← [Previous](./L01-cost-models-and-big-o.md) · [Next](./L02-amortized-analysis.md) →\n",
+    "L02": "# Amortized Analysis\n\n**Module**: M01 · Measuring Cost · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O1 · **Atoms**: A009, A010, A011, A012, A013, A014, A015, A016\n\n## Why this matters\r\nPython's `list.append` is called \"O(1)\", yet one call occasionally copies the whole list. Amortized analysis is the tool that reconciles those two facts, and it is the reason dynamic arrays, hash tables and deques are practical. It supports outcome O1.\r\n\r\n## Prior knowledge check\r\n1. What does the Big-O of an operation describe?\r\n2. If a worst-case single step costs n but happens rarely, would you still call the algorithm slow?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. How its cost grows with input size, ignoring constants (A003).\r\n2. Not necessarily; it depends on how often the expensive step happens, which is what amortization measures.\r\n</details>\r\n\r\n## Core idea\r\nAmortized cost spreads the price of an occasional expensive operation over the many cheap operations that follow it, because the expensive case cannot recur for a long time (A009). It is a guarantee about a whole sequence: amortized analysis gives a worst-case bound on the total cost of any sequence of operations, not on each single operation (A010).\r\n\r\nThat is different from an average over random inputs. Amortized cost needs no assumption about the input; it holds for the worst-case sequence (A016).\r\n\r\nThe classic mechanism is resizing. When a dynamic array fills, it copies its items into a bigger array. The copies happen in steps whose sizes form a geometric series summing to O(n), so n pushes cost O(n) in total and each push averages O(1) (A011). Starting from empty, any sequence of N pushes on a resizing-array stack takes time proportional to N, even though a single push may copy the whole array (A012).\r\n\r\nThere are three standard ways to prove such a bound. The aggregate method divides the total cost of n operations by n, the accounting method charges cheap operations extra credit, and the potential method stores prepaid work in the data structure state (A014).\r\n\r\nAmortization has a limit. An amortized O(1) bound still allows one single operation to cost O(n), so it gives no per-operation guarantee for latency-sensitive code (A015).\r\n\r\n## Worked example\r\nIllustrative: push 8 items into an array that starts at capacity 1 and doubles when full.\r\n\r\n```python\r\ncapacity, size, copies = 1, 0, 0\r\nfor _ in range(8):\r\n    if size == capacity:\r\n        copies += size      # copy every item into a bigger array\r\n        capacity *= 2\r\n    size += 1               # the write itself\r\nprint(copies)               # 7\r\n```\r\n\r\nStep 1: resizes happen at sizes 1, 2 and 4, copying 1 + 2 + 4 = 7 items (A013).\r\n\r\nStep 2: add the 8 writes. The total is 15 operations for 8 pushes, under 2 operations per push (A013).\r\n\r\nStep 3: that is the aggregate method: total cost divided by the number of operations (A014).\r\n\r\nStep 4: the copy sizes are a geometric series, so for any n the copy total stays below about 2n and each push averages O(1) (A011, A012).\r\n\r\nStep 5: but the push that triggered the copy at size 4 cost 5 operations on its own. Averaged cost does not remove that spike (A015).\r\n\r\n## Try it\r\n1. One blank. A sequence of N pushes on a resizing array takes time proportional to ____ (A012).\r\n2. Two blanks. The ____ method divides total cost by n, while the ____ method stores prepaid work in the data structure state (A014).\r\n3. Fresh problem. A real-time audio loop must finish every call in 1 ms. Is an amortized O(1) append safe to use inside it? Answer in one sentence (A015).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. N.\r\n2. Aggregate; potential.\r\n3. \"Not by amortization alone: one append can still copy the whole array and cost O(n) (A015).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Amortized means average over random inputs.\"** It holds for the worst-case sequence and needs no input assumption (A016).\r\n- **\"Amortized O(1) means every call is O(1).\"** A single call may cost O(n) (A015).\r\n- **\"Resizing makes n pushes cost n^2.\"** The copy sizes form a geometric series summing to O(n) (A011).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does amortized analysis bound?\r\n2. (Why) Why do n pushes into a doubling array cost O(n) in total?\r\n3. (Apply) Pushing 8 items with doubling from capacity 1 copies how many items during resizes?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. The total cost of any sequence of operations, spread over its operations (A010).\r\n2. The resize copies form a geometric series that sums to O(n) (A011).\r\n3. 1 + 2 + 4 = 7 (A013).\r\n</details>\r\n\r\n## Summary & links\r\n- Amortized cost spreads rare expensive steps over the cheap ones (A009, A010).\r\n- It is a worst-case sequence guarantee, not an average over inputs (A016).\r\n- Resizing arrays give O(1) amortized push through a geometric series (A011, A012, A013).\r\n- Spikes remain, so it is no per-call guarantee (A015).\n\n**Atoms**: A009, A010, A011, A012, A013, A014, A015, A016 · ← [Previous](./L18-first-match.md) · [Next](./L03-python-lists-as-dynamic-arrays.md) →\n\nGo deeper: [S019 amortized analysis](https://en.wikipedia.org/wiki/Amortized_analysis) · [S010 analysis of algorithms](https://algs4.cs.princeton.edu/14analysis/) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html)\n",
+    "L03": "# Python Lists as Dynamic Arrays\n\n**Module**: M02 · Sequences in Memory · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O2 · **Atoms**: A017, A018, A019, A020, A021, A022, A023, A024\n\n## Why this matters\r\nThe Python list is the structure you reach for first. Knowing that it is a contiguous array of references tells you which operations are cheap, which are expensive and why. It supports outcome O2.\r\n\r\n## Prior knowledge check\r\n1. What does amortized O(1) mean for an append?\r\n2. If a structure keeps its items side by side in memory, which access should be fast?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Any sequence of appends costs O(1) per append on average, though one append may be expensive (A009, A015).\r\n2. Reading an item by position, because its address follows from the index.\r\n</details>\r\n\r\n## Core idea\r\nA CPython list is a variable-length array of references, not a linked list of nodes (A017). Because the array is contiguous, indexing `a[i]` costs the same for every list length and every index (A018).\r\n\r\nAppending stays cheap because CPython over-allocates capacity in proportion to the list length, so most appends find room already waiting (A019). Observed capacities step through 0, 4, 8, 16, 24, 32, 40, 52, 64, 76 and so on (A020). The new capacity is about newsize + newsize/8 + 6, rounded down to a multiple of 4, which is growth of roughly 12.5 percent rather than doubling (A021). Lists do not double when full; the mild proportional growth is still enough for amortized linear time over many appends (A023). These constants are an implementation detail and can change between versions, so rely on the guarantee, not the numbers.\r\n\r\nThe other side of contiguity is that the front is expensive. Inserting or deleting at index k moves every later element, so it costs O(n - k), and operations near the front are the worst (A022).\r\n\r\nThe gap becomes dramatic in a loop. Calling `l.insert(0, x)` one million times moves about n^2/2 elements in total, while `l.append(x)` one million times moves about n (A024).\r\n\r\n## Worked example\r\nIllustrative: build the same list two ways.\r\n\r\n```python\r\nimport sys\r\nl, sizes = [], set()\r\nfor i in range(40):\r\n    l.append(i)\r\n    sizes.add(sys.getsizeof(l))\r\nprint(sorted(sizes))      # a handful of distinct sizes, not 40\r\n```\r\n\r\nStep 1: 40 appends show only a handful of distinct allocated sizes, because capacity jumps in steps such as 4, 8, 16, 24, 32, 40 (A020).\r\n\r\nStep 2: the jumps are proportional to the length, so most appends need no reallocation (A019).\r\n\r\nStep 3: now compare `front = []` filled with `front.insert(0, i)` for n items. Each insert moves all current items, so the total is 0 + 1 + ... + (n-1), about n^2/2 moves (A022, A024).\r\n\r\nStep 4: `back.append(i)` for n items moves about n items in total, which is amortized O(1) per append (A024, A023).\r\n\r\nStep 5: reading `front[500000]` is still O(1), because contiguity gives constant-time indexing (A018).\r\n\r\n## Try it\r\n1. One blank. CPython's list capacity grows by roughly ____ percent, not by doubling (A021).\r\n2. Two blanks. Inserting at index k of a list costs O(____) because every ____ element moves (A022).\r\n3. Fresh problem. Write one sentence explaining why `l[i]` takes the same time for index 0 and index 900,000 (A018).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. 12.5.\r\n2. n - k; later.\r\n3. \"The list is a contiguous array of references, so the position of element i is computed directly (A017, A018).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"A Python list is a linked list.\"** It is a contiguous array of references (A017).\r\n- **\"Lists double when full.\"** CPython uses mild proportional growth (A023).\r\n- **\"Inserting at the front is as cheap as appending.\"** It moves every other element (A022).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does a CPython list store?\r\n2. (Why) Why can most appends skip reallocation?\r\n3. (Apply) Roughly how many element moves do a million `insert(0, x)` calls cause?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. A variable-length array of references (A017).\r\n2. Capacity was over-allocated in proportion to the length (A019).\r\n3. About n^2/2, versus about n for appends (A024).\r\n</details>\r\n\r\n## Summary & links\r\n- A list is a contiguous array of references with O(1) indexing (A017, A018).\r\n- Over-allocation of about 12.5 percent gives amortized O(1) append (A019, A021, A023).\r\n- The front is the expensive end: O(n - k) per insert or delete (A022, A024).\n\n**Atoms**: A017, A018, A019, A020, A021, A022, A023, A024 · ← [Previous](./L02-amortized-analysis.md) · [Next](./L19-palindrome.md) →\n\nGo deeper: [S002 design faq lists dicts](https://docs.python.org/3/faq/design.html) · [S007 listobject growth](https://raw.githubusercontent.com/python/cpython/main/Objects/listobject.c) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html)\n",
+    "L19": "# Palindrome\n\n**Module**: M02 · Sequences in Memory · **Estimated time**: 30 min\n\n**Practice** · O2 · Builds on L03 (A018)\n\n## Why this matters\n\nCompare three ways to read a string backward or check it in place. A code such as ABBA reads the same in both directions. How much of the code must you keep to verify that property?\n\n## Prior knowledge check\n\nWhat is the final index of a string of length n? It is n - 1. For an empty string the initial right index is -1, so check the loop condition before reading either end.\n\n## Core idea\n\nStrings are immutable sequences. Adding a character to the front of a growing string repeatedly copies earlier work. Slicing with a step of -1 builds the reverse in one operation. The third approach skips building a reverse. Two integer positions move toward the center while the original text stays unchanged.\n\n## Worked example\n\nTrace \"level\" and then try \"leval\". The first and last characters match in both examples.\n\n| Text | Positions | Characters | Action |\n|---|---|---|---|\n| level | 0 and 4 | l and l | move inward |\n| level | 1 and 3 | e and e | move inward |\n| level | 2 and 2 | center | return True |\n| leval | 0 and 4 | l and l | move inward |\n| leval | 1 and 3 | e and a | return False |\n\nEverything outside the two positions has already matched. A single mismatch proves the entire answer. A center character always matches itself. For even lengths the pointers cross instead of meeting.\n\n## Try it\n\nOpen **Code challenges → Sequences in Memory**. Start with **P19A**. Write a solution from the examples, run the visible tests, then submit all tests. Each level has its own editor. Tests check the result. To check your approach, name the repeated operation and count the extra items your solution stores.\n\nReturn True if the string reads identically forward and backward. Match case, spaces and punctuation exactly. Empty and single-character strings count as palindromes.\n\n### P19A · Brute force\n\nPrepend each character to a growing string, then compare the two strings.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef palindrome_build(text):\n    backward = \"\"\n    for char in text:\n        backward = char + backward\n    return backward == text\n```\n\nO(n²) time from repeated copying. Peak extra storage is O(n).\n\n</details>\n\n### P19B · One reverse copy\n\nUse a negative slice step to construct a single reversed copy.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef palindrome_slice(text):\n    return text == text[::-1]\n```\n\nO(n) time and O(n) extra space. The whole copy exists before comparison begins.\n\n</details>\n\n### P19C · Two pointers\n\nUse a left index and a right index. Compare one mirrored pair at a time without making a copy.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef palindrome_pair(text):\n    left, right = 0, len(text) - 1\n    while left < right:\n        if text[left] != text[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\n```\n\nO(n) worst-case time, at most floor(n/2) pair comparisons, and O(1) extra space.\n\n</details>\n\n## Common mistakes\n\nThe reversed slice needs memory even though it takes one line. Do not call lower() or strip() for this contract. As a separate exercise, change the contract to ignore ASCII punctuation and case. Which characters should each pointer skip?\n\n## Retrieval practice\n\n1. Why does prepending one character at a time to reverse a Python string cost quadratic time?\n\n2. For a palindrome of length 11, how many mirrored pairs must be checked?\n\n<details><summary>Check your reasoning</summary>\n\n1. Each new immutable string copies a growing prefix. The lengths sum to 1 + 2 + … + n.\n\n2. Five pairs. The middle character needs no comparison.\n\n</details>\n\n## Summary & links\n\nO(n) worst-case time, at most floor(n/2) pair comparisons, and O(1) extra space.\n\n| Approach | Time (worst unless marked) | Extra space |\n|---|---|---|\n| Brute force | O(n²) | O(n) |\n| One reverse copy | O(n) | O(n) |\n| Two pointers | O(n) | O(1) |\n\n← [Previous](./L03-python-lists-as-dynamic-arrays.md) · [Next](./L04-linked-lists.md) →\n",
+    "L04": "# Linked Lists\n\n**Module**: M02 · Sequences in Memory · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O2 · **Atoms**: A025, A026, A027, A028, A029, A030, A031\n\n## Why this matters\r\nLinked lists dominate textbooks and rarely appear in production Python. Understanding why, and what a linked list actually buys you, sharpens every later choice between structures. It supports outcome O2.\r\n\r\n## Prior knowledge check\r\n1. Why is inserting at the front of a Python list O(n)?\r\n2. What does a Python list store for each element?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Every later element must move (A022).\r\n2. A reference to the object (A017).\r\n</details>\r\n\r\n## Core idea\r\nA singly linked list is a chain of nodes. In Python you build one by hand with a Node object holding a value and a next reference; Python lists are not built this way (A030). Believing that a Python list is a linked list is wrong: it is a contiguous array of references (A031).\r\n\r\nThe strength of a linked list is the constant-time change at a known position. A linked-list stack keeps its top at the front of the list, referenced by one variable, so no traversal is needed (A025). To push, add a node at the beginning; to pop, remove the first node. Each is a constant-time pointer change (A026).\r\n\r\nA doubly linked list adds a previous reference and gives constant-time push and pop at both ends. Reaching the k-th element still costs O(k), because nodes must be followed one by one (A027).\r\n\r\nSo why are linked lists rarely best? Array-based containers are usually faster and smaller, because contiguous data uses the CPU cache well and avoids a pointer and an allocation per element (A028). A resizable-array deque is likely to beat a linked list used as a queue (A029). Use a linked list when you hold a node and need to splice around it, not as a general sequence.\r\n\r\n## Worked example\r\nIllustrative: a linked-list stack.\r\n\r\n```python\r\nclass Node:\r\n    def __init__(self, value, next=None):\r\n        self.value, self.next = value, next\r\n\r\nclass Stack:\r\n    def __init__(self):\r\n        self.top = None\r\n    def push(self, v):\r\n        self.top = Node(v, self.top)\r\n    def pop(self):\r\n        node = self.top\r\n        self.top = node.next\r\n        return node.value\r\n```\r\n\r\nStep 1: `Stack` keeps the top in one variable, the front of the chain (A025).\r\n\r\nStep 2: `push(1)`, `push(2)`, `push(3)` build 3 -> 2 -> 1; each push adds a node at the beginning in constant time (A026).\r\n\r\nStep 3: `pop()` removes the first node, returning 3 and leaving 2 -> 1, again a constant-time pointer change (A026).\r\n\r\nStep 4: now ask for the 2nd item from the top. You must follow `next` once per step, so reaching position k costs O(k) (A027).\r\n\r\nStep 5: each `Node` is a separate object plus a reference, so memory per item is larger than the one reference an array would hold (A028).\r\n\r\n## Try it\r\n1. One blank. A linked-list stack keeps its top at the ____ of the list (A025).\r\n2. Two blanks. A doubly linked list gives constant-time push and pop at both ____, but reaching the k-th element costs O(____) (A027).\r\n3. Fresh problem. Explain in one sentence why a deque built on a resizable array is usually preferred to a linked list for a queue (A028, A029).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. Front.\r\n2. Ends; k.\r\n3. \"Contiguous arrays use the cache well and avoid a pointer and an allocation per element (A028, A029).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Python lists are linked lists.\"** They are contiguous arrays of references (A031).\r\n- **\"Linked lists give O(1) access to any item.\"** Only to a known node; position k costs O(k) (A027).\r\n- **\"Constant time means fastest.\"** Cache behaviour and allocations decide practice (A028).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does a hand-built Python linked-list node hold?\r\n2. (Why) Why does a linked-list stack need no traversal for push or pop?\r\n3. (Apply) You need the 100th node of a linked list. What is the cost?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. A value and a next reference (A030).\r\n2. The top is referenced by one variable at the front (A025, A026).\r\n3. O(k), here 100 steps (A027).\r\n</details>\r\n\r\n## Summary & links\r\n- A linked list is nodes joined by references; Python lists are arrays instead (A030, A031).\r\n- Constant-time changes at a known node; O(k) to reach position k (A025–A027).\r\n- Arrays usually win on cache and memory, so deques beat linked queues (A028, A029).\n\n**Atoms**: A025, A026, A027, A028, A029, A030, A031 · ← [Previous](./L19-palindrome.md) · [Next](./L05-stacks-queues-and-deques.md) →\n\nGo deeper: [S011 stacks and queues](https://algs4.cs.princeton.edu/13stacks/) · [S023 std linkedlist](https://doc.rust-lang.org/std/collections/struct.LinkedList.html) · [S024 arraydeque](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html)\n",
+    "L05": "# Stacks, Queues and Deques\n\n**Module**: M02 · Sequences in Memory · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O2 · **Atoms**: A032, A033, A034, A035, A036, A037, A038\n\n## Why this matters\r\nStacks, queues and deques are not data layouts but promises about removal order. Choosing the right one, and the right Python container to implement it, is the difference between O(1) and O(n) per operation. It supports outcome O2.\r\n\r\n## Prior knowledge check\r\n1. What does `list.insert(0, x)` cost?\r\n2. What makes a resizing array's push amortized O(1)?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. O(n), because every other element moves (A022).\r\n2. The resize copies form a geometric series that sums to O(n) (A011).\r\n</details>\r\n\r\n## Core idea\r\nA stack removes the most recently added item and a queue removes the oldest. A deque, a double-ended queue, generalizes both (A032). These are interfaces; what matters for cost is what sits beneath them.\r\n\r\nOn a Python list, `list.pop(0)` and `list.insert(0, v)` cost O(n) because every other element must move (A033). A list is therefore a fine stack (append and pop at the right end) but a poor queue. Use `collections.deque` when you must add or remove at both ends, with `append`, `appendleft`, `pop` and `popleft` (A034).\r\n\r\nA resizing-array stack shows how care with resizing preserves the bound. It doubles its array when full and halves it only when it is one-quarter full, so alternating push and pop cannot trigger repeated resizing (A035). Array-backed deque operations at the ends run in amortized constant time, because occasionally the array is copied into a larger one (A038).\r\n\r\nA deque can also be bounded. A deque with `maxlen=3` that receives 1, 2, 3 and 4 ends as `deque([2, 3, 4], maxlen=3)`, because adding 4 discarded 1 from the opposite end (A036).\r\n\r\nOnly the ends are cheap. Searching a deque with `in` or `remove(x)` is linear (A037).\r\n\r\n## Worked example\r\nIllustrative: a first-in first-out work queue.\r\n\r\n```python\r\nfrom collections import deque\r\n\r\njobs = deque()\r\nfor name in [\"a\", \"b\", \"c\"]:\r\n    jobs.append(name)         # enqueue at the right\r\nwhile jobs:\r\n    print(jobs.popleft())     # dequeue from the left: a, b, c\r\n```\r\n\r\nStep 1: `append` adds at the right end and `popleft` removes from the left, so the oldest item leaves first, which is queue order (A032, A034).\r\n\r\nStep 2: both operations are amortized constant time on the array-backed deque (A038).\r\n\r\nStep 3: the list version `jobs.pop(0)` would move every remaining element on each dequeue, O(n) each (A033).\r\n\r\nStep 4: a sliding window of the last 3 values is `deque(maxlen=3)`; feeding 1, 2, 3, 4 leaves `deque([2, 3, 4], maxlen=3)` (A036).\r\n\r\nStep 5: `3 in jobs` still scans every item, so membership is linear (A037).\r\n\r\n## Try it\r\n1. One blank. The deque methods for working at the left end are `appendleft` and ____ (A034).\r\n2. Two blanks. A resizing-array stack doubles when full and halves only when it is ____ full (A035).\r\n3. Fresh problem. Which removal order does a queue use, and which a stack? Answer in one line (A032).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. `popleft`.\r\n2. One-quarter.\r\n3. \"Queue: oldest first; stack: most recent first (A032).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"`list.pop(0)` is a queue operation, so it is cheap.\"** It costs O(n) (A033).\r\n- **\"A deque is fast everywhere.\"** Only the ends; `in` and `remove` are linear (A037).\r\n- **\"Halve the array as soon as it is half empty.\"** That can thrash; wait until one-quarter full (A035).\r\n\r\n## Retrieval practice\r\n1. (Recall) What is a deque?\r\n2. (Why) Why does halving at one-quarter full avoid repeated resizing?\r\n3. (Apply) Which container would you use for a FIFO work queue and which method removes the next job?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. A double-ended queue that generalizes stack and queue (A032).\r\n2. Alternating push and pop cannot keep crossing a resize boundary (A035).\r\n3. `collections.deque` with `popleft` (A034).\r\n</details>\r\n\r\n## Summary & links\r\n- Stack, queue and deque are removal orders (A032).\r\n- Lists are poor queues; deque gives amortized O(1) at both ends (A033, A034, A038).\r\n- Bounded deques drop from the opposite end; middle operations remain linear (A036, A037).\n\n**Atoms**: A032, A033, A034, A035, A036, A037, A038 · ← [Previous](./L04-linked-lists.md) · [Next](./L20-bracket-stack.md) →\n\nGo deeper: [S003 collections deque](https://docs.python.org/3/library/collections.html) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html) · [S011 stacks and queues](https://algs4.cs.princeton.edu/13stacks/)\n",
+    "L20": "# Balanced brackets\n\n**Module**: M02 · Sequences in Memory · **Estimated time**: 25 min\n\n**Practice** · O2 · Builds on L05 (A032)\n\n## Why this matters\n\nUse a list as a stack to recognize properly nested brackets. Imagine highlighting a mismatched bracket in an editor. Counting opens and closes cannot tell you which opening symbol a closing symbol belongs to.\n\n## Prior knowledge check\n\nIf you open a box, then a smaller box inside it, which closes first? The second box. That last-in, first-out rule is the reason to try a stack.\n\n## Core idea\n\nThe brute-force approach removes neighboring matched pairs until no further change is possible. Any nonempty valid sequence contains an innermost pair. Removing that pair preserves validity. An invalid sequence eventually gets stuck with symbols left. The faster approach keeps just the unmatched openings in a list. Append pushes onto its right end and pop removes the newest opening.\n\n## Worked example\n\nTrace the string \"([)]\". Two opens and two closes look promising until you check their order.\n\n| Symbol | Stack before | Decision |\n|---|---|---|\n| ( | empty | push ( |\n| [ | ( | push [ |\n| ) | ( [ | expected ], reject |\n\nNow swap the final two symbols. In \"([])\" the square brackets disappear first. The round brackets then close around the empty interior. Both algorithms accept it. The stack holds the exact openings that still need partners, in encounter order. At the end, an empty stack means every opening found a valid partner.\n\n## Try it\n\nOpen **Code challenges → Sequences in Memory**. Start with **P20A**. Write a solution from the examples, run the visible tests, then submit all tests. Each level has its own editor. Tests check the result. To check your approach, name the repeated operation and count the extra items your solution stores.\n\nGiven a string containing only () and [] symbols, return True if all pairs close in the correct order. The empty string is valid.\n\n### P20A · Repeated reduction\n\nRemove adjacent () and [] pairs in rounds. Stop if a round makes no progress.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef balanced_reduce(text):\n    while text:\n        shorter = text.replace(\"()\", \"\").replace(\"[]\", \"\")\n        if shorter == text:\n            return False\n        text = shorter\n    return True\n```\n\nDeep nesting of one bracket type can shrink by just two symbols per round. Worst-case time is O(n²) and peak extra space is O(n).\n\n</details>\n\n### P20B · Stack scan\n\nAppend each opening to a list. For each close, check the top and pop it if it matches.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef balanced_stack(text):\n    stack = []\n    for char in text:\n        if char in \"([\":\n            stack.append(char)\n        else:\n            expected = \"(\" if char == \")\" else \"[\"\n            if not stack or stack.pop() != expected:\n                return False\n    return not stack\n```\n\nO(n) time and O(d) extra space for maximum nesting depth d, up to O(n). Each symbol is pushed and popped at most once.\n\n</details>\n\n## Common mistakes\n\nPopping an empty list raises an error. Check for an unmatched close before popping. At the other end of the scan, a leftover opening also means failure. Avoid removing from the front of a list, which shifts remaining elements and changes the matching order.\n\n## Retrieval practice\n\n1. After a valid prefix, which symbols remain on a bracket-checking stack?\n\n2. Why can equal numbers of opening and closing brackets still be invalid?\n\n<details><summary>Check your reasoning</summary>\n\n1. The opening symbols still awaiting a match, in encounter order.\n\n2. Counts lose nesting order. A closing symbol must match the most recent outstanding opening.\n\n</details>\n\n## Summary & links\n\nO(n) time and O(d) extra space for maximum nesting depth d, up to O(n). Each symbol is pushed and popped at most once.\n\n| Approach | Time (worst unless marked) | Extra space |\n|---|---|---|\n| Repeated reduction | O(n²) | O(n) |\n| Stack scan | O(n) | O(d) |\n\n← [Previous](./L05-stacks-queues-and-deques.md) · [Next](./L06-hash-tables.md) →\n",
+    "L06": "# Hash Tables\n\n**Module**: M03 · Hashing · **Type**: core · **Estimated time**: 30 min\n**Outcomes**: O3 · **Atoms**: A039, A040, A041, A042, A043, A044, A045, A046\n\n## Why this matters\r\nDictionaries and sets underlie most Python programs. They are fast because of a hash table, and knowing the mechanism explains both the usual O(1) and the rare O(n). It supports outcome O3.\r\n\r\n## Prior knowledge check\r\n1. Why is indexing a list O(1)?\r\n2. What does \"average-case\" promise that \"worst-case\" does not?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. The array is contiguous, so a position maps directly to an address (A018).\r\n2. Average-case describes typical behaviour under assumptions; worst-case bounds the bad inputs (A113).\r\n</details>\r\n\r\n## Core idea\r\nA hash function converts a key into an array index in the range 0 to M-1 (A039). Different keys can land on the same index, which is a collision, so every hash table needs a collision-resolution strategy (A040).\r\n\r\nOne strategy is linear probing. On a collision, check the next table slot and repeat until you find the key (a hit) or an empty slot (a miss) (A041). The load factor is the number of stored keys divided by the table size, and with open addressing it must stay below 1 (A042).\r\n\r\nWhy lookups are expected to take constant time rests on an assumption: the hash function spreads keys uniformly over the table (A043). Python documents dict costs as average-case figures that assume a hash function robust enough to keep collisions uncommon (A045). If every key hashes to the same value, operations that are usually O(1) take O(n) (A044).\r\n\r\nNote that Python's real dict uses its own open-addressing design; this lesson teaches the general mechanism with the textbook scheme, which is enough to explain the cost classes.\r\n\r\n## Worked example\r\nIllustrative: a table with 8 slots using linear probing.\r\n\r\n```python\r\nM = 8\r\ntable = [None] * M\r\n\r\ndef put(key, h):\r\n    i = h % M\r\n    while table[i] is not None:\r\n        i = (i + 1) % M\r\n    table[i] = key\r\n\r\nfor key, h in [(\"a\", 3), (\"b\", 3), (\"c\", 4)]:\r\n    put(key, h)\r\nprint(table)   # [None, None, None, 'a', 'b', 'c', None, None]\r\n```\r\n\r\nStep 1: key \"a\" has hash 3 and slot 3 is empty, so it goes there (A039).\r\n\r\nStep 2: key \"b\" also hashes to 3, a collision (A040). Slot 3 is taken, so probe slot 4, which is free (A041).\r\n\r\nStep 3: key \"c\" hashes to 4. Slot 4 is now occupied by \"b\", so it moves to slot 5. The result matches slots 3, 4, 5 (A046).\r\n\r\nStep 4: the load factor is 3 stored keys divided by 8 slots, 0.375, safely below 1 (A042).\r\n\r\nStep 5: if all keys shared hash 3, every lookup would walk past all earlier keys, which is the O(n) worst case (A044).\r\n\r\n## Try it\r\n1. One blank. The number of stored keys divided by the table size is called the ____ (A042).\r\n2. Two blanks. A hash function maps a key to an index from 0 to ____, and two keys sharing an index is a ____ (A039, A040).\r\n3. Fresh problem. Explain in one sentence why a dict lookup is O(1) on average but O(n) in the worst case (A043, A044).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. Load factor.\r\n2. M-1; collision.\r\n3. \"It is constant when the hash spreads keys uniformly; if all keys collide, lookups must scan them all (A043, A044).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Hash lookups are always O(1).\"** The documented O(1) is an average-case figure (A045).\r\n- **\"Collisions can be ignored.\"** Every table needs a collision strategy (A040).\r\n- **\"Load factor can reach 1 with probing.\"** With open addressing it must stay below 1 (A042).\r\n\r\n## Retrieval practice\r\n1. (Recall) What is a collision?\r\n2. (Why) What assumption makes expected lookup constant?\r\n3. (Apply) With 8 slots and linear probing, where do keys with hashes 3, 3, 4 end up?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Two different keys hashing to the same index (A040).\r\n2. The hash function spreads keys uniformly (A043).\r\n3. Slots 3, 4 and 5 (A046).\r\n</details>\r\n\r\n## Summary & links\r\n- A hash function maps keys to indexes; collisions need resolution (A039–A041).\r\n- Load factor must stay below 1 with open addressing (A042).\r\n- O(1) is an average-case result resting on good spreading; the worst case is O(n) (A043–A045).\n\n**Atoms**: A039, A040, A041, A042, A043, A044, A045, A046 · ← [Previous](./L20-bracket-stack.md) · [Next](./L21-duplicate-set.md) →\n\nGo deeper: [S012 hash tables](https://algs4.cs.princeton.edu/34hash/) · [S001 time complexity builtins](https://docs.python.org/3/builtins/time-complexity.html)\n",
+    "L21": "# Detect duplicates\n\n**Module**: M03 · Hashing · **Estimated time**: 25 min\n\n**Practice** · O3 · Builds on L06 (A043)\n\n## Why this matters\n\nChoose among pair comparison, sorting and set membership. A registration list should contain each badge number at most once. It is tempting to compare every badge with every other badge. Start there and measure what you can remove.\n\n## Prior knowledge check\n\nWhat does a set remember when you add the same number twice? It holds one copy. A membership check tells you whether you have already encountered that number.\n\n## Core idea\n\nThe brute-force solution tries all distinct index pairs. Sorting a copy brings equal values together, so only neighbors need comparison. The cost of arranging the data still counts. A set instead records the values seen so far and answers a membership question as each new number arrives. Python sets and dictionaries use hashing. Expected lookup costs assume well-distributed hashes and ordinary fixed-size keys.\n\n## Worked example\n\nUse [8, 3, 5, 3]. Sorting produces [3, 3, 5, 8]. In the original order a set gives this trace.\n\n| Current | Seen before | Result |\n|---|---|---|\n| 8 | empty | add 8 |\n| 3 | 8 | add 3 |\n| 5 | 8, 3 | add 5 |\n| 3 | 8, 3, 5 | return True |\n\nThe display uses encounter order for readability. Your algorithm must not depend on set iteration order. For four distinct numbers brute force would compare six pairs. For eight distinct numbers it would compare 28. Count those pairs before predicting what happens at 100 inputs.\n\n## Try it\n\nOpen **Code challenges → Hashing**. Start with **P21A**. Write a solution from the examples, run the visible tests, then submit all tests. Each level has its own editor. Tests check the result. To check your approach, name the repeated operation and count the extra items your solution stores.\n\nGiven a list of integers, return True if any value occurs at two different positions. Otherwise return False. Do not modify the input.\n\n### P21A · Brute force\n\nCompare each entry with every later entry. Stop at the first equal pair.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef duplicate_pairs(nums):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]:\n                return True\n    return False\n```\n\nO(n²) worst-case time, O(1) extra space.\n\n</details>\n\n### P21B · Sorted neighbors\n\nSort a copy and compare every adjacent pair.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef duplicate_sorted(nums):\n    ordered = sorted(nums)\n    for i in range(1, len(ordered)):\n        if ordered[i] == ordered[i - 1]:\n            return True\n    return False\n```\n\nO(n log n) worst-case time and O(n) extra space for the copied list and sorting workspace.\n\n</details>\n\n### P21C · Seen set\n\nKeep previously visited values in a set. Look up each value before adding it.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef duplicate_seen(nums):\n    seen = set()\n    for value in nums:\n        if value in seen:\n            return True\n        seen.add(value)\n    return False\n```\n\nExpected O(n) time and O(k) extra space for k distinct values. Severe hash collisions can push total time to O(n²).\n\n</details>\n\n## Common mistakes\n\nAdding the current number before testing membership makes every number look repeated. Sorting the original list with sort() changes the caller’s data. Using sorted() makes a copy. That copy belongs in the space analysis.\n\n## Retrieval practice\n\n1. How many distinct index pairs exist in a list of n elements?\n\n2. Why test set membership before inserting the current value?\n\n<details><summary>Check your reasoning</summary>\n\n1. n(n - 1)/2, because each position pairs once with every later position.\n\n2. A hit must be evidence of an earlier occurrence, not the insertion you just made.\n\n</details>\n\n## Summary & links\n\nExpected O(n) time and O(k) extra space for k distinct values. Severe hash collisions can push total time to O(n²).\n\n| Approach | Time (worst unless marked) | Extra space |\n|---|---|---|\n| Brute force | O(n²) | O(1) |\n| Sorted neighbors | O(n log n) | O(n) |\n| Seen set | O(n) expected | O(k) |\n\n← [Previous](./L06-hash-tables.md) · [Next](./L22-frequency-map.md) →\n",
+    "L22": "# First unique character\n\n**Module**: M03 · Hashing · **Estimated time**: 25 min\n\n**Practice** · O3 · Builds on L06 (A045)\n\n## Why this matters\n\nBuild a frequency dictionary and scan the original string for the earliest unique character. Find the first letter that appears exactly once in a message. A set can tell you which letters exist. You now need to remember how many times each one appeared.\n\n## Prior knowledge check\n\nWhat happens when a Python dictionary receives the same key again? Assignment replaces its associated value. That lets you turn a previous count of 2 into a new count of 3.\n\n## Core idea\n\nA dictionary maps a key to information about that key. For counting, the key is a character and the value is its frequency. The expression `counts.get(char, 0)` gives zero for a character that has no entry yet. Adding one handles both the first and later occurrences. A second pass decides which surviving candidate occurs first.\n\n## Worked example\n\nTry \"swiss\". At the first character, s looks unique. It later appears twice more. Wait until the counts are complete to make a decision.\n\n| Index | Character | Final count | Decision |\n|---|---|---|---|\n| 0 | s | 3 | skip |\n| 1 | w | 1 | return 1 |\n| 2 | i | 1 | never reached |\n\nBoth w and i are unique. Returning the earliest index means the order of the original text matters. For \"aabb\" every character has count two, so the scan finishes without a match. For \"aabc\" the answer is 2 even though c is also unique.\n\n## Try it\n\nOpen **Code challenges → Hashing**. Start with **P22A**. Write a solution from the examples, run the visible tests, then submit all tests. Each level has its own editor. Tests check the result. To check your approach, name the repeated operation and count the extra items your solution stores.\n\nReturn the zero-based index of the first character that occurs exactly once, or -1 if none exists. Count case and spaces exactly.\n\n### P22A · Repeated counting\n\nFor each position, count that character across the entire string. Stop at count one.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef unique_rescan(text):\n    for i, char in enumerate(text):\n        if text.count(char) == 1:\n            return i\n    return -1\n```\n\nO(n²) worst-case time and O(1) extra space. A short call to count still scans the text.\n\n</details>\n\n### P22B · Frequency map\n\nBuild the counts once. Walk the original text in order and read the completed counts.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef unique_counts(text):\n    counts = {}\n    for char in text:\n        counts[char] = counts.get(char, 0) + 1\n    for i, char in enumerate(text):\n        if counts[char] == 1:\n            return i\n    return -1\n```\n\nExpected O(n) time and O(k) extra space for k distinct characters. The second pass preserves the earliest-index rule.\n\n</details>\n\n## Common mistakes\n\nReturning a character instead of its index violates the contract. A list made from a set has lost the counts. Two consecutive loops each doing n constant-cost steps give linear total work. Nesting a full scan inside another loop gives a different growth rate.\n\n## Retrieval practice\n\n1. What does counts.get(char, 0) supply for a missing character?\n\n2. Why might the first character seen once fail to be unique?\n\n<details><summary>Check your reasoning</summary>\n\n1. Zero, so the first increment stores a count of one.\n\n2. A later occurrence can invalidate it. Finish the counts before selecting the earliest singleton.\n\n</details>\n\n## Summary & links\n\nExpected O(n) time and O(k) extra space for k distinct characters. The second pass preserves the earliest-index rule.\n\n| Approach | Time (worst unless marked) | Extra space |\n|---|---|---|\n| Repeated counting | O(n²) | O(1) |\n| Frequency map | O(n) expected | O(k) |\n\n← [Previous](./L21-duplicate-set.md) · [Next](./L23-two-sum.md) →\n",
+    "L23": "# Two Sum\n\n**Module**: M03 · Hashing · **Estimated time**: 30 min\n\n**Practice** · O3 · Builds on L06 (A045)\n\n## Why this matters\n\nFind two original indices by exhaustive search, sorted pointers and a complement dictionary. Two expenses need to add up to a budget. The caller needs to edit the original expense rows, so returning the amounts alone is insufficient.\n\n## Prior knowledge check\n\nIf the target is 10 and the current amount is 6, what are you hoping to find? The complement is 10 - 6 = 4. What should a dictionary store alongside 4? Store its original index so you can return the row number.\n\n## Core idea\n\nStart with an exhaustive search. Choose the first row and compare it with each later row. This handles duplicates without using the same row twice. To improve it, either impose an order so you can discard many candidates at once, or store the exact information that an inner scan is trying to find.\n\n## Worked example\n\nGiven [8, 3, 6, 2] and target 9, the answer is [1, 2]. The values 3 and 6 occupy those positions. A brute-force search compares 8 with 3, 6 and 2 before checking 3 with 6.\n\n**Sorted pointers.** Sort (value, original index) pairs to get [(2, 3), (3, 1), (6, 2), (8, 0)]. Start at the extremes. The sum 2 + 8 is too large. Even the smallest remaining value makes 8 too large, so discard 8. Now 2 + 6 is too small. Even the largest remaining value cannot rescue 2, so discard 2. Finally 3 + 6 matches. Return their original indices in ascending order.\n\n**One-pass dictionary.** Before each lookup the dictionary contains only earlier positions.\n\n| Index | Value | Needed | Earlier value → index | Action |\n|---|---|---|---|---|\n| 0 | 8 | 1 | empty | store 8 → 0 |\n| 1 | 3 | 6 | 8 → 0 | store 3 → 1 |\n| 2 | 6 | 3 | 8 → 0, 3 → 1 | return [1, 2] |\n\nTry [5, 5] with target 10. The first 5 cannot use itself. The second 5 finds the first at index zero. This is why the order of lookup and insertion is part of correctness.\n\n## Try it\n\nOpen **Code challenges → Hashing**. Start with **P23A**. Write a solution from the examples, run the visible tests, then submit all tests. Each level has its own editor. Tests check the result. To check your approach, name the repeated operation and count the extra items your solution stores.\n\nGiven an integer list nums and an integer target, return [i, j] with i before j and nums[i] + nums[j] equal to target. Return [] if absent. There is at most one valid index pair. Keep the input unchanged.\n\n### P23A · Brute force\n\nTry every pair once. Start the second index one position after the first.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef two_sum_pairs(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []\n```\n\nO(n²) worst-case time and O(1) extra space. This is a useful reference for checking the faster versions on small inputs.\n\n</details>\n\n### P23B · Sort and scan\n\nSort (value, original index) pairs. Move one endpoint inward after each failed comparison.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef two_sum_sorted(nums, target):\n    pairs = sorted((x, i) for i, x in enumerate(nums))\n    left, right = 0, len(pairs) - 1\n    while left < right:\n        a, i = pairs[left]\n        b, j = pairs[right]\n        total = a + b\n        if total == target:\n            return sorted([i, j])\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return []\n```\n\nO(n log n) worst-case time and O(n) extra space for indexed pairs. The scan alone is linear. On already sorted input the two pointers can operate directly on the original list in O(1) extra space.\n\n</details>\n\n### P23C · One-pass dictionary\n\nLook up target minus the current value among earlier entries. Store the current position only after a miss.\n\n<details><summary>Compare your solution</summary>\n\n```python\ndef two_sum_map(nums, target):\n    seen = {}\n    for j, value in enumerate(nums):\n        need = target - value\n        if need in seen:\n            return [seen[need], j]\n        seen[value] = j\n    return []\n```\n\nExpected O(n) time and O(n) extra space under typical hashing. Heavy collisions can degrade time to O(n²). Explain the memory tradeoff before choosing this over a scan of sorted data.\n\n</details>\n\n## Common mistakes\n\nA set answers whether a value exists but does not recover its position. Testing `if seen.get(need)` loses a valid match at index 0. Sorting bare values loses the row numbers. In the sorted solution the smaller value may come later in the original list, so order the two indices before returning them.\n\n## Retrieval practice\n\n1. Why does Two Sum check for the complement before storing the current index?\n\n2. Why carry original indices when sorting for Two Sum?\n\n<details><summary>Check your reasoning</summary>\n\n1. Every stored index must be earlier than the current one. This rules out pairing a row with itself.\n\n2. The sorted positions differ from the input positions that the caller expects.\n\n</details>\n\n## Summary & links\n\nExpected O(n) time and O(n) extra space under typical hashing. Heavy collisions can degrade time to O(n²). Explain the memory tradeoff before choosing this over a scan of sorted data.\n\n| Approach | Time (worst unless marked) | Extra space |\n|---|---|---|\n| Brute force | O(n²) | O(1) |\n| Sort and scan | O(n log n) | O(n) |\n| One-pass dictionary | O(n) expected | O(n) |\n\n**Choose under constraints.** For a tiny list under a strict memory limit, pair enumeration is defensible. For sorted input, walk the original ends. For a stream of unsorted values with room for a dictionary, check complements as values arrive. Try all three on a case where the answer includes index zero.\n\n← [Previous](./L22-frequency-map.md) · [Next](./L07-hashable-keys-and-the-equality-contract.md) →\n",
+    "L07": "# Hashable Keys and the Equality Contract\n\n**Module**: M03 · Hashing · **Type**: core · **Estimated time**: 25 min\n**Outcomes**: O3 · **Atoms**: A047, A048, A049, A050, A051, A052, A053\n\n## Why this matters\r\nA dict can only find a key again if the key's hash stays the same and equal keys hash alike. Breaking either rule gives bugs that look like missing data. This lesson states the contract Python expects from hashable keys. It supports outcome O3.\r\n\r\n## Prior knowledge check\r\n1. What does a dict do after hashing a key to a slot?\r\n2. What happens to a key's slot if its hash changes?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. It compares keys to confirm a match, since collisions are possible (A040).\r\n2. The key is no longer found where it was stored.\r\n</details>\r\n\r\n## Core idea\r\nObjects that compare equal must have the same hash value. This is the one property `__hash__` must satisfy (A047). The reverse does not hold: equal hashes do not imply equal objects, because different keys may share a hash, so a dict still compares keys with `==` after finding a slot (A052).\r\n\r\nA mutable class that defines `__eq__` should not define `__hash__`, because a changing hash would leave its object in the wrong bucket (A048). Python enforces part of this: a class that defines `__eq__` without `__hash__` gets `__hash__` set to `None`, so its instances raise `TypeError` when used as dict keys or set members (A049).\r\n\r\nThe danger of mutation is concrete. If a mutable key changed after insertion, its hash would change and neither the old nor the new value would be found in the dict (A050).\r\n\r\nWhen you do want value-based hashing, write `__hash__` as `hash((self.a, self.b))` over exactly the fields that `__eq__` compares (A051).\r\n\r\nA list cannot be a dict key, but `tuple(L)` can, because a tuple of immutable items has a stable hash (A053).\r\n\r\n## Worked example\r\nIllustrative: a frozen point used as a key.\r\n\r\n```python\r\nclass Point:\r\n    def __init__(self, x, y):\r\n        self.x, self.y = x, y\r\n    def __eq__(self, other):\r\n        return (self.x, self.y) == (other.x, other.y)\r\n    def __hash__(self):\r\n        return hash((self.x, self.y))\r\n\r\nvisited = {Point(1, 2)}\r\nprint(Point(1, 2) in visited)   # True\r\n```\r\n\r\nStep 1: `__eq__` compares x and y, so `__hash__` hashes exactly those two fields (A051).\r\n\r\nStep 2: two equal points get equal hashes, satisfying the contract (A047).\r\n\r\nStep 3: remove `__hash__` and Python sets it to None; `{Point(1, 2)}` then raises `TypeError` (A049).\r\n\r\nStep 4: mutate `p.x` after inserting `p` into a set. The hash changes, so `p in s` can answer False for an item that is present (A050).\r\n\r\nStep 5: to key a dict by a list of numbers, use `tuple(L)` (A053).\r\n\r\n## Try it\r\n1. One blank. Equal objects must have equal ____ values (A047).\r\n2. Two blanks. A class that defines `__eq__` without `__hash__` gets `__hash__` set to ____, so using it as a key raises ____ (A049).\r\n3. Fresh problem. Two different strings share a hash. Does the dict treat them as the same key? Answer in one sentence (A052).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. Hash.\r\n2. None; TypeError.\r\n3. \"No: after finding the slot it still compares keys with `==`, so equal hashes do not imply equal objects (A052).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"Equal hashes mean equal keys.\"** The dict checks equality too (A052).\r\n- **\"Mutable objects make fine keys if I am careful.\"** A changed hash loses the entry (A050).\r\n- **\"Define `__eq__` and keep default hashing.\"** Python makes the class unhashable (A049).\r\n\r\n## Retrieval practice\r\n1. (Recall) What is the one property `__hash__` must satisfy?\r\n2. (Why) Why is mutating a key after insertion dangerous?\r\n3. (Apply) Write the `__hash__` for a class whose `__eq__` compares `name` and `year`.\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Equal objects have the same hash (A047).\r\n2. Its hash changes, so the dict cannot find it (A050).\r\n3. `return hash((self.name, self.year))` (A051).\r\n</details>\r\n\r\n## Summary & links\r\n- Equal objects need equal hashes; the converse is false (A047, A052).\r\n- `__eq__` without `__hash__` makes a class unhashable (A049).\r\n- Hash over the fields compared by `__eq__`, and keep keys immutable (A048, A050, A051, A053).\n\n**Atoms**: A047, A048, A049, A050, A051, A052, A053 · ← [Previous](./L23-two-sum.md) · [Next](./L08-binary-search-trees.md) →\n\nGo deeper: [S008 datamodel hash](https://docs.python.org/3/reference/datamodel.html) · [S002 design faq lists dicts](https://docs.python.org/3/faq/design.html)\n",
     "L08": "# Binary Search Trees\n\n**Module**: M04 · Trees, Heaps and Graphs · **Type**: core · **Estimated time**: 30 min\n**Outcomes**: O4 · **Atoms**: A054, A055, A056, A057, A058, A059, A060, A061\n\n## Why this matters\r\nOrdered lookup, ranges and sorted output call for a structure that hashing cannot provide. The binary search tree is the basic ordered structure, and its weakness, shape, motivates balanced trees. It supports outcome O4.\r\n\r\n## Prior knowledge check\r\n1. What does binary search need from its input?\r\n2. Why does a hash table not give you keys in sorted order?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. A sorted sequence (A096).\r\n2. A hash function scatters keys to indexes without regard to order (A039).\r\n</details>\r\n\r\n## Core idea\r\nIn a binary search tree (BST), keys smaller than a node live in its left subtree and keys larger live in its right subtree (A054). Search and insert follow one path from the root, so their cost is proportional to the tree height.\r\n\r\nFor N random keys, search hits and insertions need about 2 ln N compares, which is about 1.39 lg N (A055). But the shape depends on insertion order. Inserting keys in sorted order degenerates the tree into a chain (A056). Inserting 1, 2, 3, 4, 5 in order gives a chain of height 4, so searching for 5 takes 5 compares (A060). Averages tell the full story: about 1.39 lg N per search for random insertions versus about N for sorted ones (A061).\r\n\r\nAn in-order traversal, left subtree then node then right subtree, visits keys in non-decreasing order (A057). That is what makes a BST useful for sorted output and range queries.\r\n\r\nTo delete a node with two children, replace it by its successor, the minimum of its right subtree (A058). A self-balancing BST such as an AVL or red-black tree restructures itself to keep its height at O(log n), removing the sorted-input trap (A059).\r\n\r\n## Worked example\r\nIllustrative: insert and traverse.\r\n\r\n```python\r\nclass N:\r\n    def __init__(self, k): self.k, self.l, self.r = k, None, None\r\n\r\ndef insert(t, k):\r\n    if t is None: return N(k)\r\n    if k < t.k: t.l = insert(t.l, k)\r\n    elif k > t.k: t.r = insert(t.r, k)\r\n    return t\r\n\r\ndef inorder(t):\r\n    return inorder(t.l) + [t.k] + inorder(t.r) if t else []\r\n\r\nroot = None\r\nfor k in [4, 2, 6, 1, 3]:\r\n    root = insert(root, k)\r\nprint(inorder(root))    # [1, 2, 3, 4, 6]\r\n```\r\n\r\nStep 1: 4 becomes the root; 2 goes left and 6 goes right because smaller keys go left (A054).\r\n\r\nStep 2: 1 and 3 attach under 2, so the height is 2.\r\n\r\nStep 3: in-order traversal prints 1, 2, 3, 4, 6, sorted (A057).\r\n\r\nStep 4: now insert 1, 2, 3, 4, 5 in order instead: each key goes right of the previous, giving a chain (A056, A060).\r\n\r\nStep 5: deleting 4 from the first tree replaces it by its successor 6, the minimum of its right subtree (A058).\r\n\r\n## Try it\r\n1. One blank. An in-order traversal of a BST visits keys in ____ order (A057).\r\n2. Two blanks. A BST built from sorted insertions needs about ____ compares per search, versus about ____ lg N for random insertions (A061).\r\n3. Fresh problem. Name the node that replaces a deleted two-child node and where you find it (A058).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. Non-decreasing (sorted).\r\n2. N; 1.39.\r\n3. \"The successor, the minimum of its right subtree (A058).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"A BST always searches in O(log n).\"** Sorted insertion gives a chain (A056).\r\n- **\"Order of insertion does not matter.\"** It determines the shape (A056, A061).\r\n- **\"Deleting a node with two children is just removing it.\"** Replace it by its successor (A058).\r\n\r\n## Retrieval practice\r\n1. (Recall) Where do smaller keys go in a BST?\r\n2. (Why) Why does inserting sorted keys hurt?\r\n3. (Apply) What is the height after inserting 1 to 5 in order?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. The left subtree (A054).\r\n2. The tree degenerates into a chain (A056).\r\n3. 4, so a search for 5 takes 5 compares (A060).\r\n</details>\r\n\r\n## Summary & links\r\n- BST: smaller left, larger right; cost follows height (A054, A055).\r\n- Shape depends on insertion order; sorted input is the worst case (A056, A060, A061).\r\n- In-order gives sorted keys; self-balancing trees keep O(log n) (A057, A059).\n\n**Atoms**: A054, A055, A056, A057, A058, A059, A060, A061 · ← [Previous](./L07-hashable-keys-and-the-equality-contract.md) · [Next](./L09-heaps-and-priority-queues.md) →\n\nGo deeper: [S029 binary search tree](https://en.wikipedia.org/wiki/Binary_search_tree) · [S013 binary search trees](https://algs4.cs.princeton.edu/32bst/)\n",
     "L09": "# Heaps and Priority Queues\n\n**Module**: M04 · Trees, Heaps and Graphs · **Type**: core · **Estimated time**: 30 min\n**Outcomes**: O4 · **Atoms**: A062, A063, A064, A065, A066, A067, A068, A069\n\n## Why this matters\r\nA priority queue answers one question quickly: which item is smallest right now? A binary heap does it with a plain list and a weak ordering, which makes it the structure behind schedulers, top-k queries and heapsort. It supports outcome O4.\r\n\r\n## Prior knowledge check\r\n1. How does a BST order its keys?\r\n2. What does an array give you that a pointer-based tree does not?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Smaller keys left, larger keys right (A054).\r\n2. Index arithmetic and contiguous memory (A018).\r\n</details>\r\n\r\n## Core idea\r\nA min-heap is a binary tree in which every parent is less than or equal to its children. This is the heap invariant (A062). Python stores a heap in a plain list where the children of index k are at 2k+1 and 2k+2 (A063).\r\n\r\nBecause of the invariant, the smallest item is always at `heap[0]`, so peeking at the minimum costs O(1) (A064). A binary heap with n items needs no more than 1 + lg n compares to insert and no more than 2 lg n compares to remove the maximum, which is the same logarithmic bound for the min-heap (A065).\r\n\r\nA heap is not a sorted list. Only parents are ordered against their children, so `heap[1]` need not be the second smallest item (A067). Building a heap from existing data is cheaper than repeated pushes: `heapq.heapify` transforms a list into a heap in place in linear time (A066).\r\n\r\nHeapsort uses the structure: insert all keys into a priority queue and remove them one at a time, which yields them in sorted order (A068).\r\n\r\n## Worked example\r\nIllustrative: using `heapq`.\r\n\r\n```python\r\nimport heapq\r\n\r\nh = []\r\nfor x in [5, 1, 3]:\r\n    heapq.heappush(h, x)\r\nprint(h[0])                 # 1\r\nprint(heapq.heappop(h))     # 1\r\nprint(h[0])                 # 3\r\n```\r\n\r\nStep 1: after pushing 5, 1 and 3, the smallest item 1 sits at `h[0]` (A064, A069).\r\n\r\nStep 2: `heappop` returns 1 and restores the invariant in O(log n) compares (A065).\r\n\r\nStep 3: the new `h[0]` is 3 (A069).\r\n\r\nStep 4: the list order after the pushes is `[1, 5, 3]`; index 1 holds 5 although 3 is smaller, which shows a heap is not sorted (A067).\r\n\r\nStep 5: the children of index 0 are at 1 and 2, the formula 2k+1 and 2k+2 (A063).\r\n\r\n## Try it\r\n1. One blank. The smallest item of a min-heap is at `heap[____]` (A064).\r\n2. Two blanks. In a heap list the children of index k are at ____ and ____ (A063).\r\n3. Fresh problem. You have a list of a million numbers and want a heap. Which call is cheaper than a million pushes, and why? (A066)\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. 0.\r\n2. 2k+1; 2k+2.\r\n3. \"`heapq.heapify` builds a heap in place in linear time (A066).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"A heap is a sorted list.\"** Only parents are ordered against children (A067).\r\n- **\"Pushing n items is the fastest way to build a heap.\"** Heapify is linear (A066).\r\n- **\"Peeking at the minimum costs O(log n).\"** It is O(1) at `heap[0]` (A064).\r\n\r\n## Retrieval practice\r\n1. (Recall) State the heap invariant for a min-heap.\r\n2. (Why) Why is `heap[1]` not necessarily the second smallest?\r\n3. (Apply) After pushing 5, 1, 3 and popping once, what is `heap[0]`?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. Every parent is less than or equal to its children (A062).\r\n2. Only parent-child pairs are ordered (A067).\r\n3. 3 (A069).\r\n</details>\r\n\r\n## Summary & links\r\n- A heap is a tree-shaped invariant stored in a list (A062, A063).\r\n- Minimum in O(1), insert and remove in O(log n), heapify in O(n) (A064–A066).\r\n- Heapsort removes items in sorted order (A068); a heap is not sorted (A067).\n\n**Atoms**: A062, A063, A064, A065, A066, A067, A068, A069 · ← [Previous](./L08-binary-search-trees.md) · [Next](./L10-graphs-representation-bfs-and-dfs.md) →\n\nGo deeper: [S004 heapq](https://docs.python.org/3/library/heapq.html) · [S014 priority queues](https://algs4.cs.princeton.edu/24pq/)\n",
     "L10": "# Graphs: Representation, BFS and DFS\n\n**Module**: M04 · Trees, Heaps and Graphs · **Type**: core · **Estimated time**: 30 min\n**Outcomes**: O5 · **Atoms**: A070, A071, A072, A073, A074, A075, A076, A077\n\n## Why this matters\r\nMaps, networks, dependencies and grids are all graphs. Choosing a representation and a traversal decides whether a graph problem runs in linear time or not at all. It supports outcome O5.\r\n\r\n## Prior knowledge check\r\n1. Which container gives O(1) at both ends for a queue?\r\n2. What does a visited marker prevent in a structure that may contain cycles?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. `collections.deque` (A034).\r\n2. Visiting the same vertex repeatedly, possibly forever.\r\n</details>\r\n\r\n## Core idea\r\nAn adjacency-list graph keeps, for each vertex, a list of the vertices connected to it by an edge (A070). Adjacency lists use space proportional to V + E and suit sparse graphs, while an adjacency matrix uses V^2 space (A071).\r\n\r\nBreadth-first search (BFS) finds a path with the fewest edges from a start vertex to every reachable vertex, in time proportional to V + E (A072). It keeps a queue of vertices to process and a visited array, marking each vertex when it is first reached (A073). The same bound is written O(n + m) with n vertices and m edges (A074).\r\n\r\nDepth-first search (DFS) marks every vertex connected to the start vertex in time proportional to the sum of their degrees (A075). It goes deep before wide, using recursion or an explicit stack.\r\n\r\nBFS has a precise limit. It minimises the number of edges, not total weight, so on a weighted graph its path can be more expensive than another path (A076). In a grid maze, BFS from the start reaches the exit in the minimum number of steps because it explores cells one step further at a time (A077).\r\n\r\n## Worked example\r\nIllustrative: BFS distances on a small graph.\r\n\r\n```python\r\nfrom collections import deque\r\n\r\ngraph = {0: [1, 2], 1: [3], 2: [3], 3: []}\r\n\r\ndef bfs(g, start):\r\n    dist = {start: 0}\r\n    q = deque([start])\r\n    while q:\r\n        v = q.popleft()\r\n        for w in g[v]:\r\n            if w not in dist:\r\n                dist[w] = dist[v] + 1\r\n                q.append(w)\r\n    return dist\r\n\r\nprint(bfs(graph, 0))   # {0: 0, 1: 1, 2: 1, 3: 2}\r\n```\r\n\r\nStep 1: `graph` is an adjacency list, each vertex mapped to its neighbours (A070).\r\n\r\nStep 2: the deque is the queue and `dist` doubles as the visited record; a vertex is marked when first reached (A073).\r\n\r\nStep 3: vertex 3 is reached through 1 first, at distance 2, the fewest edges (A072).\r\n\r\nStep 4: every vertex is dequeued once and every edge examined once, so the work is proportional to V + E (A074).\r\n\r\nStep 5: if edges had weights, a 2-edge path could be heavier than a 3-edge path, and BFS would still return the 2-edge one (A076).\r\n\r\n## Try it\r\n1. One blank. An adjacency list uses space proportional to ____ (A071).\r\n2. Two blanks. BFS keeps a ____ of vertices to process and a ____ array (A073).\r\n3. Fresh problem. State why BFS suits finding the shortest route through a grid maze (A077).\r\n\r\n<details><summary>Solutions</summary>\r\n\r\n1. V + E.\r\n2. Queue; visited.\r\n3. \"It explores cells one step further at a time, so it reaches the exit in the minimum number of steps (A077).\"\r\n</details>\r\n\r\n## Common mistakes\r\n- **\"BFS finds the cheapest path on any graph.\"** It minimises edges, not weight (A076).\r\n- **\"Use a matrix for every graph.\"** It needs V^2 space; sparse graphs prefer lists (A071).\r\n- **\"BFS may revisit vertices.\"** The visited marker makes each vertex enter the queue once (A073).\r\n\r\n## Retrieval practice\r\n1. (Recall) What does an adjacency list store?\r\n2. (Why) Why is BFS linear in V + E?\r\n3. (Apply) In the worked graph, what is the distance to vertex 3?\r\n\r\n<details><summary>Answers</summary>\r\n\r\n1. For each vertex, the vertices connected to it (A070).\r\n2. Each vertex and each edge is processed once (A072, A074).\r\n3. 2 (A072).\r\n</details>\r\n\r\n## Summary & links\r\n- Adjacency lists use V + E space; matrices use V^2 (A070, A071).\r\n- BFS and DFS run in time proportional to V + E (A072, A074, A075).\r\n- BFS gives fewest edges, not least weight (A076, A077).\n\n**Atoms**: A070, A071, A072, A073, A074, A075, A076, A077 · ← [Previous](./L09-heaps-and-priority-queues.md) · [Next](./L11-sorting-and-timsort.md) →\n\nGo deeper: [S015 undirected graphs](https://algs4.cs.princeton.edu/41graph/) · [S028 algorithms bfs](https://cp-algorithms.com/graph/breadth-first-search.html)\n",
@@ -5714,6 +5956,426 @@
       "cognitive_level": "application",
       "weight": 1,
       "reviewable": true
+    },
+    {
+      "id": "CARD-118",
+      "guid": "43e75a5e0977",
+      "type": "basic",
+      "module": "M01",
+      "lesson": "L18",
+      "atom": "A004",
+      "concept": "first-match",
+      "front": "Why can a first-match search return on equality?",
+      "back": "Every earlier position has already failed the comparison.",
+      "source_ref": "S010",
+      "claim": "C1",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M01",
+        "concept-first-match",
+        "type-basic",
+        "atom-A004"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "first-match"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-119",
+      "guid": "1d82daa61cb5",
+      "type": "basic",
+      "module": "M01",
+      "lesson": "L18",
+      "atom": "A004",
+      "concept": "first-match",
+      "front": "When does a first-match scan inspect the entire list?",
+      "back": "When the target is absent or first occurs at the last index.",
+      "source_ref": "S010",
+      "claim": "C1",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M01",
+        "concept-first-match",
+        "type-basic",
+        "atom-A004"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "first-match"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-120",
+      "guid": "e415357f3e67",
+      "type": "basic",
+      "module": "M02",
+      "lesson": "L19",
+      "atom": "A018",
+      "concept": "palindrome",
+      "front": "Why does prepending one character at a time to reverse a Python string cost quadratic time?",
+      "back": "Each new immutable string copies a growing prefix. The lengths sum to 1 + 2 + … + n.",
+      "source_ref": "S002",
+      "claim": "C3",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M02",
+        "concept-palindrome",
+        "type-basic",
+        "atom-A018"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "palindrome"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-121",
+      "guid": "041f6cca1aba",
+      "type": "basic",
+      "module": "M02",
+      "lesson": "L19",
+      "atom": "A018",
+      "concept": "palindrome",
+      "front": "For a palindrome of length 11, how many mirrored pairs must be checked?",
+      "back": "Five pairs. The middle character needs no comparison.",
+      "source_ref": "S002",
+      "claim": "C3",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M02",
+        "concept-palindrome",
+        "type-basic",
+        "atom-A018"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "palindrome"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-122",
+      "guid": "1ce6d20bf23c",
+      "type": "basic",
+      "module": "M02",
+      "lesson": "L20",
+      "atom": "A032",
+      "concept": "bracket-stack",
+      "front": "After a valid prefix, which symbols remain on a bracket-checking stack?",
+      "back": "The opening symbols still awaiting a match, in encounter order.",
+      "source_ref": "S003",
+      "claim": "C5",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M02",
+        "concept-bracket-stack",
+        "type-basic",
+        "atom-A032"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "bracket-stack"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-123",
+      "guid": "8a78359db3fb",
+      "type": "basic",
+      "module": "M02",
+      "lesson": "L20",
+      "atom": "A032",
+      "concept": "bracket-stack",
+      "front": "Why can equal numbers of opening and closing brackets still be invalid?",
+      "back": "Counts lose nesting order. A closing symbol must match the most recent outstanding opening.",
+      "source_ref": "S003",
+      "claim": "C5",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M02",
+        "concept-bracket-stack",
+        "type-basic",
+        "atom-A032"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "bracket-stack"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-124",
+      "guid": "c2ba9de96485",
+      "type": "basic",
+      "module": "M03",
+      "lesson": "L21",
+      "atom": "A043",
+      "concept": "duplicate-set",
+      "front": "How many distinct index pairs exist in a list of n elements?",
+      "back": "n(n - 1)/2, because each position pairs once with every later position.",
+      "source_ref": "S012",
+      "claim": "C6",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M03",
+        "concept-duplicate-set",
+        "type-basic",
+        "atom-A043"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "duplicate-set"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-125",
+      "guid": "6d9ff4d76ea9",
+      "type": "basic",
+      "module": "M03",
+      "lesson": "L21",
+      "atom": "A043",
+      "concept": "duplicate-set",
+      "front": "Why test set membership before inserting the current value?",
+      "back": "A hit must be evidence of an earlier occurrence, not the insertion you just made.",
+      "source_ref": "S012",
+      "claim": "C6",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M03",
+        "concept-duplicate-set",
+        "type-basic",
+        "atom-A043"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "duplicate-set"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-126",
+      "guid": "a9b41a63fd21",
+      "type": "basic",
+      "module": "M03",
+      "lesson": "L22",
+      "atom": "A045",
+      "concept": "frequency-map",
+      "front": "What does counts.get(char, 0) supply for a missing character?",
+      "back": "Zero, so the first increment stores a count of one.",
+      "source_ref": "S012",
+      "claim": "C6",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M03",
+        "concept-frequency-map",
+        "type-basic",
+        "atom-A045"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "frequency-map"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-127",
+      "guid": "514d41185e68",
+      "type": "basic",
+      "module": "M03",
+      "lesson": "L22",
+      "atom": "A045",
+      "concept": "frequency-map",
+      "front": "Why might the first character seen once fail to be unique?",
+      "back": "A later occurrence can invalidate it. Finish the counts before selecting the earliest singleton.",
+      "source_ref": "S012",
+      "claim": "C6",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M03",
+        "concept-frequency-map",
+        "type-basic",
+        "atom-A045"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "frequency-map"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-128",
+      "guid": "5030b18f99b9",
+      "type": "basic",
+      "module": "M03",
+      "lesson": "L23",
+      "atom": "A045",
+      "concept": "two-sum",
+      "front": "Why does Two Sum check for the complement before storing the current index?",
+      "back": "Every stored index must be earlier than the current one. This rules out pairing a row with itself.",
+      "source_ref": "S012",
+      "claim": "C6",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M03",
+        "concept-two-sum",
+        "type-basic",
+        "atom-A045"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "two-sum"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
+    },
+    {
+      "id": "CARD-129",
+      "guid": "01332ed761c8",
+      "type": "basic",
+      "module": "M03",
+      "lesson": "L23",
+      "atom": "A045",
+      "concept": "two-sum",
+      "front": "Why carry original indices when sorting for Two Sum?",
+      "back": "The sorted positions differ from the input positions that the caller expects.",
+      "source_ref": "S012",
+      "claim": "C6",
+      "difficulty": 2,
+      "bloom": "understand",
+      "confidence_required": "medium",
+      "tags": [
+        "module-M03",
+        "concept-two-sum",
+        "type-basic",
+        "atom-A045"
+      ],
+      "sr": {
+        "interval": 1,
+        "ease": 2.5,
+        "reviews": 0,
+        "next_review": "2026-12-19",
+        "lapses": 0
+      },
+      "concepts": [
+        "two-sum"
+      ],
+      "cognitive_level": "comprehension",
+      "weight": 0.75,
+      "reviewable": true
     }
   ],
   "quizzes": {
@@ -8093,6 +8755,13 @@
           "a": "A cost of O(n)",
           "atom": "A015",
           "lesson_ref": "L02"
+        },
+        {
+          "id": "MC01-4",
+          "q": "What information can you discard when you need only the earliest match?",
+          "a": "Later matches cannot improve the first index. Stop as soon as equality holds.",
+          "atom": "A004",
+          "lesson_ref": "L18"
         }
       ]
     },
@@ -8120,6 +8789,20 @@
           "a": "Occasionally the array is copied into a larger one",
           "atom": "A038",
           "lesson_ref": "L05"
+        },
+        {
+          "id": "MC02-4",
+          "q": "When can a palindrome scan stop successfully?",
+          "a": "When the pointers meet or cross after all outer pairs have matched.",
+          "atom": "A018",
+          "lesson_ref": "L19"
+        },
+        {
+          "id": "MC02-5",
+          "q": "Why does a queue fail when checking nested delimiters?",
+          "a": "It removes the oldest opening, while the next close must match the newest one.",
+          "atom": "A032",
+          "lesson_ref": "L20"
         }
       ]
     },
@@ -8147,6 +8830,20 @@
           "a": "return hash((self.a, self.b))",
           "atom": "A051",
           "lesson_ref": "L07"
+        },
+        {
+          "id": "MC03-4",
+          "q": "How does the stored information change from duplicate detection to character counting?",
+          "a": "A set records membership. A dictionary records how many times each character occurred.",
+          "atom": "A043",
+          "lesson_ref": "L21"
+        },
+        {
+          "id": "MC03-5",
+          "q": "For Two Sum on [4] with target 8, what bug could produce [0, 0]?",
+          "a": "Inserting the current index before checking the complement permits self-pairing.",
+          "atom": "A045",
+          "lesson_ref": "L23"
         }
       ]
     },
@@ -8267,6 +8964,126 @@
       "title": "Coding Challenge: Measuring Cost",
       "challenges": [
         {
+          "id": "P18A",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Find the first match · Collect positions\n\nGiven a list of integers and a target integer, return the first matching zero-based index or -1 if absent. Leave the list unchanged.\n\n**Your approach** — Store each matching index. After scanning, read the first stored index if there is one.\n\nExample — `first_all([4, 7, 7, 3], 7)` → `1`.\n\nAfter passing, explain the time and extra space. Compare with L18 in Lessons.",
+          "starter_code": "def first_all(items, target):\n    # Implement collect positions here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Two matches",
+              "input": "[4, 7, 7, 3], 7",
+              "expected_output": "1",
+              "visibility": "visible"
+            },
+            {
+              "name": "At zero",
+              "input": "[9], 9",
+              "expected_output": "0",
+              "visibility": "visible"
+            },
+            {
+              "name": "Missing",
+              "input": "[1, 2], 8",
+              "expected_output": "-1",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[], 0",
+              "expected_output": "-1",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Last",
+              "input": "[-1, 0, 4], 4",
+              "expected_output": "2",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Repeated zero",
+              "input": "[0, 0], 0",
+              "expected_output": "0",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "first-match"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 1,
+          "lesson_ref": "L18",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L18"
+          ],
+          "outcome_ids": [
+            "O1"
+          ],
+          "atom": "A004"
+        },
+        {
+          "id": "P18B",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Find the first match · Early return\n\nGiven a list of integers and a target integer, return the first matching zero-based index or -1 if absent. Leave the list unchanged.\n\n**Your approach** — Return as soon as you can prove you have the earliest position. Use no second list.\n\nExample — `first_match([4, 7, 7, 3], 7)` → `1`.\n\nAfter passing, explain the time and extra space. Compare with L18 in Lessons.",
+          "starter_code": "def first_match(items, target):\n    # Implement early return here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Two matches",
+              "input": "[4, 7, 7, 3], 7",
+              "expected_output": "1",
+              "visibility": "visible"
+            },
+            {
+              "name": "At zero",
+              "input": "[9], 9",
+              "expected_output": "0",
+              "visibility": "visible"
+            },
+            {
+              "name": "Missing",
+              "input": "[1, 2], 8",
+              "expected_output": "-1",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[], 0",
+              "expected_output": "-1",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Last",
+              "input": "[-1, 0, 4], 4",
+              "expected_output": "2",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Repeated zero",
+              "input": "[0, 0], 0",
+              "expected_output": "0",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "first-match"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 2,
+          "lesson_ref": "L18",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L18"
+          ],
+          "outcome_ids": [
+            "O1"
+          ],
+          "atom": "A004"
+        },
+        {
           "id": "CC01",
           "type": "code-challenge",
           "language": "python",
@@ -8383,6 +9200,384 @@
       "title": "Coding Challenge: Sequences in Memory",
       "challenges": [
         {
+          "id": "P19A",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Palindrome · Brute force\n\nReturn True if the string reads identically forward and backward. Match case, spaces and punctuation exactly. Empty and single-character strings count as palindromes.\n\n**Your approach** — Prepend each character to a growing string, then compare the two strings.\n\nExample — `palindrome_build('level')` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L19 in Lessons.",
+          "starter_code": "def palindrome_build(text):\n    # Implement brute force here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Odd",
+              "input": "'level'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Mismatch",
+              "input": "'leval'",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Even",
+              "input": "'abba'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "''",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "'x'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Case",
+              "input": "'Aa'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Punctuation",
+              "input": "'a!a'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Space",
+              "input": "'a a '",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Near center",
+              "input": "'abca'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "palindrome"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 1,
+          "lesson_ref": "L19",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L19"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "atom": "A018"
+        },
+        {
+          "id": "P19B",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Palindrome · One reverse copy\n\nReturn True if the string reads identically forward and backward. Match case, spaces and punctuation exactly. Empty and single-character strings count as palindromes.\n\n**Your approach** — Use a negative slice step to construct a single reversed copy.\n\nExample — `palindrome_slice('level')` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L19 in Lessons.",
+          "starter_code": "def palindrome_slice(text):\n    # Implement one reverse copy here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Odd",
+              "input": "'level'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Mismatch",
+              "input": "'leval'",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Even",
+              "input": "'abba'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "''",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "'x'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Case",
+              "input": "'Aa'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Punctuation",
+              "input": "'a!a'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Space",
+              "input": "'a a '",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Near center",
+              "input": "'abca'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "palindrome"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 2,
+          "lesson_ref": "L19",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L19"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "atom": "A018"
+        },
+        {
+          "id": "P19C",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Palindrome · Two pointers\n\nReturn True if the string reads identically forward and backward. Match case, spaces and punctuation exactly. Empty and single-character strings count as palindromes.\n\n**Your approach** — Use a left index and a right index. Compare one mirrored pair at a time without making a copy.\n\nExample — `palindrome_pair('level')` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L19 in Lessons.",
+          "starter_code": "def palindrome_pair(text):\n    # Implement two pointers here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Odd",
+              "input": "'level'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Mismatch",
+              "input": "'leval'",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Even",
+              "input": "'abba'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "''",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "'x'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Case",
+              "input": "'Aa'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Punctuation",
+              "input": "'a!a'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Space",
+              "input": "'a a '",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Near center",
+              "input": "'abca'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "palindrome"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 3,
+          "lesson_ref": "L19",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L19"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "atom": "A018"
+        },
+        {
+          "id": "P20A",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Balanced brackets · Repeated reduction\n\nGiven a string containing only () and [] symbols, return True if all pairs close in the correct order. The empty string is valid.\n\n**Your approach** — Remove adjacent () and [] pairs in rounds. Stop if a round makes no progress.\n\nExample — `balanced_reduce('([])')` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L20 in Lessons.",
+          "starter_code": "def balanced_reduce(text):\n    # Implement repeated reduction here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Nested",
+              "input": "'([])'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Crossed",
+              "input": "'([)]'",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Neighbors",
+              "input": "'[]()'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "''",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Close first",
+              "input": "')('",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Leftover",
+              "input": "'[[]'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Deep",
+              "input": "'[([()])]'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Wrong type",
+              "input": "'(]'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "bracket-stack"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 1,
+          "lesson_ref": "L20",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L20"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "atom": "A032"
+        },
+        {
+          "id": "P20B",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Balanced brackets · Stack scan\n\nGiven a string containing only () and [] symbols, return True if all pairs close in the correct order. The empty string is valid.\n\n**Your approach** — Append each opening to a list. For each close, check the top and pop it if it matches.\n\nExample — `balanced_stack('([])')` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L20 in Lessons.",
+          "starter_code": "def balanced_stack(text):\n    # Implement stack scan here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Nested",
+              "input": "'([])'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Crossed",
+              "input": "'([)]'",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Neighbors",
+              "input": "'[]()'",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "''",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Close first",
+              "input": "')('",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Leftover",
+              "input": "'[[]'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Deep",
+              "input": "'[([()])]'",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Wrong type",
+              "input": "'(]'",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "bracket-stack"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 2,
+          "lesson_ref": "L20",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L20"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "atom": "A032"
+        },
+        {
           "id": "CC01",
           "type": "code-challenge",
           "language": "python",
@@ -8498,6 +9693,618 @@
       "module": "M03",
       "title": "Coding Challenge: Hashing",
       "challenges": [
+        {
+          "id": "P21A",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Detect duplicates · Brute force\n\nGiven a list of integers, return True if any value occurs at two different positions. Otherwise return False. Do not modify the input.\n\n**Your approach** — Compare each entry with every later entry. Stop at the first equal pair.\n\nExample — `duplicate_pairs([8, 3, 5, 3])` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L21 in Lessons.",
+          "starter_code": "def duplicate_pairs(nums):\n    # Implement brute force here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Separated",
+              "input": "[8, 3, 5, 3]",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Distinct",
+              "input": "[4, 1, 7]",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Adjacent",
+              "input": "[2, 2]",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "[0]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Negatives",
+              "input": "[-8, 0, -8]",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "All equal",
+              "input": "[9, 9, 9]",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Unsorted",
+              "input": "[10, 3, 9, 2]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "duplicate-set"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 1,
+          "lesson_ref": "L21",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L21"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A043"
+        },
+        {
+          "id": "P21B",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Detect duplicates · Sorted neighbors\n\nGiven a list of integers, return True if any value occurs at two different positions. Otherwise return False. Do not modify the input.\n\n**Your approach** — Sort a copy and compare every adjacent pair.\n\nExample — `duplicate_sorted([8, 3, 5, 3])` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L21 in Lessons.",
+          "starter_code": "def duplicate_sorted(nums):\n    # Implement sorted neighbors here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Separated",
+              "input": "[8, 3, 5, 3]",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Distinct",
+              "input": "[4, 1, 7]",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Adjacent",
+              "input": "[2, 2]",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "[0]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Negatives",
+              "input": "[-8, 0, -8]",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "All equal",
+              "input": "[9, 9, 9]",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Unsorted",
+              "input": "[10, 3, 9, 2]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "duplicate-set"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 2,
+          "lesson_ref": "L21",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L21"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A043"
+        },
+        {
+          "id": "P21C",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Detect duplicates · Seen set\n\nGiven a list of integers, return True if any value occurs at two different positions. Otherwise return False. Do not modify the input.\n\n**Your approach** — Keep previously visited values in a set. Look up each value before adding it.\n\nExample — `duplicate_seen([8, 3, 5, 3])` → `True`.\n\nAfter passing, explain the time and extra space. Compare with L21 in Lessons.",
+          "starter_code": "def duplicate_seen(nums):\n    # Implement seen set here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Separated",
+              "input": "[8, 3, 5, 3]",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Distinct",
+              "input": "[4, 1, 7]",
+              "expected_output": "False",
+              "visibility": "visible"
+            },
+            {
+              "name": "Adjacent",
+              "input": "[2, 2]",
+              "expected_output": "True",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "[0]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Negatives",
+              "input": "[-8, 0, -8]",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "All equal",
+              "input": "[9, 9, 9]",
+              "expected_output": "True",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Unsorted",
+              "input": "[10, 3, 9, 2]",
+              "expected_output": "False",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "duplicate-set"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 3,
+          "lesson_ref": "L21",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L21"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A043"
+        },
+        {
+          "id": "P22A",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "First unique character · Repeated counting\n\nReturn the zero-based index of the first character that occurs exactly once, or -1 if none exists. Count case and spaces exactly.\n\n**Your approach** — For each position, count that character across the entire string. Stop at count one.\n\nExample — `unique_rescan('swiss')` → `1`.\n\nAfter passing, explain the time and extra space. Compare with L22 in Lessons.",
+          "starter_code": "def unique_rescan(text):\n    # Implement repeated counting here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Several candidates",
+              "input": "'swiss'",
+              "expected_output": "1",
+              "visibility": "visible"
+            },
+            {
+              "name": "No candidate",
+              "input": "'aabb'",
+              "expected_output": "-1",
+              "visibility": "visible"
+            },
+            {
+              "name": "At zero",
+              "input": "'abc'",
+              "expected_output": "0",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "''",
+              "expected_output": "-1",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "'z'",
+              "expected_output": "0",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Case",
+              "input": "'aaA'",
+              "expected_output": "2",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Space",
+              "input": "'x x'",
+              "expected_output": "1",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Last",
+              "input": "'aabbc'",
+              "expected_output": "4",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "frequency-map"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 1,
+          "lesson_ref": "L22",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L22"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A045"
+        },
+        {
+          "id": "P22B",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "First unique character · Frequency map\n\nReturn the zero-based index of the first character that occurs exactly once, or -1 if none exists. Count case and spaces exactly.\n\n**Your approach** — Build the counts once. Walk the original text in order and read the completed counts.\n\nExample — `unique_counts('swiss')` → `1`.\n\nAfter passing, explain the time and extra space. Compare with L22 in Lessons.",
+          "starter_code": "def unique_counts(text):\n    # Implement frequency map here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Several candidates",
+              "input": "'swiss'",
+              "expected_output": "1",
+              "visibility": "visible"
+            },
+            {
+              "name": "No candidate",
+              "input": "'aabb'",
+              "expected_output": "-1",
+              "visibility": "visible"
+            },
+            {
+              "name": "At zero",
+              "input": "'abc'",
+              "expected_output": "0",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "''",
+              "expected_output": "-1",
+              "visibility": "hidden"
+            },
+            {
+              "name": "One",
+              "input": "'z'",
+              "expected_output": "0",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Case",
+              "input": "'aaA'",
+              "expected_output": "2",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Space",
+              "input": "'x x'",
+              "expected_output": "1",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Last",
+              "input": "'aabbc'",
+              "expected_output": "4",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "frequency-map"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 2,
+          "lesson_ref": "L22",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L22"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A045"
+        },
+        {
+          "id": "P23A",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Two Sum · Brute force\n\nGiven an integer list nums and an integer target, return [i, j] with i before j and nums[i] + nums[j] equal to target. Return [] if absent. There is at most one valid index pair. Keep the input unchanged.\n\n**Your approach** — Try every pair once. Start the second index one position after the first.\n\nExample — `two_sum_pairs([8, 3, 6, 2], 9)` → `[1, 2]`.\n\nAfter passing, explain the time and extra space. Compare with L23 in Lessons.",
+          "starter_code": "def two_sum_pairs(nums, target):\n    # Implement brute force here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Middle pair",
+              "input": "[8, 3, 6, 2], 9",
+              "expected_output": "[1, 2]",
+              "visibility": "visible"
+            },
+            {
+              "name": "Equal values",
+              "input": "[5, 5], 10",
+              "expected_output": "[0, 1]",
+              "visibility": "visible"
+            },
+            {
+              "name": "No match",
+              "input": "[1, 2, 8], 7",
+              "expected_output": "[]",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[], 0",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Cannot reuse",
+              "input": "[4], 8",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Reverse order",
+              "input": "[9, 1, 7, 3], 12",
+              "expected_output": "[0, 3]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Negative",
+              "input": "[-4, 8, 3, 11], -1",
+              "expected_output": "[0, 2]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Two zeroes",
+              "input": "[0, 4, 0], 0",
+              "expected_output": "[0, 2]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Single half",
+              "input": "[5, 2, 9], 10",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Mixed signs",
+              "input": "[6, -2, 0, 5], 3",
+              "expected_output": "[1, 3]",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "two-sum"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 1,
+          "lesson_ref": "L23",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L23"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A045"
+        },
+        {
+          "id": "P23B",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Two Sum · Sort and scan\n\nGiven an integer list nums and an integer target, return [i, j] with i before j and nums[i] + nums[j] equal to target. Return [] if absent. There is at most one valid index pair. Keep the input unchanged.\n\n**Your approach** — Sort (value, original index) pairs. Move one endpoint inward after each failed comparison.\n\nExample — `two_sum_sorted([8, 3, 6, 2], 9)` → `[1, 2]`.\n\nAfter passing, explain the time and extra space. Compare with L23 in Lessons.",
+          "starter_code": "def two_sum_sorted(nums, target):\n    # Implement sort and scan here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Middle pair",
+              "input": "[8, 3, 6, 2], 9",
+              "expected_output": "[1, 2]",
+              "visibility": "visible"
+            },
+            {
+              "name": "Equal values",
+              "input": "[5, 5], 10",
+              "expected_output": "[0, 1]",
+              "visibility": "visible"
+            },
+            {
+              "name": "No match",
+              "input": "[1, 2, 8], 7",
+              "expected_output": "[]",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[], 0",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Cannot reuse",
+              "input": "[4], 8",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Reverse order",
+              "input": "[9, 1, 7, 3], 12",
+              "expected_output": "[0, 3]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Negative",
+              "input": "[-4, 8, 3, 11], -1",
+              "expected_output": "[0, 2]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Two zeroes",
+              "input": "[0, 4, 0], 0",
+              "expected_output": "[0, 2]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Single half",
+              "input": "[5, 2, 9], 10",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Mixed signs",
+              "input": "[6, -2, 0, 5], 3",
+              "expected_output": "[1, 3]",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "two-sum"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 2,
+          "lesson_ref": "L23",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L23"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A045"
+        },
+        {
+          "id": "P23C",
+          "type": "code-challenge",
+          "language": "python",
+          "prompt": "Two Sum · One-pass dictionary\n\nGiven an integer list nums and an integer target, return [i, j] with i before j and nums[i] + nums[j] equal to target. Return [] if absent. There is at most one valid index pair. Keep the input unchanged.\n\n**Your approach** — Look up target minus the current value among earlier entries. Store the current position only after a miss.\n\nExample — `two_sum_map([8, 3, 6, 2], 9)` → `[1, 2]`.\n\nAfter passing, explain the time and extra space. Compare with L23 in Lessons.",
+          "starter_code": "def two_sum_map(nums, target):\n    # Implement one-pass dictionary here.\n    pass\n",
+          "test_cases": [
+            {
+              "name": "Middle pair",
+              "input": "[8, 3, 6, 2], 9",
+              "expected_output": "[1, 2]",
+              "visibility": "visible"
+            },
+            {
+              "name": "Equal values",
+              "input": "[5, 5], 10",
+              "expected_output": "[0, 1]",
+              "visibility": "visible"
+            },
+            {
+              "name": "No match",
+              "input": "[1, 2, 8], 7",
+              "expected_output": "[]",
+              "visibility": "visible"
+            },
+            {
+              "name": "Empty",
+              "input": "[], 0",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Cannot reuse",
+              "input": "[4], 8",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Reverse order",
+              "input": "[9, 1, 7, 3], 12",
+              "expected_output": "[0, 3]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Negative",
+              "input": "[-4, 8, 3, 11], -1",
+              "expected_output": "[0, 2]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Two zeroes",
+              "input": "[0, 4, 0], 0",
+              "expected_output": "[0, 2]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Single half",
+              "input": "[5, 2, 9], 10",
+              "expected_output": "[]",
+              "visibility": "hidden"
+            },
+            {
+              "name": "Mixed signs",
+              "input": "[6, -2, 0, 5], 3",
+              "expected_output": "[1, 3]",
+              "visibility": "hidden"
+            }
+          ],
+          "concepts": [
+            "two-sum"
+          ],
+          "cognitive_level": "application",
+          "weight": 1,
+          "difficulty": 3,
+          "lesson_ref": "L23",
+          "pass_criteria": 1,
+          "remediation_lesson_ids": [
+            "L23"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "atom": "A045"
+        },
         {
           "id": "CC01",
           "type": "code-challenge",
@@ -9412,7 +11219,8 @@
         "reinforced_in": [
           "L02",
           "L08",
-          "L12"
+          "L12",
+          "L18"
         ],
         "assessment_sources": []
       },
@@ -9444,7 +11252,8 @@
         "reinforced_in": [
           "L04",
           "L05",
-          "L06"
+          "L06",
+          "L19"
         ],
         "assessment_sources": []
       },
@@ -9472,7 +11281,8 @@
         ],
         "reinforced_in": [
           "L10",
-          "L17"
+          "L17",
+          "L20"
         ],
         "assessment_sources": []
       },
@@ -9487,7 +11297,10 @@
           "L06"
         ],
         "reinforced_in": [
-          "L07"
+          "L07",
+          "L21",
+          "L22",
+          "L23"
         ],
         "assessment_sources": []
       },
@@ -9649,6 +11462,90 @@
         ],
         "reinforced_in": [],
         "assessment_sources": []
+      },
+      {
+        "id": "first-match",
+        "title": "Find the first match",
+        "depends_on": [
+          "big-o-cost-model"
+        ],
+        "introduced_in": [
+          "L18"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M01"
+        ]
+      },
+      {
+        "id": "palindrome",
+        "title": "Palindrome",
+        "depends_on": [
+          "dynamic-arrays"
+        ],
+        "introduced_in": [
+          "L19"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "bracket-stack",
+        "title": "Balanced brackets",
+        "depends_on": [
+          "stacks-queues-deques"
+        ],
+        "introduced_in": [
+          "L20"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M02"
+        ]
+      },
+      {
+        "id": "duplicate-set",
+        "title": "Detect duplicates",
+        "depends_on": [
+          "hash-tables"
+        ],
+        "introduced_in": [
+          "L21"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "frequency-map",
+        "title": "First unique character",
+        "depends_on": [
+          "hash-tables"
+        ],
+        "introduced_in": [
+          "L22"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
+      },
+      {
+        "id": "two-sum",
+        "title": "Two Sum",
+        "depends_on": [
+          "hash-tables"
+        ],
+        "introduced_in": [
+          "L23"
+        ],
+        "reinforced_in": [],
+        "assessment_sources": [
+          "M03"
+        ]
       }
     ]
   },
@@ -9704,15 +11601,21 @@
       {
         "id": "default-path",
         "title": "Complete Course",
-        "description": "All 17 lessons in order, from cost models to choosing a structure.",
+        "description": "All 23 lessons with six practice labs in the first three modules.",
         "entry_condition": {},
         "lessons": [
           "L01",
+          "L18",
           "L02",
           "L03",
+          "L19",
           "L04",
           "L05",
+          "L20",
           "L06",
+          "L21",
+          "L22",
+          "L23",
           "L07",
           "L08",
           "L09",
@@ -9727,11 +11630,17 @@
         ],
         "sequence": [
           "L01",
+          "L18",
           "L02",
           "L03",
+          "L19",
           "L04",
           "L05",
+          "L20",
           "L06",
+          "L21",
+          "L22",
+          "L23",
           "L07",
           "L08",
           "L09",
@@ -9749,6 +11658,48 @@
           "hash-tables",
           "binary-search",
           "choosing-structures"
+        ]
+      },
+      {
+        "id": "beginner-python-practice",
+        "title": "Beginner Python Practice",
+        "description": "Six problems in 15 stages. Start at L01, then open Code challenges and find P18A. Each practice lesson includes a trace and worked solutions.",
+        "entry_condition": {},
+        "lessons": [
+          "L01",
+          "L18",
+          "L02",
+          "L03",
+          "L19",
+          "L04",
+          "L05",
+          "L20",
+          "L06",
+          "L21",
+          "L22",
+          "L23"
+        ],
+        "sequence": [
+          "L01",
+          "L18",
+          "L02",
+          "L03",
+          "L19",
+          "L04",
+          "L05",
+          "L20",
+          "L06",
+          "L21",
+          "L22",
+          "L23"
+        ],
+        "focus_areas": [
+          "first-match",
+          "palindrome",
+          "bracket-stack",
+          "duplicate-set",
+          "frequency-map",
+          "two-sum"
         ]
       },
       {
