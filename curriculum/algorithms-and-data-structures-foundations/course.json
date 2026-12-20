@@ -10,9 +10,9 @@
     "background": "intermediate",
     "session_time_min": 30
   },
-  "summary": "Learn the core data structures and algorithms behind everyday programming, with Python examples. You will count costs with Big-O and amortized analysis, predict how lists, linked lists, deques, hash tables, trees, heaps and graphs behave, compare sorting and searching algorithms, read recurrences, handle recursion limits, argue correctness with loop invariants, and judge what asymptotic bounds hide when you choose a structure.",
-  "total_lessons": 17,
-  "total_estimated_hours": 7.7,
+  "summary": "Practice Python from brute force to faster solutions with palindrome, Two Sum, brackets and frequency maps. Then explore trees, graphs, sorting and correctness.",
+  "total_lessons": 23,
+  "total_estimated_hours": 10.3,
   "outcomes": [
     {
       "id": "O1",
@@ -23,6 +23,7 @@
       ],
       "lessons": [
         "L01",
+        "L18",
         "L02"
       ],
       "atoms": [
@@ -53,8 +54,10 @@
       ],
       "lessons": [
         "L03",
+        "L19",
         "L04",
-        "L05"
+        "L05",
+        "L20"
       ],
       "atoms": [
         "A017",
@@ -83,13 +86,16 @@
     },
     {
       "id": "O3",
-      "text": "Explain how hash tables work and write __eq__ and __hash__ for a dict key",
+      "text": "Explain hash tables, implement hashable keys and use sets and dictionaries for membership, counts and index lookup",
       "bloom": "apply",
       "modules": [
         "M03"
       ],
       "lessons": [
         "L06",
+        "L21",
+        "L22",
+        "L23",
         "L07"
       ],
       "atoms": [
@@ -283,7 +289,7 @@
   "prerequisites_knowledge": [
     "Basic programming in any language (variables, loops, functions)",
     "Comfort reading short Python programs",
-    "Lists, dictionaries and classes at an introductory level"
+    "Basic indexing and function calls. The practice path introduces sets and dictionaries. Classes are useful for the linked-list exercises."
   ],
   "pretest": "assessments/pretest.json",
   "capstone": {
@@ -323,8 +329,8 @@
         "week": 1,
         "lessons": [
           "L01",
-          "L02",
-          "L03"
+          "L18",
+          "L02"
         ],
         "reviews": [],
         "interleave_from": []
@@ -332,35 +338,65 @@
       {
         "week": 2,
         "lessons": [
-          "L04",
-          "L05",
-          "L06"
+          "L03",
+          "L19",
+          "L04"
         ],
         "reviews": [
           "L01",
-          "L02"
+          "L18"
+        ],
+        "interleave_from": [
+          "M01"
+        ]
+      },
+      {
+        "week": 3,
+        "lessons": [
+          "L05",
+          "L20",
+          "L06"
+        ],
+        "reviews": [
+          "L03",
+          "L19"
         ],
         "interleave_from": [
           "M02"
         ]
       },
       {
-        "week": 3,
+        "week": 4,
+        "lessons": [
+          "L21",
+          "L22",
+          "L23"
+        ],
+        "reviews": [
+          "L05",
+          "L20"
+        ],
+        "interleave_from": [
+          "M02"
+        ]
+      },
+      {
+        "week": 5,
         "lessons": [
           "L07",
           "L08",
           "L09"
         ],
         "reviews": [
-          "L04",
-          "L05"
+          "L21",
+          "L22"
         ],
         "interleave_from": [
           "M03"
         ]
       },
       {
-        "week": 4,
+        "week": 6,
         "lessons": [
           "L10",
           "L11",
@@ -371,11 +407,12 @@
           "L08"
         ],
         "interleave_from": [
+          "M03",
           "M04"
         ]
       },
       {
-        "week": 5,
+        "week": 7,
         "lessons": [
           "L13",
           "L14",
@@ -386,11 +423,12 @@
           "L11"
         ],
         "interleave_from": [
+          "M04",
           "M05"
         ]
       },
       {
-        "week": 6,
+        "week": 8,
         "lessons": [
           "L16",
           "L17"
@@ -400,7 +438,7 @@
           "L14"
         ],
         "interleave_from": [
-          "M06"
+          "M05"
         ]
       }
     ]
@@ -409,20 +447,21 @@
     {
       "id": "M01",
       "title": "Measuring Cost",
-      "description": "Learn to count operations, state Big-O bounds and reason about amortized cost.",
+      "description": "Learn to count operations, state Big-O bounds and reason about amortized cost. Find the first match and compare memory use.",
       "strata_theme": "Theme 1",
       "objectives": [
         "Reduce a cost expression to a Big-O bound",
-        "Explain why resizing arrays give amortized O(1) appends"
+        "Explain why resizing arrays give amortized O(1) appends",
+        "Find the first match and compare memory use."
       ],
       "overview": {
         "why_it_matters": "Every later choice in this course is a cost comparison. Without a shared way to count work you can only argue from taste, so this module gives you the vocabulary and the habit of naming the operation you count.",
         "by_the_end": [
-          "Pick a cost model and count basic operations",
-          "State the Big-O of a cost expression",
-          "Explain what tilde notation keeps",
-          "Compute the copies in a doubling array",
-          "Say what amortized cost does and does not promise"
+          "Choose a cost model and count operations",
+          "Bound a cost expression and interpret tilde notation",
+          "Trace the first match and explain early exit",
+          "Compute copies in a doubling array",
+          "Distinguish amortized cost from one expensive operation"
         ]
       },
       "outcome_ids": [
@@ -479,6 +518,38 @@
           ]
         },
         {
+          "id": "L18",
+          "title": "Find the first match",
+          "type": "core",
+          "estimated_minutes": 20,
+          "description": "Trace a list by index and stop when the first match is certain.",
+          "strata_claim": "C1",
+          "atoms": [
+            "A004"
+          ],
+          "outcome_ids": [
+            "O1"
+          ],
+          "prerequisites": [
+            "L01"
+          ],
+          "teaches_concepts": [
+            "first-match"
+          ],
+          "reinforces_concepts": [
+            "big-o-cost-model"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 1,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
           "id": "L02",
           "title": "Amortized Analysis",
           "type": "core",
@@ -522,20 +593,21 @@
     {
       "id": "M02",
       "title": "Sequences in Memory",
-      "description": "Compare Python lists, linked lists, stacks, queues and deques by how they sit in memory.",
+      "description": "Compare Python lists, linked lists, stacks, queues and deques by how they sit in memory. Trace palindrome checks and validate nested brackets.",
       "strata_theme": "Theme 2",
       "objectives": [
         "Predict the cost of list operations from their array layout",
-        "Choose between list, linked list and deque for stack and queue work"
+        "Choose between list, linked list and deque for stack and queue work",
+        "Trace palindrome checks and validate nested brackets."
       ],
       "overview": {
         "why_it_matters": "Most programs spend their time moving items through sequences. Knowing which operations touch every element, and which touch one, lets you avoid quadratic loops hidden in innocent-looking calls.",
         "by_the_end": [
-          "Explain why list indexing is O(1)",
-          "Say what front insertion costs on a list",
-          "Build a linked-list stack from nodes",
-          "Use deque for both ends in constant time",
-          "Describe what maxlen does"
+          "Explain list indexing and front insertion costs",
+          "Compare three palindrome solutions",
+          "Build a stack from linked nodes",
+          "Validate nesting with a stack",
+          "Use a deque at both ends and predict maxlen behavior"
         ]
       },
       "outcome_ids": [
@@ -602,6 +674,38 @@
           ],
           "reinforces_concepts": [
             "amortized-analysis"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L19",
+          "title": "Palindrome",
+          "type": "core",
+          "estimated_minutes": 30,
+          "description": "Compare three ways to read a string backward or check it in place.",
+          "strata_claim": "C3",
+          "atoms": [
+            "A018"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "prerequisites": [
+            "L03"
+          ],
+          "teaches_concepts": [
+            "palindrome"
+          ],
+          "reinforces_concepts": [
+            "dynamic-arrays"
           ],
           "mastery_threshold": 0.8,
           "difficulty": 2,
@@ -689,26 +793,59 @@
             7,
             14
           ]
+        },
+        {
+          "id": "L20",
+          "title": "Balanced brackets",
+          "type": "core",
+          "estimated_minutes": 25,
+          "description": "Use a list as a stack to recognize properly nested brackets.",
+          "strata_claim": "C5",
+          "atoms": [
+            "A032"
+          ],
+          "outcome_ids": [
+            "O2"
+          ],
+          "prerequisites": [
+            "L05"
+          ],
+          "teaches_concepts": [
+            "bracket-stack"
+          ],
+          "reinforces_concepts": [
+            "stacks-queues-deques"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
         }
       ]
     },
     {
       "id": "M03",
       "title": "Hashing",
-      "description": "Understand hash tables, collisions and the equality contract behind dict and set keys.",
+      "description": "Understand hash tables, collisions and the equality contract behind dict and set keys. Use sets and dictionaries for duplicates, frequencies and Two Sum.",
       "strata_theme": "Theme 3",
       "objectives": [
         "Trace insertion and lookup with linear probing",
-        "Write __eq__ and __hash__ that agree"
+        "Write __eq__ and __hash__ that agree",
+        "Use sets and dictionaries for duplicates, frequencies and Two Sum."
       ],
       "overview": {
         "why_it_matters": "Dicts and sets are the most used structures in Python. Their speed rests on assumptions about hashing, and broken keys fail silently, so you need to know exactly what the contract is.",
         "by_the_end": [
-          "Explain how a hash maps a key to a slot",
-          "Trace linear probing by hand",
-          "State when lookup is O(n)",
-          "Write a hashable value class",
-          "Explain why mutating a key breaks a dict"
+          "Trace collisions and explain lookup costs",
+          "Use a set to detect duplicates",
+          "Count occurrences with a dictionary",
+          "Solve Two Sum three ways and justify each tradeoff",
+          "Implement hashable keys and explain the risk of mutation"
         ]
       },
       "outcome_ids": [
@@ -778,6 +915,102 @@
           ],
           "mastery_threshold": 0.8,
           "difficulty": 3,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L21",
+          "title": "Detect duplicates",
+          "type": "core",
+          "estimated_minutes": 25,
+          "description": "Choose among pair comparison, sorting and set membership.",
+          "strata_claim": "C6",
+          "atoms": [
+            "A043"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "prerequisites": [
+            "L06"
+          ],
+          "teaches_concepts": [
+            "duplicate-set"
+          ],
+          "reinforces_concepts": [
+            "hash-tables"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L22",
+          "title": "First unique character",
+          "type": "core",
+          "estimated_minutes": 25,
+          "description": "Build a frequency dictionary and scan the original string for the earliest unique character.",
+          "strata_claim": "C6",
+          "atoms": [
+            "A045"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "prerequisites": [
+            "L21"
+          ],
+          "teaches_concepts": [
+            "frequency-map"
+          ],
+          "reinforces_concepts": [
+            "hash-tables"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 2,
+          "unlock_rule": "all_prerequisites_mastered",
+          "review_after_days": [
+            1,
+            3,
+            7,
+            14
+          ]
+        },
+        {
+          "id": "L23",
+          "title": "Two Sum",
+          "type": "core",
+          "estimated_minutes": 30,
+          "description": "Find two original indices by exhaustive search, sorted pointers and a complement dictionary.",
+          "strata_claim": "C6",
+          "atoms": [
+            "A045"
+          ],
+          "outcome_ids": [
+            "O3"
+          ],
+          "prerequisites": [
+            "L22"
+          ],
+          "teaches_concepts": [
+            "two-sum"
+          ],
+          "reinforces_concepts": [
+            "hash-tables"
+          ],
+          "mastery_threshold": 0.8,
+          "difficulty": 2,
           "unlock_rule": "all_prerequisites_mastered",
           "review_after_days": [
             1,
@@ -1459,8 +1692,9 @@
   ],
   "scope": {
     "level": "intermediate",
-    "estimated_hours": 7.7,
+    "estimated_hours": 10.3,
     "covers": [
+      "Beginner scans, strings, two pointers, stacks, sets, counting and complement lookup",
       "Cost models, Big-O notation and amortized analysis",
       "Python lists as dynamic arrays, linked lists, stacks, queues and deques",
       "Hash tables, hashability and the __eq__/__hash__ contract",
@@ -1472,7 +1706,7 @@
     ],
     "does_not_cover": [
       {
-        "topic": "Interview pattern recognition (two pointers, sliding window, prefix sums, monotonic stack)",
+        "topic": "Advanced interview drills with sliding windows, prefix sums and monotonic stacks",
         "covered_in": "coding-algorithms-technical-interviews"
       },
       {
@@ -1512,7 +1746,9 @@
     "algorithms",
     "data-structures",
     "python",
-    "big-o"
+    "big-o",
+    "beginner-practice",
+    "two-pointers"
   ],
   "prerequisites": []
 }
