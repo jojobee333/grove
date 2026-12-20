@@ -1,0 +1,171 @@
+{
+  "id": "quiz-M04",
+  "module": "M04",
+  "title": "Design for load and partial failure",
+  "passing_score": 70,
+  "generated": "2026-12-19",
+  "questions": [
+    {
+      "id": "M04-1",
+      "type": "mcq",
+      "question": "At 80 completions per second with a stable mean duration of 150 ms, how many requests are in flight on average?",
+      "options": {
+        "A": "120",
+        "B": "80",
+        "C": "12",
+        "D": "15"
+      },
+      "correct": "C",
+      "explanation": "Multiply 80 by 0.15 seconds.",
+      "distractor_rationales": {
+        "A": "This uses 1.5 seconds.",
+        "B": "This is the rate.",
+        "D": "This assumes 100 completions per second."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C5",
+      "lesson_ref": "L07",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A013",
+      "source_refs": [
+        "S009"
+      ],
+      "concepts": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "M04-2",
+      "type": "mcq",
+      "question": "A directed graph has A to B, B to D, A to C and C to B. Fewest edges from A to D?",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "3",
+        "D": "2"
+      },
+      "correct": "D",
+      "explanation": "A through B to D takes two edges.",
+      "distractor_rationales": {
+        "A": "Four counts vertices on the longer route.",
+        "B": "No direct edge exists.",
+        "C": "The route via C takes an extra edge."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C1",
+      "lesson_ref": "L08",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A016",
+      "source_refs": [
+        "S011"
+      ],
+      "concepts": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "M04-3",
+      "type": "mcq",
+      "question": "A worker delivered E8 but lost the acknowledgment. Which field lets the inbox identify its retry across worker restarts?",
+      "options": {
+        "A": "Dispatch time",
+        "B": "Attempt ID",
+        "C": "Event ID",
+        "D": "Worker ID"
+      },
+      "correct": "C",
+      "explanation": "The logical event keeps the same identity.",
+      "distractor_rationales": {
+        "A": "Time changes on resend.",
+        "B": "Every attempt gets a new ID.",
+        "D": "A new process may take over."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C4",
+      "lesson_ref": "L08",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A015",
+      "source_refs": [
+        "S008",
+        "S004"
+      ],
+      "concepts": [
+        "outbox"
+      ]
+    },
+    {
+      "id": "M04-4",
+      "type": "mcq",
+      "question": "Times are [2, 4, 5, 5, 8]. Which peak count fits in a window of width 3 with the end excluded?",
+      "options": {
+        "A": "3 events",
+        "B": "2 events",
+        "C": "5 events",
+        "D": "4 events"
+      },
+      "correct": "A",
+      "explanation": "The window starting at 4 includes both fives.",
+      "distractor_rationales": {
+        "B": "Equal timestamps represent separate events.",
+        "C": "The full range exceeds the width.",
+        "D": "Two and five cannot share that window."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C1",
+      "lesson_ref": "L07",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A014",
+      "source_refs": [
+        "S011"
+      ],
+      "concepts": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "M04-5",
+      "type": "mcq",
+      "question": "A directed graph has 0 to 1, 1 to 0 and an isolated 2. Searching from 0 for 2, when does a queue with visited tracking stop?",
+      "options": {
+        "A": "After two removals",
+        "B": "After four removals",
+        "C": "After three removals",
+        "D": "After one removal"
+      },
+      "correct": "A",
+      "explanation": "Both reachable vertices leave the queue once.",
+      "distractor_rationales": {
+        "B": "The unreachable vertex never enters the queue.",
+        "C": "The return edge cannot add 0 again.",
+        "D": "Vertex 1 still needs processing."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C1",
+      "lesson_ref": "L08",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A016",
+      "source_refs": [
+        "S011"
+      ],
+      "concepts": [
+        "breadth-first-search"
+      ]
+    }
+  ],
+  "type": "module"
+}

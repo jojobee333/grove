@@ -1,0 +1,404 @@
+{
+  "id": "quiz-final",
+  "module": "final",
+  "title": "Final · Defend a service change",
+  "passing_score": 70,
+  "generated": "2026-12-19",
+  "questions": [
+    {
+      "id": "final-1",
+      "type": "mcq",
+      "question": "Two Sum must minimize j first. For [4, 1, 7, 4] and target 8, which pair wins?",
+      "options": {
+        "A": "[0, 2]",
+        "B": "[0, 3]",
+        "C": "[1, 2]",
+        "D": "[1, 3]"
+      },
+      "correct": "C",
+      "explanation": "One and seven finish at index 2.",
+      "distractor_rationales": {
+        "A": "Four plus seven is eleven.",
+        "B": "This valid sum finishes later.",
+        "D": "One plus four is five."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C1",
+      "lesson_ref": "L01",
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A002",
+      "source_refs": [
+        "S011"
+      ],
+      "concepts": [
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "final-2",
+      "type": "mcq",
+      "question": "A held seat is confirmed before expiry. A new buyer tries it one second after that deadline. Which state should the service observe?",
+      "options": {
+        "A": "Confirmed by the first buyer",
+        "B": "Free after the original hold",
+        "C": "Held for the original buyer",
+        "D": "Held for the second buyer"
+      },
+      "correct": "A",
+      "explanation": "Confirmation supersedes the deadline.",
+      "distractor_rationales": {
+        "B": "Only unconfirmed holds expire.",
+        "C": "The first buyer has finished the transition.",
+        "D": "The confirmed purchase prevents a new hold."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C2",
+      "lesson_ref": "L02",
+      "outcome_ids": [
+        "O1"
+      ],
+      "atom": "A003",
+      "source_refs": [
+        "S002",
+        "S005"
+      ],
+      "concepts": [
+        "time-boundaries"
+      ]
+    },
+    {
+      "id": "final-3",
+      "type": "mcq",
+      "question": "For the defined API, a fresh sale of seat a2 follows a sale of A2 at the same show. What is the second status?",
+      "options": {
+        "A": "409",
+        "B": "201",
+        "C": "500",
+        "D": "400"
+      },
+      "correct": "B",
+      "explanation": "The lab preserves case and the second label is distinct.",
+      "distractor_rationales": {
+        "A": "The labels would collide under case folding.",
+        "C": "No storage failure is given.",
+        "D": "Both labels are nonblank."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C2",
+      "lesson_ref": "L03",
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A005",
+      "source_refs": [
+        "S005",
+        "S006"
+      ],
+      "concepts": [
+        "http-contract"
+      ]
+    },
+    {
+      "id": "final-4",
+      "type": "mcq",
+      "question": "A query asks for the latest ten bookings of one buyer. Before and after plans return the same IDs. What directly indicates the explicit ordering work disappeared?",
+      "options": {
+        "A": "The buyer is unchanged",
+        "B": "The output IDs match",
+        "C": "The row count is ten",
+        "D": "The Sort node is gone"
+      },
+      "correct": "D",
+      "explanation": "The new plan no longer has a separate sorting step.",
+      "distractor_rationales": {
+        "A": "The same filter defines comparable work.",
+        "B": "Matching IDs verify correctness.",
+        "C": "The limit already capped rows."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L04",
+      "outcome_ids": [
+        "O2"
+      ],
+      "atom": "A007",
+      "source_refs": [
+        "S006",
+        "S007"
+      ],
+      "concepts": [
+        "query-planning"
+      ]
+    },
+    {
+      "id": "final-5",
+      "type": "mcq",
+      "question": "A test with two competing buyers reports one success and one conflict, yet the database contains no booking. Which missing assertion exposes this?",
+      "options": {
+        "A": "Count HTTP attempts",
+        "B": "Count committed rows",
+        "C": "Count status classes",
+        "D": "Count distinct buyers"
+      },
+      "correct": "B",
+      "explanation": "A fresh connection should find one durable row.",
+      "distractor_rationales": {
+        "A": "Both calls already occurred.",
+        "C": "The expected response classes were observed.",
+        "D": "Two different buyers can still leave zero rows."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C3",
+      "lesson_ref": "L05",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A009",
+      "source_refs": [
+        "S006"
+      ],
+      "concepts": [
+        "concurrent-writes"
+      ]
+    },
+    {
+      "id": "final-6",
+      "type": "mcq",
+      "question": "A transient failure rolls back the entire transaction after saving the key claim. What should the next identical request find in the request table?",
+      "options": {
+        "A": "An incomplete claim",
+        "B": "A permanent conflict",
+        "C": "A completed booking",
+        "D": "No committed claim"
+      },
+      "correct": "D",
+      "explanation": "Rollback removes both the claim and its work.",
+      "distractor_rationales": {
+        "A": "The claim shared the transaction.",
+        "B": "A transient rollback stores no final refusal.",
+        "C": "No success committed."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C4",
+      "lesson_ref": "L06",
+      "outcome_ids": [
+        "O3"
+      ],
+      "atom": "A011",
+      "source_refs": [
+        "S004",
+        "S006"
+      ],
+      "concepts": [
+        "request-replay"
+      ]
+    },
+    {
+      "id": "final-7",
+      "type": "mcq",
+      "question": "A stable system finishes 50 requests per second. Each holds one connection for 80 ms. How many connections are busy on average?",
+      "options": {
+        "A": "4",
+        "B": "50",
+        "C": "8",
+        "D": "40"
+      },
+      "correct": "A",
+      "explanation": "Multiply 50 by 0.08 seconds.",
+      "distractor_rationales": {
+        "B": "Fifty is a throughput value.",
+        "C": "Eight doubles the hold duration.",
+        "D": "Forty uses 0.8 seconds."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C5",
+      "lesson_ref": "L07",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A013",
+      "source_refs": [
+        "S009"
+      ],
+      "concepts": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "final-8",
+      "type": "mcq",
+      "question": "A booking commits together with an event. The worker stops before its first send. What should a fresh read show immediately after the stop?",
+      "options": {
+        "A": "One pending, one delivered",
+        "B": "Zero pending, zero delivered",
+        "C": "Zero pending, one delivered",
+        "D": "One pending, zero delivered"
+      },
+      "correct": "D",
+      "explanation": "The durable event is waiting for the first attempt.",
+      "distractor_rationales": {
+        "A": "The inbox has received nothing.",
+        "B": "The committed event survives the stop.",
+        "C": "No attempt completed."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C4",
+      "lesson_ref": "L08",
+      "outcome_ids": [
+        "O4"
+      ],
+      "atom": "A015",
+      "source_refs": [
+        "S008",
+        "S004"
+      ],
+      "concepts": [
+        "outbox"
+      ]
+    },
+    {
+      "id": "final-9",
+      "type": "mcq",
+      "question": "Of 100 ordered durations, 95 are 20 ms and five are 900 ms. Using nearest rank, what are p95 and p99?",
+      "options": {
+        "A": "20 ms and 900 ms",
+        "B": "20 ms and 20 ms",
+        "C": "900 ms and 900 ms",
+        "D": "900 ms and 20 ms"
+      },
+      "correct": "A",
+      "explanation": "Observation 95 is fast and 99 is slow.",
+      "distractor_rationales": {
+        "B": "Observation 99 falls in the last five.",
+        "C": "The slow tail starts at 96.",
+        "D": "Percentiles cannot decrease with rank."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C5",
+      "lesson_ref": "L09",
+      "outcome_ids": [
+        "O5"
+      ],
+      "atom": "A017",
+      "source_refs": [
+        "S003",
+        "S009"
+      ],
+      "concepts": [
+        "service-health"
+      ]
+    },
+    {
+      "id": "final-10",
+      "type": "mcq",
+      "question": "A new release fills channel for all existing rows. An older writer then adds a row without channel. What must happen before adding a no-null rule without a default?",
+      "options": {
+        "A": "Retire old writers and backfill again",
+        "B": "Retire old readers and rebuild the index",
+        "C": "Retire old readers and backfill again",
+        "D": "Retire old writers and rebuild the index"
+      },
+      "correct": "A",
+      "explanation": "Prevent new gaps and repair the last missing value.",
+      "distractor_rationales": {
+        "B": "Readers cannot prevent null inserts and an index cannot fill them.",
+        "C": "Older writers could reopen the gap.",
+        "D": "The last null remains."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C5",
+      "lesson_ref": "L10",
+      "outcome_ids": [
+        "O5"
+      ],
+      "atom": "A019",
+      "source_refs": [
+        "S010",
+        "S002"
+      ],
+      "concepts": [
+        "safe-migration"
+      ]
+    },
+    {
+      "id": "final-11",
+      "type": "mcq",
+      "question": "With 12000 reads per second, 90% hits and 300 uncached writes per second, what request rate reaches the origin?",
+      "options": {
+        "A": "1200/s",
+        "B": "11100/s",
+        "C": "10800/s",
+        "D": "1500/s"
+      },
+      "correct": "D",
+      "explanation": "Add 1200 misses and 300 writes.",
+      "distractor_rationales": {
+        "A": "This omits writes.",
+        "B": "This adds writes to hits instead of misses.",
+        "C": "This counts only cache hits."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C6",
+      "lesson_ref": "L11",
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A021",
+      "source_refs": [
+        "S009",
+        "S012"
+      ],
+      "concepts": [
+        "consistency"
+      ]
+    },
+    {
+      "id": "final-12",
+      "type": "mcq",
+      "question": "A timing improvement coincides with halving concurrency. Which repeat would best isolate the code effect?",
+      "options": {
+        "A": "Compare the new build at two loads",
+        "B": "Compare the old build at two loads",
+        "C": "Compare both builds at eight workers",
+        "D": "Compare both builds at different loads"
+      },
+      "correct": "C",
+      "explanation": "Holding concurrency constant isolates the version under a matched workload.",
+      "distractor_rationales": {
+        "A": "This measures load on the new build alone.",
+        "B": "This measures load on the old build alone.",
+        "D": "Two factors would still change."
+      },
+      "difficulty": "application",
+      "bloom": "analyze",
+      "claim_ref": "C6",
+      "lesson_ref": "L12",
+      "outcome_ids": [
+        "O6"
+      ],
+      "atom": "A023",
+      "source_refs": [
+        "S001",
+        "S002",
+        "S012"
+      ],
+      "concepts": [
+        "ownership"
+      ]
+    }
+  ],
+  "type": "final"
+}

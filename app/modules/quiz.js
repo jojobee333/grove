@@ -53,3 +53,17 @@ export function computeQuizScore(quiz, answers) {
 
   return { correct, total: mcqs.length, score, passed };
 }
+
+// The bundler stores course-wide quizzes outside the module list.
+export function assessmentEntries(course, quizzes = {}) {
+  const modules = course?.modules ?? [];
+  const entries = modules.filter(m => m.has_assessment);
+  const ids = new Set(modules.map(m => m.id));
+  const exams = Object.keys(quizzes ?? {})
+    .filter(id => /^(CUM[0-9]+|final)$/.test(id) && !ids.has(id) && quizzes[id]?.questions?.length)
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  for (const id of exams) {
+    entries.push({ id, title: String(quizzes[id].title || id) });
+  }
+  return entries;
+}
