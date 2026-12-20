@@ -1,51 +1,89 @@
-# Teaching claims
+# Evidence for a backend engineering practicum
 
-These are applications to an invented reservation system and original coding tasks. Source IDs identify background reading. The examples, constraints and numeric values are instructional choices.
+The [source register](../01-sources/index.md) identifies the evidence below. The [24 teaching examples](atoms.json) retain their lesson IDs and include original exercise constraints. The six conclusions below are the research findings.
 
-A001 · A confirmed booking owns one seat for one show. The same seat label can occur at another show. (S002, S005)
+## Claim 1 — Coding and system design appear in both employers’ interview guidance
 
-A002 · Keep the earliest index per value. Look up the complement before insertion to avoid reusing an index. Expected O(n) time and O(n) space. (S011)
 
-A003 · A hold is active while now is strictly before expiresAt. A confirmed booking has no automatic expiry. (S002, S005)
+**Confidence** — Strong
 
-A004 · At the first mismatch, only deleting one of the two ends can fix that pair. Check both remaining ranges with pointers. O(n) time, O(1) extra space. (S011)
+**Supported by** — S001 (Amazon SDE II coding and design), S012 (Microsoft algorithms and distributed systems), S011 (algorithm analysis methods).
 
-A005 · Transport validation and the business decision can fail independently. Translate each failure into an explicit response. (S005, S006)
+**Contradicted by** — None identified.
 
-A006 · Push expected closers. Pop only for a matching closer and require an empty stack at the end. O(n) time and space. (S011)
+**Caveats** — The two employers do not establish a common level or score. The language choices and schedule are learner preferences.
 
-A007 · A unique key protects a business rule. An index for a different read pattern must earn its write cost. (S006, S007)
+**Answers** — Q1
 
-A008 · Maintain a half-open range. Keep equality on the high side so duplicates lead to the first qualifying position. O(log n) time and O(1) space. (S011)
+## Claim 2 — A reviewer can check a booking rule by testing both the rejected request and a similar valid one
 
-A009 · Two successful availability reads do not reserve anything. The database must arbitrate conflicting writes. (S006)
 
-A010 · Sort change events with departures before arrivals at a tie. A running sum counts active intervals. O(n log n) time and O(n) space. (S011)
+**Confidence** — Moderate
 
-A011 · A logical operation keeps one key across attempts. Bind that key to the caller and the original request. (S004, S006)
+**Supported by** — S002 (review of behavior and tests), S005 (repeatable web-layer tests).
 
-A012 · Remember the latest position per key. If the nearest previous match is too far away then older ones cannot qualify. Expected O(n) time and O(n) space. (S011)
+**Contradicted by** — None identified.
 
-A013 · Throughput measures completed work per unit time. In a stable system, average work in flight equals throughput times mean time in the system. (S009)
+**Caveats** — The seat example is an original application. A passing mock request leaves durability untested.
 
-A014 · As the right edge grows, discard arrivals at least width behind it. Each index leaves at most once. O(n) time and O(1) extra space. (S011)
+**Answers** — Q2, Q3
 
-A015 · A booking and its pending notification can commit together. Delivery to a separate process can still happen more than once. (S008, S004)
+## Claim 3 — A local database can expose a race that sequential API tests miss
 
-A016 · Breadth-first search visits vertices in distance order. Mark each vertex when queued so cycles terminate. O(V+E) time and O(V) extra space. (S011)
 
-A017 · Measure user-visible delay, volume, errors and resource pressure over the same time window before assigning a cause. (S003, S009)
+**Confidence** — Moderate
 
-A018 · Keep the largest k values in a min-heap. Its root is the smallest retained value. O(n log(k+1)) time, O(k) space. Useful when k is small. (S011)
+**Supported by** — S006 (concurrent transactions and conflicting inserts), S005 (scope of web tests), S007 (query-plan inspection).
 
-A019 · An older binary may still serve requests during rollout or after rollback. Test it against the expanded schema. (S010, S002)
+**Contradicted by** — None identified.
 
-A020 · Count incoming edges. Remove ready nodes and decrement their successors. Fewer than n processed means a cycle. O(n+E) time and space. (S011)
+**Caveats** — Use independent PostgreSQL sessions and record the isolation level. Query plans explain work, while committed rows establish the outcome.
 
-A021 · State the consistency requirement per operation. A stale browsing result can be acceptable while a second successful sale is forbidden. (S009, S012)
+**Answers** — Q2
 
-A022 · Return zero for empty and one plus the greater child depth otherwise. O(n) time, O(height) stack space. Consider an explicit stack for deep inputs. (S011)
+## Claim 4 — Recovering a purchase after a lost response and suppressing duplicate notifications require separate checks
 
-A023 · Separate what you personally changed, what you measured and what remains uncertain. A repeat with a new constraint tests transfer. (S001, S002, S012)
 
-A024 · Sequences end in either 1 or 2. Add counts for the two preceding totals. Keep two counters for O(n) additions and constant counter count. (S011)
+**Confidence** — Moderate
+
+**Supported by** — S004 (caller intent and replay), S008 (outbox delivery can repeat).
+
+**Contradicted by** — None identified. The sources cover different stages of the same operation.
+
+**Caveats** — A fake inbox demonstrates local deduplication only. An external provider would need a separate delivery agreement.
+
+**Answers** — Q2, Q3
+
+## Claim 5 — A controlled fault and a recovery run can show how a service behaves under pressure
+
+
+**Confidence** — Moderate
+
+**Supported by** — S003 (latency, traffic, errors and saturation), S009 (overload behavior), S010 (staging compatible changes).
+
+**Contradicted by** — None identified.
+
+**Caveats** — A local workload cannot establish production capacity. Similar timing changes can have different causes.
+
+**Answers** — Q2, Q3
+
+## Claim 6 — A design defense and a reviewable change give complementary evidence of ownership
+
+
+**Confidence** — Moderate
+
+**Supported by** — S001 (specific examples of decisions and outcomes), S002 (design, tests and maintainability), S012 (technical reasoning).
+
+**Contradicted by** — None identified.
+
+**Caveats** — This assessment design is a recommendation. A rehearsal cannot establish experience operating a real service.
+
+**Answers** — Q1, Q3
+
+## Claims map
+
+| Research question | Claims | Confidence |
+|---|---|---|
+| Q1 · Which capabilities overlap across employer guidance? | C1, C6 | Strong for coding and design, moderate for the assessment format |
+| Q2 · Which failures can be reproduced cheaply? | C2, C3, C4, C5 | Moderate |
+| Q3 · How should a learner demonstrate ownership? | C2, C4, C5, C6 | Moderate |
