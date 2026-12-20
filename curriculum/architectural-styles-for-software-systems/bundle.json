@@ -10033,33 +10033,33 @@
       {
         "id": "PRE-01",
         "type": "mcq",
-        "question": "Architecture is best described as:",
+        "question": "A team is updating a diagram of the system's major components and their dependencies. Which change makes the diagram inaccurate?",
         "options": {
-          "A": "The fundamental organization of a system",
-          "B": "The names of all classes",
-          "C": "The test suite",
-          "D": "The release schedule"
+          "A": "Move the pricing algorithm into a helper inside checkout",
+          "B": "Move pricing into a service that checkout calls",
+          "C": "Replace the pricing library inside the checkout process",
+          "D": "Split the checkout repository into two build directories"
         },
-        "correct": "A",
-        "explanation": "The fundamental organization, or what experts share.",
+        "correct": "B",
+        "explanation": "Checkout now depends on a separately running component.",
         "lesson_ref": "L01",
         "claim_ref": "C1",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "architecture-and-significance"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A001",
         "distractor_rationales": {
-          "B": "Too detailed.",
-          "C": "Tests are not architecture.",
-          "D": "A process matter."
+          "A": "The helper is internal to the same component.",
+          "C": "This changes an implementation dependency inside checkout.",
+          "D": "The folder layout alone leaves runtime components intact."
         },
         "outcome_ids": [
           "O1"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L01"
         ]
@@ -10067,33 +10067,33 @@
       {
         "id": "PRE-02",
         "type": "mcq",
-        "question": "Software quality is defined relative to:",
+        "question": "A nightly export takes 12 minutes. A manager calls it too slow. Which evidence most directly establishes whether the delay matters to users?",
         "options": {
-          "A": "A universal score",
-          "B": "Stakeholders and their needs",
-          "C": "The language",
-          "D": "The number of tests"
+          "A": "The cost of doubling the export worker's CPU allocation",
+          "B": "The runtime of a competitor's comparable export job",
+          "C": "The median runtime of the previous export implementation",
+          "D": "The deadline by which analysts need the completed file"
         },
-        "correct": "B",
-        "explanation": "Quality depends on stakeholders.",
+        "correct": "D",
+        "explanation": "The deadline defines whether the export supports the users' work.",
         "lesson_ref": "L02",
         "claim_ref": "C2",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "quality-attributes-and-tradeoffs"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A009",
         "distractor_rationales": {
-          "A": "No universal measure.",
-          "C": "Not defining.",
-          "D": "A metric, not the definition."
+          "A": "Cost informs a remedy once the need is established.",
+          "B": "Another product may serve a different reporting schedule.",
+          "C": "A regression can still fall within the time users have."
         },
         "outcome_ids": [
           "O1"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L02"
         ]
@@ -10101,33 +10101,33 @@
       {
         "id": "PRE-03",
         "type": "mcq",
-        "question": "In a three-layer app, which layer depends on which?",
+        "question": "In a strict three-layer system, the UI calls a repository to check discount eligibility. Where should the rule and repository call live?",
         "options": {
-          "A": "Data access depends on presentation",
-          "B": "All layers depend on each other",
-          "C": "Presentation depends on domain logic, which depends on data access",
-          "D": "Domain depends on presentation"
+          "A": "Domain evaluates eligibility and calls the repository",
+          "B": "UI evaluates eligibility and calls a domain data proxy",
+          "C": "Repository evaluates eligibility and responds to the UI",
+          "D": "Domain evaluates eligibility using a repository called by the UI"
         },
-        "correct": "C",
-        "explanation": "Dependencies run top to bottom.",
+        "correct": "A",
+        "explanation": "The UI delegates the decision to the domain, which obtains data from the layer below.",
         "lesson_ref": "L03",
         "claim_ref": "C3",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "layered-architecture"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A030",
         "distractor_rationales": {
-          "A": "Reversed.",
-          "B": "That removes layering.",
-          "D": "Reversed."
+          "B": "The dependency direction works but the business rule stays in presentation.",
+          "C": "The UI still bypasses the domain layer.",
+          "D": "The decision moves but the UI still depends directly on data access."
         },
         "outcome_ids": [
           "O2"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L03"
         ]
@@ -10135,33 +10135,33 @@
       {
         "id": "PRE-04",
         "type": "mcq",
-        "question": "A hexagonal port is:",
+        "question": "A checkout core requests shipping quotes from either a carrier SDK or a test fake. Which element is the outbound port?",
         "options": {
-          "A": "A network socket number",
-          "B": "A database table",
-          "C": "A thread pool",
-          "D": "A purposeful conversation defined by an API"
+          "A": "The startup code selecting the carrier or test provider",
+          "B": "The fake returning fixed quotes to the checkout tests",
+          "C": "The core's quote interface implemented by both providers",
+          "D": "The class translating quote requests into carrier SDK calls"
         },
-        "correct": "D",
-        "explanation": "Adapters connect to ports.",
+        "correct": "C",
+        "explanation": "The interface defines the conversation the core needs, independently of the provider.",
         "lesson_ref": "L04",
         "claim_ref": "C3",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "hexagonal-and-clean-architecture"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A037",
         "distractor_rationales": {
-          "A": "A different meaning.",
-          "B": "Not a port.",
-          "C": "Unrelated."
+          "A": "Wiring chooses an implementation without defining its contract.",
+          "B": "The fake is a second implementation of the same port.",
+          "D": "This adapter implements the port for the carrier."
         },
         "outcome_ids": [
           "O2"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L04"
         ]
@@ -10169,33 +10169,33 @@
       {
         "id": "PRE-05",
         "type": "mcq",
-        "question": "A monolith can scale by:",
+        "question": "A stateless monolith saturates its host's CPU. The database has spare capacity. Which change scales execution across hosts while preserving one deployable unit?",
         "options": {
-          "A": "Running many instances behind a load balancer",
-          "B": "Becoming a set of services",
-          "C": "Removing its database",
-          "D": "It cannot scale"
+          "A": "Route database reads across a pool of read replicas",
+          "B": "Route requests to more worker processes on the current host",
+          "C": "Route traffic across replicas of the complete application",
+          "D": "Route expensive requests to an independently deployed worker"
         },
-        "correct": "A",
-        "explanation": "Horizontal scaling works.",
+        "correct": "C",
+        "explanation": "Each host runs the same deployable, so the system scales horizontally.",
         "lesson_ref": "L06",
         "claim_ref": "C5",
-        "difficulty": "comprehension",
+        "difficulty": "application",
         "concepts": [
           "monolith-and-modular-monolith"
         ],
-        "bloom": "understand",
-        "atom": "A062",
+        "bloom": "apply",
+        "atom": "A063",
         "distractor_rationales": {
-          "B": "Not required.",
-          "C": "Not needed.",
-          "D": "It can."
+          "A": "The bottleneck is application CPU, so scaling reads misses it.",
+          "B": "More workers share the same saturated CPU.",
+          "D": "The worker introduces a second deployable unit."
         },
         "outcome_ids": [
           "O3"
         ],
-        "cognitive_level": "comprehension",
-        "weight": 0.75,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L06"
         ]
@@ -10203,33 +10203,33 @@
       {
         "id": "PRE-06",
         "type": "mcq",
-        "question": "A team of twelve developers typically produces:",
+        "question": "Three teams own parsing, optimization and code generation. Their compiler has three stages with formal handoffs. Which observation most strongly supports Conway's law as the explanation?",
         "options": {
-          "A": "One hundred services",
-          "B": "A monolith, and that is fine",
-          "C": "No architecture",
-          "D": "A tiered database cluster"
+          "A": "Stage boundaries stayed fixed across several reorganizations",
+          "B": "Stage boundaries shifted when team responsibilities changed",
+          "C": "Stage boundaries reduce peak memory during compilation",
+          "D": "Stage boundaries match the phases in a compiler textbook"
         },
         "correct": "B",
-        "explanation": "Conway's Law.",
+        "explanation": "The architecture tracked changes in how teams communicate and divide work.",
         "lesson_ref": "L07",
         "claim_ref": "C17",
-        "difficulty": "comprehension",
+        "difficulty": "application",
         "concepts": [
           "conways-law-and-team-structure"
         ],
-        "bloom": "understand",
-        "atom": "A023",
+        "bloom": "apply",
+        "atom": "A022",
         "distractor_rationales": {
-          "A": "Team size too small.",
-          "C": "It always has one.",
-          "D": "Not implied."
+          "A": "Stability despite changing communication patterns weakens this explanation.",
+          "C": "This supports a resource constraint as the reason for staging.",
+          "D": "The technical subject itself could explain those divisions."
         },
         "outcome_ids": [
           "O3"
         ],
-        "cognitive_level": "comprehension",
-        "weight": 0.75,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L07"
         ]
@@ -10237,33 +10237,33 @@
       {
         "id": "PRE-07",
         "type": "mcq",
-        "question": "Event notification mainly:",
+        "question": "Billing posts an InvoicePaid message. Which behavior makes this an event notification instead of a command sent through a broker?",
         "options": {
-          "A": "Returns data to the caller",
-          "B": "Stores all state forever",
-          "C": "Sends events about changes without caring much about a response",
-          "D": "Replaces databases"
+          "A": "Billing directs shipping to dispatch a specific order",
+          "B": "A named worker must update the ledger and acknowledge completion",
+          "C": "Billing waits for fulfillment approval before recording payment",
+          "D": "Subscribers decide what to do after billing records payment"
         },
-        "correct": "C",
-        "explanation": "A fire-and-forget style.",
+        "correct": "D",
+        "explanation": "Billing announces a fact and leaves the response to subscribers.",
         "lesson_ref": "L09",
         "claim_ref": "C6",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "event-driven-architecture"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A077",
         "distractor_rationales": {
-          "A": "That is a request.",
-          "B": "That is event sourcing.",
-          "D": "No."
+          "A": "Billing is directing a specific action through the message.",
+          "B": "The sender requires a particular operation and result.",
+          "C": "Approval is a prerequisite, so this is a request for a decision."
         },
         "outcome_ids": [
           "O4"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L09"
         ]
@@ -10271,33 +10271,33 @@
       {
         "id": "PRE-08",
         "type": "mcq",
-        "question": "CQRS separates:",
+        "question": "An order service stores current state in one database. Which change introduces CQRS?",
         "options": {
-          "A": "Frontend from backend",
-          "B": "Test from production",
-          "C": "Servers from clients",
-          "D": "The command model from the query model"
+          "A": "Use an append-only event log to rebuild a shared order model",
+          "B": "Use an update aggregate and a distinct read model for summaries",
+          "C": "Use a read replica with the same entity mappings as the primary",
+          "D": "Use separate GET and POST routes over the same order model"
         },
-        "correct": "D",
-        "explanation": "Separate models for update and read.",
+        "correct": "B",
+        "explanation": "The distinguishing feature is separate models for commands and queries.",
         "lesson_ref": "L10",
         "claim_ref": "C9",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "cqrs-and-event-sourcing"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A085",
         "distractor_rationales": {
-          "A": "Different split.",
-          "B": "Different split.",
-          "C": "That is client-server."
+          "A": "Event sourcing can retain a single model for both operations.",
+          "C": "Physical separation alone does not split the models.",
+          "D": "Different HTTP verbs can still share one conceptual model."
         },
         "outcome_ids": [
           "O4"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L10"
         ]
@@ -10305,33 +10305,33 @@
       {
         "id": "PRE-09",
         "type": "mcq",
-        "question": "CAP concerns systems that:",
+        "question": "Two replicas lose contact. East confirms a write. West then receives a read and cannot determine the new value. What can West do to preserve linearizability?",
         "options": {
-          "A": "Share data across a network",
-          "B": "Run on one machine",
-          "C": "Have no state",
-          "D": "Use only functions"
+          "A": "Decline the read until it can verify the current value",
+          "B": "Return its latest local value with a stale-data warning",
+          "C": "Return the value from its last successful quorum read",
+          "D": "Return its cached value and reconcile after reconnection"
         },
         "correct": "A",
-        "explanation": "Networked shared-data systems.",
+        "explanation": "A completed write must be visible to a later read. Refusing the read sacrifices availability.",
         "lesson_ref": "L12",
         "claim_ref": "C8",
-        "difficulty": "comprehension",
+        "difficulty": "application",
         "concepts": [
           "cap-and-consistency-models"
         ],
-        "bloom": "understand",
+        "bloom": "apply",
         "atom": "A106",
         "distractor_rationales": {
-          "B": "Not networked.",
-          "C": "State is needed.",
-          "D": "Not about that."
+          "B": "A warning does not make the older value linearizable.",
+          "C": "An earlier quorum cannot account for the later write.",
+          "D": "Repair can provide eventual convergence but cannot fix this completed read."
         },
         "outcome_ids": [
           "O5"
         ],
-        "cognitive_level": "comprehension",
-        "weight": 0.75,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L12"
         ]
@@ -10339,33 +10339,33 @@
       {
         "id": "PRE-10",
         "type": "mcq",
-        "question": "A saga is:",
+        "question": "Inventory commits a reservation. Payment then declines permanently. The order must be cancelled. Which step compensates the inventory transaction in a saga?",
         "options": {
-          "A": "A single global lock",
-          "B": "A sequence of local transactions with compensations",
-          "C": "A cache",
-          "D": "A load balancer"
+          "A": "Mark the order cancelled in the order service alone",
+          "B": "Retry the payment using the original idempotency key",
+          "C": "Roll back the original inventory transaction from payment",
+          "D": "Commit a release for that reservation in inventory"
         },
-        "correct": "B",
-        "explanation": "Compensation undoes completed steps.",
+        "correct": "D",
+        "explanation": "A new local transaction reverses the business effect of the committed reservation.",
         "lesson_ref": "L13",
         "claim_ref": "C10",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "data-ownership-and-sagas"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A121",
         "distractor_rationales": {
-          "A": "No.",
-          "C": "No.",
-          "D": "No."
+          "A": "Changing order state leaves inventory reserved.",
+          "B": "A permanent decline remains and the reservation stays in place.",
+          "C": "The reservation already committed and belongs to another service."
         },
         "outcome_ids": [
           "O5"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L13"
         ]
@@ -10373,33 +10373,33 @@
       {
         "id": "PRE-11",
         "type": "mcq",
-        "question": "An ADR records:",
+        "question": "An ADR says the team chose a queue over synchronous calls. A year later the team needs to judge whether that choice still fits. Which addition helps most?",
         "options": {
-          "A": "A bug report",
-          "B": "A deployment log",
-          "C": "A decision with its context and consequences",
-          "D": "A test failure"
+          "A": "The burst traffic assumption and the delay users accepted",
+          "B": "The broker version and the deployment commands used at launch",
+          "C": "The current queue depth and a link to the operations dashboard",
+          "D": "The names of the reviewers and the date approval was granted"
         },
-        "correct": "C",
-        "explanation": "Plus title and status.",
+        "correct": "A",
+        "explanation": "This captures the original pressure and tradeoff so the team can reassess both.",
         "lesson_ref": "L14",
         "claim_ref": "C11",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "architecture-decision-records"
         ],
-        "bloom": "remember",
+        "bloom": "apply",
         "atom": "A130",
         "distractor_rationales": {
-          "A": "Different artifact.",
-          "B": "Different artifact.",
-          "D": "Different artifact."
+          "B": "These help reproduce deployment but omit the decision criteria.",
+          "C": "Live metrics do not establish why the original decision was made.",
+          "D": "Provenance helps find people but leaves their reasoning implicit."
         },
         "outcome_ids": [
           "O6"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L14"
         ]
@@ -10407,33 +10407,33 @@
       {
         "id": "PRE-12",
         "type": "mcq",
-        "question": "The strangler fig starts by:",
+        "question": "Clients use one legacy API. A team wants to replace one endpoint at a time without changing clients. What is the first routing step in a strangler fig migration?",
         "options": {
-          "A": "Rewriting everything",
-          "B": "Deleting the legacy system",
-          "C": "Splitting teams by layer",
-          "D": "Placing a facade in front of legacy and new systems"
+          "A": "Mirror requests to a replacement that cannot serve client responses",
+          "B": "Switch the existing address to the replacement once all routes work",
+          "C": "Put a facade at the existing address that initially forwards to legacy",
+          "D": "Publish a second address for clients to select per endpoint"
         },
-        "correct": "D",
-        "explanation": "Phase one.",
+        "correct": "C",
+        "explanation": "The facade preserves the client contract and lets individual routes move later.",
         "lesson_ref": "L15",
         "claim_ref": "C13",
-        "difficulty": "comprehension",
+        "difficulty": "application",
         "concepts": [
           "strangler-fig-migration"
         ],
-        "bloom": "understand",
+        "bloom": "apply",
         "atom": "A147",
         "distractor_rationales": {
-          "A": "That is the big-bang approach.",
-          "B": "Too early.",
-          "C": "Not it."
+          "A": "Shadow traffic can test behavior but lacks control over which system serves a route.",
+          "B": "This delays cutover until the entire replacement is ready.",
+          "D": "This pushes migration decisions into each client."
         },
         "outcome_ids": [
           "O6"
         ],
-        "cognitive_level": "comprehension",
-        "weight": 0.75,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L15"
         ]
@@ -10441,33 +10441,33 @@
       {
         "id": "PRE-13",
         "type": "mcq",
-        "question": "Without a timeout, a slow call:",
+        "question": "A blocking client has 50 workers. An upstream accepts connections but never returns a response. Which setting directly bounds how long each worker waits for that response?",
         "options": {
-          "A": "Holds threads, memory and connections",
-          "B": "Fails fast",
-          "C": "Is retried automatically",
-          "D": "Is ignored"
+          "A": "A connection timeout for establishing the upstream socket",
+          "B": "An overall request deadline that cancels the blocking wait",
+          "C": "A maximum retry count for failed upstream requests",
+          "D": "A limit on the number of requests awaiting a worker"
         },
-        "correct": "A",
-        "explanation": "Timeouts bound waiting.",
+        "correct": "B",
+        "explanation": "A deadline releases the waiting worker even when the connection succeeded.",
         "lesson_ref": "L16",
         "claim_ref": "C14",
-        "difficulty": "comprehension",
+        "difficulty": "application",
         "concepts": [
           "timeouts-and-retries"
         ],
-        "bloom": "understand",
+        "bloom": "apply",
         "atom": "A157",
         "distractor_rationales": {
-          "B": "It waits.",
-          "C": "No.",
-          "D": "No."
+          "A": "The connection already succeeded before the stall.",
+          "C": "The first attempt has not finished, so the retry limit never applies.",
+          "D": "The queue limit controls backlog but cannot release occupied workers."
         },
         "outcome_ids": [
           "O7"
         ],
-        "cognitive_level": "comprehension",
-        "weight": 0.75,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L16"
         ]
@@ -10475,33 +10475,33 @@
       {
         "id": "PRE-14",
         "type": "mcq",
-        "question": "Observability is aimed at:",
+        "question": "An unfamiliar latency spike affects a subset of orders. Which telemetry best lets an engineer investigate where those requests spent time across services?",
         "options": {
-          "A": "Only known failures",
-          "B": "Novel problems, the unknown unknowns",
-          "C": "Code style",
-          "D": "Billing"
+          "A": "Per-order traces with correlated spans for each service call",
+          "B": "Per-endpoint error counts grouped by customer and region",
+          "C": "Per-host CPU profiles collected during the affected interval",
+          "D": "Per-service latency percentiles grouped by deployment version"
         },
-        "correct": "B",
-        "explanation": "It answers why something happens.",
+        "correct": "A",
+        "explanation": "A trace connects the actual path of one order to time spent on its calls.",
         "lesson_ref": "L17",
         "claim_ref": "C15",
-        "difficulty": "recall",
+        "difficulty": "application",
         "concepts": [
           "observability-sli-and-slo"
         ],
-        "bloom": "remember",
-        "atom": "A179",
+        "bloom": "apply",
+        "atom": "A185",
         "distractor_rationales": {
-          "A": "That is monitoring.",
-          "C": "Unrelated.",
-          "D": "Unrelated."
+          "B": "Counts can narrow the affected population but omit timing and causal paths.",
+          "C": "Profiles reveal CPU hotspots but do not connect calls for one order.",
+          "D": "Aggregates can indicate a slow service but lose the individual order path."
         },
         "outcome_ids": [
           "O7"
         ],
-        "cognitive_level": "recall",
-        "weight": 0.5,
+        "cognitive_level": "application",
+        "weight": 1,
         "remediation_lesson_ids": [
           "L17"
         ]
