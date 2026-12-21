@@ -1,0 +1,5 @@
+# Can learners demonstrate correctness under a changed constraint?
+
+Prepare three independently teachable pilot modules for a self-paced software engineer pursuing mid-level backend work. Ground the exercises in the [approved plan](../../../docs/engineering-mastery/Grove-Redesign.md), section 04. Each uses three 60-minute sessions, with the next review in the following week. Teach Python interview practice and a Java 17 Spring Boot reservation project. Keep the tasks usable with synthetic inputs on a personal machine.
+
+Investigate the exact tie rule in legacy 11, shared state in 24 and scoped identity in 55. Deliver a source register, analysis, synthesis, concise summary and teaching report before creating new learner content. Separate API contracts from derived examples. Include a counterexample and measurable transfer task per pilot. Exclude production concurrency guarantees, real customer data, paid hosting and hiring predictions. Existing course membership and time allocations are design constraints, not research findings.
