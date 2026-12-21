@@ -1,0 +1,152 @@
+{
+  "id": "C06",
+  "title": "Low-level design",
+  "scope": "Adapt",
+  "requires": [
+    "C05"
+  ],
+  "proposedHours": 24,
+  "status": "commissioning brief",
+  "sourceReview": "Adapt Patterns L12, L24, L25 and L33–L35 with Enterprise L04 and L22. Add design exercises where the best answer can be a small function. Carry forward the Java ledger.",
+  "transfer": "Add venue-specific cancellation deadlines without changing unrelated storage code. Defend one design choice and show a test that would fail if the boundary leaked.",
+  "modules": [
+    {
+      "id": "C06-M01",
+      "title": "States and invariants",
+      "estimatedMinutes": 360,
+      "exercise": "Model available, held, confirmed and expired seats. Submit a transition table with rejected transitions and boundary tests."
+    },
+    {
+      "id": "C06-M02",
+      "title": "Policy under change",
+      "estimatedMinutes": 360,
+      "exercise": "Add different hold durations for two venues. Compare a conditional and an injected policy against a third venue requirement."
+    },
+    {
+      "id": "C06-M03",
+      "title": "Boundaries",
+      "estimatedMinutes": 360,
+      "exercise": "Define repository and clock interfaces. Run one contract suite against two in-memory implementations and expose a disagreement."
+    },
+    {
+      "id": "C06-M04",
+      "title": "Design review",
+      "estimatedMinutes": 360,
+      "exercise": "Trace a group reservation through the application service. Identify where all-or-nothing behavior belongs and remove an abstraction without a client."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 39,
+      "weekKey": "legacy-week-039",
+      "task": "Domain vocabulary",
+      "guide": {
+        "slug": "comprehensive-low-level-system-design-patterns",
+        "title": "Comprehensive Low-Level System Design Patterns",
+        "lesson": "L02",
+        "topic": "The Five Design Pressures"
+      },
+      "action": "Deepen",
+      "acceptance": "Model ticket identity and reject two active tickets for one space.",
+      "lessonSha256": "d78937feef0029f08ce26f33549968881787a1354cdf41cdff078a9817c61ef3"
+    },
+    {
+      "legacyWeek": 40,
+      "weekKey": "legacy-week-040",
+      "task": "Price policies",
+      "guide": {
+        "slug": "comprehensive-low-level-system-design-patterns",
+        "title": "Comprehensive Low-Level System Design Patterns",
+        "lesson": "L25",
+        "topic": "Strategy: Encapsulating Algorithms"
+      },
+      "action": "Retain",
+      "acceptance": "Test one hour and one second beyond after swapping price policies.",
+      "lessonSha256": "9ac34b6f97191d3120d8014f1abf2f1f88f3d4212a7f02d1607e090c42920841"
+    },
+    {
+      "legacyWeek": 41,
+      "weekKey": "legacy-week-041",
+      "task": "State transitions",
+      "guide": {
+        "slug": "comprehensive-low-level-system-design-patterns",
+        "title": "Comprehensive Low-Level System Design Patterns",
+        "lesson": "L24",
+        "topic": "State: Making Behavior Changes Explicit"
+      },
+      "action": "Retain",
+      "acceptance": "Assert rejected transitions preserve ticket state.",
+      "lessonSha256": "120a44c3ef9db7eb53bd4813a4776c13f536e74955156e369ad2c26de17a5608"
+    },
+    {
+      "legacyWeek": 42,
+      "weekKey": "legacy-week-042",
+      "task": "Vendor adapters",
+      "guide": {
+        "slug": "comprehensive-low-level-system-design-patterns",
+        "title": "Comprehensive Low-Level System Design Patterns",
+        "lesson": "L13",
+        "topic": "Adapter: Making Incompatible Interfaces Work Together"
+      },
+      "action": "Retain",
+      "acceptance": "Convert vendor amounts and prove declines preserve the domain contract.",
+      "lessonSha256": "dc126a423d2829b9cb2b5db98a46fd1e618930d4be2e6a06b733db683a57e335"
+    },
+    {
+      "legacyWeek": 43,
+      "weekKey": "legacy-week-043",
+      "task": "Notifications",
+      "guide": {
+        "slug": "comprehensive-low-level-system-design-patterns",
+        "title": "Comprehensive Low-Level System Design Patterns",
+        "lesson": "L23",
+        "topic": "Observer: Notifying Dependents of State Changes"
+      },
+      "action": "Deepen",
+      "acceptance": "Define whether receipt failure can undo a closed ticket and test the decision.",
+      "lessonSha256": "6bc3acb218ee4b0d8cc424b35b64dbb35ff7ef4ad76d9914a1a4ff9e2b6065d9"
+    },
+    {
+      "legacyWeek": 44,
+      "weekKey": "legacy-week-044",
+      "task": "Repositories",
+      "guide": {
+        "slug": "enterprise-application-architecture-patterns-under-pressure",
+        "title": "Enterprise Application Architecture Patterns Under Pressure",
+        "lesson": "L14",
+        "topic": "Repository: Query Boundaries That Still Feel Like Collections"
+      },
+      "action": "Retain",
+      "acceptance": "Run a repository contract and name one guarantee an in-memory fake lacks.",
+      "lessonSha256": "095adda076422b27636f719b58f35ef6eb48e97e1b8649e66f1a1b46ffbec79b"
+    },
+    {
+      "legacyWeek": 45,
+      "weekKey": "legacy-week-045",
+      "task": "Cost of indirection",
+      "guide": {
+        "slug": "enterprise-application-architecture-patterns-under-pressure",
+        "title": "Enterprise Application Architecture Patterns Under Pressure",
+        "lesson": "L22",
+        "topic": "YAGNI, Premature Indirection, and Abstraction Debt"
+      },
+      "action": "Retain",
+      "acceptance": "Remove one forwarding layer and defend another with a concrete change.",
+      "lessonSha256": "a8f585d1dee6475cf585ba83a14c1c8ad27f338f35550be668d0318aa8e4600d"
+    },
+    {
+      "legacyWeek": 46,
+      "weekKey": "legacy-week-046",
+      "task": "Design review",
+      "guide": {
+        "slug": "comprehensive-low-level-system-design-patterns",
+        "title": "Comprehensive Low-Level System Design Patterns",
+        "lesson": "L02",
+        "topic": "The Five Design Pressures"
+      },
+      "action": "Deepen",
+      "acceptance": "Use a new floor rule to test the earlier model under an unfamiliar constraint.",
+      "lessonSha256": "d78937feef0029f08ce26f33549968881787a1354cdf41cdff078a9817c61ef3"
+    }
+  ]
+}

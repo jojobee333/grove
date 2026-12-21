@@ -1,0 +1,172 @@
+{
+  "id": "C03",
+  "title": "Algorithm optimization",
+  "scope": "Adapt",
+  "requires": [
+    "C02"
+  ],
+  "proposedHours": 48,
+  "status": "commissioning brief",
+  "sourceReview": "Adapt Interviews L07–L17, L24–L28 and L31, plus Foundations L15–L16. Add counterexamples, small exhaustive oracles and comparisons without pattern labels. Revisit C02 solutions under changed constraints.",
+  "transfer": "Solve an unlabeled optimization problem against a brute-force oracle. Explain one discarded optimization, its counterexample and the input size at which extra storage becomes a constraint.",
+  "modules": [
+    {
+      "id": "C03-M01",
+      "title": "Repeated range work",
+      "estimatedMinutes": 540,
+      "exercise": "Begin with the C03 Two Sum pilot on repeated complement searches. Optimize repeated totals with prefix sums. Find a counterexample to a shrinking-window rule when negative values enter the input."
+    },
+    {
+      "id": "C03-M02",
+      "title": "Ordering and search",
+      "estimatedMinutes": 540,
+      "exercise": "Merge overlapping intervals, locate the first feasible capacity by binary search and retain the busiest k shows with a heap. State the invariant before coding."
+    },
+    {
+      "id": "C03-M03",
+      "title": "Traversal choices",
+      "estimatedMinutes": 540,
+      "exercise": "Schedule dependent jobs, detect cycles and compare hop counts with weighted travel times. Trace a case where breadth-first order gives the wrong cost."
+    },
+    {
+      "id": "C03-M04",
+      "title": "Search and pruning",
+      "estimatedMinutes": 540,
+      "exercise": "Enumerate seat groups, eliminate equivalent candidates and prove that a proposed pruning rule preserves the answer on small instances."
+    },
+    {
+      "id": "C03-M05",
+      "title": "Dynamic programming",
+      "estimatedMinutes": 720,
+      "exercise": "Solve a selection problem with recursion, memoization and tabulation. Record states touched, peak storage and a reconstruction of the chosen items."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 11,
+      "weekKey": "legacy-week-011",
+      "task": "Two Sum",
+      "guide": {
+        "slug": "algorithms-and-data-structures-foundations",
+        "title": "Algorithms and Data Structures Foundations",
+        "lesson": "L23",
+        "topic": "Two Sum"
+      },
+      "action": "Deepen",
+      "acceptance": "Compare loops, sorted pairs and lookup. For [1,2,3,4] targeting 5, require [1,2] by earliest end then start.",
+      "lessonSha256": "30c4ed22d7f2688b51067c719568c8abbad63cadbd565947e548ef188186b748"
+    },
+    {
+      "legacyWeek": 12,
+      "weekKey": "legacy-week-012",
+      "task": "Sliding windows",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L08",
+        "topic": "Sliding Window — Fixed-Size and Variable-Size Templates"
+      },
+      "action": "Retain",
+      "acceptance": "Trace a third category entering and the last copy of one leaving.",
+      "lessonSha256": "319b82df843c87184b5ea602d386f57fb3f4185ddbd8ef4cfe218bfdb7171d0d"
+    },
+    {
+      "legacyWeek": 13,
+      "weekKey": "legacy-week-013",
+      "task": "Prefix sums",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L09",
+        "topic": "Prefix Sums — O(n) Build, O(1) Query"
+      },
+      "action": "Retain",
+      "acceptance": "Verify every half-open range against direct summation, including empty ranges.",
+      "lessonSha256": "4140d15664859dc6a862e50012306377af6ce069eec45ab144f07b90e67fe2a8"
+    },
+    {
+      "legacyWeek": 17,
+      "weekKey": "legacy-week-017",
+      "task": "Shortest hops",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L12",
+        "topic": "BFS — Shortest Path, Level-Order, and Connected Components"
+      },
+      "action": "Deepen",
+      "acceptance": "Introduce adjacency lists first. Recover a shortest path despite a cycle.",
+      "lessonSha256": "e9b63d1a3574809e2d905c17f654970be8f81a72a423e6831ee7aa28c4f34528"
+    },
+    {
+      "legacyWeek": 18,
+      "weekKey": "legacy-week-018",
+      "task": "Depth first search",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L13",
+        "topic": "DFS — Cycle Detection, Path Existence, and Recursive Decomposition"
+      },
+      "action": "Retain",
+      "acceptance": "Distinguish a directed diamond from a cycle using the active path.",
+      "lessonSha256": "014703ec995bd013a920c53880048aab553bc19360739af21bc35efa0bb4e630"
+    },
+    {
+      "legacyWeek": 19,
+      "weekKey": "legacy-week-019",
+      "task": "Dependency ordering",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L14",
+        "topic": "Topological Sort — Kahn's BFS vs. DFS Post-Order"
+      },
+      "action": "Deepen",
+      "acceptance": "Separate cyclic nodes from their blocked dependents and independent work.",
+      "lessonSha256": "abdf2e84414adc71cfc1eb3a15fcfb0b1867d4af153958c29530afad874d53c6"
+    },
+    {
+      "legacyWeek": 20,
+      "weekKey": "legacy-week-020",
+      "task": "Backtracking",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L31",
+        "topic": "Backtracking Template — Explore, Recurse, Undo"
+      },
+      "action": "Retain",
+      "acceptance": "Show a pruned branch and verify solution counts by exhaustive enumeration.",
+      "lessonSha256": "7f60f5f8ef43a704392712b988fac40834aeaad727480fd6c9a960d8b70b81bd"
+    },
+    {
+      "legacyWeek": 21,
+      "weekKey": "legacy-week-021",
+      "task": "Memoization",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L25",
+        "topic": "Top-Down Memoisation — @functools.cache in Python"
+      },
+      "action": "Retain",
+      "acceptance": "Count recursive calls with and without memoization and explain the zero case.",
+      "lessonSha256": "49ac5c4b0e05c21b27632562a9b94e2bf7a57b6912a9e9dbee36cc39493c7b10"
+    },
+    {
+      "legacyWeek": 22,
+      "weekKey": "legacy-week-022",
+      "task": "Dynamic programming",
+      "guide": {
+        "slug": "coding-algorithms-technical-interviews",
+        "title": "Coding Algorithms for Technical Interview Mastery",
+        "lesson": "L27",
+        "topic": "DP State Design — The Hardest Step"
+      },
+      "action": "Deepen",
+      "acceptance": "Recover chosen shifts and show why a rolling score loses the path.",
+      "lessonSha256": "2048cbda5d7eecd7ab0bd44d9a39d64ada5bd099fc483eb68ee26e5334e95a6e"
+    }
+  ]
+}

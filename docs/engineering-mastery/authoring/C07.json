@@ -1,0 +1,150 @@
+{
+  "id": "C07",
+  "title": "Relational databases",
+  "scope": "New",
+  "requires": [
+    "C04",
+    "C06"
+  ],
+  "proposedHours": 36,
+  "status": "commissioning brief",
+  "sourceReview": "Build native lessons for weeks 48–50 using Practicum L04–L05 as later cases and Enterprise L13–L15 as integration references. Supply a disposable local PostgreSQL database, deterministic seed, two-session scripts and reset instructions.",
+  "transfer": "Deliver an atomic seat swap with a forced failure between writes. Show database state before and after, explain lock ordering and identify a retryable failure.",
+  "modules": [
+    {
+      "id": "C07-M01",
+      "title": "Model integrity",
+      "estimatedMinutes": 360,
+      "exercise": "Translate the Java key into relational constraints. Test two shows with the same seat label and reject duplicate active claims."
+    },
+    {
+      "id": "C07-M02",
+      "title": "Query correctly",
+      "estimatedMinutes": 540,
+      "exercise": "Join shows and bookings, preserve empty shows, aggregate occupancy and rank sales with windows. Verify row counts against hand-calculated fixtures."
+    },
+    {
+      "id": "C07-M03",
+      "title": "Choose an index",
+      "estimatedMinutes": 360,
+      "exercise": "Compare plans for sales history before and after an index on a representative dataset. Check result equivalence and discuss write cost."
+    },
+    {
+      "id": "C07-M04",
+      "title": "Transactions and isolation",
+      "estimatedMinutes": 540,
+      "exercise": "Race two sessions for the last seat. Force a failure during a two-seat purchase and prove both claims roll back."
+    },
+    {
+      "id": "C07-M05",
+      "title": "Schema evolution",
+      "estimatedMinutes": 360,
+      "exercise": "Add a nullable venue field, backfill in batches and validate counts. Demonstrate old and new readers against the same fixture."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 47,
+      "weekKey": "legacy-week-047",
+      "task": "Model identities",
+      "guide": {
+        "slug": "enterprise-application-architecture-patterns-under-pressure",
+        "title": "Enterprise Application Architecture Patterns Under Pressure",
+        "lesson": "L13",
+        "topic": "Data Mapper: Keeping the Domain Ignorant of the Database"
+      },
+      "action": "Deepen",
+      "acceptance": "Teach keys before object mapping. Reject an orphan movement in SQL.",
+      "lessonSha256": "65eb91ea8dae1904d9fb6806cdff144bdfee20d8b9f1734bb1ad567b29500d73"
+    },
+    {
+      "legacyWeek": 48,
+      "weekKey": "legacy-week-048",
+      "task": "Atomic transfers",
+      "guide": {
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+        "title": "PostgreSQL · Transactions"
+      },
+      "action": "Author",
+      "acceptance": "Fail the credit after the debit and prove rolling back preserves both balances."
+    },
+    {
+      "legacyWeek": 49,
+      "weekKey": "legacy-week-049",
+      "task": "Joins and aggregation",
+      "guide": {
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+        "title": "PostgreSQL · Window functions"
+      },
+      "action": "Author",
+      "acceptance": "Retain inactive accounts with a left join and expose a misplaced filter."
+    },
+    {
+      "legacyWeek": 50,
+      "weekKey": "legacy-week-050",
+      "task": "Window functions",
+      "guide": {
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+        "title": "PostgreSQL · Window functions"
+      },
+      "action": "Author",
+      "acceptance": "Break tied timestamps deterministically and reconcile final balances with grouped sums."
+    },
+    {
+      "legacyWeek": 51,
+      "weekKey": "legacy-week-051",
+      "task": "Query plans",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L04",
+        "topic": "Model durable data and inspect a query plan"
+      },
+      "action": "Resequence",
+      "acceptance": "Use movement data before Spring. Compare query plans with identical result IDs.",
+      "lessonSha256": "f63a9af188790e4a402640b5b559bf57f8c440d6ecf2294da3e474cb49f6c4db"
+    },
+    {
+      "legacyWeek": 52,
+      "weekKey": "legacy-week-052",
+      "task": "Isolation",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L05",
+        "topic": "Reproduce a race for the last seat"
+      },
+      "action": "Resequence",
+      "acceptance": "Run two SQL sessions before the service lab and contrast commit with rollback.",
+      "lessonSha256": "b0210ee533aef03bcd50008d80658fa2e745a062560126253f460bee3103fc4f"
+    },
+    {
+      "legacyWeek": 53,
+      "weekKey": "legacy-week-053",
+      "task": "Deadlocks and order",
+      "guide": {
+        "slug": "enterprise-application-architecture-patterns-under-pressure",
+        "title": "Enterprise Application Architecture Patterns Under Pressure",
+        "lesson": "L15",
+        "topic": "Unit of Work: Transaction-Scope Coordination"
+      },
+      "action": "Deepen",
+      "acceptance": "Add a lock-order trace and identify locks outside the ordering argument.",
+      "lessonSha256": "01511b5b97a1b0df512bc81fd73d1a925e2570cce4fc29f9c6911dc3c9c0b8e5"
+    },
+    {
+      "legacyWeek": 54,
+      "weekKey": "legacy-week-054",
+      "task": "Migration rehearsal",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L10",
+        "topic": "Ship a backward-compatible change"
+      },
+      "action": "Resequence",
+      "acceptance": "Rehearse old and new SQL readers during a backfill before application rollout.",
+      "lessonSha256": "fd04c9c2caf81ed4b0a597d1638172cf8d1ef09c8653e6516c94bdb2de9d0ec0"
+    }
+  ]
+}

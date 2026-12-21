@@ -1,0 +1,152 @@
+{
+  "id": "C09",
+  "title": "Distributed systems",
+  "scope": "New",
+  "requires": [
+    "C08"
+  ],
+  "proposedHours": 30,
+  "status": "commissioning brief",
+  "sourceReview": "Build from Practicum L08, Styles L09, L12–L13 and L16. Add executable failure schedules using local workers. Introduce a separate process only where the experiment requires it.",
+  "transfer": "Handle a cancellation that arrives before a sale notification. Demonstrate a defined final state and document remaining limits for external side effects.",
+  "modules": [
+    {
+      "id": "C09-M01",
+      "title": "Partial failure",
+      "estimatedMinutes": 360,
+      "exercise": "Classify requests as known success, known failure or unknown outcome from client and server traces. Set bounded retries within a deadline."
+    },
+    {
+      "id": "C09-M02",
+      "title": "Durable events",
+      "estimatedMinutes": 540,
+      "exercise": "Store notification intent with the sale. Stop the publisher before and after delivery. Replay without duplicating the consumer's recorded effect."
+    },
+    {
+      "id": "C09-M03",
+      "title": "Staleness and ordering",
+      "estimatedMinutes": 540,
+      "exercise": "Deliver updates out of order to a seat projection. Show where stale reads are tolerable and keep purchase decisions on the authoritative write path."
+    },
+    {
+      "id": "C09-M04",
+      "title": "Recovery",
+      "estimatedMinutes": 360,
+      "exercise": "Reconcile missing notifications and isolate a repeatedly failing event. Compare counts before and after a replay."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 64,
+      "weekKey": "legacy-week-064",
+      "task": "Service boundaries",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L06",
+        "topic": "Monolith and Modular Monolith"
+      },
+      "action": "Retain",
+      "acceptance": "Assign table ownership and identify a failure isolated by splitting services.",
+      "lessonSha256": "cd5c3611fdbbb920322d35d43033c4367f8f2ed7bf3a30fdea5e8b0488154785"
+    },
+    {
+      "legacyWeek": 65,
+      "weekKey": "legacy-week-065",
+      "task": "Outbox",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L08",
+        "topic": "Deliver notifications after commit"
+      },
+      "action": "Deepen",
+      "acceptance": "Roll back both sale and event, then drain a committed event after restart.",
+      "lessonSha256": "c3738497395cbd6ca9210c8a8aba62efd905ec92d96f9e1f111be338a09ca803"
+    },
+    {
+      "legacyWeek": 66,
+      "weekKey": "legacy-week-066",
+      "task": "Repeated delivery",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L09",
+        "topic": "Event-Driven Architecture Patterns"
+      },
+      "action": "Retain",
+      "acceptance": "Redeliver after lost acknowledgment and count one visible confirmation.",
+      "lessonSha256": "e76bc307301bf757409d00b3bc18c275e62b32f10367219483f9df67f7168e10"
+    },
+    {
+      "legacyWeek": 67,
+      "weekKey": "legacy-week-067",
+      "task": "Retry budgets",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L16",
+        "topic": "Timeouts, Retries and Circuit Breakers"
+      },
+      "action": "Retain",
+      "acceptance": "Distinguish terminal failures from time-limited retries on transient errors.",
+      "lessonSha256": "56476e9cd689560311b601706fbfbf571bdc5da0b4213b781119c870f1b485b3"
+    },
+    {
+      "legacyWeek": 68,
+      "weekKey": "legacy-week-068",
+      "task": "Stale reads",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L12",
+        "topic": "CAP and Consistency Models"
+      },
+      "action": "Deepen",
+      "acceptance": "Use a stale seat map and prove the authoritative writer rejects a duplicate sale.",
+      "lessonSha256": "86b580185b89748fce9214ea5f46526857ebcdb6c2b3506f6ef1dd409a245d24"
+    },
+    {
+      "legacyWeek": 70,
+      "weekKey": "legacy-week-070",
+      "task": "Compensation",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L13",
+        "topic": "Data Ownership and Sagas"
+      },
+      "action": "Retain",
+      "acceptance": "Repeat compensation safely and identify when human reconciliation is needed.",
+      "lessonSha256": "5e24dfca2a930aa0b6eb88d69f446b3761923ab07747146cf4fa6f61dc520354"
+    },
+    {
+      "legacyWeek": 71,
+      "weekKey": "legacy-week-071",
+      "task": "Schedule work",
+      "guide": {
+        "slug": "python-scripting-best-practices",
+        "title": "Python Scripting Best Practices",
+        "lesson": "L15",
+        "topic": "Scheduling and Overlap Control"
+      },
+      "action": "Deepen",
+      "acceptance": "Race two claims for a due job and identify the crash recovery gap.",
+      "lessonSha256": "e3ba3c52d83a3b8c97e19185826a2a4350836775c7783d6e82ee5043673c978c"
+    },
+    {
+      "legacyWeek": 72,
+      "weekKey": "legacy-week-072",
+      "task": "Lease expiry",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L12",
+        "topic": "CAP and Consistency Models"
+      },
+      "action": "Deepen",
+      "acceptance": "Add fencing beyond consistency theory and reject a stale worker after reassignment.",
+      "lessonSha256": "86b580185b89748fce9214ea5f46526857ebcdb6c2b3506f6ef1dd409a245d24"
+    }
+  ]
+}

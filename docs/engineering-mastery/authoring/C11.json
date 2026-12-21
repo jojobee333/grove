@@ -1,0 +1,147 @@
+{
+  "id": "C11",
+  "title": "Operations, cloud and security",
+  "scope": "New",
+  "requires": [
+    "C08",
+    "C10"
+  ],
+  "proposedHours": 36,
+  "status": "commissioning brief",
+  "sourceReview": "Build native material for weeks 75–76 and 78–79 with Practicum L09–L10 and Styles L17. Provide local containers, mock cloud inventories and synthetic logs. A paid cloud account is unnecessary.",
+  "transfer": "Given partial telemetry after a release, choose rollback or investigation. Demonstrate recovery and identify the evidence required before reopening writes.",
+  "modules": [
+    {
+      "id": "C11-M01",
+      "title": "Package and release",
+      "estimatedMinutes": 360,
+      "exercise": "Build a repeatable service image. Run a health check and roll back a broken configuration against a local fixture."
+    },
+    {
+      "id": "C11-M02",
+      "title": "Map infrastructure",
+      "estimatedMinutes": 360,
+      "exercise": "Place compute, network, database, secrets and logs on a deployment diagram. Identify one cost driver and one failure boundary."
+    },
+    {
+      "id": "C11-M03",
+      "title": "Enforce ownership",
+      "estimatedMinutes": 540,
+      "exercise": "Implement access checks with two synthetic customer identities. Test cross-account denial, unchanged stored data and logs without sensitive payloads."
+    },
+    {
+      "id": "C11-M04",
+      "title": "Operate against objectives",
+      "estimatedMinutes": 540,
+      "exercise": "Specify a success indicator and time window. Calculate a remaining error budget, investigate slow requests and verify recovery with measurements."
+    },
+    {
+      "id": "C11-M05",
+      "title": "Restore service",
+      "estimatedMinutes": 360,
+      "exercise": "Restore a synthetic backup into an isolated database. Compare booking counts and invariants, record elapsed time and identify lost writes."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 75,
+      "weekKey": "legacy-week-075",
+      "task": "Package a release",
+      "guide": {
+        "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/",
+        "title": "Docker · Images"
+      },
+      "action": "Author",
+      "acceptance": "Recreate a container from one image and locate durable state outside it."
+    },
+    {
+      "legacyWeek": 76,
+      "weekKey": "legacy-week-076",
+      "task": "Map cloud resources",
+      "guide": {
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+        "title": "AWS · Well-Architected"
+      },
+      "action": "Author",
+      "acceptance": "Diagram zone loss and cost drivers without provisioning resources."
+    },
+    {
+      "legacyWeek": 77,
+      "weekKey": "legacy-week-077",
+      "task": "Least privilege",
+      "guide": {
+        "slug": "security-foundations",
+        "title": "Security Foundations",
+        "lesson": "L28",
+        "topic": "Least Privilege Across All Domains — chmod 600 to Just-In-Time AD Elevation"
+      },
+      "action": "Deepen",
+      "acceptance": "Verify delivery updates succeed while seat and price updates fail for the worker.",
+      "lessonSha256": "db9858df4baed8411aac4038e36c3e5c1bf2e6b66d101e38e43a17fc5c910507"
+    },
+    {
+      "legacyWeek": 78,
+      "weekKey": "legacy-week-078",
+      "task": "Object authorization",
+      "guide": {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "title": "OWASP · Authorization"
+      },
+      "action": "Author",
+      "acceptance": "Exercise owner, non-owner and unauthenticated reads using synthetic bookings."
+    },
+    {
+      "legacyWeek": 79,
+      "weekKey": "legacy-week-079",
+      "task": "Service objectives",
+      "guide": {
+        "url": "https://sre.google/sre-book/service-level-objectives/",
+        "title": "Google SRE · Service objectives"
+      },
+      "action": "Author",
+      "acceptance": "Define eligible outcomes first, then compute the budget for 2,000 attempts at 99.5%."
+    },
+    {
+      "legacyWeek": 80,
+      "weekKey": "legacy-week-080",
+      "task": "Incident drill",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L09",
+        "topic": "Diagnose a slow sale"
+      },
+      "action": "Retain",
+      "acceptance": "Diagnose a pool wait increase and rule out one competing cause with a measurement.",
+      "lessonSha256": "a9ea55b706f63b0d6ffd1bf3e126f05e6243c285300a8ead0092212377a38b4e"
+    },
+    {
+      "legacyWeek": 81,
+      "weekKey": "legacy-week-081",
+      "task": "Release pipeline",
+      "guide": {
+        "slug": "test-driven-development-in-python",
+        "title": "Test-Driven Development in Python",
+        "lesson": "L12",
+        "topic": "The Test Pyramid and CI"
+      },
+      "action": "Deepen",
+      "acceptance": "Apply the CI lesson to Java. Block a broken build and show a repaired rerun.",
+      "lessonSha256": "cfea9e11e8934471d5288896fa93f6c6fbe82b8e58ec58bd9647054d35eb427c"
+    },
+    {
+      "legacyWeek": 82,
+      "weekKey": "legacy-week-082",
+      "task": "Restore rehearsal",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L10",
+        "topic": "Ship a backward-compatible change"
+      },
+      "action": "Deepen",
+      "acceptance": "Separate restore from migration. Measure recovery time and reconcile restored totals.",
+      "lessonSha256": "fd04c9c2caf81ed4b0a597d1638172cf8d1ef09c8653e6516c94bdb2de9d0ec0"
+    }
+  ]
+}

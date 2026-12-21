@@ -1,0 +1,159 @@
+{
+  "id": "C08",
+  "title": "Java and Spring Boot backend",
+  "scope": "Adapt",
+  "requires": [
+    "C06",
+    "C07"
+  ],
+  "proposedHours": 42,
+  "status": "commissioning brief",
+  "sourceReview": "Adapt Practicum L01–L06 and L10. Convert the old multiweek lessons into short linked labs. Reuse C05–C07 artifacts rather than repeating setup. Add request validation, error translation and integration fixtures.",
+  "transfer": "Add a group reservation endpoint. Prove an unavailable seat cannot leave a partial purchase and a replay cannot create a second group. Explain the Java transaction boundary.",
+  "modules": [
+    {
+      "id": "C08-M01",
+      "title": "Request to domain",
+      "estimatedMinutes": 540,
+      "exercise": "Connect a Spring MVC controller to the reservation service. Test valid, malformed and conflicting requests with observable HTTP responses."
+    },
+    {
+      "id": "C08-M02",
+      "title": "Durable writes",
+      "estimatedMinutes": 540,
+      "exercise": "Implement the repository against PostgreSQL. Run the C06 contract suite, restart the service and prove a booking survives."
+    },
+    {
+      "id": "C08-M03",
+      "title": "Concurrent holds",
+      "estimatedMinutes": 540,
+      "exercise": "Exercise two competing clients and a controlled expiry clock. Assert exactly one winner under a forced interleaving."
+    },
+    {
+      "id": "C08-M04",
+      "title": "Safe retries",
+      "estimatedMinutes": 540,
+      "exercise": "Drop a response after commit. Replay the same request key, then change the payload under that key. Demonstrate a stable result and a rejected mismatch."
+    },
+    {
+      "id": "C08-M05",
+      "title": "Release candidate",
+      "estimatedMinutes": 360,
+      "exercise": "Document the API, automate a clean build and run old-client compatibility checks after a schema change."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 55,
+      "weekKey": "legacy-week-055",
+      "task": "Reserve a seat",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L01",
+        "topic": "Define the contract before optimizing"
+      },
+      "action": "Deepen",
+      "acceptance": "Build the Java slot model, remove show from the key and identify the failing test.",
+      "lessonSha256": "fb93ca2f140d040b452138eb54b405221da291a44448ecec3257ee69e1e6a976"
+    },
+    {
+      "legacyWeek": 56,
+      "weekKey": "legacy-week-056",
+      "task": "Holds and clocks",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L02",
+        "topic": "Separate policy from time and storage"
+      },
+      "action": "Retain",
+      "acceptance": "Test exact expiry and protect a confirmed seat from replacement.",
+      "lessonSha256": "5ee6d008bbc77b0f262c72d461aecbf2daba9daa5699a611993692d15fb970f5"
+    },
+    {
+      "legacyWeek": 57,
+      "weekKey": "legacy-week-057",
+      "task": "Public contract",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L03",
+        "topic": "Trace a request through Spring MVC"
+      },
+      "action": "Deepen",
+      "acceptance": "Trace a request to persistence and prove invalid input makes zero writes.",
+      "lessonSha256": "e29874876fa0f53022877dc65c4e97db1b0d732fcbd2c3259d2c7b76a4829390"
+    },
+    {
+      "legacyWeek": 58,
+      "weekKey": "legacy-week-058",
+      "task": "Persist the write",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L04",
+        "topic": "Model durable data and inspect a query plan"
+      },
+      "action": "Deepen",
+      "acceptance": "Move from W51 SQL to Spring JDBC. Restart and check duplicate rejection.",
+      "lessonSha256": "f63a9af188790e4a402640b5b559bf57f8c440d6ecf2294da3e474cb49f6c4db"
+    },
+    {
+      "legacyWeek": 59,
+      "weekKey": "legacy-week-059",
+      "task": "Concurrency test",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L05",
+        "topic": "Reproduce a race for the last seat"
+      },
+      "action": "Deepen",
+      "acceptance": "Repeat W52 through two API calls. Expect one committed sale and one conflict.",
+      "lessonSha256": "b0210ee533aef03bcd50008d80658fa2e745a062560126253f460bee3103fc4f"
+    },
+    {
+      "legacyWeek": 60,
+      "weekKey": "legacy-week-060",
+      "task": "Replay semantics",
+      "guide": {
+        "slug": "software-engineering-practicum",
+        "title": "Backend Engineering Practicum · From Coding to System Design",
+        "lesson": "L06",
+        "topic": "Make a lost response safe to retry"
+      },
+      "action": "Retain",
+      "acceptance": "Lose the reply, retry the same key, then change the payload to force rejection.",
+      "lessonSha256": "fce444381c96bbd6408480e60aabfe41d2e41492802a107b884ce44f3c7eabc2"
+    },
+    {
+      "legacyWeek": 61,
+      "weekKey": "legacy-week-061",
+      "task": "URL shortener",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L03",
+        "topic": "Layered and N-Tier Architecture"
+      },
+      "action": "Deepen",
+      "acceptance": "Apply the API pattern to aliases with duplicate and missing-key tests.",
+      "lessonSha256": "1385e7dde09aa4077d20eeba6597c3240c7e2a1821f3799e1b7c193b30003d9f"
+    },
+    {
+      "legacyWeek": 62,
+      "weekKey": "legacy-week-062",
+      "task": "Ports and adapters",
+      "guide": {
+        "slug": "architectural-styles-for-software-systems",
+        "title": "Architectural Styles for Software Systems",
+        "lesson": "L04",
+        "topic": "Hexagonal and Clean Architecture"
+      },
+      "action": "Retain",
+      "acceptance": "Bound collision retries and run the same contract on two repository adapters.",
+      "lessonSha256": "7ff9ed78c714f376c553bb9f17c76945b75e7858ff9bef386df60b662ed785b8"
+    }
+  ]
+}

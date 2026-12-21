@@ -1,0 +1,152 @@
+{
+  "id": "C05",
+  "title": "Clean code and testing",
+  "scope": "Adapt",
+  "requires": [
+    "C02"
+  ],
+  "proposedHours": 24,
+  "status": "commissioning brief",
+  "sourceReview": "Adapt Test-Driven Development in Python L01, L03, L07, L09 and L11, plus Clean Code Mastery L03 and L12. Author a Python-to-Java bridge with Java records, equality, collections, package layout, Maven wrapper and JUnit.",
+  "transfer": "Refactor an unfamiliar cancellation function while keeping behavior fixed. Then implement one new cancellation rule as a separate change with a failing regression test.",
+  "modules": [
+    {
+      "id": "C05-M01",
+      "title": "Test a contract",
+      "estimatedMinutes": 360,
+      "exercise": "Convert the seat rule into examples in Python. Make each new assertion fail for the intended reason before changing behavior."
+    },
+    {
+      "id": "C05-M02",
+      "title": "Port the rule",
+      "estimatedMinutes": 360,
+      "exercise": "Build a plain Java ledger using a show-and-seat key. Run the same examples in JUnit, including distinct objects with equal values."
+    },
+    {
+      "id": "C05-M03",
+      "title": "Change safely",
+      "estimatedMinutes": 360,
+      "exercise": "Characterize a legacy price calculation, isolate the clock and extract one policy. Compare the diff against the original behavior."
+    },
+    {
+      "id": "C05-M04",
+      "title": "Test the tests",
+      "estimatedMinutes": 360,
+      "exercise": "Remove the show ID, reverse an expiry boundary and observe which tests fail. Replace one brittle mock with a contract-tested fake."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 31,
+      "weekKey": "legacy-week-031",
+      "task": "Red, green, refactor",
+      "guide": {
+        "slug": "test-driven-development-in-python",
+        "title": "Test-Driven Development in Python",
+        "lesson": "L01",
+        "topic": "Red-Green-Refactor and the Test List"
+      },
+      "action": "Retain",
+      "acceptance": "Record failing debit test, passing implementation and behavior-preserving cleanup.",
+      "lessonSha256": "3c50a967b1a84df36de69fc59c7f748406fc1c04fd666230661ec35ecfe0f360"
+    },
+    {
+      "legacyWeek": 32,
+      "weekKey": "legacy-week-032",
+      "task": "Boundary tables",
+      "guide": {
+        "slug": "test-driven-development-in-python",
+        "title": "Test-Driven Development in Python",
+        "lesson": "L03",
+        "topic": "Fixtures and Parametrization"
+      },
+      "action": "Retain",
+      "acceptance": "Mutate the zero boundary and identify which table row detects it.",
+      "lessonSha256": "aa67110e6aac05e58bbdd851e5b0ec106465be015569c016abdf904672b99c01"
+    },
+    {
+      "legacyWeek": 33,
+      "weekKey": "legacy-week-033",
+      "task": "Doubles with purpose",
+      "guide": {
+        "slug": "test-driven-development-in-python",
+        "title": "Test-Driven Development in Python",
+        "lesson": "L05",
+        "topic": "Test Double Taxonomy and the Two Schools"
+      },
+      "action": "Deepen",
+      "acceptance": "Distinguish a fake receipt failure from a real transaction rollback.",
+      "lessonSha256": "8a1827da643fd25c52fb347e52c20236a170ffa813e0be2eb83d898896fd6a5c"
+    },
+    {
+      "legacyWeek": 34,
+      "weekKey": "legacy-week-034",
+      "task": "Time as input",
+      "guide": {
+        "slug": "test-driven-development-in-python",
+        "title": "Test-Driven Development in Python",
+        "lesson": "L08",
+        "topic": "Isolating Time, Databases and Async"
+      },
+      "action": "Retain",
+      "acceptance": "Check a month boundary using an injected clock and explicit zone.",
+      "lessonSha256": "aa25206c01a6f99c713f55b2afbb504177e8a508c8c1bcc871ee0188688e9568"
+    },
+    {
+      "legacyWeek": 35,
+      "weekKey": "legacy-week-035",
+      "task": "Reasons to change",
+      "guide": {
+        "slug": "clean-code-mastery",
+        "title": "Clean Code Mastery - OOP, SOLID, Patterns, and TDD",
+        "lesson": "L03",
+        "topic": "SOLID for Reasons-to-Change Control"
+      },
+      "action": "Retain",
+      "acceptance": "Change statement format without modifying validation or posting.",
+      "lessonSha256": "4bc4d16f4c4c19aecf4bc82409ede4ecd69aaaa591e91c0a53758a8ee89d1c85"
+    },
+    {
+      "legacyWeek": 36,
+      "weekKey": "legacy-week-036",
+      "task": "Characterization",
+      "guide": {
+        "slug": "test-driven-development-in-python",
+        "title": "Test-Driven Development in Python",
+        "lesson": "L09",
+        "topic": "Legacy Code and Characterization Tests"
+      },
+      "action": "Retain",
+      "acceptance": "Preserve a surprising CSV behavior with a fixture before refactoring.",
+      "lessonSha256": "d30d1d2a0d88c6aeac6b7a888be4ab15c020da42e0ccc87acc26a91a21afc87c"
+    },
+    {
+      "legacyWeek": 37,
+      "weekKey": "legacy-week-037",
+      "task": "Properties and mutations",
+      "guide": {
+        "slug": "test-driven-development-in-python",
+        "title": "Test-Driven Development in Python",
+        "lesson": "L11",
+        "topic": "Mutation and Property-Based Testing"
+      },
+      "action": "Deepen",
+      "acceptance": "Shrink the smallest transaction sequence that detects a reversed sign.",
+      "lessonSha256": "5b50ebce66a25d19353a1dee92d228fd7061b7785551064a92a6806ed6680569"
+    },
+    {
+      "legacyWeek": 38,
+      "weekKey": "legacy-week-038",
+      "task": "Review AI-generated code",
+      "guide": {
+        "slug": "github-copilot-agentic-workflows-governance",
+        "title": "GitHub Copilot, Agentic Workflows and Governance",
+        "lesson": "L12",
+        "topic": "Code Review Effort and Automations"
+      },
+      "action": "Deepen",
+      "acceptance": "Supply a flawed patch for offline review and require an independent failing test.",
+      "lessonSha256": "10acf9dc94b472ae2acc77934f32f99758132528695932619691b503c50f7206"
+    }
+  ]
+}

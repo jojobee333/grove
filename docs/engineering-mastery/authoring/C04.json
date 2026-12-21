@@ -1,0 +1,140 @@
+{
+  "id": "C04",
+  "title": "Operating systems and networks",
+  "scope": "New",
+  "requires": [
+    "C01"
+  ],
+  "proposedHours": 30,
+  "status": "commissioning brief",
+  "sourceReview": "Build an internal sequence for legacy weeks 24–26 and 29. Use Security Foundations L07 and Styles L05 for context. Add Linux process, memory, file and HTTP labs with provided traces and a local simulator.",
+  "transfer": "Use an unfamiliar timeline and queue sample to distinguish resource starvation from slow network setup. Name the next observation that could disprove the diagnosis.",
+  "modules": [
+    {
+      "id": "C04-M01",
+      "title": "Processes and scheduling",
+      "estimatedMinutes": 540,
+      "exercise": "Interleave two simulated seat claims by hand. Reproduce a lost update with a controlled schedule, protect the operation and explain what remains unsafe across processes."
+    },
+    {
+      "id": "C04-M02",
+      "title": "Memory and persistence",
+      "estimatedMinutes": 360,
+      "exercise": "Draw stack frames and shared heap objects. Follow a buffered write through a simulated crash and identify what was actually durable."
+    },
+    {
+      "id": "C04-M03",
+      "title": "Request travel",
+      "estimatedMinutes": 540,
+      "exercise": "Annotate a supplied DNS, connection and HTTP timeline. Separate setup time, server processing and client waiting. Predict what the caller knows when a reply disappears."
+    },
+    {
+      "id": "C04-M04",
+      "title": "Resource limits",
+      "estimatedMinutes": 360,
+      "exercise": "Run a bounded local queue with a slow worker. Compare queue depth, throughput and tail latency before and after a worker-count change."
+    }
+  ],
+  "sourceActivities": [
+    {
+      "legacyWeek": 23,
+      "weekKey": "legacy-week-023",
+      "task": "Processes and streams",
+      "guide": {
+        "slug": "python-scripting-best-practices",
+        "title": "Python Scripting Best Practices",
+        "lesson": "L11",
+        "topic": "Running Subprocesses Safely"
+      },
+      "action": "Deepen",
+      "acceptance": "Explain process boundaries, then distinguish timeout from failed exit.",
+      "lessonSha256": "45f2c83cd258a610904f44a9f9ce76ec88155c6f9d8cae29b2f21e8e7c38f611"
+    },
+    {
+      "legacyWeek": 24,
+      "weekKey": "legacy-week-024",
+      "task": "Threads and scheduling",
+      "guide": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+        "title": "Operating Systems · Three Easy Pieces"
+      },
+      "action": "Author",
+      "acceptance": "Trace two workers losing an update, then protect the full update and retest."
+    },
+    {
+      "legacyWeek": 25,
+      "weekKey": "legacy-week-025",
+      "task": "Stack, heap and memory",
+      "guide": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+        "title": "Operating Systems · Three Easy Pieces"
+      },
+      "action": "Author",
+      "acceptance": "Contrast stack depth with tracked heap allocations on the same traversal."
+    },
+    {
+      "legacyWeek": 26,
+      "weekKey": "legacy-week-026",
+      "task": "Disk and buffering",
+      "guide": {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+        "title": "Operating Systems · Three Easy Pieces"
+      },
+      "action": "Author",
+      "acceptance": "Trace buffered writes, flush and sync. Separate reopening evidence from crash durability."
+    },
+    {
+      "legacyWeek": 27,
+      "weekKey": "legacy-week-027",
+      "task": "Name resolution",
+      "guide": {
+        "slug": "security-foundations",
+        "title": "Security Foundations",
+        "lesson": "L07",
+        "topic": "How DNS Works — Recursive Resolution, Trust Chains, and Where They Break"
+      },
+      "action": "Deepen",
+      "acceptance": "Contrast local name lookup with recursive resolution and connection failure.",
+      "lessonSha256": "172582dc5cdeebe80b90928bd4abb57ec23fadcc468dcbc6c3369ddb9dc61e77"
+    },
+    {
+      "legacyWeek": 28,
+      "weekKey": "legacy-week-028",
+      "task": "TCP streams",
+      "guide": {
+        "slug": "security-foundations",
+        "title": "Security Foundations",
+        "lesson": "L04",
+        "topic": "TCP/IP — How the Three-Way Handshake Becomes a SYN Flood"
+      },
+      "action": "Deepen",
+      "acceptance": "Add byte framing beyond the handshake. Reassemble split lines and reject a truncated record.",
+      "lessonSha256": "f11885ab6f49539985add1fcd2bd652b14928bc74126d99d5b915c30419cebca"
+    },
+    {
+      "legacyWeek": 29,
+      "weekKey": "legacy-week-029",
+      "task": "HTTP semantics",
+      "guide": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+        "title": "MDN · HTTP overview"
+      },
+      "action": "Author",
+      "acceptance": "Trace a local request through success, missing resource and unsupported method."
+    },
+    {
+      "legacyWeek": 30,
+      "weekKey": "legacy-week-030",
+      "task": "Deadline budgets",
+      "guide": {
+        "slug": "python-scripting-best-practices",
+        "title": "Python Scripting Best Practices",
+        "lesson": "L09",
+        "topic": "Error Handling and Timeouts"
+      },
+      "action": "Retain",
+      "acceptance": "Exhaust the shared deadline in the queue and prove work never starts.",
+      "lessonSha256": "51fe10a8a2f3c02ab457090abcf6041aece8a813b39f3e6a73e56ccce8b66275"
+    }
+  ]
+}
